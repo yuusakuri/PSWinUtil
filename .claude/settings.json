@@ -1,9 +1,6 @@
 {
   "permissions": {
-    "defaultMode": "default",
-    "deny": [
-      "mcp__*__send_later"
-    ]
+    "defaultMode": "default"
   },
   "attribution": {
     "commit": "",
