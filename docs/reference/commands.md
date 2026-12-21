@@ -80,9 +80,34 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUAndroidPlatformTool` | Installs the Android Platform Tools package when it is missing or a version is requested. |
 | `Install-WUAndroidSdk` | Installs Android CLI, SDK Platform, Build Tools, Platform Tools, Emulator, and Command-Line Tools. |
 | `Install-WUAndroidSdkPlatform` | Installs an Android SDK Platform package for an API level. |
+| `Install-WUAntigravity` | Installs Antigravity with Windows Package Manager. |
+| `Install-WUAntigravityIde` | Installs Antigravity Ide with Windows Package Manager. |
+| `Install-WUAutoHotkey` | Installs AutoHotkey with Windows Package Manager. |
+| `Install-WUCodex` | Installs Codex CLI with Windows Package Manager. |
+| `Install-WUCuda` | Installs NVIDIA CUDA Toolkit with Windows Package Manager. |
+| `Install-WUCursor` | Installs Cursor with Windows Package Manager. |
+| `Install-WUDotNetFrameworkDeveloperPack` | Installs Dot Net Framework Developer Pack with Windows Package Manager. |
+| `Install-WUFd` | Installs Fd with Windows Package Manager. |
+| `Install-WUFlaUInspect` | Installs FlaUInspect with Windows Package Manager. |
 | `Install-WUFlutterSdk` | Installs the Flutter SDK on Windows. |
 | `Install-WUGit` | Installs Git for Windows when the Git command is unavailable. |
 | `Install-WUGitHubCli` | Installs GitHub CLI with Windows Package Manager. |
+| `Install-WUGitVersion` | Installs GitVersion with Windows Package Manager. |
+| `Install-WUGoogleJapaneseInput` | Installs Google Japanese Input with Windows Package Manager. |
+| `Install-WUGraphviz` | Installs Graphviz with Windows Package Manager. |
+| `Install-WUNuGet` | Installs NuGet with Windows Package Manager. |
+| `Install-WUOpenCode` | Installs OpenCode with Windows Package Manager. |
+| `Install-WUOpenSsl` | Installs OpenSSL with Windows Package Manager. |
+| `Install-WUPnpm` | Installs pnpm with Windows Package Manager. |
+| `Install-WUPowerShell` | Installs Power Shell with Windows Package Manager. |
+| `Install-WURipgrep` | Installs Ripgrep with Windows Package Manager. |
+| `Install-WURust` | Installs Rust with Windows Package Manager. |
+| `Install-WUShellCheck` | Installs Shell Check with Windows Package Manager. |
+| `Install-WUShfmt` | Installs Shfmt with Windows Package Manager. |
+| `Install-WUSourceTree` | Installs Source Tree with Windows Package Manager. |
+| `Install-WUSqlite` | Installs SQLite with Windows Package Manager. |
+| `Install-WUTortoiseSvn` | Installs Tortoise Svn with Windows Package Manager. |
+| `Install-WUVisualStudioCode` | Installs Visual Studio Code with Windows Package Manager. |
 | `Install-WUWingetPackage` | Installs an exact package with Windows Package Manager. |
 | `Invoke-WUDefaultBrowserDownload` | Downloads a file with the default browser. |
 | `Invoke-WUHttpFileDownload` | Downloads a file over HTTP with automatic resume. |
