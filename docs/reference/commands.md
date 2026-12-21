@@ -80,9 +80,18 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUAndroidPlatformTool` | Installs the Android Platform Tools package when it is missing or a version is requested. |
 | `Install-WUAndroidSdk` | Installs Android CLI, SDK Platform, Build Tools, Platform Tools, Emulator, and Command-Line Tools. |
 | `Install-WUAndroidSdkPlatform` | Installs an Android SDK Platform package for an API level. |
+| `Install-WUExifTool` | Installs Exif Tool with Windows Package Manager. |
+| `Install-WUFfmpeg` | Installs FFmpeg with Windows Package Manager. |
 | `Install-WUFlutterSdk` | Installs the Flutter SDK on Windows. |
+| `Install-WUFoobar2000` | Installs foobar2000 with Windows Package Manager. |
+| `Install-WUFoobar2000EncoderPack` | Installs Foobar2000Encoder Pack with Windows Package Manager. |
+| `Install-WUGimp` | Installs Gimp with Windows Package Manager. |
 | `Install-WUGit` | Installs Git for Windows when the Git command is unavailable. |
 | `Install-WUGitHubCli` | Installs GitHub CLI with Windows Package Manager. |
+| `Install-WUImageMagick` | Installs ImageMagick with Windows Package Manager. |
+| `Install-WUKLiteCodecPack` | Installs KLite Codec Pack with Windows Package Manager. |
+| `Install-WUMpvNet` | Installs mpv.net with Windows Package Manager. |
+| `Install-WUObsStudio` | Installs OBS Studio with Windows Package Manager. |
 | `Install-WUWingetPackage` | Installs an exact package with Windows Package Manager. |
 | `Invoke-WUDefaultBrowserDownload` | Downloads a file with the default browser. |
 | `Invoke-WUHttpFileDownload` | Downloads a file over HTTP with automatic resume. |
