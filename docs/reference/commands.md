@@ -124,6 +124,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Test-WUPathProperty` | Tests whether PowerShell paths exist and match optional item type requirements. |
 | `Unregister-WUStartupEntry` | Unregisters a Windows startup entry. |
 | `Update-WUProcessEnvironment` | Reloads Machine and User environment variables into the current PowerShell process. |
+| `Write-WUUsbDiskImage` | Writes a raw disk image to a specifically identified USB disk. |
 
 Read the complete help for a command with:
 
