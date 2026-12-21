@@ -85,6 +85,8 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUGitHubCli` | Installs GitHub CLI with Windows Package Manager. |
 | `Install-WUWingetPackage` | Installs an exact package with Windows Package Manager. |
 | `Invoke-WUDefaultBrowserDownload` | Downloads a file with the default browser. |
+| `Invoke-WUGitCommitEdit` | Starts an interactive rebase paused at one selected Git commit. |
+| `Invoke-WUGitCredentialsRemove` | Removes a saved HTTPS Git credential from the configured credential helper. |
 | `Invoke-WUHttpFileDownload` | Downloads a file over HTTP with automatic resume. |
 | `Invoke-WUNativeCommand` | Runs a native executable or batch command and returns its exit status. |
 | `Join-WUUri` | Resolves a relative URI against a base URI. |
