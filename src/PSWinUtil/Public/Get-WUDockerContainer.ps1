@@ -2,6 +2,17 @@ function Get-WUDockerContainer {
     <#
     .SYNOPSIS
     Lists containers in the active Docker context.
+
+    .DESCRIPTION
+    Lists containers in the active Docker context.
+
+    .PARAMETER All
+    Selects every applicable item.
+
+    .EXAMPLE
+    Get-WUDockerContainer
+
+    Lists containers in the active Docker context.
     #>
     [CmdletBinding()]
     param(

@@ -2,6 +2,20 @@ function Remove-WUDockerVolume {
     <#
     .SYNOPSIS
     Removes selected Docker volumes.
+
+    .DESCRIPTION
+    Removes selected Docker volumes.
+
+    .PARAMETER Name
+    Specifies the item name.
+
+    .PARAMETER All
+    Selects every applicable item.
+
+    .EXAMPLE
+    Remove-WUDockerVolume -Name example
+
+    Removes selected Docker volumes.
     #>
     [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'High')]
     param(

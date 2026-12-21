@@ -2,6 +2,23 @@ function Remove-WUDockerContainer {
     <#
     .SYNOPSIS
     Removes selected Docker containers.
+
+    .DESCRIPTION
+    Removes selected Docker containers.
+
+    .PARAMETER Container
+    Specifies the container name or ID.
+
+    .PARAMETER All
+    Selects every applicable item.
+
+    .PARAMETER Force
+    Allows the explicitly selected operation to overwrite or force removal.
+
+    .EXAMPLE
+    Remove-WUDockerContainer -Container example
+
+    Removes selected Docker containers.
     #>
     [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'High')]
     param(

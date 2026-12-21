@@ -2,6 +2,20 @@ function Stop-WUDockerContainer {
     <#
     .SYNOPSIS
     Stops selected Docker containers.
+
+    .DESCRIPTION
+    Stops selected Docker containers.
+
+    .PARAMETER Container
+    Specifies the container name or ID.
+
+    .PARAMETER All
+    Selects every applicable item.
+
+    .EXAMPLE
+    Stop-WUDockerContainer -Container example
+
+    Stops selected Docker containers.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(

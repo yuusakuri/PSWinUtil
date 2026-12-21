@@ -2,6 +2,23 @@ function Copy-WUDockerFileFromContainer {
     <#
     .SYNOPSIS
     Copies a file from a Docker container.
+
+    .DESCRIPTION
+    Copies a file from a Docker container.
+
+    .PARAMETER Container
+    Specifies the container name or ID.
+
+    .PARAMETER ContainerPath
+    Specifies an absolute path inside the container.
+
+    .PARAMETER LiteralPath
+    Specifies a file system path without wildcard expansion.
+
+    .EXAMPLE
+    Copy-WUDockerFileFromContainer -Container example -ContainerPath /tmp/example.txt -LiteralPath '.\example.txt'
+
+    Copies a file from a Docker container.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(

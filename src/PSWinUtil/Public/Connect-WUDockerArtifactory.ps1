@@ -5,6 +5,18 @@ function Connect-WUDockerArtifactory {
 
     .EXAMPLE
     Connect-WUDockerArtifactory -Registry 'registry.example.com' -Username 'developer' -AccessToken (Read-Host -AsSecureString)
+
+    .DESCRIPTION
+    Signs in to an Artifactory Docker registry with an access token.
+
+    .PARAMETER Registry
+    Specifies the Docker registry host and optional port.
+
+    .PARAMETER Username
+    Specifies the account or author name.
+
+    .PARAMETER AccessToken
+    Specifies the Artifactory access token as a secure string.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
