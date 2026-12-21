@@ -100,23 +100,32 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUDotNetFrameworkDeveloperPack` | Installs Dot Net Framework Developer Pack with Windows Package Manager. |
 | `Install-WUEverything` | Installs Everything with Windows Package Manager. |
 | `Install-WUEverythingCli` | Installs Everything Cli with Windows Package Manager. |
+| `Install-WUExifTool` | Installs Exif Tool with Windows Package Manager. |
 | `Install-WUExpressVpn` | Installs Express Vpn with Windows Package Manager. |
 | `Install-WUFd` | Installs Fd with Windows Package Manager. |
+| `Install-WUFfmpeg` | Installs FFmpeg with Windows Package Manager. |
 | `Install-WUFlaUInspect` | Installs FlaUInspect with Windows Package Manager. |
 | `Install-WUFlowLauncher` | Installs Flow Launcher with Windows Package Manager. |
 | `Install-WUFlutterSdk` | Installs the Flutter SDK on Windows. |
+| `Install-WUFoobar2000` | Installs foobar2000 with Windows Package Manager. |
+| `Install-WUFoobar2000EncoderPack` | Installs Foobar2000Encoder Pack with Windows Package Manager. |
+| `Install-WUGimp` | Installs Gimp with Windows Package Manager. |
 | `Install-WUGit` | Installs Git for Windows when the Git command is unavailable. |
 | `Install-WUGitHubCli` | Installs GitHub CLI with Windows Package Manager. |
 | `Install-WUGitVersion` | Installs GitVersion with Windows Package Manager. |
 | `Install-WUGoogleJapaneseInput` | Installs Google Japanese Input with Windows Package Manager. |
 | `Install-WUGraphviz` | Installs Graphviz with Windows Package Manager. |
 | `Install-WUHwInfo` | Installs HWiNFO with Windows Package Manager. |
+| `Install-WUImageMagick` | Installs ImageMagick with Windows Package Manager. |
 | `Install-WUJDownloader` | Installs JDownloader with Windows Package Manager. |
+| `Install-WUKLiteCodecPack` | Installs KLite Codec Pack with Windows Package Manager. |
 | `Install-WUMediaCreationTool` | Installs Media Creation Tool with Windows Package Manager. |
+| `Install-WUMpvNet` | Installs mpv.net with Windows Package Manager. |
 | `Install-WUNeeView` | Installs NeeView with Windows Package Manager. |
 | `Install-WUNordVpn` | Installs Nord Vpn with Windows Package Manager. |
 | `Install-WUNotoSansJp` | Installs the Noto Sans JP variable font for the current user. |
 | `Install-WUNuGet` | Installs NuGet with Windows Package Manager. |
+| `Install-WUObsStudio` | Installs OBS Studio with Windows Package Manager. |
 | `Install-WUOpenCode` | Installs OpenCode with Windows Package Manager. |
 | `Install-WUOpenSsl` | Installs OpenSSL with Windows Package Manager. |
 | `Install-WUPSScriptAnalyzer` | Installs PSScriptAnalyzer from PowerShell Gallery. |
