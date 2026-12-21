@@ -81,6 +81,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUAndroidPlatformTool` | Installs the Android Platform Tools package when it is missing or a version is requested. |
 | `Install-WUAndroidSdk` | Installs Android CLI, SDK Platform, Build Tools, Platform Tools, Emulator, and Command-Line Tools. |
 | `Install-WUAndroidSdkPlatform` | Installs an Android SDK Platform package for an API level. |
+| `Install-WUAndroidStudio` | Installs Android Studio with Windows Package Manager. |
 | `Install-WUFlutterSdk` | Installs the Flutter SDK on Windows. |
 | `Install-WUGit` | Installs Git for Windows when the Git command is unavailable. |
 | `Install-WUGitHubCli` | Installs GitHub CLI with Windows Package Manager. |
