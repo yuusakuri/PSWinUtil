@@ -70,9 +70,11 @@ The following table is generated from the exported commands and their comment-ba
 | `Get-WUFileTreeWithContent` | Lists a file tree and reads UTF-8 text content for each file. |
 | `Get-WUFlutterSdkUrl` | Gets a Flutter SDK download URL for Windows. |
 | `Get-WUKeyboardRemapping` | Reads configured Windows keyboard scan code remappings. |
+| `Get-WUMicrosoftAccount` | Lists Microsoft account identities registered in Windows. |
 | `Get-WURegistryProperty` | Reads a named registry value and its registry data type. |
 | `Get-WURegistrySetting` | Gets a Windows registry setting state. |
 | `Get-WUStartupEntry` | Gets Windows startup entries. |
+| `Get-WUUsbDevice` | Lists USB storage disks. |
 | `Get-WUWindowsAutoLogon` | Reads the Windows automatic logon configuration. |
 | `Install-WUAndroidBuildTool` | Installs an Android SDK Build Tools package. |
 | `Install-WUAndroidCommandLineTool` | Installs the Android SDK Command-Line Tools package. |
@@ -83,6 +85,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUFlutterSdk` | Installs the Flutter SDK on Windows. |
 | `Install-WUGit` | Installs Git for Windows when the Git command is unavailable. |
 | `Install-WUGitHubCli` | Installs GitHub CLI with Windows Package Manager. |
+| `Install-WUWindowsUpdate` | Installs the selected Windows update classification without restarting. |
 | `Install-WUWingetPackage` | Installs an exact package with Windows Package Manager. |
 | `Invoke-WUDefaultBrowserDownload` | Downloads a file with the default browser. |
 | `Invoke-WUHttpFileDownload` | Downloads a file over HTTP with automatic resume. |
@@ -99,9 +102,11 @@ The following table is generated from the exported commands and their comment-ba
 | `Remove-WUPathEnvironmentVariable` | Removes selected entries from Process, User, or Machine PATH values. |
 | `Remove-WURegistryProperty` | Removes a registry property. |
 | `Repair-WUUsbDisk` | Makes offline or read-only USB disks accessible again. |
+| `Repair-WUUsbFileSystem` | Scans or repairs the file system on a USB volume. |
 | `Resolve-WUPath` | Resolves PowerShell paths with optional single-result enforcement. |
 | `Resolve-WUPathFromParameterSet` | Resolves paths selected by a parameter set. |
 | `Select-WUBoundParameter` | Selects named entries from a bound parameter dictionary. |
+| `Select-WUUsbPartition` | Selects a partition on a USB disk. |
 | `Set-WUAdvertisingIdMode` | Sets the Windows advertising ID policy to its default or disabled mode. |
 | `Set-WUEnvironmentVariable` | Sets environment variables in selected Process, User, or Machine scopes. |
 | `Set-WUJapaneseImeHalfWidthInput` | Sets Microsoft IME space, number, and alphabet input to half width. |
@@ -120,6 +125,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Start-WUPSScriptAsAdmin` | Starts a PowerShell script as an administrator. |
 | `Test-WUAndroidEmulatorPort` | Tests whether Android emulator console ports are available. |
 | `Test-WUCommand` | Tests whether a command is available. |
+| `Test-WUNewWindowsFeatureUpdate` | Checks whether Windows Update offers a Windows 11 feature update. |
 | `Test-WUPSScript` | Tests PowerShell script syntax. |
 | `Test-WUPathProperty` | Tests whether PowerShell paths exist and match optional item type requirements. |
 | `Unregister-WUStartupEntry` | Unregisters a Windows startup entry. |
