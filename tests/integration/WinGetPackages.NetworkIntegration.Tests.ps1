@@ -5,9 +5,9 @@ $publicCommands = Join-Path -Path $repositoryRoot -ChildPath 'src/PSWinUtil/Publ
 $packageIds = foreach ($file in Get-ChildItem -LiteralPath $publicCommands -Filter 'Install-WU*.ps1' -File) {
     $definition = [Parser]::ParseFile($file.FullName, [ref]$null, [ref]$null)
     $calls = $definition.FindAll({
-        param($node)
-        $node -is [CommandAst] -and $node.GetCommandName() -eq 'Install-WUWingetPackage'
-    }, $true)
+            param($node)
+            $node -is [CommandAst] -and $node.GetCommandName() -eq 'Install-WUWingetPackage'
+        }, $true)
     foreach ($call in $calls) {
         $elements = $call.CommandElements
         for ($index = 1; $index -lt $elements.Count - 1; $index++) {
@@ -19,9 +19,9 @@ $packageIds = foreach ($file in Get-ChildItem -LiteralPath $publicCommands -Filt
             $id = $elements[$index + 1]
             if ($id -is [VariableExpressionAst]) {
                 $parameter = $definition.Find({
-                    param($node)
-                    $node -is [ParameterAst] -and $node.Name.VariablePath.UserPath -eq $id.VariablePath.UserPath
-                }, $true)
+                        param($node)
+                        $node -is [ParameterAst] -and $node.Name.VariablePath.UserPath -eq $id.VariablePath.UserPath
+                    }, $true)
                 $id = $parameter.DefaultValue
             }
             if ($id -isnot [StringConstantExpressionAst]) {
