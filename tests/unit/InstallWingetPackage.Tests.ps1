@@ -24,6 +24,18 @@ Describe 'Install-WUWingetPackage' {
         )
     }
 
+    It 'passes a wrapper package override and version to WinGet' {
+        Install-WUPython -PackageId 'Python.Python.3.14' -Version '3.14.1' -Confirm:$false
+        $capturedArguments = InModuleScope -ModuleName PSWinUtil {
+            $script:CapturedWingetArguments
+        }
+
+        $capturedArguments -join '|' | Should -Be (
+            'install|--id|Python.Python.3.14|--exact|' +
+            '--accept-source-agreements|--accept-package-agreements|--version|3.14.1'
+        )
+    }
+
     It 'does not install a package when previewing installation' {
         InModuleScope -ModuleName PSWinUtil {
             function script:winget.exe {

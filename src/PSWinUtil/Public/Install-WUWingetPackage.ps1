@@ -9,6 +9,9 @@ function Install-WUWingetPackage {
     .PARAMETER Id
     Specifies the exact Windows Package Manager package ID to install.
 
+    .PARAMETER Version
+    Specifies the exact package version. The default is the latest offered by WinGet.
+
     .EXAMPLE
     Install-WUWingetPackage -Id 'Microsoft.PowerShell'
 
@@ -24,7 +27,10 @@ function Install-WUWingetPackage {
     param(
         [Parameter(Mandatory = $true, Position = 0)]
         [ValidateNotNullOrEmpty()]
-        [string]$Id
+        [string]$Id,
+
+        [ValidateNotNullOrEmpty()]
+        [string]$Version
     )
 
     if (-not $PSCmdlet.ShouldProcess($Id, 'Install exact package with Windows Package Manager')) {
@@ -40,6 +46,10 @@ function Install-WUWingetPackage {
         '--accept-source-agreements'
         '--accept-package-agreements'
     )
+
+    if ($PSBoundParameters.ContainsKey('Version')) {
+        $arguments += @('--version', $Version)
+    }
 
     Invoke-WUNativeCommand -Command 'winget.exe' -ArgumentList $arguments -ErrorAction Stop | Out-Null
 }
