@@ -22,6 +22,7 @@ function Install-WURufus {
         '',
         Justification = 'The delegated command evaluates ShouldProcess for the installation.'
     )]
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseSingularNouns', '', Justification = 'Rufus is the product name.')]
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 
