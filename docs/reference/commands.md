@@ -80,9 +80,20 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUAndroidPlatformTool` | Installs the Android Platform Tools package when it is missing or a version is requested. |
 | `Install-WUAndroidSdk` | Installs Android CLI, SDK Platform, Build Tools, Platform Tools, Emulator, and Command-Line Tools. |
 | `Install-WUAndroidSdkPlatform` | Installs an Android SDK Platform package for an API level. |
+| `Install-WUDotNetSdk` | Installs the .NET SDK for a selected major release. |
 | `Install-WUFlutterSdk` | Installs the Flutter SDK on Windows. |
 | `Install-WUGit` | Installs Git for Windows when the Git command is unavailable. |
+| `Install-WUGitCredentialManager` | Installs Git Credential Manager for the current user. |
 | `Install-WUGitHubCli` | Installs GitHub CLI with Windows Package Manager. |
+| `Install-WUGmic` | Installs the G-MIC plug-in for GIMP. |
+| `Install-WUMicrosoftOffice` | Installs Office with a supplied Office Deployment Tool configuration. |
+| `Install-WUOpenSshServer` | Installs the Windows OpenSSH Server optional feature. |
+| `Install-WUPicView` | Installs the PicView image viewer. |
+| `Install-WUPipx` | Installs pipx for an existing Python installation. |
+| `Install-WUPlantUml` | Installs a PlantUML jar and a Windows command wrapper. |
+| `Install-WUQmkCli` | Installs the Windows QMK MSYS environment and QMK CLI. |
+| `Install-WUVisualStudioBuildTools` | Installs Visual Studio Build Tools with selected workloads. |
+| `Install-WUVisualStudioCommunity` | Installs Visual Studio Community with selected workloads. |
 | `Install-WUWingetPackage` | Installs an exact package with Windows Package Manager. |
 | `Invoke-WUDefaultBrowserDownload` | Downloads a file with the default browser. |
 | `Invoke-WUHttpFileDownload` | Downloads a file over HTTP with automatic resume. |
