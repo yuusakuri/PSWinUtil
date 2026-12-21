@@ -4,10 +4,24 @@ The following table is generated from the exported commands and their comment-ba
 
 | Command | Synopsis |
 | --- | --- |
+
+Read the complete help for a command with:
+
+```powershell
+Get-Help -Name '<CommandName>' -Full
+```
+
+Find commands by name with:
+
+```powershell
+Get-Command -Module 'PSWinUtil' -Name '*Android*'
+```
+| `Add-Content` | Appends content with UTF-8 without BOM and LF by default. |
 | `Add-WUPathEnvironmentVariable` | Adds paths to the PATH environment variable. |
 | `Assert-WUCommand` | Throws when a named command is unavailable on PATH. |
-| `Assert-WUPSScript` | Throws when a PowerShell script has syntax errors. |
 | `Assert-WUPathProperty` | Validates resolved PowerShell paths against existence and item type requirements. |
+| `Assert-WUPSScript` | Throws when a PowerShell script has syntax errors. |
+| `Clear-WUAndroidLog` | Clears the log buffers on an Android device. |
 | `Compare-WUPath` | Compares two PATH environment variable items. |
 | `Convert-WUUri` | Converts a URI by removing selected components. |
 | `ConvertTo-WUCmdArgument` | Quotes supported argument values for a Windows batch command. |
@@ -15,6 +29,8 @@ The following table is generated from the exported commands and their comment-ba
 | `ConvertTo-WUFullPath` | Converts file system paths to fully qualified paths. |
 | `ConvertTo-WUNativeCommandArgument` | Converts values for native command arguments. |
 | `ConvertTo-WUPSStringLiteral` | Converts strings to PowerShell string literals. |
+| `Copy-WUAndroidFileFromDevice` | Copies files from an Android device. |
+| `Copy-WUAndroidFileToDevice` | Copies files to an Android device. |
 | `Disable-WUAppLaunchTracking` | Disables application launch tracking. |
 | `Disable-WUAppSuggestions` | Disables application suggestions. |
 | `Disable-WUClassicContextMenu` | Disables the classic Windows 11 Explorer context menu. |
@@ -61,10 +77,16 @@ The following table is generated from the exported commands and their comment-ba
 | `Enable-WUWindowsSecurityAllNotifications` | Enables all Windows Security notifications. |
 | `Enable-WUWindowsSecurityNonCriticalNotifications` | Enables non-critical Windows Security notifications. |
 | `Format-WUUsbDisk` | Erases a USB disk and formats it as one volume. |
+| `Get-Content` | Gets content with UTF-8 as the default file encoding. |
 | `Get-SystemArchitecture` | Gets the Windows system architecture. |
+| `Get-WUAndroidBuildToolVersion` | Lists stable Android SDK Build Tools versions. |
 | `Get-WUAndroidDevice` | Gets Android hardware profile IDs that can be used to create virtual devices. |
+| `Get-WUAndroidDeviceScreenshot` | Saves a PNG screenshot from an Android device. |
 | `Get-WUAndroidEmulator` | Lists Android virtual device names that the emulator can start. |
 | `Get-WUAndroidEmulatorPort` | Gets available Android emulator console ports. |
+| `Get-WUAndroidLog` | Reads the log buffers on an Android device. |
+| `Get-WUAndroidSdkDirectory` | Gets the directory used by the Android SDK. |
+| `Get-WUAndroidSdkPlatformVersion` | Lists stable Android SDK Platform versions. |
 | `Get-WUAndroidSystemImage` | Gets available Android system image packages. |
 | `Get-WUEnvironmentVariable` | Reads environment variable values from Process, User, or Machine scope. |
 | `Get-WUFileTreeWithContent` | Lists a file tree and reads UTF-8 text content for each file. |
@@ -93,7 +115,9 @@ The following table is generated from the exported commands and their comment-ba
 | `New-WUCmdArgument` | Creates a cmd.exe argument string for a Windows batch command. |
 | `New-WURandomString` | Creates a cryptographically random string. |
 | `New-WUSshKey` | Creates an SSH key with Windows OpenSSH. |
+| `Out-File` | Sends formatted output to UTF-8 without BOM and LF by default. |
 | `Register-WUStartupEntry` | Registers a Windows startup entry. |
+| `Remove-WUAndroidEmulator` | Deletes a virtual device from the Android SDK. |
 | `Remove-WUEnvironmentVariable` | Removes environment variables from selected Process, User, or Machine scopes. |
 | `Remove-WUKeyboardRemapping` | Removes Windows keyboard scan code mappings. |
 | `Remove-WUPathEnvironmentVariable` | Removes selected entries from Process, User, or Machine PATH values. |
@@ -101,8 +125,12 @@ The following table is generated from the exported commands and their comment-ba
 | `Repair-WUUsbDisk` | Makes offline or read-only USB disks accessible again. |
 | `Resolve-WUPath` | Resolves PowerShell paths with optional single-result enforcement. |
 | `Resolve-WUPathFromParameterSet` | Resolves paths selected by a parameter set. |
+| `Restart-WUAndroidAdbServer` | Restarts the Android Debug Bridge server. |
+| `Restart-WUAndroidDevice` | Restarts an Android device. |
 | `Select-WUBoundParameter` | Selects named entries from a bound parameter dictionary. |
+| `Set-Content` | Replaces content with UTF-8 without BOM and LF by default. |
 | `Set-WUAdvertisingIdMode` | Sets the Windows advertising ID policy to its default or disabled mode. |
+| `Set-WUAndroidDefaultDevice` | Sets the Android device used by ADB in the current process. |
 | `Set-WUEnvironmentVariable` | Sets environment variables in selected Process, User, or Machine scopes. |
 | `Set-WUJapaneseImeHalfWidthInput` | Sets Microsoft IME space, number, and alphabet input to half width. |
 | `Set-WUJapaneseKeyboardLayout` | Sets the physical layout used with the Japanese Microsoft IME. |
@@ -116,23 +144,18 @@ The following table is generated from the exported commands and their comment-ba
 | `Set-WUTaskbarSearchMode` | Sets the Windows 11 taskbar search mode. |
 | `Set-WUWindowsUpdateNotificationLevel` | Sets the Windows Update notification level. |
 | `Split-WUNewLine` | Splits text into lines at LF or CRLF newlines. |
+| `Start-WUAndroidAdbServer` | Starts the Android Debug Bridge server. |
 | `Start-WUAndroidEmulator` | Starts one or more local Android virtual devices. |
+| `Start-WUAndroidScreenCapture` | Saves Android screenshots at regular intervals. |
 | `Start-WUPSScriptAsAdmin` | Starts a PowerShell script as an administrator. |
+| `Stop-WUAndroidAdbServer` | Stops the Android Debug Bridge server. |
+| `Stop-WUAndroidEmulator` | Stops a running Android emulator by its ADB serial. |
 | `Test-WUAndroidEmulatorPort` | Tests whether Android emulator console ports are available. |
 | `Test-WUCommand` | Tests whether a command is available. |
-| `Test-WUPSScript` | Tests PowerShell script syntax. |
 | `Test-WUPathProperty` | Tests whether PowerShell paths exist and match optional item type requirements. |
+| `Test-WUPSScript` | Tests PowerShell script syntax. |
 | `Unregister-WUStartupEntry` | Unregisters a Windows startup entry. |
 | `Update-WUProcessEnvironment` | Reloads Machine and User environment variables into the current PowerShell process. |
-
-Read the complete help for a command with:
-
-```powershell
-Get-Help -Name '<CommandName>' -Full
-```
-
-Find commands by name with:
-
-```powershell
-Get-Command -Module 'PSWinUtil' -Name '*Android*'
-```
+| `Wait-WUAndroidDevice` | Waits until an Android device is ready for ADB commands. |
+| `Wait-WUAndroidDevicePath` | Waits until a path exists on an Android device. |
+| `Watch-WUAndroidLog` | Follows the logs on an Android device. |
