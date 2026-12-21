@@ -37,7 +37,8 @@ function Invoke-WUGitGlobalIgnoreAdd {
         $ignoreFile = Join-Path -Path $configDirectory -ChildPath 'git/ignore'
     }
     if (-not [IO.Path]::IsPathRooted($ignoreFile)) {
-        $ignoreFile = Join-Path -Path $HOME -ChildPath $ignoreFile
+        $root = (Invoke-WUGitCommand -Path $Path -ArgumentList @('rev-parse', '--show-toplevel') -CaptureOutput).TrimEnd()
+        $ignoreFile = Join-Path -Path $root -ChildPath $ignoreFile
     }
     $directory = Split-Path -Path $ignoreFile -Parent
     [void][IO.Directory]::CreateDirectory($directory)

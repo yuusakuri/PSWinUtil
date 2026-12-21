@@ -21,5 +21,6 @@ function Invoke-WUGitBranchCurrent {
         [string]$Path = '.'
     )
 
-    (Invoke-WUGitCommand -Path $Path -ArgumentList @('symbolic-ref', '--short', 'HEAD') -CaptureOutput) | Split-WUNewLine | Where-Object { $_ }
+    $reference = Invoke-WUGitCommand -Path $Path -ArgumentList @('symbolic-ref', 'HEAD') -CaptureOutput
+    $reference.TrimEnd() -creplace '^refs/heads/', ''
 }
