@@ -104,6 +104,8 @@ The following table is generated from the exported commands and their comment-ba
 | `Select-WUBoundParameter` | Selects named entries from a bound parameter dictionary. |
 | `Set-WUAdvertisingIdMode` | Sets the Windows advertising ID policy to its default or disabled mode. |
 | `Set-WUEnvironmentVariable` | Sets environment variables in selected Process, User, or Machine scopes. |
+| `Set-WUGoogleJapaneseInputHalfWidthSpace` | Sets the space character width for Google Japanese Input. |
+| `Set-WUGoogleJapaneseInputKeymap` | Selects the keymap used by Google Japanese Input. |
 | `Set-WUJapaneseImeHalfWidthInput` | Sets Microsoft IME space, number, and alphabet input to half width. |
 | `Set-WUJapaneseKeyboardLayout` | Sets the physical layout used with the Japanese Microsoft IME. |
 | `Set-WUJavaExtraCaCertificate` | Imports an additional CA certificate into JAVA_HOME&#39;s trust store and configures JAVA_TOOL_OPTIONS. |
