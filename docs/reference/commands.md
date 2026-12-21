@@ -74,16 +74,40 @@ The following table is generated from the exported commands and their comment-ba
 | `Get-WURegistrySetting` | Gets a Windows registry setting state. |
 | `Get-WUStartupEntry` | Gets Windows startup entries. |
 | `Get-WUWindowsAutoLogon` | Reads the Windows automatic logon configuration. |
+| `Install-WU7Zip` | Installs 7-Zip with Windows Package Manager. |
 | `Install-WUAndroidBuildTool` | Installs an Android SDK Build Tools package. |
 | `Install-WUAndroidCommandLineTool` | Installs the Android SDK Command-Line Tools package. |
 | `Install-WUAndroidEmulator` | Installs the Android Emulator package when it is missing or a version is requested. |
 | `Install-WUAndroidPlatformTool` | Installs the Android Platform Tools package when it is missing or a version is requested. |
 | `Install-WUAndroidSdk` | Installs Android CLI, SDK Platform, Build Tools, Platform Tools, Emulator, and Command-Line Tools. |
 | `Install-WUAndroidSdkPlatform` | Installs an Android SDK Platform package for an API level. |
+| `Install-WUAria2` | Installs Aria2 with Windows Package Manager. |
+| `Install-WUAutoruns` | Installs Autoruns with Windows Package Manager. |
+| `Install-WUCopyQ` | Installs Copy Q with Windows Package Manager. |
+| `Install-WUCrystalDiskInfo` | Installs Crystal Disk Info with Windows Package Manager. |
+| `Install-WUCrystalDiskMark` | Installs Crystal Disk Mark with Windows Package Manager. |
+| `Install-WUEverything` | Installs Everything with Windows Package Manager. |
+| `Install-WUEverythingCli` | Installs Everything Cli with Windows Package Manager. |
+| `Install-WUExpressVpn` | Installs Express Vpn with Windows Package Manager. |
 | `Install-WUFlutterSdk` | Installs the Flutter SDK on Windows. |
 | `Install-WUGit` | Installs Git for Windows when the Git command is unavailable. |
 | `Install-WUGitHubCli` | Installs GitHub CLI with Windows Package Manager. |
+| `Install-WUHwInfo` | Installs HWiNFO with Windows Package Manager. |
+| `Install-WUJDownloader` | Installs JDownloader with Windows Package Manager. |
+| `Install-WUMediaCreationTool` | Installs Media Creation Tool with Windows Package Manager. |
+| `Install-WUNordVpn` | Installs Nord Vpn with Windows Package Manager. |
+| `Install-WUQBittorrent` | Installs qBittorrent with Windows Package Manager. |
+| `Install-WUQmkToolbox` | Installs QMK Toolbox with Windows Package Manager. |
+| `Install-WURancherDesktop` | Installs Rancher Desktop with Windows Package Manager. |
+| `Install-WURevoUninstaller` | Installs Revo Uninstaller with Windows Package Manager. |
+| `Install-WURufus` | Installs Rufus with Windows Package Manager. |
+| `Install-WUSpacedrive` | Installs Spacedrive with Windows Package Manager. |
+| `Install-WUSystemInformer` | Installs System Informer with Windows Package Manager. |
+| `Install-WUUeli` | Installs Ueli with Windows Package Manager. |
 | `Install-WUWingetPackage` | Installs an exact package with Windows Package Manager. |
+| `Install-WUWinRar` | Installs Win Rar with Windows Package Manager. |
+| `Install-WUWinScp` | Installs WinSCP with Windows Package Manager. |
+| `Install-WUWireshark` | Installs Wireshark with Windows Package Manager. |
 | `Invoke-WUDefaultBrowserDownload` | Downloads a file with the default browser. |
 | `Invoke-WUHttpFileDownload` | Downloads a file over HTTP with automatic resume. |
 | `Invoke-WUNativeCommand` | Runs a native executable or batch command and returns its exit status. |
