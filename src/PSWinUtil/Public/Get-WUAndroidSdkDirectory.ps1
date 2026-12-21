@@ -2,6 +2,14 @@ function Get-WUAndroidSdkDirectory {
     <#
     .SYNOPSIS
     Gets the directory used by the Android SDK.
+
+    .DESCRIPTION
+    Gets the directory used by the Android SDK.
+
+    .EXAMPLE
+    Get-WUAndroidSdkDirectory
+
+    Gets the directory used by the Android SDK.
     #>
     [CmdletBinding()]
     [OutputType([IO.DirectoryInfo])]

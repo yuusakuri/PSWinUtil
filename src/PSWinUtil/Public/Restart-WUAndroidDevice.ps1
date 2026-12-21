@@ -2,6 +2,17 @@ function Restart-WUAndroidDevice {
     <#
     .SYNOPSIS
     Restarts an Android device.
+
+    .DESCRIPTION
+    Restarts an Android device.
+
+    .PARAMETER Serial
+    Specifies the ADB device serial.
+
+    .EXAMPLE
+    Restart-WUAndroidDevice
+
+    Restarts an Android device.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(

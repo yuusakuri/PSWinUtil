@@ -2,6 +2,23 @@ function Copy-WUAndroidFileToDevice {
     <#
     .SYNOPSIS
     Copies files to an Android device.
+
+    .DESCRIPTION
+    Copies files to an Android device.
+
+    .PARAMETER DevicePath
+    Specifies the absolute path on the Android device.
+
+    .PARAMETER LiteralPath
+    Specifies a file system path without wildcard expansion.
+
+    .PARAMETER Serial
+    Specifies the ADB device serial.
+
+    .EXAMPLE
+    Copy-WUAndroidFileToDevice -DevicePath /sdcard/example.txt -LiteralPath '.\example.txt'
+
+    Copies files to an Android device.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(

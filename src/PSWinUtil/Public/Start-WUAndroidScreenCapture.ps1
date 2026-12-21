@@ -2,6 +2,26 @@ function Start-WUAndroidScreenCapture {
     <#
     .SYNOPSIS
     Saves Android screenshots at regular intervals.
+
+    .DESCRIPTION
+    Saves Android screenshots at regular intervals.
+
+    .PARAMETER LiteralPath
+    Specifies a file system path without wildcard expansion.
+
+    .PARAMETER Serial
+    Specifies the ADB device serial.
+
+    .PARAMETER IntervalSeconds
+    Specifies the interval in seconds between captures.
+
+    .PARAMETER Count
+    Specifies how many captures to save. Zero continues until interrupted.
+
+    .EXAMPLE
+    Start-WUAndroidScreenCapture -LiteralPath '.\example.txt'
+
+    Saves Android screenshots at regular intervals.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     [OutputType([IO.FileInfo])]

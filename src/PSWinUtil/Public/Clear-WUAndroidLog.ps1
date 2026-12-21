@@ -2,6 +2,17 @@ function Clear-WUAndroidLog {
     <#
     .SYNOPSIS
     Clears the log buffers on an Android device.
+
+    .DESCRIPTION
+    Clears the log buffers on an Android device.
+
+    .PARAMETER Serial
+    Specifies the ADB device serial.
+
+    .EXAMPLE
+    Clear-WUAndroidLog
+
+    Clears the log buffers on an Android device.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(

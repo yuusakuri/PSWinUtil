@@ -2,6 +2,23 @@ function Get-WUAndroidDeviceScreenshot {
     <#
     .SYNOPSIS
     Saves a PNG screenshot from an Android device.
+
+    .DESCRIPTION
+    Saves a PNG screenshot from an Android device.
+
+    .PARAMETER LiteralPath
+    Specifies a file system path without wildcard expansion.
+
+    .PARAMETER Serial
+    Specifies the ADB device serial.
+
+    .PARAMETER Force
+    Allows the explicitly selected operation to overwrite or force removal.
+
+    .EXAMPLE
+    Get-WUAndroidDeviceScreenshot -LiteralPath '.\example.txt'
+
+    Saves a PNG screenshot from an Android device.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     [OutputType([IO.FileInfo])]

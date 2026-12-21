@@ -2,6 +2,17 @@ function Stop-WUAndroidEmulator {
     <#
     .SYNOPSIS
     Stops a running Android emulator by its ADB serial.
+
+    .DESCRIPTION
+    Stops a running Android emulator by its ADB serial.
+
+    .PARAMETER Serial
+    Specifies the ADB device serial.
+
+    .EXAMPLE
+    Stop-WUAndroidEmulator -Serial emulator-5554
+
+    Stops a running Android emulator by its ADB serial.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(

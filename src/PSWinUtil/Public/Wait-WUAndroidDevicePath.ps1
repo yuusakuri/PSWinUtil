@@ -2,6 +2,23 @@ function Wait-WUAndroidDevicePath {
     <#
     .SYNOPSIS
     Waits until a path exists on an Android device.
+
+    .DESCRIPTION
+    Waits until a path exists on an Android device.
+
+    .PARAMETER DevicePath
+    Specifies the absolute path on the Android device.
+
+    .PARAMETER Serial
+    Specifies the ADB device serial.
+
+    .PARAMETER TimeoutSeconds
+    Specifies the maximum wait in seconds.
+
+    .EXAMPLE
+    Wait-WUAndroidDevicePath -DevicePath /sdcard/example.txt
+
+    Waits until a path exists on an Android device.
     #>
     [CmdletBinding()]
     param(

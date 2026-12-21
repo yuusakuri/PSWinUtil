@@ -2,6 +2,20 @@ function Wait-WUAndroidDevice {
     <#
     .SYNOPSIS
     Waits until an Android device is ready for ADB commands.
+
+    .DESCRIPTION
+    Waits until an Android device is ready for ADB commands.
+
+    .PARAMETER Serial
+    Specifies the ADB device serial.
+
+    .PARAMETER TimeoutSeconds
+    Specifies the maximum wait in seconds.
+
+    .EXAMPLE
+    Wait-WUAndroidDevice
+
+    Waits until an Android device is ready for ADB commands.
     #>
     [CmdletBinding()]
     [OutputType([pscustomobject])]
