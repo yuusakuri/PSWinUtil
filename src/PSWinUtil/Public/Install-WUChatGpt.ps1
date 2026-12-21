@@ -17,15 +17,13 @@ function Install-WUChatGpt {
     .OUTPUTS
     None
     #>
-    [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
-        'PSShouldProcess',
-        '',
-        Justification = 'The delegated command evaluates ShouldProcess for the installation.'
-    )]
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 
+    if (-not $PSCmdlet.ShouldProcess('9NT1R1C2HH7J', 'Install ChatGPT with Windows Package Manager')) {
+        return
+    }
+
     $arguments = @('install', '--id', '9NT1R1C2HH7J', '--exact', '--source', 'msstore', '--accept-package-agreements', '--accept-source-agreements')
-    $parameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
-    Invoke-WUNativeCommand -Command 'winget.exe' -ArgumentList $arguments -ErrorAction Stop @parameters | Out-Null
+    Invoke-WUNativeCommand -Command 'winget.exe' -ArgumentList $arguments -Confirm:$false -ErrorAction Stop | Out-Null
 }

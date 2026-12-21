@@ -35,10 +35,18 @@ Describe 'desktop installers' {
     It 'delegates ChatGPT to the Microsoft Store source' {
         Mock -CommandName Invoke-WUNativeCommand -ModuleName PSWinUtil -MockWith {}
 
-        Install-WUChatGpt -WhatIf -Confirm:$false
+        Install-WUChatGpt -Confirm:$false
 
         Should -Invoke -CommandName Invoke-WUNativeCommand -ModuleName PSWinUtil -Exactly -Times 1 -ParameterFilter {
-            $Command -eq 'winget.exe' -and ($ArgumentList -join ' ') -like '*--id 9NT1R1C2HH7J --exact --source msstore*' -and $WhatIf
+            $Command -eq 'winget.exe' -and ($ArgumentList -join ' ') -like '*--id 9NT1R1C2HH7J --exact --source msstore*'
         }
+    }
+
+    It 'does not invoke the native package manager when previewing ChatGPT installation' {
+        Mock -CommandName Invoke-WUNativeCommand -ModuleName PSWinUtil -MockWith {}
+
+        Install-WUChatGpt -WhatIf
+
+        Should -Invoke -CommandName Invoke-WUNativeCommand -ModuleName PSWinUtil -Exactly -Times 0
     }
 }
