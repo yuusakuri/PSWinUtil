@@ -74,34 +74,103 @@ The following table is generated from the exported commands and their comment-ba
 | `Get-WURegistrySetting` | Gets a Windows registry setting state. |
 | `Get-WUStartupEntry` | Gets Windows startup entries. |
 | `Get-WUWindowsAutoLogon` | Reads the Windows automatic logon configuration. |
+| `Install-WU7Zip` | Installs 7-Zip with Windows Package Manager. |
+| `Install-WU7ZipPowerShellModule` | Installs 7Zip4Powershell from PowerShell Gallery. |
 | `Install-WUAdobeAcrobatReader` | Installs Adobe Acrobat Reader with Windows Package Manager. |
 | `Install-WUAndroidBuildTool` | Installs an Android SDK Build Tools package. |
+| `Install-WUAndroidCli` | Installs the Android CLI on Windows. |
 | `Install-WUAndroidCommandLineTool` | Installs the Android SDK Command-Line Tools package. |
 | `Install-WUAndroidEmulator` | Installs the Android Emulator package when it is missing or a version is requested. |
 | `Install-WUAndroidPlatformTool` | Installs the Android Platform Tools package when it is missing or a version is requested. |
 | `Install-WUAndroidSdk` | Installs Android CLI, SDK Platform, Build Tools, Platform Tools, Emulator, and Command-Line Tools. |
 | `Install-WUAndroidSdkPlatform` | Installs an Android SDK Platform package for an API level. |
+| `Install-WUAndroidStudio` | Installs Android Studio with Windows Package Manager. |
+| `Install-WUAntigravity` | Installs Antigravity with Windows Package Manager. |
+| `Install-WUAntigravityIde` | Installs Antigravity Ide with Windows Package Manager. |
+| `Install-WUAria2` | Installs Aria2 with Windows Package Manager. |
+| `Install-WUAutoHotkey` | Installs AutoHotkey with Windows Package Manager. |
+| `Install-WUAutoruns` | Installs Autoruns with Windows Package Manager. |
 | `Install-WUBrave` | Installs Brave with Windows Package Manager. |
 | `Install-WUChatGpt` | Installs ChatGPT with Windows Package Manager. |
+| `Install-WUChrome` | Installs Google Chrome with Windows Package Manager. |
 | `Install-WUChromeRemoteDesktopHost` | Installs Chrome Remote Desktop Host with Windows Package Manager. |
 | `Install-WUChromium` | Installs Chromium with Windows Package Manager. |
+| `Install-WUClaudeCode` | Installs Claude Code with Windows Package Manager. |
 | `Install-WUClaudeDesktop` | Installs Claude Desktop with Windows Package Manager. |
+| `Install-WUCodex` | Installs Codex CLI with Windows Package Manager. |
+| `Install-WUCopyQ` | Installs Copy Q with Windows Package Manager. |
+| `Install-WUCrystalDiskInfo` | Installs Crystal Disk Info with Windows Package Manager. |
+| `Install-WUCrystalDiskMark` | Installs Crystal Disk Mark with Windows Package Manager. |
+| `Install-WUCuda` | Installs NVIDIA CUDA Toolkit with Windows Package Manager. |
+| `Install-WUCursor` | Installs Cursor with Windows Package Manager. |
 | `Install-WUDiscord` | Installs Discord with Windows Package Manager. |
+| `Install-WUDotNetFrameworkDeveloperPack` | Installs Dot Net Framework Developer Pack with Windows Package Manager. |
 | `Install-WUDropbox` | Installs Dropbox with Windows Package Manager. |
+| `Install-WUEverything` | Installs Everything with Windows Package Manager. |
+| `Install-WUEverythingCli` | Installs Everything Cli with Windows Package Manager. |
+| `Install-WUExifTool` | Installs Exif Tool with Windows Package Manager. |
+| `Install-WUExpressVpn` | Installs Express Vpn with Windows Package Manager. |
+| `Install-WUFd` | Installs Fd with Windows Package Manager. |
+| `Install-WUFfmpeg` | Installs FFmpeg with Windows Package Manager. |
 | `Install-WUFirefox` | Installs Firefox with Windows Package Manager. |
+| `Install-WUFlaUInspect` | Installs FlaUInspect with Windows Package Manager. |
+| `Install-WUFlowLauncher` | Installs Flow Launcher with Windows Package Manager. |
 | `Install-WUFlutterSdk` | Installs the Flutter SDK on Windows. |
+| `Install-WUFoobar2000` | Installs foobar2000 with Windows Package Manager. |
+| `Install-WUFoobar2000EncoderPack` | Installs Foobar2000Encoder Pack with Windows Package Manager. |
+| `Install-WUGimp` | Installs Gimp with Windows Package Manager. |
 | `Install-WUGit` | Installs Git for Windows when the Git command is unavailable. |
 | `Install-WUGitHubCli` | Installs GitHub CLI with Windows Package Manager. |
+| `Install-WUGitVersion` | Installs GitVersion with Windows Package Manager. |
 | `Install-WUGoogleDrive` | Installs Google Drive with Windows Package Manager. |
+| `Install-WUGoogleJapaneseInput` | Installs Google Japanese Input with Windows Package Manager. |
+| `Install-WUGraphviz` | Installs Graphviz with Windows Package Manager. |
+| `Install-WUHwInfo` | Installs HWiNFO with Windows Package Manager. |
+| `Install-WUImageMagick` | Installs ImageMagick with Windows Package Manager. |
+| `Install-WUJDownloader` | Installs JDownloader with Windows Package Manager. |
+| `Install-WUKLiteCodecPack` | Installs KLite Codec Pack with Windows Package Manager. |
+| `Install-WUMediaCreationTool` | Installs Media Creation Tool with Windows Package Manager. |
 | `Install-WUMegaSync` | Installs Mega Sync with Windows Package Manager. |
 | `Install-WUMicrosoftTeams` | Installs Microsoft Teams with Windows Package Manager. |
+| `Install-WUMpvNet` | Installs mpv.net with Windows Package Manager. |
+| `Install-WUNeeView` | Installs NeeView with Windows Package Manager. |
+| `Install-WUNordVpn` | Installs Nord Vpn with Windows Package Manager. |
+| `Install-WUNotoSansJp` | Installs the Noto Sans JP variable font for the current user. |
+| `Install-WUNuGet` | Installs NuGet with Windows Package Manager. |
+| `Install-WUObsStudio` | Installs OBS Studio with Windows Package Manager. |
 | `Install-WUOneDrive` | Installs OneDrive with Windows Package Manager. |
+| `Install-WUOpenCode` | Installs OpenCode with Windows Package Manager. |
+| `Install-WUOpenSsl` | Installs OpenSSL with Windows Package Manager. |
+| `Install-WUPSScriptAnalyzer` | Installs PSScriptAnalyzer from PowerShell Gallery. |
+| `Install-WUPSWindowsUpdate` | Installs PSWindowsUpdate from PowerShell Gallery. |
 | `Install-WUPhraseExpress` | Installs Phrase Express with Windows Package Manager. |
+| `Install-WUPnpm` | Installs pnpm with Windows Package Manager. |
+| `Install-WUPowerShell` | Installs Power Shell with Windows Package Manager. |
+| `Install-WUQBittorrent` | Installs qBittorrent with Windows Package Manager. |
+| `Install-WUQmkToolbox` | Installs QMK Toolbox with Windows Package Manager. |
+| `Install-WURancherDesktop` | Installs Rancher Desktop with Windows Package Manager. |
+| `Install-WURevoUninstaller` | Installs Revo Uninstaller with Windows Package Manager. |
+| `Install-WURipgrep` | Installs Ripgrep with Windows Package Manager. |
+| `Install-WURufus` | Installs Rufus with Windows Package Manager. |
+| `Install-WURust` | Installs Rust with Windows Package Manager. |
+| `Install-WUShellCheck` | Installs Shell Check with Windows Package Manager. |
+| `Install-WUShfmt` | Installs Shfmt with Windows Package Manager. |
 | `Install-WUSlack` | Installs Slack with Windows Package Manager. |
+| `Install-WUSourceTree` | Installs Source Tree with Windows Package Manager. |
+| `Install-WUSpacedrive` | Installs Spacedrive with Windows Package Manager. |
+| `Install-WUSqlite` | Installs SQLite with Windows Package Manager. |
+| `Install-WUSystemInformer` | Installs System Informer with Windows Package Manager. |
 | `Install-WUThunderbird` | Installs Thunderbird with Windows Package Manager. |
 | `Install-WUTorBrowser` | Installs Tor Browser with Windows Package Manager. |
+| `Install-WUTortoiseSvn` | Installs Tortoise Svn with Windows Package Manager. |
+| `Install-WUUeli` | Installs Ueli with Windows Package Manager. |
+| `Install-WUVisualStudioCode` | Installs Visual Studio Code with Windows Package Manager. |
+| `Install-WUWaifu2xExtensionGui` | Installs the latest stable Waifu2x-Extension-GUI portable release. |
 | `Install-WUWebex` | Installs Webex with Windows Package Manager. |
+| `Install-WUWinRar` | Installs Win Rar with Windows Package Manager. |
+| `Install-WUWinScp` | Installs WinSCP with Windows Package Manager. |
 | `Install-WUWingetPackage` | Installs an exact package with Windows Package Manager. |
+| `Install-WUWireshark` | Installs Wireshark with Windows Package Manager. |
 | `Install-WUZoom` | Installs Zoom with Windows Package Manager. |
 | `Invoke-WUDefaultBrowserDownload` | Downloads a file with the default browser. |
 | `Invoke-WUHttpFileDownload` | Downloads a file over HTTP with automatic resume. |
