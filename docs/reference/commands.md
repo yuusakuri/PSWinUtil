@@ -74,6 +74,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Get-WURegistrySetting` | Gets a Windows registry setting state. |
 | `Get-WUStartupEntry` | Gets Windows startup entries. |
 | `Get-WUWindowsAutoLogon` | Reads the Windows automatic logon configuration. |
+| `Install-WU7ZipPowerShellModule` | Installs 7Zip4Powershell from PowerShell Gallery. |
 | `Install-WUAndroidBuildTool` | Installs an Android SDK Build Tools package. |
 | `Install-WUAndroidCli` | Installs the Android CLI on Windows. |
 | `Install-WUAndroidCommandLineTool` | Installs the Android SDK Command-Line Tools package. |
@@ -105,6 +106,8 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUNuGet` | Installs NuGet with Windows Package Manager. |
 | `Install-WUOpenCode` | Installs OpenCode with Windows Package Manager. |
 | `Install-WUOpenSsl` | Installs OpenSSL with Windows Package Manager. |
+| `Install-WUPSScriptAnalyzer` | Installs PSScriptAnalyzer from PowerShell Gallery. |
+| `Install-WUPSWindowsUpdate` | Installs PSWindowsUpdate from PowerShell Gallery. |
 | `Install-WUPnpm` | Installs pnpm with Windows Package Manager. |
 | `Install-WUPowerShell` | Installs Power Shell with Windows Package Manager. |
 | `Install-WURipgrep` | Installs Ripgrep with Windows Package Manager. |
