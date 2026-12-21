@@ -76,18 +76,26 @@ The following table is generated from the exported commands and their comment-ba
 | `Get-WUWindowsAutoLogon` | Reads the Windows automatic logon configuration. |
 | `Install-WUAltImeAhk` | Installs alt-ime-ahk and configures it to start after signing in. |
 | `Install-WUAndroidBuildTool` | Installs an Android SDK Build Tools package. |
+| `Install-WUAndroidCli` | Installs the Android CLI on Windows. |
 | `Install-WUAndroidCommandLineTool` | Installs the Android SDK Command-Line Tools package. |
 | `Install-WUAndroidEmulator` | Installs the Android Emulator package when it is missing or a version is requested. |
 | `Install-WUAndroidPlatformTool` | Installs the Android Platform Tools package when it is missing or a version is requested. |
 | `Install-WUAndroidSdk` | Installs Android CLI, SDK Platform, Build Tools, Platform Tools, Emulator, and Command-Line Tools. |
 | `Install-WUAndroidSdkPlatform` | Installs an Android SDK Platform package for an API level. |
+| `Install-WUAndroidStudio` | Installs Android Studio with Windows Package Manager. |
+| `Install-WUChrome` | Installs Google Chrome with Windows Package Manager. |
 | `Install-WUCica` | Installs Cica for the current Windows user. |
+| `Install-WUClaudeCode` | Installs Claude Code with Windows Package Manager. |
+| `Install-WUFlowLauncher` | Installs Flow Launcher with Windows Package Manager. |
 | `Install-WUFlutterSdk` | Installs the Flutter SDK on Windows. |
 | `Install-WUGit` | Installs Git for Windows when the Git command is unavailable. |
 | `Install-WUGitHubCli` | Installs GitHub CLI with Windows Package Manager. |
+| `Install-WUNeeView` | Installs NeeView with Windows Package Manager. |
+| `Install-WUNotoSansJp` | Installs the Noto Sans JP variable font for the current user. |
 | `Install-WUNotoSansMonoCjkJp` | Installs Noto Sans Mono CJK JP for the current Windows user. |
 | `Install-WUSourceHanMono` | Installs the Source Han Mono font collection for the current Windows user. |
 | `Install-WUUdevGothic` | Installs UDEV Gothic for the current Windows user. |
+| `Install-WUWaifu2xExtensionGui` | Installs the latest stable Waifu2x-Extension-GUI portable release. |
 | `Install-WUWingetPackage` | Installs an exact package with Windows Package Manager. |
 | `Invoke-WUDefaultBrowserDownload` | Downloads a file with the default browser. |
 | `Invoke-WUHttpFileDownload` | Downloads a file over HTTP with automatic resume. |
