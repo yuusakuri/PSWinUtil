@@ -69,9 +69,15 @@ The following table is generated from the exported commands and their comment-ba
 | `Get-WUEnvironmentVariable` | Reads environment variable values from Process, User, or Machine scope. |
 | `Get-WUFileTreeWithContent` | Lists a file tree and reads UTF-8 text content for each file. |
 | `Get-WUFlutterSdkUrl` | Gets a Flutter SDK download URL for Windows. |
+| `Get-WUFlutterSdkVersion` | Lists versions of Flutter SDK for Windows. |
+| `Get-WUGoVersion` | Lists installable versions of Go. |
+| `Get-WUJdkVersion` | Lists installable versions of Eclipse Temurin JDK. |
 | `Get-WUKeyboardRemapping` | Reads configured Windows keyboard scan code remappings. |
+| `Get-WUNodeJsVersion` | Lists installable versions of Node.js LTS. |
 | `Get-WURegistryProperty` | Reads a named registry value and its registry data type. |
 | `Get-WURegistrySetting` | Gets a Windows registry setting state. |
+| `Get-WURubyVersion` | Lists installable versions of RubyInstaller with Devkit. |
+| `Get-WURustVersion` | Lists stable versions of the Rust compiler. |
 | `Get-WUStartupEntry` | Gets Windows startup entries. |
 | `Get-WUWindowsAutoLogon` | Reads the Windows automatic logon configuration. |
 | `Install-WUAndroidBuildTool` | Installs an Android SDK Build Tools package. |
@@ -104,14 +110,17 @@ The following table is generated from the exported commands and their comment-ba
 | `Select-WUBoundParameter` | Selects named entries from a bound parameter dictionary. |
 | `Set-WUAdvertisingIdMode` | Sets the Windows advertising ID policy to its default or disabled mode. |
 | `Set-WUEnvironmentVariable` | Sets environment variables in selected Process, User, or Machine scopes. |
+| `Set-WUFlutterSdkVersion` | Selects an installed Flutter SDK by its directory. |
 | `Set-WUJapaneseImeHalfWidthInput` | Sets Microsoft IME space, number, and alphabet input to half width. |
 | `Set-WUJapaneseKeyboardLayout` | Sets the physical layout used with the Japanese Microsoft IME. |
 | `Set-WUJavaExtraCaCertificate` | Imports an additional CA certificate into JAVA_HOME&#39;s trust store and configures JAVA_TOOL_OPTIONS. |
+| `Set-WUJdkVersion` | Selects an installed JDK by its directory. |
 | `Set-WUKeyboardRemapping` | Sets a Windows keyboard scan code mapping. |
 | `Set-WUNativeCommandEncoding` | Sets native command input and output encoding to UTF-8. |
 | `Set-WUNodeExtraCaCertificate` | Sets the Node.js extra CA certificate environment variable. |
 | `Set-WUProgressPreference` | Sets the progress preference of the current PowerShell session. |
 | `Set-WURegistryProperty` | Sets a registry property. |
+| `Set-WURubyVersion` | Selects an installed Ruby by its directory. |
 | `Set-WUTaskbarAlignment` | Sets the Windows 11 taskbar alignment. |
 | `Set-WUTaskbarSearchMode` | Sets the Windows 11 taskbar search mode. |
 | `Set-WUWindowsUpdateNotificationLevel` | Sets the Windows Update notification level. |
