@@ -104,9 +104,9 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUSpacedrive` | Installs Spacedrive with Windows Package Manager. |
 | `Install-WUSystemInformer` | Installs System Informer with Windows Package Manager. |
 | `Install-WUUeli` | Installs Ueli with Windows Package Manager. |
-| `Install-WUWingetPackage` | Installs an exact package with Windows Package Manager. |
 | `Install-WUWinRar` | Installs Win Rar with Windows Package Manager. |
 | `Install-WUWinScp` | Installs WinSCP with Windows Package Manager. |
+| `Install-WUWingetPackage` | Installs an exact package with Windows Package Manager. |
 | `Install-WUWireshark` | Installs Wireshark with Windows Package Manager. |
 | `Invoke-WUDefaultBrowserDownload` | Downloads a file with the default browser. |
 | `Invoke-WUHttpFileDownload` | Downloads a file over HTTP with automatic resume. |
