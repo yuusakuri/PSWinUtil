@@ -2,6 +2,17 @@ function Invoke-WUGitCherryPickContinue {
     <#
     .SYNOPSIS
     Continues an in-progress cherry-pick.
+
+    .DESCRIPTION
+    Continues an in-progress cherry-pick.
+
+    .PARAMETER Path
+    Specifies the working directory.
+
+    .EXAMPLE
+    Invoke-WUGitCherryPickContinue
+
+    Continues an in-progress cherry-pick.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(

@@ -2,6 +2,20 @@ function Invoke-WUGitStashDrop {
     <#
     .SYNOPSIS
     Removes a Git stash.
+
+    .DESCRIPTION
+    Removes a Git stash.
+
+    .PARAMETER Stash
+    Specifies the Git stash reference.
+
+    .PARAMETER Path
+    Specifies the working directory.
+
+    .EXAMPLE
+    Invoke-WUGitStashDrop
+
+    Removes a Git stash.
     #>
     [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'High')]
     param(

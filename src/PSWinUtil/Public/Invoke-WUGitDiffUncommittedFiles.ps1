@@ -2,6 +2,17 @@ function Invoke-WUGitDiffUncommittedFiles {
     <#
     .SYNOPSIS
     Lists changed Git paths for uncommitted tracked changes.
+
+    .DESCRIPTION
+    Lists changed Git paths for uncommitted tracked changes.
+
+    .PARAMETER Path
+    Specifies the working directory.
+
+    .EXAMPLE
+    Invoke-WUGitDiffUncommittedFiles
+
+    Lists changed Git paths for uncommitted tracked changes.
     #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseSingularNouns', '', Justification = 'Files identifies the BashStock operation for listing changed paths.')]
     [CmdletBinding()]

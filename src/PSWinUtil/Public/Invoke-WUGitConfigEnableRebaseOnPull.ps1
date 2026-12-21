@@ -2,6 +2,20 @@ function Invoke-WUGitConfigEnableRebaseOnPull {
     <#
     .SYNOPSIS
     Enables rebase when Git pulls upstream changes.
+
+    .DESCRIPTION
+    Enables rebase when Git pulls upstream changes.
+
+    .PARAMETER Local
+    Writes to the repository configuration.
+
+    .PARAMETER Path
+    Specifies the working directory.
+
+    .EXAMPLE
+    Invoke-WUGitConfigEnableRebaseOnPull
+
+    Enables rebase when Git pulls upstream changes.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(

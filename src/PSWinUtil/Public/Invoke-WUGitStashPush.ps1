@@ -2,6 +2,20 @@ function Invoke-WUGitStashPush {
     <#
     .SYNOPSIS
     Saves tracked and untracked changes in a Git stash.
+
+    .DESCRIPTION
+    Saves tracked and untracked changes in a Git stash.
+
+    .PARAMETER Message
+    Specifies the message text.
+
+    .PARAMETER Path
+    Specifies the working directory.
+
+    .EXAMPLE
+    Invoke-WUGitStashPush
+
+    Saves tracked and untracked changes in a Git stash.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(

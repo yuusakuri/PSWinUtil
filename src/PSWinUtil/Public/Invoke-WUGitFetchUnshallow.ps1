@@ -2,6 +2,23 @@ function Invoke-WUGitFetchUnshallow {
     <#
     .SYNOPSIS
     Fetches the remaining history of a shallow Git repository.
+
+    .DESCRIPTION
+    Fetches the remaining history of a shallow Git repository.
+
+    .PARAMETER Remote
+    Specifies the Git remote name.
+
+    .PARAMETER All
+    Selects every applicable item.
+
+    .PARAMETER Path
+    Specifies the working directory.
+
+    .EXAMPLE
+    Invoke-WUGitFetchUnshallow
+
+    Fetches the remaining history of a shallow Git repository.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(

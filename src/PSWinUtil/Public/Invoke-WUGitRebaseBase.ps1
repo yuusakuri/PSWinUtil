@@ -2,6 +2,23 @@ function Invoke-WUGitRebaseBase {
     <#
     .SYNOPSIS
     Rebases a local base branch onto the corresponding remote branch.
+
+    .DESCRIPTION
+    Rebases a local base branch onto the corresponding remote branch.
+
+    .PARAMETER Branch
+    Specifies the Git branch name.
+
+    .PARAMETER Remote
+    Specifies the Git remote name.
+
+    .PARAMETER Path
+    Specifies the working directory.
+
+    .EXAMPLE
+    Invoke-WUGitRebaseBase
+
+    Rebases a local base branch onto the corresponding remote branch.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(

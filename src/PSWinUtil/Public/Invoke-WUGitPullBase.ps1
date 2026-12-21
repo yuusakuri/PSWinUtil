@@ -2,6 +2,23 @@ function Invoke-WUGitPullBase {
     <#
     .SYNOPSIS
     Fast-forwards the base branch and rebases the original branch on it.
+
+    .DESCRIPTION
+    Fast-forwards the base branch and rebases the original branch on it.
+
+    .PARAMETER Branch
+    Specifies the Git branch name.
+
+    .PARAMETER Remote
+    Specifies the Git remote name.
+
+    .PARAMETER Path
+    Specifies the working directory.
+
+    .EXAMPLE
+    Invoke-WUGitPullBase
+
+    Fast-forwards the base branch and rebases the original branch on it.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(

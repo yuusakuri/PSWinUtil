@@ -4,23 +4,10 @@ The following table is generated from the exported commands and their comment-ba
 
 | Command | Synopsis |
 | --- | --- |
-
-Read the complete help for a command with:
-
-```powershell
-Get-Help -Name '<CommandName>' -Full
-```
-
-Find commands by name with:
-
-```powershell
-Get-Command -Module 'PSWinUtil' -Name '*Android*'
-```
-| `Add-Content` | Appends content with UTF-8 without BOM and LF by default. |
 | `Add-WUPathEnvironmentVariable` | Adds paths to the PATH environment variable. |
 | `Assert-WUCommand` | Throws when a named command is unavailable on PATH. |
-| `Assert-WUPathProperty` | Validates resolved PowerShell paths against existence and item type requirements. |
 | `Assert-WUPSScript` | Throws when a PowerShell script has syntax errors. |
+| `Assert-WUPathProperty` | Validates resolved PowerShell paths against existence and item type requirements. |
 | `Compare-WUPath` | Compares two PATH environment variable items. |
 | `Convert-WUUri` | Converts a URI by removing selected components. |
 | `ConvertTo-WUCmdArgument` | Quotes supported argument values for a Windows batch command. |
@@ -74,7 +61,6 @@ Get-Command -Module 'PSWinUtil' -Name '*Android*'
 | `Enable-WUWindowsSecurityAllNotifications` | Enables all Windows Security notifications. |
 | `Enable-WUWindowsSecurityNonCriticalNotifications` | Enables non-critical Windows Security notifications. |
 | `Format-WUUsbDisk` | Erases a USB disk and formats it as one volume. |
-| `Get-Content` | Gets content with UTF-8 as the default file encoding. |
 | `Get-SystemArchitecture` | Gets the Windows system architecture. |
 | `Get-WUAndroidDevice` | Gets Android hardware profile IDs that can be used to create virtual devices. |
 | `Get-WUAndroidEmulator` | Lists Android virtual device names that the emulator can start. |
@@ -153,7 +139,6 @@ Get-Command -Module 'PSWinUtil' -Name '*Android*'
 | `New-WUCmdArgument` | Creates a cmd.exe argument string for a Windows batch command. |
 | `New-WURandomString` | Creates a cryptographically random string. |
 | `New-WUSshKey` | Creates an SSH key with Windows OpenSSH. |
-| `Out-File` | Sends formatted output to UTF-8 without BOM and LF by default. |
 | `Register-WUStartupEntry` | Registers a Windows startup entry. |
 | `Remove-WUEnvironmentVariable` | Removes environment variables from selected Process, User, or Machine scopes. |
 | `Remove-WUKeyboardRemapping` | Removes Windows keyboard scan code mappings. |
@@ -163,7 +148,6 @@ Get-Command -Module 'PSWinUtil' -Name '*Android*'
 | `Resolve-WUPath` | Resolves PowerShell paths with optional single-result enforcement. |
 | `Resolve-WUPathFromParameterSet` | Resolves paths selected by a parameter set. |
 | `Select-WUBoundParameter` | Selects named entries from a bound parameter dictionary. |
-| `Set-Content` | Replaces content with UTF-8 without BOM and LF by default. |
 | `Set-WUAdvertisingIdMode` | Sets the Windows advertising ID policy to its default or disabled mode. |
 | `Set-WUEnvironmentVariable` | Sets environment variables in selected Process, User, or Machine scopes. |
 | `Set-WUJapaneseImeHalfWidthInput` | Sets Microsoft IME space, number, and alphabet input to half width. |
@@ -182,7 +166,19 @@ Get-Command -Module 'PSWinUtil' -Name '*Android*'
 | `Start-WUPSScriptAsAdmin` | Starts a PowerShell script as an administrator. |
 | `Test-WUAndroidEmulatorPort` | Tests whether Android emulator console ports are available. |
 | `Test-WUCommand` | Tests whether a command is available. |
-| `Test-WUPathProperty` | Tests whether PowerShell paths exist and match optional item type requirements. |
 | `Test-WUPSScript` | Tests PowerShell script syntax. |
+| `Test-WUPathProperty` | Tests whether PowerShell paths exist and match optional item type requirements. |
 | `Unregister-WUStartupEntry` | Unregisters a Windows startup entry. |
 | `Update-WUProcessEnvironment` | Reloads Machine and User environment variables into the current PowerShell process. |
+
+Read the complete help for a command with:
+
+```powershell
+Get-Help -Name '<CommandName>' -Full
+```
+
+Find commands by name with:
+
+```powershell
+Get-Command -Module 'PSWinUtil' -Name '*Android*'
+```

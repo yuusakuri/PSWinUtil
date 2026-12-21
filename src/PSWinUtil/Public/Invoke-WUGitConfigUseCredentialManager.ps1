@@ -2,6 +2,20 @@ function Invoke-WUGitConfigUseCredentialManager {
     <#
     .SYNOPSIS
     Selects Git Credential Manager as the global Git credential helper.
+
+    .DESCRIPTION
+    Selects Git Credential Manager as the global Git credential helper.
+
+    .PARAMETER Local
+    Writes to the repository configuration.
+
+    .PARAMETER Path
+    Specifies the working directory.
+
+    .EXAMPLE
+    Invoke-WUGitConfigUseCredentialManager
+
+    Selects Git Credential Manager as the global Git credential helper.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(

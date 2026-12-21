@@ -2,6 +2,23 @@ function Invoke-WUGitConfigSetEmail {
     <#
     .SYNOPSIS
     Sets the email address recorded in Git commits.
+
+    .DESCRIPTION
+    Sets the email address recorded in Git commits.
+
+    .PARAMETER Email
+    Specifies the email address.
+
+    .PARAMETER Local
+    Writes to the repository configuration.
+
+    .PARAMETER Path
+    Specifies the working directory.
+
+    .EXAMPLE
+    Invoke-WUGitConfigSetEmail -Email dev@example.com
+
+    Sets the email address recorded in Git commits.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(

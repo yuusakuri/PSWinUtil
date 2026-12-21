@@ -2,6 +2,17 @@ function Invoke-WUGitRebaseContinue {
     <#
     .SYNOPSIS
     Continues an in-progress rebase.
+
+    .DESCRIPTION
+    Continues an in-progress rebase.
+
+    .PARAMETER Path
+    Specifies the working directory.
+
+    .EXAMPLE
+    Invoke-WUGitRebaseContinue
+
+    Continues an in-progress rebase.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(

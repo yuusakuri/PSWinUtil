@@ -2,6 +2,23 @@ function Invoke-WUGitPushForceWithLease {
     <#
     .SYNOPSIS
     Pushes a Git branch with a lease that checks the recorded remote state.
+
+    .DESCRIPTION
+    Pushes a Git branch with a lease that checks the recorded remote state.
+
+    .PARAMETER Remote
+    Specifies the Git remote name.
+
+    .PARAMETER Branch
+    Specifies the Git branch name.
+
+    .PARAMETER Path
+    Specifies the working directory.
+
+    .EXAMPLE
+    Invoke-WUGitPushForceWithLease
+
+    Pushes a Git branch with a lease that checks the recorded remote state.
     #>
     [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'High')]
     param(

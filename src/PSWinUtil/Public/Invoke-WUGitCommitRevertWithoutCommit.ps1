@@ -2,6 +2,20 @@ function Invoke-WUGitCommitRevertWithoutCommit {
     <#
     .SYNOPSIS
     Reverts a Git commit and leaves the result staged.
+
+    .DESCRIPTION
+    Reverts a Git commit and leaves the result staged.
+
+    .PARAMETER Revision
+    Specifies the Git revision.
+
+    .PARAMETER Path
+    Specifies the working directory.
+
+    .EXAMPLE
+    Invoke-WUGitCommitRevertWithoutCommit -Revision HEAD~1
+
+    Reverts a Git commit and leaves the result staged.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(

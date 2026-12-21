@@ -2,6 +2,23 @@ function Invoke-WUGitCherryPick {
     <#
     .SYNOPSIS
     Fetches and applies a specified Git commit.
+
+    .DESCRIPTION
+    Fetches and applies a specified Git commit.
+
+    .PARAMETER Revision
+    Specifies the Git revision.
+
+    .PARAMETER Remote
+    Specifies the Git remote name.
+
+    .PARAMETER Path
+    Specifies the working directory.
+
+    .EXAMPLE
+    Invoke-WUGitCherryPick -Revision HEAD~1
+
+    Fetches and applies a specified Git commit.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(

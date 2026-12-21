@@ -2,6 +2,23 @@ function Invoke-WUGitPush {
     <#
     .SYNOPSIS
     Pushes a Git branch to a remote.
+
+    .DESCRIPTION
+    Pushes a Git branch to a remote.
+
+    .PARAMETER Remote
+    Specifies the Git remote name.
+
+    .PARAMETER Branch
+    Specifies the Git branch name.
+
+    .PARAMETER Path
+    Specifies the working directory.
+
+    .EXAMPLE
+    Invoke-WUGitPush
+
+    Pushes a Git branch to a remote.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(

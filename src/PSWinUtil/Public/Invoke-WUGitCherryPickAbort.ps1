@@ -2,6 +2,17 @@ function Invoke-WUGitCherryPickAbort {
     <#
     .SYNOPSIS
     Aborts an in-progress cherry-pick.
+
+    .DESCRIPTION
+    Aborts an in-progress cherry-pick.
+
+    .PARAMETER Path
+    Specifies the working directory.
+
+    .EXAMPLE
+    Invoke-WUGitCherryPickAbort
+
+    Aborts an in-progress cherry-pick.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
