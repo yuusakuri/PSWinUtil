@@ -90,6 +90,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUGitHubCli` | Installs GitHub CLI with Windows Package Manager. |
 | `Install-WUNeeView` | Installs NeeView with Windows Package Manager. |
 | `Install-WUNotoSansJp` | Installs the Noto Sans JP variable font for the current user. |
+| `Install-WUWaifu2xExtensionGui` | Installs the latest stable Waifu2x-Extension-GUI portable release. |
 | `Install-WUWingetPackage` | Installs an exact package with Windows Package Manager. |
 | `Invoke-WUDefaultBrowserDownload` | Downloads a file with the default browser. |
 | `Invoke-WUHttpFileDownload` | Downloads a file over HTTP with automatic resume. |
