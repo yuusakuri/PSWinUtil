@@ -75,18 +75,25 @@ The following table is generated from the exported commands and their comment-ba
 | `Get-WUStartupEntry` | Gets Windows startup entries. |
 | `Get-WUWindowsAutoLogon` | Reads the Windows automatic logon configuration. |
 | `Install-WUAndroidBuildTool` | Installs an Android SDK Build Tools package. |
+| `Install-WUAndroidCli` | Installs the Android CLI on Windows. |
 | `Install-WUAndroidCommandLineTool` | Installs the Android SDK Command-Line Tools package. |
 | `Install-WUAndroidEmulator` | Installs the Android Emulator package when it is missing or a version is requested. |
 | `Install-WUAndroidPlatformTool` | Installs the Android Platform Tools package when it is missing or a version is requested. |
 | `Install-WUAndroidSdk` | Installs Android CLI, SDK Platform, Build Tools, Platform Tools, Emulator, and Command-Line Tools. |
 | `Install-WUAndroidSdkPlatform` | Installs an Android SDK Platform package for an API level. |
+| `Install-WUAndroidStudio` | Installs Android Studio with Windows Package Manager. |
+| `Install-WUChrome` | Installs Google Chrome with Windows Package Manager. |
+| `Install-WUClaudeCode` | Installs Claude Code with Windows Package Manager. |
 | `Install-WUDotNetSdk` | Installs the .NET SDK for a selected major release. |
+| `Install-WUFlowLauncher` | Installs Flow Launcher with Windows Package Manager. |
 | `Install-WUFlutterSdk` | Installs the Flutter SDK on Windows. |
 | `Install-WUGit` | Installs Git for Windows when the Git command is unavailable. |
 | `Install-WUGitCredentialManager` | Installs Git Credential Manager for the current user. |
 | `Install-WUGitHubCli` | Installs GitHub CLI with Windows Package Manager. |
 | `Install-WUGmic` | Installs the G-MIC plug-in for GIMP. |
 | `Install-WUMicrosoftOffice` | Installs Office with a supplied Office Deployment Tool configuration. |
+| `Install-WUNeeView` | Installs NeeView with Windows Package Manager. |
+| `Install-WUNotoSansJp` | Installs the Noto Sans JP variable font for the current user. |
 | `Install-WUOpenSshServer` | Installs the Windows OpenSSH Server optional feature. |
 | `Install-WUPicView` | Installs the PicView image viewer. |
 | `Install-WUPipx` | Installs pipx for an existing Python installation. |
@@ -94,6 +101,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUQmkCli` | Installs the Windows QMK MSYS environment and QMK CLI. |
 | `Install-WUVisualStudioBuildTools` | Installs Visual Studio Build Tools with selected workloads. |
 | `Install-WUVisualStudioCommunity` | Installs Visual Studio Community with selected workloads. |
+| `Install-WUWaifu2xExtensionGui` | Installs the latest stable Waifu2x-Extension-GUI portable release. |
 | `Install-WUWingetPackage` | Installs an exact package with Windows Package Manager. |
 | `Invoke-WUDefaultBrowserDownload` | Downloads a file with the default browser. |
 | `Invoke-WUHttpFileDownload` | Downloads a file over HTTP with automatic resume. |
