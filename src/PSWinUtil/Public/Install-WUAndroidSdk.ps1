@@ -89,9 +89,7 @@ function Install-WUAndroidSdk {
     Set-WUEnvironmentVariable -Name 'ANDROID_HOME' -Value $env:ANDROID_HOME -Scope User, Process
     Remove-WUEnvironmentVariable -Name 'ANDROID_SDK_ROOT' -Scope User, Process
 
-    Install-WUWingetPackage -Id 'Google.AndroidCLI'
-    Update-WUProcessEnvironment
-    Assert-WUCommand -Name 'android.exe'
+    Install-WUAndroidCli
     $resolvedPlatformVersion = if ($PSBoundParameters.ContainsKey('PlatformVersion')) {
         [string]$PlatformVersion
     } else {
