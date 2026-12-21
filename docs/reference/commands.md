@@ -74,6 +74,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Get-WURegistrySetting` | Gets a Windows registry setting state. |
 | `Get-WUStartupEntry` | Gets Windows startup entries. |
 | `Get-WUWindowsAutoLogon` | Reads the Windows automatic logon configuration. |
+| `Install-WU7ZipPowerShellModule` | Installs 7Zip4Powershell from PowerShell Gallery. |
 | `Install-WUAndroidBuildTool` | Installs an Android SDK Build Tools package. |
 | `Install-WUAndroidCommandLineTool` | Installs the Android SDK Command-Line Tools package. |
 | `Install-WUAndroidEmulator` | Installs the Android Emulator package when it is missing or a version is requested. |
@@ -83,6 +84,8 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUFlutterSdk` | Installs the Flutter SDK on Windows. |
 | `Install-WUGit` | Installs Git for Windows when the Git command is unavailable. |
 | `Install-WUGitHubCli` | Installs GitHub CLI with Windows Package Manager. |
+| `Install-WUPSScriptAnalyzer` | Installs PSScriptAnalyzer from PowerShell Gallery. |
+| `Install-WUPSWindowsUpdate` | Installs PSWindowsUpdate from PowerShell Gallery. |
 | `Install-WUWingetPackage` | Installs an exact package with Windows Package Manager. |
 | `Invoke-WUDefaultBrowserDownload` | Downloads a file with the default browser. |
 | `Invoke-WUHttpFileDownload` | Downloads a file over HTTP with automatic resume. |
