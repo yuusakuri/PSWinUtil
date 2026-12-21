@@ -9,12 +9,15 @@ The following table is generated from the exported commands and their comment-ba
 | `Assert-WUPSScript` | Throws when a PowerShell script has syntax errors. |
 | `Assert-WUPathProperty` | Validates resolved PowerShell paths against existence and item type requirements. |
 | `Compare-WUPath` | Compares two PATH environment variable items. |
+| `Connect-WUDockerArtifactory` | Signs in to an Artifactory Docker registry with an access token. |
 | `Convert-WUUri` | Converts a URI by removing selected components. |
 | `ConvertTo-WUCmdArgument` | Quotes supported argument values for a Windows batch command. |
 | `ConvertTo-WUCommandLineArgument` | Quotes an argument for a Windows executable command line. |
 | `ConvertTo-WUFullPath` | Converts file system paths to fully qualified paths. |
 | `ConvertTo-WUNativeCommandArgument` | Converts values for native command arguments. |
 | `ConvertTo-WUPSStringLiteral` | Converts strings to PowerShell string literals. |
+| `Copy-WUDockerFileFromContainer` | Copies a file from a Docker container. |
+| `Copy-WUDockerFileToContainer` | Copies a file to a Docker container. |
 | `Disable-WUAppLaunchTracking` | Disables application launch tracking. |
 | `Disable-WUAppSuggestions` | Disables application suggestions. |
 | `Disable-WUClassicContextMenu` | Disables the classic Windows 11 Explorer context menu. |
@@ -60,12 +63,14 @@ The following table is generated from the exported commands and their comment-ba
 | `Enable-WUWindowsMediaPlayerFirstUseDialogBoxes` | Enables Windows Media Player first-use dialog boxes. |
 | `Enable-WUWindowsSecurityAllNotifications` | Enables all Windows Security notifications. |
 | `Enable-WUWindowsSecurityNonCriticalNotifications` | Enables non-critical Windows Security notifications. |
+| `Enter-WUDockerContainer` | Runs an interactive command in a Docker container. |
 | `Format-WUUsbDisk` | Erases a USB disk and formats it as one volume. |
 | `Get-SystemArchitecture` | Gets the Windows system architecture. |
 | `Get-WUAndroidDevice` | Gets Android hardware profile IDs that can be used to create virtual devices. |
 | `Get-WUAndroidEmulator` | Lists Android virtual device names that the emulator can start. |
 | `Get-WUAndroidEmulatorPort` | Gets available Android emulator console ports. |
 | `Get-WUAndroidSystemImage` | Gets available Android system image packages. |
+| `Get-WUDockerContainer` | Lists containers in the active Docker context. |
 | `Get-WUEnvironmentVariable` | Reads environment variable values from Process, User, or Machine scope. |
 | `Get-WUFileTreeWithContent` | Lists a file tree and reads UTF-8 text content for each file. |
 | `Get-WUFlutterSdkUrl` | Gets a Flutter SDK download URL for Windows. |
@@ -188,6 +193,8 @@ The following table is generated from the exported commands and their comment-ba
 | `New-WURandomString` | Creates a cryptographically random string. |
 | `New-WUSshKey` | Creates an SSH key with Windows OpenSSH. |
 | `Register-WUStartupEntry` | Registers a Windows startup entry. |
+| `Remove-WUDockerContainer` | Removes selected Docker containers. |
+| `Remove-WUDockerVolume` | Removes selected Docker volumes. |
 | `Remove-WUEnvironmentVariable` | Removes environment variables from selected Process, User, or Machine scopes. |
 | `Remove-WUKeyboardRemapping` | Removes Windows keyboard scan code mappings. |
 | `Remove-WUPathEnvironmentVariable` | Removes selected entries from Process, User, or Machine PATH values. |
@@ -211,13 +218,16 @@ The following table is generated from the exported commands and their comment-ba
 | `Set-WUWindowsUpdateNotificationLevel` | Sets the Windows Update notification level. |
 | `Split-WUNewLine` | Splits text into lines at LF or CRLF newlines. |
 | `Start-WUAndroidEmulator` | Starts one or more local Android virtual devices. |
+| `Start-WUDockerContainer` | Starts Docker containers. |
 | `Start-WUPSScriptAsAdmin` | Starts a PowerShell script as an administrator. |
+| `Stop-WUDockerContainer` | Stops selected Docker containers. |
 | `Test-WUAndroidEmulatorPort` | Tests whether Android emulator console ports are available. |
 | `Test-WUCommand` | Tests whether a command is available. |
 | `Test-WUPSScript` | Tests PowerShell script syntax. |
 | `Test-WUPathProperty` | Tests whether PowerShell paths exist and match optional item type requirements. |
 | `Unregister-WUStartupEntry` | Unregisters a Windows startup entry. |
 | `Update-WUProcessEnvironment` | Reloads Machine and User environment variables into the current PowerShell process. |
+| `Watch-WUDockerContainerLog` | Follows logs from a Docker container. |
 
 Read the complete help for a command with:
 
