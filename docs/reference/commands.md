@@ -184,6 +184,52 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUWireshark` | Installs Wireshark with Windows Package Manager. |
 | `Install-WUZoom` | Installs Zoom with Windows Package Manager. |
 | `Invoke-WUDefaultBrowserDownload` | Downloads a file with the default browser. |
+| `Invoke-WUGitBranchCreate` | Creates a local Git branch at a specified revision. |
+| `Invoke-WUGitBranchCurrent` | Gets the current Git branch name. |
+| `Invoke-WUGitBranchList` | Lists local and remote-tracking Git branches. |
+| `Invoke-WUGitCherryPick` | Fetches and applies a specified Git commit. |
+| `Invoke-WUGitCherryPickAbort` | Aborts an in-progress cherry-pick. |
+| `Invoke-WUGitCherryPickContinue` | Continues an in-progress cherry-pick. |
+| `Invoke-WUGitCloneShallow` | Clones a Git repository with a limited history. |
+| `Invoke-WUGitCommitAmend` | Amends the latest Git commit and keeps its message. |
+| `Invoke-WUGitCommitCreate` | Creates a Git commit with the specified message. |
+| `Invoke-WUGitCommitDiscard` | Restores selected paths in the index and worktree to HEAD. |
+| `Invoke-WUGitCommitPatch` | Shows the patch introduced by a Git commit. |
+| `Invoke-WUGitCommitRevert` | Reverts a Git commit. |
+| `Invoke-WUGitCommitRevertWithoutCommit` | Reverts a Git commit and leaves the result staged. |
+| `Invoke-WUGitCommitUncommit` | Moves HEAD back one commit and keeps the changes staged. |
+| `Invoke-WUGitConfigEnableOriginAllFetch` | Configures origin to fetch all remote branches. |
+| `Invoke-WUGitConfigEnablePruneFetch` | Enables automatic pruning of stale remote-tracking refs. |
+| `Invoke-WUGitConfigEnableRebaseOnPull` | Enables rebase when Git pulls upstream changes. |
+| `Invoke-WUGitConfigSetDefaultBranch` | Sets the default branch name for new Git repositories. |
+| `Invoke-WUGitConfigSetEmail` | Sets the email address recorded in Git commits. |
+| `Invoke-WUGitConfigSetHttpBuffer` | Sets the buffer size in bytes for Git HTTP requests. |
+| `Invoke-WUGitConfigSetUsername` | Sets the author name recorded in Git commits. |
+| `Invoke-WUGitConfigUseCredentialManager` | Selects Git Credential Manager as the global Git credential helper. |
+| `Invoke-WUGitCredentialManagerConfigure` | Configures Git Credential Manager. |
+| `Invoke-WUGitDiffFiles` | Lists changed Git paths for a revision range or the latest commit. |
+| `Invoke-WUGitDiffPatch` | Shows the Git patch for a revision range or the latest commit. |
+| `Invoke-WUGitDiffUncommittedFiles` | Lists changed Git paths for uncommitted tracked changes. |
+| `Invoke-WUGitDiffUncommittedPatch` | Shows the Git patch for uncommitted tracked changes. |
+| `Invoke-WUGitFetch` | Fetches remote Git refs. |
+| `Invoke-WUGitFetchUnshallow` | Fetches the remaining history of a shallow Git repository. |
+| `Invoke-WUGitGlobalIgnoreAdd` | Adds patterns to the Git ignore file shared by all repositories. |
+| `Invoke-WUGitPullBase` | Fast-forwards the base branch and rebases the original branch on it. |
+| `Invoke-WUGitPullRebase` | Pulls remote changes into the current branch with rebase. |
+| `Invoke-WUGitPush` | Pushes a Git branch to a remote. |
+| `Invoke-WUGitPushForceWithLease` | Pushes a Git branch with a lease that checks the recorded remote state. |
+| `Invoke-WUGitRebaseAbort` | Aborts an in-progress rebase. |
+| `Invoke-WUGitRebaseBase` | Rebases a local base branch onto the corresponding remote branch. |
+| `Invoke-WUGitRebaseContinue` | Continues an in-progress rebase. |
+| `Invoke-WUGitRemoteDeleteBranch` | Deletes a branch on a Git remote. |
+| `Invoke-WUGitReset` | Resets Git to the specified revision using the selected mode. |
+| `Invoke-WUGitResetRemote` | Resets the current Git branch to the same branch on a remote. |
+| `Invoke-WUGitStashDrop` | Removes a Git stash. |
+| `Invoke-WUGitStashList` | Lists Git stash entries. |
+| `Invoke-WUGitStashPatch` | Shows the patch saved in a Git stash. |
+| `Invoke-WUGitStashPop` | Applies and removes a Git stash. |
+| `Invoke-WUGitStashPush` | Saves tracked and untracked changes in a Git stash. |
+| `Invoke-WUGitSubmoduleUpdate` | Initializes and updates selected Git submodules. |
 | `Invoke-WUHttpFileDownload` | Downloads a file over HTTP with automatic resume. |
 | `Invoke-WUNativeCommand` | Runs a native executable or batch command and returns its exit status. |
 | `Join-WUUri` | Resolves a relative URI against a base URI. |
