@@ -5,6 +5,7 @@ The following table is generated from the exported commands and their comment-ba
 | Command | Synopsis |
 | --- | --- |
 | `Add-WUPathEnvironmentVariable` | Adds paths to the PATH environment variable. |
+| `Add-WUSshKey` | Adds an existing private key to the SSH agent. |
 | `Assert-WUCommand` | Throws when a named command is unavailable on PATH. |
 | `Assert-WUPSScript` | Throws when a PowerShell script has syntax errors. |
 | `Assert-WUPathProperty` | Validates resolved PowerShell paths against existence and item type requirements. |
@@ -52,6 +53,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Enable-WURequireSignInOnWakeup` | Enables sign-in after wakeup. |
 | `Enable-WUSaveZoneInformation` | Enables download zone information. |
 | `Enable-WUSmartScreenInShell` | Enables SmartScreen in the Windows shell. |
+| `Enable-WUSshAutoAddKey` | Configures OpenSSH to add an authentication key to the running agent on use. |
 | `Enable-WUUac` | Enables User Account Control. |
 | `Enable-WUWebsiteAccessToLanguageList` | Enables website access to the language list. |
 | `Enable-WUWidgets` | Enables Windows widgets. |
@@ -60,19 +62,26 @@ The following table is generated from the exported commands and their comment-ba
 | `Enable-WUWindowsMediaPlayerFirstUseDialogBoxes` | Enables Windows Media Player first-use dialog boxes. |
 | `Enable-WUWindowsSecurityAllNotifications` | Enables all Windows Security notifications. |
 | `Enable-WUWindowsSecurityNonCriticalNotifications` | Enables non-critical Windows Security notifications. |
+| `Export-WUChromeBookmark` | Exports Chrome bookmarks from a profile directory. |
+| `Export-WUChromePreference` | Exports Chrome preferences from a profile directory. |
+| `Export-WUChromeUserData` | Exports bookmarks and preferences for matching Chrome profiles. |
+| `Find-WUChromeProfile` | Finds Chrome profiles whose recorded email address matches. |
 | `Format-WUUsbDisk` | Erases a USB disk and formats it as one volume. |
 | `Get-SystemArchitecture` | Gets the Windows system architecture. |
 | `Get-WUAndroidDevice` | Gets Android hardware profile IDs that can be used to create virtual devices. |
 | `Get-WUAndroidEmulator` | Lists Android virtual device names that the emulator can start. |
 | `Get-WUAndroidEmulatorPort` | Gets available Android emulator console ports. |
 | `Get-WUAndroidSystemImage` | Gets available Android system image packages. |
+| `Get-WUChromeProfileEmail` | Gets the recorded email address from a Chrome profile. |
 | `Get-WUEnvironmentVariable` | Reads environment variable values from Process, User, or Machine scope. |
 | `Get-WUFileTreeWithContent` | Lists a file tree and reads UTF-8 text content for each file. |
 | `Get-WUFlutterSdkUrl` | Gets a Flutter SDK download URL for Windows. |
 | `Get-WUKeyboardRemapping` | Reads configured Windows keyboard scan code remappings. |
 | `Get-WURegistryProperty` | Reads a named registry value and its registry data type. |
 | `Get-WURegistrySetting` | Gets a Windows registry setting state. |
+| `Get-WUSshPrivateKeyFile` | Lists files with a supported private SSH key header. |
 | `Get-WUStartupEntry` | Gets Windows startup entries. |
+| `Get-WUVisualStudioCodeExtension` | Lists installed Visual Studio Code extensions. |
 | `Get-WUWindowsAutoLogon` | Reads the Windows automatic logon configuration. |
 | `Install-WUAndroidBuildTool` | Installs an Android SDK Build Tools package. |
 | `Install-WUAndroidCommandLineTool` | Installs the Android SDK Command-Line Tools package. |
@@ -98,6 +107,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Remove-WUKeyboardRemapping` | Removes Windows keyboard scan code mappings. |
 | `Remove-WUPathEnvironmentVariable` | Removes selected entries from Process, User, or Machine PATH values. |
 | `Remove-WURegistryProperty` | Removes a registry property. |
+| `Remove-WUVisualStudioCodeUserData` | Removes the current user data directory for Visual Studio Code. |
 | `Repair-WUUsbDisk` | Makes offline or read-only USB disks accessible again. |
 | `Resolve-WUPath` | Resolves PowerShell paths with optional single-result enforcement. |
 | `Resolve-WUPathFromParameterSet` | Resolves paths selected by a parameter set. |
@@ -112,6 +122,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Set-WUNodeExtraCaCertificate` | Sets the Node.js extra CA certificate environment variable. |
 | `Set-WUProgressPreference` | Sets the progress preference of the current PowerShell session. |
 | `Set-WURegistryProperty` | Sets a registry property. |
+| `Set-WUSshConfig` | Sets one supported SSH option for a host. |
 | `Set-WUTaskbarAlignment` | Sets the Windows 11 taskbar alignment. |
 | `Set-WUTaskbarSearchMode` | Sets the Windows 11 taskbar search mode. |
 | `Set-WUWindowsUpdateNotificationLevel` | Sets the Windows Update notification level. |
@@ -124,6 +135,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Test-WUPathProperty` | Tests whether PowerShell paths exist and match optional item type requirements. |
 | `Unregister-WUStartupEntry` | Unregisters a Windows startup entry. |
 | `Update-WUProcessEnvironment` | Reloads Machine and User environment variables into the current PowerShell process. |
+| `Update-WUSshConfig` | Updates a managed SSH client host entry. |
 
 Read the complete help for a command with:
 
