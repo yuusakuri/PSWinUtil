@@ -9,8 +9,8 @@ function Set-WUPnpmStoreDirectory {
     .PARAMETER LiteralPath
     Specifies a file system path without wildcard expansion.
 
-    .PARAMETER Scope
-    Specifies where the setting is written.
+    .PARAMETER Location
+    Selects the global user configuration or current project configuration.
 
     .EXAMPLE
     Set-WUPnpmStoreDirectory -LiteralPath '.\example.txt'
@@ -24,7 +24,7 @@ function Set-WUPnpmStoreDirectory {
         [string]$LiteralPath,
 
         [ValidateSet('Global', 'Project')]
-        [string]$Scope = 'Global'
+        [string]$Location = 'Global'
     )
 
     if (-not $PSCmdlet.ShouldProcess($LiteralPath, 'Sets the pnpm store location for a user or a project')) {
@@ -32,6 +32,6 @@ function Set-WUPnpmStoreDirectory {
     }
 
     $path = ConvertTo-WUFullPath -Path $LiteralPath
-    $location = $Scope.ToLowerInvariant()
-    [void](Invoke-WUNativeCommand -Command 'pnpm.cmd' -ArgumentList @('config', 'set', 'store-dir', $path, "--location=$location") -WhatIf:$false -Confirm:$false -ErrorAction Stop)
+    $configurationLocation = $Location.ToLowerInvariant()
+    [void](Invoke-WUNativeCommand -Command 'pnpm.cmd' -ArgumentList @('config', 'set', 'store-dir', $path, "--location=$configurationLocation") -WhatIf:$false -Confirm:$false -ErrorAction Stop)
 }
