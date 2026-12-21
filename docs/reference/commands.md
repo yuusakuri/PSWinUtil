@@ -46,6 +46,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Enable-WUDeviceSetupSuggestions` | Enables device setup suggestions. |
 | `Enable-WUEdgeFirstRunExperience` | Enables the Microsoft Edge first-run experience. |
 | `Enable-WUFileHistory` | Enables File History. |
+| `Enable-WUGoogleJapaneseInput` | Adds Google Japanese Input for the current user. |
 | `Enable-WULockScreen` | Enables the lock screen. |
 | `Enable-WULockWorkstation` | Enables workstation locking. |
 | `Enable-WULongPaths` | Enables long Windows paths. |
@@ -70,10 +71,13 @@ The following table is generated from the exported commands and their comment-ba
 | `Get-WUFileTreeWithContent` | Lists a file tree and reads UTF-8 text content for each file. |
 | `Get-WUFlutterSdkUrl` | Gets a Flutter SDK download URL for Windows. |
 | `Get-WUKeyboardRemapping` | Reads configured Windows keyboard scan code remappings. |
+| `Get-WUPublicIPAddress` | Gets the public IP address seen by the selected internet endpoint. |
 | `Get-WURegistryProperty` | Reads a named registry value and its registry data type. |
 | `Get-WURegistrySetting` | Gets a Windows registry setting state. |
 | `Get-WUStartupEntry` | Gets Windows startup entries. |
+| `Get-WUUnusedPort` | Gets a locally available TCP port. |
 | `Get-WUWindowsAutoLogon` | Reads the Windows automatic logon configuration. |
+| `Import-WUCertificateAuthority` | Imports a public CA certificate into a Windows trusted root store. |
 | `Install-WUAndroidBuildTool` | Installs an Android SDK Build Tools package. |
 | `Install-WUAndroidCommandLineTool` | Installs the Android SDK Command-Line Tools package. |
 | `Install-WUAndroidEmulator` | Installs the Android Emulator package when it is missing or a version is requested. |
@@ -112,11 +116,13 @@ The following table is generated from the exported commands and their comment-ba
 | `Set-WUNodeExtraCaCertificate` | Sets the Node.js extra CA certificate environment variable. |
 | `Set-WUProgressPreference` | Sets the progress preference of the current PowerShell session. |
 | `Set-WURegistryProperty` | Sets a registry property. |
+| `Set-WUStaticIPAddress` | Assigns a static IPv4 address to a Windows network interface. |
 | `Set-WUTaskbarAlignment` | Sets the Windows 11 taskbar alignment. |
 | `Set-WUTaskbarSearchMode` | Sets the Windows 11 taskbar search mode. |
 | `Set-WUWindowsUpdateNotificationLevel` | Sets the Windows Update notification level. |
 | `Split-WUNewLine` | Splits text into lines at LF or CRLF newlines. |
 | `Start-WUAndroidEmulator` | Starts one or more local Android virtual devices. |
+| `Start-WUHostPacketCapture` | Captures local Windows network traffic for a selected host. |
 | `Start-WUPSScriptAsAdmin` | Starts a PowerShell script as an administrator. |
 | `Test-WUAndroidEmulatorPort` | Tests whether Android emulator console ports are available. |
 | `Test-WUCommand` | Tests whether a command is available. |
