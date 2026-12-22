@@ -22,7 +22,8 @@ Describe 'Windows network commands' {
 
 Describe 'Google Japanese Input registration' {
     It 'updates an existing normalized Japanese entry only once' {
-        $script:JapaneseLanguages = New-WinUserLanguageList -Language 'ja-JP' -ErrorAction Stop
+        $script:JapaneseLanguages = New-WinUserLanguageList -Language 'ja' -ErrorAction Stop
+        $script:JapaneseLanguages[0].LanguageTag | Should -BeExactly 'ja'
         $inputTip = '0411:{D5A86FD5-5308-47EA-AD16-9C4EB160EC3C}{773EB24E-CA1D-4B1B-B420-FA985BB0B80D}'
         [void]$script:JapaneseLanguages[0].InputMethodTips.Remove($inputTip)
         Mock Test-Path -ModuleName PSWinUtil { $true } -ParameterFilter { $LiteralPath -like 'Registry::*\CTF\TIP\*' }
