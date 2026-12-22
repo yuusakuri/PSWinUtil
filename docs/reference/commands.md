@@ -332,6 +332,8 @@ The following table is generated from the exported commands and their comment-ba
 | `Set-WUExplorerHiddenFiles` | Sets whether File Explorer displays hidden files. |
 | `Set-WUFlutterSdkVersion` | Selects an installed Flutter SDK by its directory. |
 | `Set-WUGoogleDns` | Sets Google Public DNS on a selected network interface. |
+| `Set-WUGoogleJapaneseInputHalfWidthSpace` | Sets the space character width for Google Japanese Input. |
+| `Set-WUGoogleJapaneseInputKeymap` | Selects the keymap used by Google Japanese Input. |
 | `Set-WUHostName` | Renames the local Windows computer. |
 | `Set-WUJapaneseImeHalfWidthInput` | Sets Microsoft IME space, number, and alphabet input to half width. |
 | `Set-WUJapaneseKeyboardLayout` | Sets the physical layout used with the Japanese Microsoft IME. |
