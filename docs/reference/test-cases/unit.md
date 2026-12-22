@@ -1,6 +1,6 @@
 # ユニットテストのケース
 
-[テストケース仕様書](../test-cases.md)のテストケース表。58 ファイルの 503 ケースを掲載する。
+[テストケース仕様書](../test-cases.md)のテストケース表。58 ファイルの 504 ケースを掲載する。
 
 ## AdditionalInstallers
 
@@ -8,9 +8,10 @@
 
 | テストケースID | 目的 | 事前条件 | 入力 | 操作 | 期待結果 |
 | --- | --- | --- | --- | --- | --- |
-| [UT-01-01](../../../tests/unit/AdditionalInstallers.Tests.ps1#L6) | 指定したメジャーバージョンの .NET SDK のパッケージを選択すること。 | — | — | 1. <code>Install-WUDotNetSdk -MajorVersion 8</code> を実行する。 | モックの呼び出しが <code>Should -Invoke Install-WUWingetPackage -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter { $Id -eq &#x27;Microsoft.DotNet.SDK.8&#x27; }</code> の条件を満たす。 |
+| [UT-01-01](../../../tests/unit/AdditionalInstallers.Tests.ps1#L6) | .NET SDK のメジャー版を選び、詳細バージョンを WinGet へ渡すこと。 | — | — | 1. <code>Install-WUDotNetSdk -MajorVersion 10 -Version &#x27;10.0.100&#x27;</code> を実行する。 | モックが ID <code>Microsoft.DotNet.SDK.10</code>、版 <code>10.0.100</code> で1回呼び出される。 |
 | [UT-01-02](../../../tests/unit/AdditionalInstallers.Tests.ps1#L14) | WhatIf では QMK インストーラーをダウンロードしないこと。 | — | — | 1. <code>Install-WUQmkCli -WhatIf</code> を実行する。 | モックの呼び出しが <code>Should -Invoke Save-WUGitHubReleaseAsset -ModuleName PSWinUtil -Times 0 -Exactly</code> の条件を満たす。 |
 | [UT-01-03](../../../tests/unit/AdditionalInstallers.Tests.ps1#L20) | 指定した Python 実行ファイルを使い、要求に応じて PATH の変更を省略すること。 | — | — | 1. <code>Install-WUPipx -Python &#x27;python.exe&#x27; -SkipPathUpdate</code> を実行する。 | モックの呼び出しが <code>Should -Invoke Invoke-WUNativeCommand -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter { $Command -eq &#x27;python.exe&#x27; -and ($ArgumentList -join &#x27; &#x27;) -eq &#x27;-m pip install --user --upgrade pipx&#x27; }</code> の条件を満たす。 |
+| [UT-01-04](../../../tests/unit/AdditionalInstallers.Tests.ps1#L28) | 引数を省略したときに .NET 8 SDK を選ぶこと。 | — | — | 1. <code>Install-WUDotNetSdk</code> を実行する。 | モックが ID <code>Microsoft.DotNet.SDK.8</code> で1回呼び出され、詳細バージョンは指定されていない。 |
 
 ## AndroidDeviceOperations
 

@@ -5,9 +5,9 @@ BeforeAll {
 Describe 'Additional Windows installation commands' {
     It 'selects the requested .NET SDK package' {
         Mock Install-WUWingetPackage -ModuleName PSWinUtil {}
-        Install-WUDotNetSdk -MajorVersion 8
+        Install-WUDotNetSdk -MajorVersion 10 -Version '10.0.100'
         Should -Invoke Install-WUWingetPackage -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
-            $Id -eq 'Microsoft.DotNet.SDK.8'
+            $Id -eq 'Microsoft.DotNet.SDK.10' -and $Version -eq '10.0.100'
         }
     }
 
@@ -22,6 +22,14 @@ Describe 'Additional Windows installation commands' {
         Install-WUPipx -Python 'python.exe' -SkipPathUpdate
         Should -Invoke Invoke-WUNativeCommand -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
             $Command -eq 'python.exe' -and ($ArgumentList -join ' ') -eq '-m pip install --user --upgrade pipx'
+        }
+    }
+
+    It 'defaults to the .NET 8 SDK package' {
+        Mock Install-WUWingetPackage -ModuleName PSWinUtil {}
+        Install-WUDotNetSdk
+        Should -Invoke Install-WUWingetPackage -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
+            $Id -eq 'Microsoft.DotNet.SDK.8' -and -not $Version
         }
     }
 }

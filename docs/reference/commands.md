@@ -157,7 +157,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUCursor` | Installs Cursor with Windows Package Manager. |
 | `Install-WUDiscord` | Installs Discord with Windows Package Manager. |
 | `Install-WUDotNetFrameworkDeveloperPack` | Installs Dot Net Framework Developer Pack with Windows Package Manager. |
-| `Install-WUDotNetSdk` | Installs the .NET SDK for a selected major release. |
+| `Install-WUDotNetSdk` | Installs the .NET SDK for a selected major release with Windows Package Manager. |
 | `Install-WUDropbox` | Installs Dropbox with Windows Package Manager. |
 | `Install-WUEverything` | Installs Everything with Windows Package Manager. |
 | `Install-WUEverythingCli` | Installs Everything Cli with Windows Package Manager. |
