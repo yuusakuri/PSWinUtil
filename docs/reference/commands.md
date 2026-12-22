@@ -61,6 +61,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Enable-WUDeviceSetupSuggestions` | Enables device setup suggestions. |
 | `Enable-WUEdgeFirstRunExperience` | Enables the Microsoft Edge first-run experience. |
 | `Enable-WUFileHistory` | Enables File History. |
+| `Enable-WUGoogleJapaneseInput` | Adds Google Japanese Input for the current user. |
 | `Enable-WULockScreen` | Enables the lock screen. |
 | `Enable-WULockWorkstation` | Enables workstation locking. |
 | `Enable-WULongPaths` | Enables long Windows paths. |
@@ -102,13 +103,16 @@ The following table is generated from the exported commands and their comment-ba
 | `Get-WUKeyboardRemapping` | Reads configured Windows keyboard scan code remappings. |
 | `Get-WUMicrosoftAccount` | Lists Microsoft account identities registered in Windows. |
 | `Get-WUNodeJsVersion` | Lists installable versions of Node.js LTS. |
+| `Get-WUPublicIPAddress` | Gets the public IP address seen by the selected internet endpoint. |
 | `Get-WURegistryProperty` | Reads a named registry value and its registry data type. |
 | `Get-WURegistrySetting` | Gets a Windows registry setting state. |
 | `Get-WURubyVersion` | Lists installable versions of RubyInstaller with Devkit. |
 | `Get-WURustVersion` | Lists stable versions of the Rust compiler. |
 | `Get-WUStartupEntry` | Gets Windows startup entries. |
+| `Get-WUUnusedPort` | Gets a locally available TCP port. |
 | `Get-WUUsbDevice` | Lists USB storage disks. |
 | `Get-WUWindowsAutoLogon` | Reads the Windows automatic logon configuration. |
+| `Import-WUCertificateAuthority` | Imports a public CA certificate into a Windows trusted root store. |
 | `Import-WUDotEnv` | Loads dotenv assignments into the current PowerShell process. |
 | `Install-WU7Zip` | Installs 7-Zip with Windows Package Manager. |
 | `Install-WU7ZipPowerShellModule` | Installs 7Zip4Powershell from PowerShell Gallery. |
@@ -328,6 +332,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Set-WUProgressPreference` | Sets the progress preference of the current PowerShell session. |
 | `Set-WURegistryProperty` | Sets a registry property. |
 | `Set-WURubyVersion` | Selects an installed Ruby by its directory. |
+| `Set-WUStaticIPAddress` | Assigns a static IPv4 address to a Windows network interface. |
 | `Set-WUTaskbarAlignment` | Sets the Windows 11 taskbar alignment. |
 | `Set-WUTaskbarSearchMode` | Sets the Windows 11 taskbar search mode. |
 | `Set-WUWheelScrollLines` | Sets the number of lines per mouse wheel step. |
@@ -338,6 +343,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Start-WUAndroidEmulator` | Starts one or more local Android virtual devices. |
 | `Start-WUAndroidScreenCapture` | Saves Android screenshots at regular intervals. |
 | `Start-WUDockerContainer` | Starts Docker containers. |
+| `Start-WUHostPacketCapture` | Captures local Windows network traffic for a selected host. |
 | `Start-WUPSScriptAsAdmin` | Starts a PowerShell script as an administrator. |
 | `Stop-WUAndroidAdbServer` | Stops the Android Debug Bridge server. |
 | `Stop-WUAndroidEmulator` | Stops a running Android emulator by its ADB serial. |
