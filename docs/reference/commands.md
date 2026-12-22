@@ -12,6 +12,8 @@ The following table is generated from the exported commands and their comment-ba
 | `Clear-WUDirectory` | Removes the contents of a directory. |
 | `Compare-WUDirectory` | Compares relative file paths and content in two directories. |
 | `Compare-WUPath` | Compares two PATH environment variable items. |
+| `Confirm-WUAction` | Prompts for confirmation and returns the selected decision. |
+| `Confirm-WUOrCancel` | Prompts for a Yes, No, or Cancel decision. |
 | `Connect-WUDockerArtifactory` | Signs in to an Artifactory Docker registry with an access token. |
 | `Convert-WUUri` | Converts a URI by removing selected components. |
 | `ConvertTo-WUCmdArgument` | Quotes supported argument values for a Windows batch command. |
@@ -25,6 +27,8 @@ The following table is generated from the exported commands and their comment-ba
 | `Copy-WUDockerFileToContainer` | Copies a file to a Docker container. |
 | `Disable-WUAppLaunchTracking` | Disables application launch tracking. |
 | `Disable-WUAppSuggestions` | Disables application suggestions. |
+| `Disable-WUAutomaticLock` | Disables automatic locking after a period of user inactivity. |
+| `Disable-WUAutomaticUpdate` | Configures Windows Update to notify before downloading. |
 | `Disable-WUClassicContextMenu` | Disables the classic Windows 11 Explorer context menu. |
 | `Disable-WUCommandOverride` | Disables command overrides. |
 | `Disable-WUDarkMode` | Disables dark mode. |
@@ -36,6 +40,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Disable-WULongPaths` | Disables long Windows paths. |
 | `Disable-WURequireSignInOnWakeup` | Disables sign-in after wakeup. |
 | `Disable-WUSaveZoneInformation` | Disables download zone information. |
+| `Disable-WUSleep` | Disables automatic sleep for the selected power sources. |
 | `Disable-WUSmartScreenInShell` | Disables SmartScreen in the Windows shell. |
 | `Disable-WUUac` | Disables User Account Control. |
 | `Disable-WUWebsiteAccessToLanguageList` | Disables website access to the language list. |
@@ -48,6 +53,8 @@ The following table is generated from the exported commands and their comment-ba
 | `Edit-WUSshKey` | Changes an SSH key passphrase or comment. |
 | `Enable-WUAppLaunchTracking` | Enables application launch tracking. |
 | `Enable-WUAppSuggestions` | Enables application suggestions. |
+| `Enable-WUAutomaticLock` | Enables automatic locking after a period of user inactivity. |
+| `Enable-WUAutomaticUpdate` | Enables scheduled Windows Update installation. |
 | `Enable-WUClassicContextMenu` | Enables the classic Windows 11 Explorer context menu. |
 | `Enable-WUCommandOverride` | Enables command overrides. |
 | `Enable-WUDarkMode` | Enables dark mode. |
@@ -57,8 +64,10 @@ The following table is generated from the exported commands and their comment-ba
 | `Enable-WULockScreen` | Enables the lock screen. |
 | `Enable-WULockWorkstation` | Enables workstation locking. |
 | `Enable-WULongPaths` | Enables long Windows paths. |
+| `Enable-WUNodeCorepack` | Enables Corepack package manager shims for Node.js. |
 | `Enable-WURequireSignInOnWakeup` | Enables sign-in after wakeup. |
 | `Enable-WUSaveZoneInformation` | Enables download zone information. |
+| `Enable-WUSleep` | Enables automatic sleep for the selected power sources. |
 | `Enable-WUSmartScreenInShell` | Enables SmartScreen in the Windows shell. |
 | `Enable-WUUac` | Enables User Account Control. |
 | `Enable-WUWebsiteAccessToLanguageList` | Enables website access to the language list. |
@@ -85,6 +94,8 @@ The following table is generated from the exported commands and their comment-ba
 | `Get-WUEnvironmentVariable` | Reads environment variable values from Process, User, or Machine scope. |
 | `Get-WUFileTreeWithContent` | Lists a file tree and reads UTF-8 text content for each file. |
 | `Get-WUFlutterSdkUrl` | Gets a Flutter SDK download URL for Windows. |
+| `Get-WUHostName` | Gets the Windows computer name. |
+| `Get-WUJfrogConfig` | Gets connection profiles from JFrog CLI. |
 | `Get-WUKeyboardRemapping` | Reads configured Windows keyboard scan code remappings. |
 | `Get-WURegistryProperty` | Reads a named registry value and its registry data type. |
 | `Get-WURegistrySetting` | Gets a Windows registry setting state. |
@@ -258,6 +269,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Remove-WUDockerContainer` | Removes selected Docker containers. |
 | `Remove-WUDockerVolume` | Removes selected Docker volumes. |
 | `Remove-WUEnvironmentVariable` | Removes environment variables from selected Process, User, or Machine scopes. |
+| `Remove-WUJfrogConfig` | Removes a specified JFrog CLI profile or all profiles. |
 | `Remove-WUKeyboardRemapping` | Removes Windows keyboard scan code mappings. |
 | `Remove-WUPathEnvironmentVariable` | Removes selected entries from Process, User, or Machine PATH values. |
 | `Remove-WURegistryProperty` | Removes a registry property. |
@@ -269,17 +281,27 @@ The following table is generated from the exported commands and their comment-ba
 | `Select-WUBoundParameter` | Selects named entries from a bound parameter dictionary. |
 | `Set-WUAdvertisingIdMode` | Sets the Windows advertising ID policy to its default or disabled mode. |
 | `Set-WUAndroidDefaultDevice` | Sets the Android device used by ADB in the current process. |
+| `Set-WUCurlCertificate` | Sets a PEM certificate bundle for curl using CURL_CA_BUNDLE. |
 | `Set-WUEnvironmentVariable` | Sets environment variables in selected Process, User, or Machine scopes. |
+| `Set-WUExplorerFileExtensions` | Sets whether File Explorer displays file extensions. |
+| `Set-WUExplorerHiddenFiles` | Sets whether File Explorer displays hidden files. |
+| `Set-WUGoogleDns` | Sets Google Public DNS on a selected network interface. |
+| `Set-WUHostName` | Renames the local Windows computer. |
 | `Set-WUJapaneseImeHalfWidthInput` | Sets Microsoft IME space, number, and alphabet input to half width. |
 | `Set-WUJapaneseKeyboardLayout` | Sets the physical layout used with the Japanese Microsoft IME. |
 | `Set-WUJavaExtraCaCertificate` | Imports an additional CA certificate into JAVA_HOME&#39;s trust store and configures JAVA_TOOL_OPTIONS. |
 | `Set-WUKeyboardRemapping` | Sets a Windows keyboard scan code mapping. |
+| `Set-WUKeyboardRepeat` | Sets the Windows keyboard repeat delay and speed. |
 | `Set-WUNativeCommandEncoding` | Sets native command input and output encoding to UTF-8. |
 | `Set-WUNodeExtraCaCertificate` | Sets the Node.js extra CA certificate environment variable. |
+| `Set-WUPnpmStoreDirectory` | Sets the pnpm store location for a user or a project. |
+| `Set-WUPointerSpeed` | Sets the Windows pointer speed for a mouse or Precision Touchpad. |
 | `Set-WUProgressPreference` | Sets the progress preference of the current PowerShell session. |
 | `Set-WURegistryProperty` | Sets a registry property. |
 | `Set-WUTaskbarAlignment` | Sets the Windows 11 taskbar alignment. |
 | `Set-WUTaskbarSearchMode` | Sets the Windows 11 taskbar search mode. |
+| `Set-WUWheelScrollLines` | Sets the number of lines per mouse wheel step. |
+| `Set-WUWindowsAnimation` | Sets client-area animations for Windows applications. |
 | `Set-WUWindowsUpdateNotificationLevel` | Sets the Windows Update notification level. |
 | `Split-WUNewLine` | Splits text into lines at LF or CRLF newlines. |
 | `Start-WUAndroidAdbServer` | Starts the Android Debug Bridge server. |
