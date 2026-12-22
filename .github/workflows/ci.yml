@@ -36,4 +36,5 @@ jobs:
         env:
           PSWINUTIL_RUN_REGISTRY_SETTINGS_INTEGRATION: '1'
           PSWINUTIL_RUN_DOCKER_INTEGRATION: '1'
+          PSWINUTIL_RUN_VIRTUAL_DISK_INTEGRATION: '1'
         run: powershell.exe -ExecutionPolicy Bypass -File .\dev.ps1 verify
