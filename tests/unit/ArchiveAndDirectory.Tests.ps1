@@ -13,6 +13,58 @@ Describe 'Archive and directory commands' {
         Test-Path -LiteralPath $file.FullName | Should -BeTrue
     }
 
+    It 'keeps archives whose paths contain diagnostic text' {
+        $archive = New-Item -Path (Join-Path $TestDrive 'CRC Failed.zip') -ItemType File
+        Mock Get-WUSevenZipCommand -ModuleName PSWinUtil { '7z.exe' }
+        Mock Invoke-WUNativeCommand -ModuleName PSWinUtil {
+            [PSWinUtil.NativeCommandResult]::new($true, 2, 'Testing archive: C:\CRC Failed.zip', 'ERROR: Unsupported Method : sample.txt')
+        }
+
+        { Remove-WUBrokenArchive -LiteralPath $archive.FullName -Confirm:$false } | Should -Throw
+        $archive.FullName | Should -Exist
+    }
+
+    It 'recognizes an explicit CRC failure when testing an archive' {
+        $archive = New-Item -Path (Join-Path $TestDrive 'broken.zip') -ItemType File
+        Mock Get-WUSevenZipCommand -ModuleName PSWinUtil { '7z.exe' }
+        Mock Invoke-WUNativeCommand -ModuleName PSWinUtil {
+            [PSWinUtil.NativeCommandResult]::new($true, 2, '', 'ERROR: CRC Failed : sample.txt')
+        }
+
+        Remove-WUBrokenArchive -LiteralPath $archive.FullName -Confirm:$false
+        $archive.FullName | Should -Not -Exist
+    }
+
+    It 'imports quoted values without consuming quotes in comments' {
+        $file = Join-Path $TestDrive '.env'
+        $name = 'PSWINUTIL_DOTENV_TEST_' + [guid]::NewGuid().ToString('N')
+        [IO.File]::WriteAllText($file, $name + '="production" # "development" is disabled')
+
+        try {
+            Import-WUDotEnv -LiteralPath $file
+            [Environment]::GetEnvironmentVariable($name, 'Process') | Should -BeExactly 'production'
+        } finally {
+            [Environment]::SetEnvironmentVariable($name, $null, 'Process')
+        }
+    }
+
+    It 'extracts a complete tar archive and supports selecting a single entry' {
+        $fixture = New-Item -Path (Join-Path $TestDrive 'source files') -ItemType Directory
+        [IO.File]::WriteAllText((Join-Path $fixture.FullName 'one.txt'), 'first')
+        [IO.File]::WriteAllText((Join-Path $fixture.FullName 'two.txt'), 'second')
+        $archive = Join-Path $TestDrive 'test archive.tar'
+        Invoke-WUNativeCommand -Command 'tar.exe' -ArgumentList @(
+            '-cf', $archive, '-C', $fixture.FullName, 'one.txt', 'two.txt'
+        ) -CaptureOutput -ErrorAction Stop | Out-Null
+
+        $full = Expand-WUArchive -LiteralPath $archive
+        [IO.File]::ReadAllText((Join-Path $full.FullName 'one.txt')) | Should -BeExactly 'first'
+        [IO.File]::ReadAllText((Join-Path $full.FullName 'two.txt')) | Should -BeExactly 'second'
+
+        $selected = Expand-WUArchive -LiteralPath $archive -EntryPath 'two.txt' -Destination (Join-Path $TestDrive 'selected files')
+        @(Get-ChildItem -LiteralPath $selected.FullName -Name) | Should -Be @('two.txt')
+    }
+
     It 'requires Recurse to use an archive directory input' {
         { Expand-WUArchive -LiteralPath $TestDrive } | Should -Throw
     }

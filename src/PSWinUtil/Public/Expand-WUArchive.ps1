@@ -36,7 +36,7 @@ function Expand-WUArchive {
         [switch]$Recurse,
 
         [ValidatePattern('^(?!-|@|[/\\]|[a-zA-Z]:)(?!.*(?:^|[/\\])\.\.(?:[/\\]|$)).+')]
-        [string[]]$EntryPath
+        [string[]]$EntryPath = @()
     )
 
     $item = Get-Item -LiteralPath $LiteralPath -ErrorAction Stop

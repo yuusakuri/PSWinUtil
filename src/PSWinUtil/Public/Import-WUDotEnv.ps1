@@ -39,7 +39,7 @@ function Import-WUDotEnv {
         $value = $Matches[2]
         if ($value -match '^[\x22\x27]') {
             $quote = $value[0]
-            if ($value -notmatch ('^' + $quote + '(.*)' + $quote + '\s*(?:#.*)?$')) {
+            if ($value -notmatch ('^' + $quote + '(.*?)' + $quote + '\s*(?:#.*)?$')) {
                 throw "Invalid quoted dotenv value on line $lineNumber."
             }
             $value = $Matches[1]
