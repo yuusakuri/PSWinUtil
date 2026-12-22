@@ -51,6 +51,40 @@ Describe 'Git operations in a temporary repository' {
         @(Invoke-WUGitBranchList -Path $script:Repository) | Should -Contain 'review'
     }
 
+    It 'pauses a real interactive rebase despite inherited editor and abbreviation settings' {
+        foreach ($value in 'first', 'second') {
+            [IO.File]::WriteAllText((Join-Path $script:Repository 'data.txt'), $value)
+            Invoke-WUNativeCommand -Command git -ArgumentList @(
+                '-C', $script:Repository, 'add', '--', 'data.txt'
+            ) -CaptureOutput -ErrorAction Stop | Out-Null
+            Invoke-WUGitCommitCreate -Path $script:Repository -Message $value
+        }
+        Invoke-WUNativeCommand -Command git -ArgumentList @(
+            '-C', $script:Repository, 'config', 'rebase.abbreviateCommands', 'true'
+        ) -CaptureOutput -ErrorAction Stop | Out-Null
+        $original = Invoke-WUNativeCommand -Command git -ArgumentList @(
+            '-C', $script:Repository, 'rev-parse', 'HEAD~1'
+        ) -CaptureOutput -ErrorAction Stop
+        $editor = $env:GIT_SEQUENCE_EDITOR
+        try {
+            $env:GIT_SEQUENCE_EDITOR = ':'
+            Invoke-WUGitCommitEdit -Revision HEAD~1 -Path $script:Repository
+
+            $paused = Invoke-WUNativeCommand -Command git -ArgumentList @(
+                '-C', $script:Repository, 'rev-parse', 'REBASE_HEAD'
+            ) -CaptureOutput -ErrorAction Stop
+            $paused.StandardOutput.Trim() | Should -BeExactly $original.StandardOutput.Trim()
+            $env:GIT_SEQUENCE_EDITOR | Should -BeExactly ':'
+        } finally {
+            $env:GIT_SEQUENCE_EDITOR = $editor
+            if (Test-Path -LiteralPath (Join-Path $script:Repository '.git/rebase-merge')) {
+                Invoke-WUNativeCommand -Command git -ArgumentList @(
+                    '-C', $script:Repository, 'rebase', '--abort'
+                ) -CaptureOutput -ErrorAction Stop | Out-Null
+            }
+        }
+    }
+
     It 'writes a relative exclusions file at the repository root when invoked from a subdirectory' {
         $ignoreFile = 'project ignores.txt'
         $subdirectory = Join-Path -Path $script:Repository -ChildPath 'src'

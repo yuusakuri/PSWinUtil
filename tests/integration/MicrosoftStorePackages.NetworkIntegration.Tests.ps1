@@ -3,14 +3,17 @@ BeforeAll {
 }
 
 Describe 'Microsoft Store installer packages' -Tag Network, Online {
-    It 'publishes the ChatGPT product in the Microsoft Store source' {
+    It 'publishes <Product> in the Microsoft Store source' -ForEach @(
+        @{ Product = 'ChatGPT'; ProductId = '9NT1R1C2HH7J' }
+        @{ Product = 'LINE Desktop'; ProductId = 'XPFCC4CD725961' }
+    ) {
         $arguments = @(
-            'show', '--id', '9NT1R1C2HH7J', '--exact', '--source', 'msstore',
+            'show', '--id', $ProductId, '--exact', '--source', 'msstore',
             '--accept-source-agreements', '--disable-interactivity'
         )
         $result = Invoke-WUNativeCommand -Command 'winget.exe' -ArgumentList $arguments -CaptureOutput -ErrorAction Stop
 
         $result.Succeeded | Should -BeTrue
-        $result.StandardOutput | Should -Match '\[9NT1R1C2HH7J\]'
+        $result.StandardOutput | Should -Match ([regex]::Escape("[$ProductId]"))
     }
 }
