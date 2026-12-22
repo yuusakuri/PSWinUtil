@@ -105,6 +105,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WU7Zip` | Installs 7-Zip with Windows Package Manager. |
 | `Install-WU7ZipPowerShellModule` | Installs 7Zip4Powershell from PowerShell Gallery. |
 | `Install-WUAdobeAcrobatReader` | Installs Adobe Acrobat Reader with Windows Package Manager. |
+| `Install-WUAltImeAhk` | Installs alt-ime-ahk and configures it to start after signing in. |
 | `Install-WUAndroidBuildTool` | Installs an Android SDK Build Tools package. |
 | `Install-WUAndroidCli` | Installs the Android CLI on Windows. |
 | `Install-WUAndroidCommandLineTool` | Installs the Android SDK Command-Line Tools package. |
@@ -123,6 +124,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUChrome` | Installs Google Chrome with Windows Package Manager. |
 | `Install-WUChromeRemoteDesktopHost` | Installs Chrome Remote Desktop Host with Windows Package Manager. |
 | `Install-WUChromium` | Installs Chromium with Windows Package Manager. |
+| `Install-WUCica` | Installs Cica for the current Windows user. |
 | `Install-WUClaudeCode` | Installs Claude Code with Windows Package Manager. |
 | `Install-WUClaudeDesktop` | Installs Claude Desktop with Windows Package Manager. |
 | `Install-WUCodex` | Installs Codex CLI with Windows Package Manager. |
@@ -171,6 +173,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUNodeJs` | Installs Node.js with Windows Package Manager. |
 | `Install-WUNordVpn` | Installs Nord Vpn with Windows Package Manager. |
 | `Install-WUNotoSansJp` | Installs the Noto Sans JP variable font for the current user. |
+| `Install-WUNotoSansMonoCjkJp` | Installs Noto Sans Mono CJK JP for the current Windows user. |
 | `Install-WUNuGet` | Installs NuGet with Windows Package Manager. |
 | `Install-WUObsStudio` | Installs OBS Studio with Windows Package Manager. |
 | `Install-WUOneDrive` | Installs OneDrive with Windows Package Manager. |
@@ -199,6 +202,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUShellCheck` | Installs Shell Check with Windows Package Manager. |
 | `Install-WUShfmt` | Installs Shfmt with Windows Package Manager. |
 | `Install-WUSlack` | Installs Slack with Windows Package Manager. |
+| `Install-WUSourceHanMono` | Installs the Source Han Mono font collection for the current Windows user. |
 | `Install-WUSourceTree` | Installs Source Tree with Windows Package Manager. |
 | `Install-WUSpacedrive` | Installs Spacedrive with Windows Package Manager. |
 | `Install-WUSqlite` | Installs SQLite with Windows Package Manager. |
@@ -206,6 +210,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUThunderbird` | Installs Thunderbird with Windows Package Manager. |
 | `Install-WUTorBrowser` | Installs Tor Browser with Windows Package Manager. |
 | `Install-WUTortoiseSvn` | Installs Tortoise Svn with Windows Package Manager. |
+| `Install-WUUdevGothic` | Installs UDEV Gothic for the current Windows user. |
 | `Install-WUUeli` | Installs Ueli with Windows Package Manager. |
 | `Install-WUVisualStudioBuildTools` | Installs Visual Studio Build Tools with selected workloads. |
 | `Install-WUVisualStudioCode` | Installs Visual Studio Code with Windows Package Manager. |
