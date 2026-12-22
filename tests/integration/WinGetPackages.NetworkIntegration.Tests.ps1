@@ -1,5 +1,41 @@
 using namespace System.Management.Automation.Language
 
+function Get-WinGetParameterDefault {
+    param([VariableExpressionAst]$Variable, [ScriptBlockAst]$Definition)
+
+    $parameter = $Definition.Find({
+            param($node)
+            $node -is [ParameterAst] -and $node.Name.VariablePath.UserPath -eq $Variable.VariablePath.UserPath
+        }, $true)
+    if ($parameter.DefaultValue -isnot [ConstantExpressionAst]) {
+        throw "WinGet package variable $($Variable.Extent.Text) has no constant default in $($Definition.Extent.File)."
+    }
+
+    $parameter.DefaultValue.Value
+}
+
+function Get-WinGetDefaultPackageId {
+    param([ExpressionAst]$Expression, [ScriptBlockAst]$Definition)
+
+    if ($Expression -is [StringConstantExpressionAst]) {
+        return $Expression.Value
+    }
+    if ($Expression -is [VariableExpressionAst]) {
+        return [string](Get-WinGetParameterDefault -Variable $Expression -Definition $Definition)
+    }
+    if ($Expression -is [ExpandableStringExpressionAst]) {
+        $packageId = $Expression.Value
+        $references = $Expression.NestedExpressions | Sort-Object { $_.Extent.Text.Length } -Descending
+        foreach ($reference in $references) {
+            $value = Get-WinGetParameterDefault -Variable $reference -Definition $Definition
+            $packageId = $packageId.Replace($reference.Extent.Text, [string]$value)
+        }
+        return $packageId
+    }
+
+    throw "Cannot determine the default WinGet package ID in $($Definition.Extent.File)."
+}
+
 $repositoryRoot = Split-Path -Path (Split-Path -Path $PSScriptRoot -Parent) -Parent
 $publicCommands = Join-Path -Path $repositoryRoot -ChildPath 'src/PSWinUtil/Public'
 $packageIds = foreach ($file in Get-ChildItem -LiteralPath $publicCommands -Filter 'Install-WU*.ps1' -File) {
@@ -16,18 +52,7 @@ $packageIds = foreach ($file in Get-ChildItem -LiteralPath $publicCommands -Filt
                 continue
             }
 
-            $id = $elements[$index + 1]
-            if ($id -is [VariableExpressionAst]) {
-                $parameter = $definition.Find({
-                        param($node)
-                        $node -is [ParameterAst] -and $node.Name.VariablePath.UserPath -eq $id.VariablePath.UserPath
-                    }, $true)
-                $id = $parameter.DefaultValue
-            }
-            if ($id -isnot [StringConstantExpressionAst]) {
-                throw "Cannot determine the default WinGet package ID in $($file.Name)."
-            }
-            $id.Value
+            Get-WinGetDefaultPackageId -Expression $elements[$index + 1] -Definition $definition
             break
         }
     }
