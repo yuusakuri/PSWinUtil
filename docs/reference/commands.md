@@ -100,12 +100,14 @@ The following table is generated from the exported commands and their comment-ba
 | `Get-WUJdkVersion` | Lists installable versions of Eclipse Temurin JDK. |
 | `Get-WUJfrogConfig` | Gets connection profiles from JFrog CLI. |
 | `Get-WUKeyboardRemapping` | Reads configured Windows keyboard scan code remappings. |
+| `Get-WUMicrosoftAccount` | Lists Microsoft account identities registered in Windows. |
 | `Get-WUNodeJsVersion` | Lists installable versions of Node.js LTS. |
 | `Get-WURegistryProperty` | Reads a named registry value and its registry data type. |
 | `Get-WURegistrySetting` | Gets a Windows registry setting state. |
 | `Get-WURubyVersion` | Lists installable versions of RubyInstaller with Devkit. |
 | `Get-WURustVersion` | Lists stable versions of the Rust compiler. |
 | `Get-WUStartupEntry` | Gets Windows startup entries. |
+| `Get-WUUsbDevice` | Lists USB storage disks. |
 | `Get-WUWindowsAutoLogon` | Reads the Windows automatic logon configuration. |
 | `Import-WUDotEnv` | Loads dotenv assignments into the current PowerShell process. |
 | `Install-WU7Zip` | Installs 7-Zip with Windows Package Manager. |
@@ -225,6 +227,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUWebex` | Installs Webex with Windows Package Manager. |
 | `Install-WUWinRar` | Installs Win Rar with Windows Package Manager. |
 | `Install-WUWinScp` | Installs WinSCP with Windows Package Manager. |
+| `Install-WUWindowsUpdate` | Installs the selected Windows update classification without restarting. |
 | `Install-WUWingetPackage` | Installs an exact package with Windows Package Manager. |
 | `Install-WUWireshark` | Installs Wireshark with Windows Package Manager. |
 | `Install-WUZoom` | Installs Zoom with Windows Package Manager. |
@@ -296,11 +299,13 @@ The following table is generated from the exported commands and their comment-ba
 | `Remove-WUPathEnvironmentVariable` | Removes selected entries from Process, User, or Machine PATH values. |
 | `Remove-WURegistryProperty` | Removes a registry property. |
 | `Repair-WUUsbDisk` | Makes offline or read-only USB disks accessible again. |
+| `Repair-WUUsbFileSystem` | Scans or repairs the file system on a USB volume. |
 | `Resolve-WUPath` | Resolves PowerShell paths with optional single-result enforcement. |
 | `Resolve-WUPathFromParameterSet` | Resolves paths selected by a parameter set. |
 | `Restart-WUAndroidAdbServer` | Restarts the Android Debug Bridge server. |
 | `Restart-WUAndroidDevice` | Restarts an Android device. |
 | `Select-WUBoundParameter` | Selects named entries from a bound parameter dictionary. |
+| `Select-WUUsbPartition` | Selects a partition on a USB disk. |
 | `Set-WUAdvertisingIdMode` | Sets the Windows advertising ID policy to its default or disabled mode. |
 | `Set-WUAndroidDefaultDevice` | Sets the Android device used by ADB in the current process. |
 | `Set-WUCurlCertificate` | Sets a PEM certificate bundle for curl using CURL_CA_BUNDLE. |
@@ -340,6 +345,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Test-WUAndroidEmulatorPort` | Tests whether Android emulator console ports are available. |
 | `Test-WUArchive` | Tests the integrity of an archive file. |
 | `Test-WUCommand` | Tests whether a command is available. |
+| `Test-WUNewWindowsFeatureUpdate` | Checks whether Windows Update offers a Windows 11 feature update. |
 | `Test-WUPSScript` | Tests PowerShell script syntax. |
 | `Test-WUPathProperty` | Tests whether PowerShell paths exist and match optional item type requirements. |
 | `Unregister-WUStartupEntry` | Unregisters a Windows startup entry. |
