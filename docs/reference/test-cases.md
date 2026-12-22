@@ -10,7 +10,7 @@
 
 ### 1.1 範囲
 
-[対象リビジョン b67b3e7](https://github.com/yuusakuri/PSWinUtil/tree/b67b3e7fbdbd1e2b82dc2b017a0ec5496bb6539b) に実装されている Pester の全 915 ケースに適用する。データ駆動テストは入力の組み合わせごとに1行とし、環境条件によりスキップされるケースも含める。
+[対象リビジョン bc034f1](https://github.com/yuusakuri/PSWinUtil/tree/bc034f143ad42c5cd5376f845f8f7cd0665706bd) を基点として、この PR で整理した Pester の全 927 ケースを対象とする。データ駆動テストは入力の組み合わせごとに1行とし、環境条件によりスキップされるケースも含める。
 
 ### 1.2 上位文書
 
@@ -25,25 +25,26 @@
 | --- | --- |
 | データ駆動テスト | 同じテスト定義を、Pester に渡した異なる入力で実行するテスト。 |
 | WhatIf | 変更を伴う操作のプレビューを要求する共通パラメーター。 |
+| tidy | リポジトリの構成、方針およびドキュメントを検査する区分。 |
 
 ## 2 カバレッジアイテム
 
 テストで扱う主な対象と、確認する振る舞いは次のとおり。個別の確認条件は各テストケース表の目的と期待結果に記載する。
 
-| テスト種別 | 主な対象 |
+| 区分 | 主な対象 |
 | --- | --- |
-| 単体テスト | コマンドと内部処理の入力検証、出力、状態遷移、失敗時の挙動、外部コマンドへの引き渡し |
-| 結合テスト | Windows のファイル・レジストリ・環境変数、外部コマンド、ローカルサーバーおよび公開配布サービスとの連携 |
-| 契約テスト | ビルド成果物、公開ヘルプ、コマンドリファレンス、リリースおよび配布の規約 |
+| ユニットテスト | コマンドと内部処理の入力検証、出力、状態遷移、失敗時の挙動、外部コマンドへの引き渡し |
+| 統合テスト | Windows のファイル・レジストリ・環境変数、外部コマンド、ローカルサーバーおよび公開配布サービスとの連携 |
+| tidy | ビルド済みマニフェスト、アセンブリ、公開ヘルプ、コマンドリファレンスおよび配布物の構成 |
 
 ## 3 テストケース
 
-| テスト種別 | ファイル数 | ケース数 |
+| 区分 | ファイル数 | ケース数 |
 | --- | ---: | ---: |
-| [単体テスト](test-cases/unit.md) | 42 | 378 |
-| [結合テスト](test-cases/integration.md) | 41 | 425 |
-| [契約テスト](test-cases/contract.md) | 9 | 112 |
-| 合計 | 92 | 915 |
+| [ユニットテスト](test-cases/unit.md) | 47 | 459 |
+| [統合テスト](test-cases/integration.md) | 44 | 447 |
+| [tidy](test-cases/tidy.md) | 4 | 21 |
+| 合計 | 95 | 927 |
 
 - テストケースIDのリンク先は、該当する PowerShell テストの It 定義を示す。
 - 入力欄には Pester がケースごとに渡す値を示す。コマンドに直接渡す引数は操作欄に記載する。
@@ -59,11 +60,13 @@ Machine スコープを変更するテストは管理者権限を持つ使い捨
 | TP-01 | Windows PowerShell 5.1 で通常のケースを確認する。 | 開発ガイドに従って依存モジュールを準備し、<code>.&#92;dev.ps1 verify</code> を実行する。 | Online タグを除くケースのうち、事前条件を満たすケース。 | Pester の後処理でテストデータを片付ける。 |
 | TP-02 | 外部サービスとの連携を確認する。 | ネットワークに接続して <code>.&#92;dev.ps1 test-network-integration</code> を実行する。 | Network タグを持つネットワーク連携テスト。 | Pester の後処理で一時ファイルを片付ける。 |
 | TP-03 | Android SDK と AVD の連携を確認する。 | [Android AVD ワークフロー](../../.github/workflows/android-avd.yml)の手順で SDK とシステムイメージを準備する。 | Android タグを持つケース。 | [実装](../../tests/integration/NewAndroidEmulator.Tests.ps1)の後処理でテスト用の AVD と環境設定を片付ける。 |
+| TP-04 | 配布物、公開ヘルプ、生成ドキュメントを検査する。 | <code>.&#92;dev.ps1 test tidy</code> を実行する。 | tidy の全ケース。 | Pester の後処理でテストデータを片付ける。 |
 
 ## 参考文献
 
 | 名称 | 適用内容 |
 | --- | --- |
+| [Windows PowerShell モジュール開発ガイドライン](https://github.com/yuusakuri/dev-rules/blob/main/guidelines/implementation/windows-powershell-module-guidelines.md#215-tidy) | tidy の配置と検査対象 |
 | [Dev-rules のテストケース仕様書テンプレート](https://github.com/yuusakuri/dev-rules/blob/main/templates/documentation/test-case-specification.md) | 章立てとテストケース表の項目 |
 | [Dev-rules のテスト文書作成ガイドライン](https://github.com/yuusakuri/dev-rules/blob/main/guidelines/documentation/test-documentation-guidelines.md#6-テストケース仕様書) | 事前条件、操作、期待結果の記載方法 |
 
