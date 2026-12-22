@@ -33,5 +33,9 @@ function Set-WUPnpmStoreDirectory {
 
     $path = ConvertTo-WUFullPath -Path $LiteralPath
     $configurationLocation = $Location.ToLowerInvariant()
-    [void](Invoke-WUNativeCommand -Command 'pnpm.cmd' -ArgumentList @('config', 'set', 'store-dir', $path, "--location=$configurationLocation") -WhatIf:$false -Confirm:$false -ErrorAction Stop)
+    $arguments = @('config', 'set', 'store-dir', $path, "--location=$configurationLocation")
+    if ($Location -eq 'Project') {
+        $arguments = @('--dir', (ConvertTo-WUFullPath -Path '.')) + $arguments
+    }
+    [void](Invoke-WUNativeCommand -Command 'pnpm.cmd' -ArgumentList $arguments -WhatIf:$false -Confirm:$false -ErrorAction Stop)
 }

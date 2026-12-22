@@ -31,6 +31,9 @@ function Remove-WUJfrogConfig {
         return
     }
 
-    $arguments = if ($All) { @('config', 'clean') } else { @('config', 'remove', $ServerId) }
+    $arguments = @('config', 'remove', '--quiet')
+    if (-not $All) {
+        $arguments += $ServerId
+    }
     [void](Invoke-WUNativeCommand -Command 'jf.exe' -ArgumentList $arguments -WhatIf:$false -Confirm:$false -ErrorAction Stop)
 }
