@@ -19,3 +19,23 @@ Describe 'Windows network commands' {
         Should -Invoke Invoke-WUNativeCommand -ModuleName PSWinUtil -Times 0 -Exactly
     }
 }
+
+Describe 'Google Japanese Input registration' {
+    It 'updates an existing normalized Japanese entry only once' {
+        $script:JapaneseLanguages = New-WinUserLanguageList -Language 'ja-JP' -ErrorAction Stop
+        $inputTip = '0411:{D5A86FD5-5308-47EA-AD16-9C4EB160EC3C}{773EB24E-CA1D-4B1B-B420-FA985BB0B80D}'
+        [void]$script:JapaneseLanguages[0].InputMethodTips.Remove($inputTip)
+        Mock Test-Path -ModuleName PSWinUtil { $true } -ParameterFilter { $LiteralPath -like 'Registry::*\CTF\TIP\*' }
+        Mock Get-WinUserLanguageList -ModuleName PSWinUtil { , $script:JapaneseLanguages }
+        Mock New-WinUserLanguageList -ModuleName PSWinUtil {}
+        Mock Set-WinUserLanguageList -ModuleName PSWinUtil {}
+
+        Enable-WUGoogleJapaneseInput
+        Enable-WUGoogleJapaneseInput
+
+        $script:JapaneseLanguages | Should -HaveCount 1
+        $script:JapaneseLanguages[0].InputMethodTips | Should -Contain $inputTip
+        Should -Invoke New-WinUserLanguageList -ModuleName PSWinUtil -Times 0 -Exactly
+        Should -Invoke Set-WinUserLanguageList -ModuleName PSWinUtil -Times 1 -Exactly
+    }
+}

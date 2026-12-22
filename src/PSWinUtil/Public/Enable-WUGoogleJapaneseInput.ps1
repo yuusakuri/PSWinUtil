@@ -30,7 +30,7 @@ function Enable-WUGoogleJapaneseInput {
         throw 'Install Google Japanese Input before registering its input method.'
     }
     $languages = Get-WinUserLanguageList -ErrorAction Stop
-    $japanese = $languages | Where-Object LanguageTag -EQ 'ja-JP' | Select-Object -First 1
+    $japanese = $languages | Where-Object { $_.LanguageTag -in 'ja', 'ja-JP' } | Select-Object -First 1
     if (-not $japanese) {
         $japanese = (New-WinUserLanguageList -Language 'ja-JP' -ErrorAction Stop)[0]
         $languages.Add($japanese)
