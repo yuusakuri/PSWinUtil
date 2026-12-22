@@ -8,6 +8,9 @@ The following table is generated from the exported commands and their comment-ba
 | `Assert-WUCommand` | Throws when a named command is unavailable on PATH. |
 | `Assert-WUPSScript` | Throws when a PowerShell script has syntax errors. |
 | `Assert-WUPathProperty` | Validates resolved PowerShell paths against existence and item type requirements. |
+| `Clear-WUAndroidLog` | Clears the log buffers on an Android device. |
+| `Clear-WUDirectory` | Removes the contents of a directory. |
+| `Compare-WUDirectory` | Compares relative file paths and content in two directories. |
 | `Compare-WUPath` | Compares two PATH environment variable items. |
 | `Connect-WUDockerArtifactory` | Signs in to an Artifactory Docker registry with an access token. |
 | `Convert-WUUri` | Converts a URI by removing selected components. |
@@ -16,6 +19,8 @@ The following table is generated from the exported commands and their comment-ba
 | `ConvertTo-WUFullPath` | Converts file system paths to fully qualified paths. |
 | `ConvertTo-WUNativeCommandArgument` | Converts values for native command arguments. |
 | `ConvertTo-WUPSStringLiteral` | Converts strings to PowerShell string literals. |
+| `Copy-WUAndroidFileFromDevice` | Copies files from an Android device. |
+| `Copy-WUAndroidFileToDevice` | Copies files to an Android device. |
 | `Copy-WUDockerFileFromContainer` | Copies a file from a Docker container. |
 | `Copy-WUDockerFileToContainer` | Copies a file to a Docker container. |
 | `Disable-WUAppLaunchTracking` | Disables application launch tracking. |
@@ -64,11 +69,17 @@ The following table is generated from the exported commands and their comment-ba
 | `Enable-WUWindowsSecurityAllNotifications` | Enables all Windows Security notifications. |
 | `Enable-WUWindowsSecurityNonCriticalNotifications` | Enables non-critical Windows Security notifications. |
 | `Enter-WUDockerContainer` | Runs an interactive command in a Docker container. |
+| `Expand-WUArchive` | Extracts an archive or selected entries from it. |
 | `Format-WUUsbDisk` | Erases a USB disk and formats it as one volume. |
 | `Get-SystemArchitecture` | Gets the Windows system architecture. |
+| `Get-WUAndroidBuildToolVersion` | Lists stable Android SDK Build Tools versions. |
 | `Get-WUAndroidDevice` | Gets Android hardware profile IDs that can be used to create virtual devices. |
+| `Get-WUAndroidDeviceScreenshot` | Saves a PNG screenshot from an Android device. |
 | `Get-WUAndroidEmulator` | Lists Android virtual device names that the emulator can start. |
 | `Get-WUAndroidEmulatorPort` | Gets available Android emulator console ports. |
+| `Get-WUAndroidLog` | Reads the log buffers on an Android device. |
+| `Get-WUAndroidSdkDirectory` | Gets the directory used by the Android SDK. |
+| `Get-WUAndroidSdkPlatformVersion` | Lists stable Android SDK Platform versions. |
 | `Get-WUAndroidSystemImage` | Gets available Android system image packages. |
 | `Get-WUDockerContainer` | Lists containers in the active Docker context. |
 | `Get-WUEnvironmentVariable` | Reads environment variable values from Process, User, or Machine scope. |
@@ -79,6 +90,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Get-WURegistrySetting` | Gets a Windows registry setting state. |
 | `Get-WUStartupEntry` | Gets Windows startup entries. |
 | `Get-WUWindowsAutoLogon` | Reads the Windows automatic logon configuration. |
+| `Import-WUDotEnv` | Loads dotenv assignments into the current PowerShell process. |
 | `Install-WU7Zip` | Installs 7-Zip with Windows Package Manager. |
 | `Install-WU7ZipPowerShellModule` | Installs 7Zip4Powershell from PowerShell Gallery. |
 | `Install-WUAdobeAcrobatReader` | Installs Adobe Acrobat Reader with Windows Package Manager. |
@@ -233,12 +245,16 @@ The following table is generated from the exported commands and their comment-ba
 | `Invoke-WUHttpFileDownload` | Downloads a file over HTTP with automatic resume. |
 | `Invoke-WUNativeCommand` | Runs a native executable or batch command and returns its exit status. |
 | `Join-WUUri` | Resolves a relative URI against a base URI. |
+| `Merge-WUDirectory` | Copies a directory tree into a destination directory. |
 | `New-WUAndroidEmulator` | Creates an Android virtual device using the latest available Pixel by default. |
 | `New-WUBootableUsbDisk` | Writes an ISO image to a USB disk to create UEFI boot media. |
 | `New-WUCmdArgument` | Creates a cmd.exe argument string for a Windows batch command. |
 | `New-WURandomString` | Creates a cryptographically random string. |
 | `New-WUSshKey` | Creates an SSH key with Windows OpenSSH. |
+| `New-WUTimestampDirectory` | Creates a directory named with the current local date and time. |
 | `Register-WUStartupEntry` | Registers a Windows startup entry. |
+| `Remove-WUAndroidEmulator` | Deletes a virtual device from the Android SDK. |
+| `Remove-WUBrokenArchive` | Removes an archive with confirmed integrity errors. |
 | `Remove-WUDockerContainer` | Removes selected Docker containers. |
 | `Remove-WUDockerVolume` | Removes selected Docker volumes. |
 | `Remove-WUEnvironmentVariable` | Removes environment variables from selected Process, User, or Machine scopes. |
@@ -248,8 +264,11 @@ The following table is generated from the exported commands and their comment-ba
 | `Repair-WUUsbDisk` | Makes offline or read-only USB disks accessible again. |
 | `Resolve-WUPath` | Resolves PowerShell paths with optional single-result enforcement. |
 | `Resolve-WUPathFromParameterSet` | Resolves paths selected by a parameter set. |
+| `Restart-WUAndroidAdbServer` | Restarts the Android Debug Bridge server. |
+| `Restart-WUAndroidDevice` | Restarts an Android device. |
 | `Select-WUBoundParameter` | Selects named entries from a bound parameter dictionary. |
 | `Set-WUAdvertisingIdMode` | Sets the Windows advertising ID policy to its default or disabled mode. |
+| `Set-WUAndroidDefaultDevice` | Sets the Android device used by ADB in the current process. |
 | `Set-WUEnvironmentVariable` | Sets environment variables in selected Process, User, or Machine scopes. |
 | `Set-WUJapaneseImeHalfWidthInput` | Sets Microsoft IME space, number, and alphabet input to half width. |
 | `Set-WUJapaneseKeyboardLayout` | Sets the physical layout used with the Japanese Microsoft IME. |
@@ -263,16 +282,24 @@ The following table is generated from the exported commands and their comment-ba
 | `Set-WUTaskbarSearchMode` | Sets the Windows 11 taskbar search mode. |
 | `Set-WUWindowsUpdateNotificationLevel` | Sets the Windows Update notification level. |
 | `Split-WUNewLine` | Splits text into lines at LF or CRLF newlines. |
+| `Start-WUAndroidAdbServer` | Starts the Android Debug Bridge server. |
 | `Start-WUAndroidEmulator` | Starts one or more local Android virtual devices. |
+| `Start-WUAndroidScreenCapture` | Saves Android screenshots at regular intervals. |
 | `Start-WUDockerContainer` | Starts Docker containers. |
 | `Start-WUPSScriptAsAdmin` | Starts a PowerShell script as an administrator. |
+| `Stop-WUAndroidAdbServer` | Stops the Android Debug Bridge server. |
+| `Stop-WUAndroidEmulator` | Stops a running Android emulator by its ADB serial. |
 | `Stop-WUDockerContainer` | Stops selected Docker containers. |
 | `Test-WUAndroidEmulatorPort` | Tests whether Android emulator console ports are available. |
+| `Test-WUArchive` | Tests the integrity of an archive file. |
 | `Test-WUCommand` | Tests whether a command is available. |
 | `Test-WUPSScript` | Tests PowerShell script syntax. |
 | `Test-WUPathProperty` | Tests whether PowerShell paths exist and match optional item type requirements. |
 | `Unregister-WUStartupEntry` | Unregisters a Windows startup entry. |
 | `Update-WUProcessEnvironment` | Reloads Machine and User environment variables into the current PowerShell process. |
+| `Wait-WUAndroidDevice` | Waits until an Android device is ready for ADB commands. |
+| `Wait-WUAndroidDevicePath` | Waits until a path exists on an Android device. |
+| `Watch-WUAndroidLog` | Follows the logs on an Android device. |
 | `Watch-WUDockerContainerLog` | Follows logs from a Docker container. |
 
 Read the complete help for a command with:
