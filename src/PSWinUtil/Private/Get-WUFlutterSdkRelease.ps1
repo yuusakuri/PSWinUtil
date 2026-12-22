@@ -64,13 +64,7 @@ function Get-WUFlutterSdkRelease {
     $matchingReleases = @(
         $releaseData.releases |
             Where-Object {
-                $releaseArchitecture = [string]$_.arch
-                if ([string]::IsNullOrWhiteSpace($releaseArchitecture)) {
-                    $releaseArchitecture = [string]$_.dart_sdk_arch
-                }
-                if ([string]::IsNullOrWhiteSpace($releaseArchitecture)) {
-                    $releaseArchitecture = 'x64'
-                }
+                $releaseArchitecture = Get-WUFlutterReleaseArchitecture -Release $_
 
                 $_.channel -eq $Channel -and
                 $releaseArchitecture -eq $Architecture -and
