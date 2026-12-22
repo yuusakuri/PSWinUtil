@@ -9,6 +9,8 @@ The following table is generated from the exported commands and their comment-ba
 | `Assert-WUPSScript` | Throws when a PowerShell script has syntax errors. |
 | `Assert-WUPathProperty` | Validates resolved PowerShell paths against existence and item type requirements. |
 | `Clear-WUAndroidLog` | Clears the log buffers on an Android device. |
+| `Clear-WUDirectory` | Removes the contents of a directory. |
+| `Compare-WUDirectory` | Compares relative file paths and content in two directories. |
 | `Compare-WUPath` | Compares two PATH environment variable items. |
 | `Connect-WUDockerArtifactory` | Signs in to an Artifactory Docker registry with an access token. |
 | `Convert-WUUri` | Converts a URI by removing selected components. |
@@ -67,6 +69,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Enable-WUWindowsSecurityAllNotifications` | Enables all Windows Security notifications. |
 | `Enable-WUWindowsSecurityNonCriticalNotifications` | Enables non-critical Windows Security notifications. |
 | `Enter-WUDockerContainer` | Runs an interactive command in a Docker container. |
+| `Expand-WUArchive` | Extracts an archive or selected entries from it. |
 | `Format-WUUsbDisk` | Erases a USB disk and formats it as one volume. |
 | `Get-SystemArchitecture` | Gets the Windows system architecture. |
 | `Get-WUAndroidBuildToolVersion` | Lists stable Android SDK Build Tools versions. |
@@ -87,6 +90,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Get-WURegistrySetting` | Gets a Windows registry setting state. |
 | `Get-WUStartupEntry` | Gets Windows startup entries. |
 | `Get-WUWindowsAutoLogon` | Reads the Windows automatic logon configuration. |
+| `Import-WUDotEnv` | Loads dotenv assignments into the current PowerShell process. |
 | `Install-WU7Zip` | Installs 7-Zip with Windows Package Manager. |
 | `Install-WU7ZipPowerShellModule` | Installs 7Zip4Powershell from PowerShell Gallery. |
 | `Install-WUAdobeAcrobatReader` | Installs Adobe Acrobat Reader with Windows Package Manager. |
@@ -241,13 +245,16 @@ The following table is generated from the exported commands and their comment-ba
 | `Invoke-WUHttpFileDownload` | Downloads a file over HTTP with automatic resume. |
 | `Invoke-WUNativeCommand` | Runs a native executable or batch command and returns its exit status. |
 | `Join-WUUri` | Resolves a relative URI against a base URI. |
+| `Merge-WUDirectory` | Copies a directory tree into a destination directory. |
 | `New-WUAndroidEmulator` | Creates an Android virtual device using the latest available Pixel by default. |
 | `New-WUBootableUsbDisk` | Writes an ISO image to a USB disk to create UEFI boot media. |
 | `New-WUCmdArgument` | Creates a cmd.exe argument string for a Windows batch command. |
 | `New-WURandomString` | Creates a cryptographically random string. |
 | `New-WUSshKey` | Creates an SSH key with Windows OpenSSH. |
+| `New-WUTimestampDirectory` | Creates a directory named with the current local date and time. |
 | `Register-WUStartupEntry` | Registers a Windows startup entry. |
 | `Remove-WUAndroidEmulator` | Deletes a virtual device from the Android SDK. |
+| `Remove-WUBrokenArchive` | Removes an archive with confirmed integrity errors. |
 | `Remove-WUDockerContainer` | Removes selected Docker containers. |
 | `Remove-WUDockerVolume` | Removes selected Docker volumes. |
 | `Remove-WUEnvironmentVariable` | Removes environment variables from selected Process, User, or Machine scopes. |
@@ -284,6 +291,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Stop-WUAndroidEmulator` | Stops a running Android emulator by its ADB serial. |
 | `Stop-WUDockerContainer` | Stops selected Docker containers. |
 | `Test-WUAndroidEmulatorPort` | Tests whether Android emulator console ports are available. |
+| `Test-WUArchive` | Tests the integrity of an archive file. |
 | `Test-WUCommand` | Tests whether a command is available. |
 | `Test-WUPSScript` | Tests PowerShell script syntax. |
 | `Test-WUPathProperty` | Tests whether PowerShell paths exist and match optional item type requirements. |
