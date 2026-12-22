@@ -46,7 +46,11 @@ function Install-WUCudnn {
 
     $base = 'https://developer.download.nvidia.com/compute/cudnn/redist'
     $release = Invoke-RestMethod -Uri "$base/redistrib_$Version.json" -ErrorAction Stop
-    $package = $release.cudnn.'windows-x86_64'."cuda$CudaMajorVersion"
+    $windows = $release.cudnn.'windows-x86_64'
+    $package = $windows."cuda$CudaMajorVersion"
+    if (-not $package -and $windows.relative_path -match "_cuda$CudaMajorVersion-archive\.zip$") {
+        $package = $windows
+    }
     if ($package.relative_path -notmatch '^cudnn/windows-x86_64/cudnn-windows-x86_64-[a-zA-Z0-9_.-]+-archive\.zip$' -or
         $package.sha256 -notmatch '^[a-fA-F0-9]{64}$') {
         throw "The Windows cuDNN package for CUDA $CudaMajorVersion was not found."
