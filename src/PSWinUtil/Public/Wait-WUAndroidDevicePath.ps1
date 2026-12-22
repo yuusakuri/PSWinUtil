@@ -33,7 +33,8 @@ function Wait-WUAndroidDevicePath {
         [int]$TimeoutSeconds = 60
     )
 
-    $device = Wait-WUAndroidDevice -Serial $Serial -TimeoutSeconds $TimeoutSeconds
+    $parameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'Serial'
+    $device = Wait-WUAndroidDevice -TimeoutSeconds $TimeoutSeconds @parameters
     $quote = [string][char]39
     $escapedPath = $DevicePath.Replace($quote, ($quote + '\' + $quote + $quote))
     $testCommand = 'test -e ' + $quote + $escapedPath + $quote
