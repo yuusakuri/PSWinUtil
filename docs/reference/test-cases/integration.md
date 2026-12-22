@@ -1,6 +1,6 @@
 # 統合テストのケース
 
-[テストケース仕様書](../test-cases.md)のテストケース表。46 ファイルの 457 ケースを掲載する。
+[テストケース仕様書](../test-cases.md)のテストケース表。47 ファイルの 458 ケースを掲載する。
 
 ## CommandReference
 
@@ -780,3 +780,11 @@
 | --- | --- | --- | --- | --- | --- |
 | [IT-46-01](../../../tests/integration/WindowsAutoLogon.Tests.ps1#L15) | パスワードを公開せずに自動ログオン状態を取得できること。 | — | — | 1. <code>Get-WUWindowsAutoLogon</code> を実行する。 | <code>$result.Enabled</code> の型が <code>(&#91;bool&#93;)</code> になる。<br><code>$result.PSObject.TypeNames</code> が <code>&#x27;PSWinUtil.WindowsAutoLogon&#x27;</code> を含む。<br><code>$result.PSObject.Properties.Name</code> が <code>&#x27;Password&#x27;</code> を含まない。<br><code>$result.PSObject.Properties.Name</code> が <code>&#x27;Secret&#x27;</code> を含まない。 |
 | [IT-46-02](../../../tests/integration/WindowsAutoLogon.Tests.ps1#L24) | 専用テスト環境で自動ログオンの設定と削除を行えること。 | 使い捨ての環境で管理者として実行し、<code>PSWINUTIL&#95;RUN&#95;AUTOLOGON&#95;INTEGRATION=1</code> を設定する。 | — | 1. <code>Get-WURegistryProperty -Path $script:WinlogonPath -Name $propertyName</code> を実行する。<br>2. <code>Enable-WUWindowsAutoLogon @parameters</code> を実行する。<br>3. <code>Get-WURegistryProperty -Path $script:WinlogonPath -Name &#x27;DefaultPassword&#x27;</code> を実行する。<br>4. <code>Disable-WUWindowsAutoLogon -PassThru</code> を実行する。<br>5. <code>Set-WUAutoLogonPassword -Password $null</code> を実行する。<br>6. <code>Remove-WURegistryProperty -Path $script:WinlogonPath -Name $propertyName</code> を実行する。<br>7. <code>Set-WURegistryProperty @restoreParameters</code> を実行する。 | <code>$enabledState.Enabled</code> が真になる。<br><code>$enabledState.UserName</code> が <code>&#x27;PSWinUtilIntegrationUser&#x27;</code> と等しい。<br><code>$enabledState.Domain</code> が <code>&#x27;PSWINUTIL&#x27;</code> と等しい。<br><code>Get-WURegistryProperty -Path $script:WinlogonPath -Name &#x27;DefaultPassword&#x27;</code> が空または null になる。<br><code>$disabledState.Enabled</code> が偽になる。<br><code>$disabledState.UserName</code> が空または null になる。<br><code>$disabledState.Domain</code> が空または null になる。 |
+
+## UsbDiskImageVirtualDisk
+
+実装は [UsbDiskImageVirtualDisk.Tests.ps1](../../../tests/integration/UsbDiskImageVirtualDisk.Tests.ps1)。
+
+| テストケースID | 目的 | 事前条件 | 入力 | 操作 | 期待結果 |
+| --- | --- | --- | --- | --- | --- |
+| [IT-47-01](../../../tests/integration/UsbDiskImageVirtualDisk.Tests.ps1#L6) | 仮想ディスクにセクター単位でイメージを書き込み、対象範囲より後ろのデータを保持すること。 | 管理者権限の Windows で DiskPart とディスクイメージのマウントを利用できるようにし、<code>PSWINUTIL&#95;RUN&#95;VIRTUAL&#95;DISK&#95;INTEGRATION=1</code> を設定する。 | — | 1. 32 MiB の固定 VHD を作成してマウントし、書き込み対象がこの VHD であることを確認する。<br>2. テストイメージをセクター単位で書き込む。<br>3. VHD をアンマウントし、先頭からイメージの長さと、その直後の1バイトを読み戻す。 | 読み戻したバイト列が元のイメージと一致し、直後の1バイトは 0 のままである。 |

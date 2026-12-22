@@ -1,6 +1,6 @@
 # ユニットテストのケース
 
-[テストケース仕様書](../test-cases.md)のテストケース表。56 ファイルの 496 ケースを掲載する。
+[テストケース仕様書](../test-cases.md)のテストケース表。58 ファイルの 503 ケースを掲載する。
 
 ## AdditionalInstallers
 
@@ -889,3 +889,24 @@
 | [UT-56-03](../../../tests/unit/WindowsUpdateCommands.Tests.ps1#L27) | WhatIf では Windows 更新プログラムを検索・インストールしないこと。 | — | — | 1. <code>Install-WUWindowsUpdate -WhatIf</code> を実行する。 | モックの呼び出しが <code>Should -Invoke Get-WUAvailableWindowsUpdate -ModuleName PSWinUtil -Times 0 -Exactly</code> の条件を満たす。 |
 | [UT-56-04](../../../tests/unit/WindowsUpdateCommands.Tests.ps1#L35) | 指定した USB ボリュームのファイルシステムを読み取り専用の方法で検査すること。 | — | <code>FileSystem = &quot;FAT32&quot;</code> | 1. <code>Repair-WUUsbFileSystem -DriveLetter X -ScanOnly -Confirm:$false</code> を実行する。 | モックの呼び出しが <code>Should -Invoke Repair-Volume -ModuleName PSWinUtil -Times 0 -Exactly</code> の条件を満たす。<br>モックの呼び出しが <code>Should -Invoke Invoke-WUNativeCommand -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter { $Command -eq &#x27;chkdsk.exe&#x27; -and ($ArgumentList -join &#x27;&#124;&#x27;) -eq &#x27;X:&#x27; }</code> の条件を満たす。 |
 | [UT-56-05](../../../tests/unit/WindowsUpdateCommands.Tests.ps1#L35) | 指定した USB ボリュームのファイルシステムを読み取り専用の方法で検査すること。 | — | <code>FileSystem = &quot;exFAT&quot;</code> | 1. <code>Repair-WUUsbFileSystem -DriveLetter X -ScanOnly -Confirm:$false</code> を実行する。 | モックの呼び出しが <code>Should -Invoke Repair-Volume -ModuleName PSWinUtil -Times 0 -Exactly</code> の条件を満たす。<br>モックの呼び出しが <code>Should -Invoke Invoke-WUNativeCommand -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter { $Command -eq &#x27;chkdsk.exe&#x27; -and ($ArgumentList -join &#x27;&#124;&#x27;) -eq &#x27;X:&#x27; }</code> の条件を満たす。 |
+
+## GoogleJapaneseInputSettings
+
+実装は [GoogleJapaneseInputSettings.Tests.ps1](../../../tests/unit/GoogleJapaneseInputSettings.Tests.ps1)。
+
+| テストケースID | 目的 | 事前条件 | 入力 | 操作 | 期待結果 |
+| --- | --- | --- | --- | --- | --- |
+| [UT-57-01](../../../tests/unit/GoogleJapaneseInputSettings.Tests.ps1#L9) | 指定した空白幅を更新し、設定ファイルの他の項目を保持すること。 | — | — | 1. <code>$data = &#91;byte&#91;&#93;&#93;@(0xf8, 2, 1, 0xca, 2, 2, 8, 9)</code> を実行する。<br>2. <code>$result = &#91;PSWinUtil.GoogleJapaneseInputConfig&#93;::SetEnum($data, 47, 2)</code> を実行する。<br>3. <code>&#91;BitConverter&#93;::ToString($result)</code> を実行する。 | <code>&#91;BitConverter&#93;::ToString($result)</code> が <code>&#x27;CA-02-02-08-09-F8-02-02&#x27;</code> と等しい。 |
+| [UT-57-02](../../../tests/unit/GoogleJapaneseInputSettings.Tests.ps1#L15) | 途中で切れた設定ファイルを検出し、更新を中止すること。 | — | — | 1. <code>&#91;PSWinUtil.GoogleJapaneseInputConfig&#93;::SetEnum(&#91;byte&#91;&#93;&#93;@(0xca, 2, 5, 8), 41, 2)</code> を実行する。 | 例外が発生する。 |
+| [UT-57-03](../../../tests/unit/GoogleJapaneseInputSettings.Tests.ps1#L19) | キーマップを省略したときに MS-IME を選ぶこと。 | — | — | 1. <code>Set-WUGoogleJapaneseInputKeymap -LiteralPath (Join-Path $TestDrive &#x27;config1.db&#x27;)</code> を実行する。 | モックの呼び出しが <code>Should -Invoke Set-WUGoogleJapaneseInputSetting -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter { $Field -eq 41 -and $Value -eq 2 }</code> の条件を満たす。 |
+| [UT-57-04](../../../tests/unit/GoogleJapaneseInputSettings.Tests.ps1#L36) | 空白幅とキーマップの更新時に他の項目を保持し、変更前の設定をバックアップすること。 | — | — | 1. <code>Set-WUGoogleJapaneseInputHalfWidthSpace -LiteralPath $script:ConfigPath</code> を実行する。<br>2. <code>Set-WUGoogleJapaneseInputKeymap -LiteralPath $script:ConfigPath -Keymap MsIme</code> を実行する。<br>3. <code>Set-WUGoogleJapaneseInputKeymap -LiteralPath $script:ConfigPath -Keymap MsIme</code> を実行する。 | <code>&#91;BitConverter&#93;::ToString(&#91;IO.File&#93;::ReadAllBytes($script:ConfigPath))</code> が <code>&#x27;08-09-F8-02-02-C8-02-02&#x27;</code> と厳密に一致する。<br><code>$backups</code> の件数が <code>2</code> になる。<br><code>&#91;BitConverter&#93;::ToString(&#91;IO.File&#93;::ReadAllBytes($backups&#91;0&#93;.FullName))</code> が <code>(&#91;BitConverter&#93;::ToString($original))</code> と厳密に一致する。 |
+| [UT-57-05](../../../tests/unit/GoogleJapaneseInputSettings.Tests.ps1#L50) | 途中で切れた設定ファイルを変更せず、バックアップも作成しないこと。 | — | — | 1. <code>Set-WUGoogleJapaneseInputKeymap -LiteralPath $script:ConfigPath</code> を実行する。 | 例外が発生する。<br><code>&#91;BitConverter&#93;::ToString(&#91;IO.File&#93;::ReadAllBytes($script:ConfigPath))</code> が <code>(&#91;BitConverter&#93;::ToString($original))</code> と厳密に一致する。<br><code>@(Get-ChildItem -LiteralPath $script:ConfigDirectory -Filter &#x27;&#42;.bak&#x27; -File)</code> の件数が <code>0</code> になる。 |
+
+## UsbDiskImage
+
+実装は [UsbDiskImage.Tests.ps1](../../../tests/unit/UsbDiskImage.Tests.ps1)。
+
+| テストケースID | 目的 | 事前条件 | 入力 | 操作 | 期待結果 |
+| --- | --- | --- | --- | --- | --- |
+| [UT-58-01](../../../tests/unit/UsbDiskImage.Tests.ps1#L6) | WhatIf を指定したときに USB ディスクを検索せず、書き込みを行わないこと。 | — | — | 1. <code>Write-WUUsbDiskImage -LiteralPath &#x27;preview.img&#x27; -DiskNumber 7 -SerialNumber &#x27;USB123&#x27; -WhatIf</code> を実行する。 | モックの呼び出しが <code>Should -Invoke Get-WUUsbDisk -ModuleName PSWinUtil -Times 0 -Exactly</code> の条件を満たす。 |
+| [UT-58-02](../../../tests/unit/UsbDiskImage.Tests.ps1#L12) | シリアル番号が一致しない場合に、ディスクを開く前に処理を中止すること。 | — | — | 1. <code>Write-WUUsbDiskImage -LiteralPath &#x27;preview.img&#x27; -DiskNumber 7 -SerialNumber &#x27;USB123&#x27; -Confirm:$false</code> を実行する。 | 例外が発生し、<code>&#x27;&#42;serial number does not match&#42;&#x27;</code> の条件を満たす。 |
