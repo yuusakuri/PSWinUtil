@@ -37,5 +37,5 @@ function Set-WURubyVersion {
         throw "The directory does not contain a Ruby installation: $LiteralPath"
     }
     Set-WUEnvironmentVariable -Name RUBY_HOME -Value $directory.FullName -Scope $Scope -Confirm:$false -ErrorAction Stop
-    Add-WUPathEnvironmentVariable -Path $bin -Scope $Scope -Prepend -Confirm:$false -ErrorAction Stop
+    Move-WUSdkPathToFront -Path $bin -Scope $Scope
 }

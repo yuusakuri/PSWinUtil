@@ -36,5 +36,5 @@ function Set-WUFlutterSdkVersion {
     if (-not $directory.PSIsContainer -or -not (Test-Path -LiteralPath (Join-Path $bin 'flutter.bat') -PathType Leaf)) {
         throw "The directory does not contain a Flutter SDK installation: $LiteralPath"
     }
-    Add-WUPathEnvironmentVariable -Path $bin -Scope $Scope -Prepend -Confirm:$false -ErrorAction Stop
+    Move-WUSdkPathToFront -Path $bin -Scope $Scope
 }

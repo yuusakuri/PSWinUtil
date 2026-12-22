@@ -16,7 +16,7 @@ function Get-WUWingetVersion {
             $table = $true
             continue
         }
-        if ($table -and $line -match '^\s*([0-9]+(?:\.[0-9]+)+(?:\+[\w.-]+)?)\s*$') {
+        if ($table -and $line -match '^\s*([0-9]+(?:\.[0-9]+)+(?:-[0-9]+)?(?:\+[\w.-]+)?)\s*$') {
             $Matches[1]
             if ($Latest) { return }
         }

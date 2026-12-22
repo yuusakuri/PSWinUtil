@@ -34,7 +34,7 @@ function Get-WUFlutterSdkVersion {
 
     $index = Invoke-RestMethod -Uri 'https://storage.googleapis.com/flutter_infra_release/releases/releases_windows.json' -ErrorAction Stop
     $versions = foreach ($release in $index.releases) {
-        $releaseArchitecture = if ($release.dart_sdk_arch) { $release.dart_sdk_arch } else { 'x64' }
+        $releaseArchitecture = Get-WUFlutterReleaseArchitecture -Release $release
         if ($release.channel -eq $Channel -and $releaseArchitecture -eq $Architecture) {
             $release.version
         }
