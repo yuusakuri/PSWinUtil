@@ -10,7 +10,7 @@
 
 ### 1.1 範囲
 
-[対象リビジョン bc034f1](https://github.com/yuusakuri/PSWinUtil/tree/bc034f143ad42c5cd5376f845f8f7cd0665706bd) を基点として、この PR で整理した Pester の全 927 ケースを対象とする。データ駆動テストは入力の組み合わせごとに1行とし、環境条件によりスキップされるケースも含める。
+[対象リビジョン 6672fe6](https://github.com/yuusakuri/PSWinUtil/tree/6672fe60e03a62a661226e37f0f417dc3ed7901c) を基点として、この PR で整理した Pester の全 974 ケースを対象とする。データ駆動テストは入力の組み合わせごとに1行とし、環境条件によりスキップされるケースも含める。
 
 ### 1.2 上位文書
 
@@ -41,10 +41,10 @@
 
 | 区分 | ファイル数 | ケース数 |
 | --- | ---: | ---: |
-| [ユニットテスト](test-cases/unit.md) | 47 | 459 |
-| [統合テスト](test-cases/integration.md) | 44 | 447 |
+| [ユニットテスト](test-cases/unit.md) | 56 | 496 |
+| [統合テスト](test-cases/integration.md) | 46 | 457 |
 | [tidy](test-cases/tidy.md) | 4 | 21 |
-| 合計 | 95 | 927 |
+| 合計 | 106 | 974 |
 
 - テストケースIDのリンク先は、該当する PowerShell テストの It 定義を示す。
 - 入力欄には Pester がケースごとに渡す値を示す。コマンドに直接渡す引数は操作欄に記載する。
