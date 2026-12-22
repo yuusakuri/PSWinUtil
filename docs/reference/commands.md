@@ -133,6 +133,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUCursor` | Installs Cursor with Windows Package Manager. |
 | `Install-WUDiscord` | Installs Discord with Windows Package Manager. |
 | `Install-WUDotNetFrameworkDeveloperPack` | Installs Dot Net Framework Developer Pack with Windows Package Manager. |
+| `Install-WUDotNetSdk` | Installs the .NET SDK for a selected major release. |
 | `Install-WUDropbox` | Installs Dropbox with Windows Package Manager. |
 | `Install-WUEverything` | Installs Everything with Windows Package Manager. |
 | `Install-WUEverythingCli` | Installs Everything Cli with Windows Package Manager. |
@@ -148,8 +149,10 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUFoobar2000EncoderPack` | Installs Foobar2000Encoder Pack with Windows Package Manager. |
 | `Install-WUGimp` | Installs Gimp with Windows Package Manager. |
 | `Install-WUGit` | Installs Git for Windows when the Git command is unavailable. |
+| `Install-WUGitCredentialManager` | Installs Git Credential Manager for the current user. |
 | `Install-WUGitHubCli` | Installs GitHub CLI with Windows Package Manager. |
 | `Install-WUGitVersion` | Installs GitVersion with Windows Package Manager. |
+| `Install-WUGmic` | Installs the G-MIC plug-in for GIMP. |
 | `Install-WUGo` | Installs Go with Windows Package Manager. |
 | `Install-WUGoogleDrive` | Installs Google Drive with Windows Package Manager. |
 | `Install-WUGoogleJapaneseInput` | Installs Google Japanese Input with Windows Package Manager. |
@@ -161,6 +164,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUKLiteCodecPack` | Installs KLite Codec Pack with Windows Package Manager. |
 | `Install-WUMediaCreationTool` | Installs Media Creation Tool with Windows Package Manager. |
 | `Install-WUMegaSync` | Installs Mega Sync with Windows Package Manager. |
+| `Install-WUMicrosoftOffice` | Installs Office with a supplied Office Deployment Tool configuration. |
 | `Install-WUMicrosoftTeams` | Installs Microsoft Teams with Windows Package Manager. |
 | `Install-WUMpvNet` | Installs mpv.net with Windows Package Manager. |
 | `Install-WUNeeView` | Installs NeeView with Windows Package Manager. |
@@ -171,15 +175,20 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUObsStudio` | Installs OBS Studio with Windows Package Manager. |
 | `Install-WUOneDrive` | Installs OneDrive with Windows Package Manager. |
 | `Install-WUOpenCode` | Installs OpenCode with Windows Package Manager. |
+| `Install-WUOpenSshServer` | Installs the Windows OpenSSH Server optional feature. |
 | `Install-WUOpenSsl` | Installs OpenSSL with Windows Package Manager. |
 | `Install-WUPSScriptAnalyzer` | Installs PSScriptAnalyzer from PowerShell Gallery. |
 | `Install-WUPSWindowsUpdate` | Installs PSWindowsUpdate from PowerShell Gallery. |
 | `Install-WUPhraseExpress` | Installs Phrase Express with Windows Package Manager. |
+| `Install-WUPicView` | Installs the PicView image viewer. |
+| `Install-WUPipx` | Installs pipx for an existing Python installation. |
+| `Install-WUPlantUml` | Installs a PlantUML jar and a Windows command wrapper. |
 | `Install-WUPnpm` | Installs pnpm with Windows Package Manager. |
 | `Install-WUPostgreSql` | Installs PostgreSQL with Windows Package Manager. |
 | `Install-WUPowerShell` | Installs Power Shell with Windows Package Manager. |
 | `Install-WUPython` | Installs Python with Windows Package Manager. |
 | `Install-WUQBittorrent` | Installs qBittorrent with Windows Package Manager. |
+| `Install-WUQmkCli` | Installs the Windows QMK MSYS environment and QMK CLI. |
 | `Install-WUQmkToolbox` | Installs QMK Toolbox with Windows Package Manager. |
 | `Install-WURancherDesktop` | Installs Rancher Desktop with Windows Package Manager. |
 | `Install-WURevoUninstaller` | Installs Revo Uninstaller with Windows Package Manager. |
@@ -198,7 +207,9 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUTorBrowser` | Installs Tor Browser with Windows Package Manager. |
 | `Install-WUTortoiseSvn` | Installs Tortoise Svn with Windows Package Manager. |
 | `Install-WUUeli` | Installs Ueli with Windows Package Manager. |
+| `Install-WUVisualStudioBuildTools` | Installs Visual Studio Build Tools with selected workloads. |
 | `Install-WUVisualStudioCode` | Installs Visual Studio Code with Windows Package Manager. |
+| `Install-WUVisualStudioCommunity` | Installs Visual Studio Community with selected workloads. |
 | `Install-WUWaifu2xExtensionGui` | Installs the latest stable Waifu2x-Extension-GUI portable release. |
 | `Install-WUWebex` | Installs Webex with Windows Package Manager. |
 | `Install-WUWinRar` | Installs Win Rar with Windows Package Manager. |
