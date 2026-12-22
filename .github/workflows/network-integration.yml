@@ -7,6 +7,7 @@ on:
   pull_request:
     paths:
       - 'src/PSWinUtil/Public/Get-WUFlutterSdkUrl.ps1'
+      - 'src/PSWinUtil/Public/Install-WU*.ps1'
       - 'src/PSWinUtil/Private/Get-WUFlutterSdkRelease.ps1'
       - 'src/PSWinUtil/Public/Invoke-WUHttpFileDownload.ps1'
       - 'tests/integration/*NetworkIntegration.Tests.ps1'
