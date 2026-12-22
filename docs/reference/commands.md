@@ -10,6 +10,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Assert-WUPathProperty` | Validates resolved PowerShell paths against existence and item type requirements. |
 | `Clear-WUAndroidLog` | Clears the log buffers on an Android device. |
 | `Compare-WUPath` | Compares two PATH environment variable items. |
+| `Connect-WUDockerArtifactory` | Signs in to an Artifactory Docker registry with an access token. |
 | `Convert-WUUri` | Converts a URI by removing selected components. |
 | `ConvertTo-WUCmdArgument` | Quotes supported argument values for a Windows batch command. |
 | `ConvertTo-WUCommandLineArgument` | Quotes an argument for a Windows executable command line. |
@@ -18,6 +19,8 @@ The following table is generated from the exported commands and their comment-ba
 | `ConvertTo-WUPSStringLiteral` | Converts strings to PowerShell string literals. |
 | `Copy-WUAndroidFileFromDevice` | Copies files from an Android device. |
 | `Copy-WUAndroidFileToDevice` | Copies files to an Android device. |
+| `Copy-WUDockerFileFromContainer` | Copies a file from a Docker container. |
+| `Copy-WUDockerFileToContainer` | Copies a file to a Docker container. |
 | `Disable-WUAppLaunchTracking` | Disables application launch tracking. |
 | `Disable-WUAppSuggestions` | Disables application suggestions. |
 | `Disable-WUClassicContextMenu` | Disables the classic Windows 11 Explorer context menu. |
@@ -63,6 +66,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Enable-WUWindowsMediaPlayerFirstUseDialogBoxes` | Enables Windows Media Player first-use dialog boxes. |
 | `Enable-WUWindowsSecurityAllNotifications` | Enables all Windows Security notifications. |
 | `Enable-WUWindowsSecurityNonCriticalNotifications` | Enables non-critical Windows Security notifications. |
+| `Enter-WUDockerContainer` | Runs an interactive command in a Docker container. |
 | `Format-WUUsbDisk` | Erases a USB disk and formats it as one volume. |
 | `Get-SystemArchitecture` | Gets the Windows system architecture. |
 | `Get-WUAndroidBuildToolVersion` | Lists stable Android SDK Build Tools versions. |
@@ -74,6 +78,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Get-WUAndroidSdkDirectory` | Gets the directory used by the Android SDK. |
 | `Get-WUAndroidSdkPlatformVersion` | Lists stable Android SDK Platform versions. |
 | `Get-WUAndroidSystemImage` | Gets available Android system image packages. |
+| `Get-WUDockerContainer` | Lists containers in the active Docker context. |
 | `Get-WUEnvironmentVariable` | Reads environment variable values from Process, User, or Machine scope. |
 | `Get-WUFileTreeWithContent` | Lists a file tree and reads UTF-8 text content for each file. |
 | `Get-WUFlutterSdkUrl` | Gets a Flutter SDK download URL for Windows. |
@@ -82,17 +87,157 @@ The following table is generated from the exported commands and their comment-ba
 | `Get-WURegistrySetting` | Gets a Windows registry setting state. |
 | `Get-WUStartupEntry` | Gets Windows startup entries. |
 | `Get-WUWindowsAutoLogon` | Reads the Windows automatic logon configuration. |
+| `Install-WU7Zip` | Installs 7-Zip with Windows Package Manager. |
+| `Install-WU7ZipPowerShellModule` | Installs 7Zip4Powershell from PowerShell Gallery. |
+| `Install-WUAdobeAcrobatReader` | Installs Adobe Acrobat Reader with Windows Package Manager. |
 | `Install-WUAndroidBuildTool` | Installs an Android SDK Build Tools package. |
+| `Install-WUAndroidCli` | Installs the Android CLI on Windows. |
 | `Install-WUAndroidCommandLineTool` | Installs the Android SDK Command-Line Tools package. |
 | `Install-WUAndroidEmulator` | Installs the Android Emulator package when it is missing or a version is requested. |
 | `Install-WUAndroidPlatformTool` | Installs the Android Platform Tools package when it is missing or a version is requested. |
 | `Install-WUAndroidSdk` | Installs Android CLI, SDK Platform, Build Tools, Platform Tools, Emulator, and Command-Line Tools. |
 | `Install-WUAndroidSdkPlatform` | Installs an Android SDK Platform package for an API level. |
+| `Install-WUAndroidStudio` | Installs Android Studio with Windows Package Manager. |
+| `Install-WUAntigravity` | Installs Antigravity with Windows Package Manager. |
+| `Install-WUAntigravityIde` | Installs Antigravity Ide with Windows Package Manager. |
+| `Install-WUAria2` | Installs Aria2 with Windows Package Manager. |
+| `Install-WUAutoHotkey` | Installs AutoHotkey with Windows Package Manager. |
+| `Install-WUAutoruns` | Installs Autoruns with Windows Package Manager. |
+| `Install-WUBrave` | Installs Brave with Windows Package Manager. |
+| `Install-WUChatGpt` | Installs ChatGPT with Windows Package Manager. |
+| `Install-WUChrome` | Installs Google Chrome with Windows Package Manager. |
+| `Install-WUChromeRemoteDesktopHost` | Installs Chrome Remote Desktop Host with Windows Package Manager. |
+| `Install-WUChromium` | Installs Chromium with Windows Package Manager. |
+| `Install-WUClaudeCode` | Installs Claude Code with Windows Package Manager. |
+| `Install-WUClaudeDesktop` | Installs Claude Desktop with Windows Package Manager. |
+| `Install-WUCodex` | Installs Codex CLI with Windows Package Manager. |
+| `Install-WUCopyQ` | Installs Copy Q with Windows Package Manager. |
+| `Install-WUCrystalDiskInfo` | Installs Crystal Disk Info with Windows Package Manager. |
+| `Install-WUCrystalDiskMark` | Installs Crystal Disk Mark with Windows Package Manager. |
+| `Install-WUCuda` | Installs NVIDIA CUDA Toolkit with Windows Package Manager. |
+| `Install-WUCursor` | Installs Cursor with Windows Package Manager. |
+| `Install-WUDiscord` | Installs Discord with Windows Package Manager. |
+| `Install-WUDotNetFrameworkDeveloperPack` | Installs Dot Net Framework Developer Pack with Windows Package Manager. |
+| `Install-WUDropbox` | Installs Dropbox with Windows Package Manager. |
+| `Install-WUEverything` | Installs Everything with Windows Package Manager. |
+| `Install-WUEverythingCli` | Installs Everything Cli with Windows Package Manager. |
+| `Install-WUExifTool` | Installs Exif Tool with Windows Package Manager. |
+| `Install-WUExpressVpn` | Installs Express Vpn with Windows Package Manager. |
+| `Install-WUFd` | Installs Fd with Windows Package Manager. |
+| `Install-WUFfmpeg` | Installs FFmpeg with Windows Package Manager. |
+| `Install-WUFirefox` | Installs Firefox with Windows Package Manager. |
+| `Install-WUFlaUInspect` | Installs FlaUInspect with Windows Package Manager. |
+| `Install-WUFlowLauncher` | Installs Flow Launcher with Windows Package Manager. |
 | `Install-WUFlutterSdk` | Installs the Flutter SDK on Windows. |
+| `Install-WUFoobar2000` | Installs foobar2000 with Windows Package Manager. |
+| `Install-WUFoobar2000EncoderPack` | Installs Foobar2000Encoder Pack with Windows Package Manager. |
+| `Install-WUGimp` | Installs Gimp with Windows Package Manager. |
 | `Install-WUGit` | Installs Git for Windows when the Git command is unavailable. |
 | `Install-WUGitHubCli` | Installs GitHub CLI with Windows Package Manager. |
+| `Install-WUGitVersion` | Installs GitVersion with Windows Package Manager. |
+| `Install-WUGo` | Installs Go with Windows Package Manager. |
+| `Install-WUGoogleDrive` | Installs Google Drive with Windows Package Manager. |
+| `Install-WUGoogleJapaneseInput` | Installs Google Japanese Input with Windows Package Manager. |
+| `Install-WUGraphviz` | Installs Graphviz with Windows Package Manager. |
+| `Install-WUHwInfo` | Installs HWiNFO with Windows Package Manager. |
+| `Install-WUImageMagick` | Installs ImageMagick with Windows Package Manager. |
+| `Install-WUJDownloader` | Installs JDownloader with Windows Package Manager. |
+| `Install-WUJdk` | Installs Temurin JDK with Windows Package Manager. |
+| `Install-WUKLiteCodecPack` | Installs KLite Codec Pack with Windows Package Manager. |
+| `Install-WUMediaCreationTool` | Installs Media Creation Tool with Windows Package Manager. |
+| `Install-WUMegaSync` | Installs Mega Sync with Windows Package Manager. |
+| `Install-WUMicrosoftTeams` | Installs Microsoft Teams with Windows Package Manager. |
+| `Install-WUMpvNet` | Installs mpv.net with Windows Package Manager. |
+| `Install-WUNeeView` | Installs NeeView with Windows Package Manager. |
+| `Install-WUNodeJs` | Installs Node.js with Windows Package Manager. |
+| `Install-WUNordVpn` | Installs Nord Vpn with Windows Package Manager. |
+| `Install-WUNotoSansJp` | Installs the Noto Sans JP variable font for the current user. |
+| `Install-WUNuGet` | Installs NuGet with Windows Package Manager. |
+| `Install-WUObsStudio` | Installs OBS Studio with Windows Package Manager. |
+| `Install-WUOneDrive` | Installs OneDrive with Windows Package Manager. |
+| `Install-WUOpenCode` | Installs OpenCode with Windows Package Manager. |
+| `Install-WUOpenSsl` | Installs OpenSSL with Windows Package Manager. |
+| `Install-WUPSScriptAnalyzer` | Installs PSScriptAnalyzer from PowerShell Gallery. |
+| `Install-WUPSWindowsUpdate` | Installs PSWindowsUpdate from PowerShell Gallery. |
+| `Install-WUPhraseExpress` | Installs Phrase Express with Windows Package Manager. |
+| `Install-WUPnpm` | Installs pnpm with Windows Package Manager. |
+| `Install-WUPostgreSql` | Installs PostgreSQL with Windows Package Manager. |
+| `Install-WUPowerShell` | Installs Power Shell with Windows Package Manager. |
+| `Install-WUPython` | Installs Python with Windows Package Manager. |
+| `Install-WUQBittorrent` | Installs qBittorrent with Windows Package Manager. |
+| `Install-WUQmkToolbox` | Installs QMK Toolbox with Windows Package Manager. |
+| `Install-WURancherDesktop` | Installs Rancher Desktop with Windows Package Manager. |
+| `Install-WURevoUninstaller` | Installs Revo Uninstaller with Windows Package Manager. |
+| `Install-WURipgrep` | Installs Ripgrep with Windows Package Manager. |
+| `Install-WURuby` | Installs Ruby with Windows Package Manager. |
+| `Install-WURufus` | Installs Rufus with Windows Package Manager. |
+| `Install-WURust` | Installs Rust with Windows Package Manager. |
+| `Install-WUShellCheck` | Installs Shell Check with Windows Package Manager. |
+| `Install-WUShfmt` | Installs Shfmt with Windows Package Manager. |
+| `Install-WUSlack` | Installs Slack with Windows Package Manager. |
+| `Install-WUSourceTree` | Installs Source Tree with Windows Package Manager. |
+| `Install-WUSpacedrive` | Installs Spacedrive with Windows Package Manager. |
+| `Install-WUSqlite` | Installs SQLite with Windows Package Manager. |
+| `Install-WUSystemInformer` | Installs System Informer with Windows Package Manager. |
+| `Install-WUThunderbird` | Installs Thunderbird with Windows Package Manager. |
+| `Install-WUTorBrowser` | Installs Tor Browser with Windows Package Manager. |
+| `Install-WUTortoiseSvn` | Installs Tortoise Svn with Windows Package Manager. |
+| `Install-WUUeli` | Installs Ueli with Windows Package Manager. |
+| `Install-WUVisualStudioCode` | Installs Visual Studio Code with Windows Package Manager. |
+| `Install-WUWaifu2xExtensionGui` | Installs the latest stable Waifu2x-Extension-GUI portable release. |
+| `Install-WUWebex` | Installs Webex with Windows Package Manager. |
+| `Install-WUWinRar` | Installs Win Rar with Windows Package Manager. |
+| `Install-WUWinScp` | Installs WinSCP with Windows Package Manager. |
 | `Install-WUWingetPackage` | Installs an exact package with Windows Package Manager. |
+| `Install-WUWireshark` | Installs Wireshark with Windows Package Manager. |
+| `Install-WUZoom` | Installs Zoom with Windows Package Manager. |
 | `Invoke-WUDefaultBrowserDownload` | Downloads a file with the default browser. |
+| `Invoke-WUGitBranchCreate` | Creates a local Git branch at a specified revision. |
+| `Invoke-WUGitBranchCurrent` | Gets the current Git branch name. |
+| `Invoke-WUGitBranchList` | Lists local and remote-tracking Git branches. |
+| `Invoke-WUGitCherryPick` | Fetches and applies a specified Git commit. |
+| `Invoke-WUGitCherryPickAbort` | Aborts an in-progress cherry-pick. |
+| `Invoke-WUGitCherryPickContinue` | Continues an in-progress cherry-pick. |
+| `Invoke-WUGitCloneShallow` | Clones a Git repository with a limited history. |
+| `Invoke-WUGitCommitAmend` | Amends the latest Git commit and keeps its message. |
+| `Invoke-WUGitCommitCreate` | Creates a Git commit with the specified message. |
+| `Invoke-WUGitCommitDiscard` | Restores selected paths in the index and worktree to HEAD. |
+| `Invoke-WUGitCommitPatch` | Shows the patch introduced by a Git commit. |
+| `Invoke-WUGitCommitRevert` | Reverts a Git commit. |
+| `Invoke-WUGitCommitRevertWithoutCommit` | Reverts a Git commit and leaves the result staged. |
+| `Invoke-WUGitCommitUncommit` | Moves HEAD back one commit and keeps the changes staged. |
+| `Invoke-WUGitConfigEnableOriginAllFetch` | Configures origin to fetch all remote branches. |
+| `Invoke-WUGitConfigEnablePruneFetch` | Enables automatic pruning of stale remote-tracking refs. |
+| `Invoke-WUGitConfigEnableRebaseOnPull` | Enables rebase when Git pulls upstream changes. |
+| `Invoke-WUGitConfigSetDefaultBranch` | Sets the default branch name for new Git repositories. |
+| `Invoke-WUGitConfigSetEmail` | Sets the email address recorded in Git commits. |
+| `Invoke-WUGitConfigSetHttpBuffer` | Sets the buffer size in bytes for Git HTTP requests. |
+| `Invoke-WUGitConfigSetUsername` | Sets the author name recorded in Git commits. |
+| `Invoke-WUGitConfigUseCredentialManager` | Selects Git Credential Manager as the global Git credential helper. |
+| `Invoke-WUGitCredentialManagerConfigure` | Configures Git Credential Manager. |
+| `Invoke-WUGitDiffFiles` | Lists changed Git paths for a revision range or the latest commit. |
+| `Invoke-WUGitDiffPatch` | Shows the Git patch for a revision range or the latest commit. |
+| `Invoke-WUGitDiffUncommittedFiles` | Lists changed Git paths for uncommitted tracked changes. |
+| `Invoke-WUGitDiffUncommittedPatch` | Shows the Git patch for uncommitted tracked changes. |
+| `Invoke-WUGitFetch` | Fetches remote Git refs. |
+| `Invoke-WUGitFetchUnshallow` | Fetches the remaining history of a shallow Git repository. |
+| `Invoke-WUGitGlobalIgnoreAdd` | Adds patterns to the Git ignore file shared by all repositories. |
+| `Invoke-WUGitPullBase` | Fast-forwards the base branch and rebases the original branch on it. |
+| `Invoke-WUGitPullRebase` | Pulls remote changes into the current branch with rebase. |
+| `Invoke-WUGitPush` | Pushes a Git branch to a remote. |
+| `Invoke-WUGitPushForceWithLease` | Pushes a Git branch with a lease that checks the recorded remote state. |
+| `Invoke-WUGitRebaseAbort` | Aborts an in-progress rebase. |
+| `Invoke-WUGitRebaseBase` | Rebases a local base branch onto the corresponding remote branch. |
+| `Invoke-WUGitRebaseContinue` | Continues an in-progress rebase. |
+| `Invoke-WUGitRemoteDeleteBranch` | Deletes a branch on a Git remote. |
+| `Invoke-WUGitReset` | Resets Git to the specified revision using the selected mode. |
+| `Invoke-WUGitResetRemote` | Resets the current Git branch to the same branch on a remote. |
+| `Invoke-WUGitStashDrop` | Removes a Git stash. |
+| `Invoke-WUGitStashList` | Lists Git stash entries. |
+| `Invoke-WUGitStashPatch` | Shows the patch saved in a Git stash. |
+| `Invoke-WUGitStashPop` | Applies and removes a Git stash. |
+| `Invoke-WUGitStashPush` | Saves tracked and untracked changes in a Git stash. |
+| `Invoke-WUGitSubmoduleUpdate` | Initializes and updates selected Git submodules. |
 | `Invoke-WUHttpFileDownload` | Downloads a file over HTTP with automatic resume. |
 | `Invoke-WUNativeCommand` | Runs a native executable or batch command and returns its exit status. |
 | `Join-WUUri` | Resolves a relative URI against a base URI. |
@@ -103,6 +248,8 @@ The following table is generated from the exported commands and their comment-ba
 | `New-WUSshKey` | Creates an SSH key with Windows OpenSSH. |
 | `Register-WUStartupEntry` | Registers a Windows startup entry. |
 | `Remove-WUAndroidEmulator` | Deletes a virtual device from the Android SDK. |
+| `Remove-WUDockerContainer` | Removes selected Docker containers. |
+| `Remove-WUDockerVolume` | Removes selected Docker volumes. |
 | `Remove-WUEnvironmentVariable` | Removes environment variables from selected Process, User, or Machine scopes. |
 | `Remove-WUKeyboardRemapping` | Removes Windows keyboard scan code mappings. |
 | `Remove-WUPathEnvironmentVariable` | Removes selected entries from Process, User, or Machine PATH values. |
@@ -131,9 +278,11 @@ The following table is generated from the exported commands and their comment-ba
 | `Start-WUAndroidAdbServer` | Starts the Android Debug Bridge server. |
 | `Start-WUAndroidEmulator` | Starts one or more local Android virtual devices. |
 | `Start-WUAndroidScreenCapture` | Saves Android screenshots at regular intervals. |
+| `Start-WUDockerContainer` | Starts Docker containers. |
 | `Start-WUPSScriptAsAdmin` | Starts a PowerShell script as an administrator. |
 | `Stop-WUAndroidAdbServer` | Stops the Android Debug Bridge server. |
 | `Stop-WUAndroidEmulator` | Stops a running Android emulator by its ADB serial. |
+| `Stop-WUDockerContainer` | Stops selected Docker containers. |
 | `Test-WUAndroidEmulatorPort` | Tests whether Android emulator console ports are available. |
 | `Test-WUCommand` | Tests whether a command is available. |
 | `Test-WUPSScript` | Tests PowerShell script syntax. |
@@ -143,6 +292,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Wait-WUAndroidDevice` | Waits until an Android device is ready for ADB commands. |
 | `Wait-WUAndroidDevicePath` | Waits until a path exists on an Android device. |
 | `Watch-WUAndroidLog` | Follows the logs on an Android device. |
+| `Watch-WUDockerContainerLog` | Follows logs from a Docker container. |
 
 Read the complete help for a command with:
 
