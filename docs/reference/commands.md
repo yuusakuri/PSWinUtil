@@ -5,6 +5,7 @@ The following table is generated from the exported commands and their comment-ba
 | Command | Synopsis |
 | --- | --- |
 | `Add-WUPathEnvironmentVariable` | Adds paths to the PATH environment variable. |
+| `Add-WUSshKey` | Adds an existing private key to the SSH agent. |
 | `Assert-WUCommand` | Throws when a named command is unavailable on PATH. |
 | `Assert-WUPSScript` | Throws when a PowerShell script has syntax errors. |
 | `Assert-WUPathProperty` | Validates resolved PowerShell paths against existence and item type requirements. |
@@ -70,6 +71,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Enable-WUSaveZoneInformation` | Enables download zone information. |
 | `Enable-WUSleep` | Enables automatic sleep for the selected power sources. |
 | `Enable-WUSmartScreenInShell` | Enables SmartScreen in the Windows shell. |
+| `Enable-WUSshAutoAddKey` | Configures OpenSSH to add an authentication key to the running agent on use. |
 | `Enable-WUUac` | Enables User Account Control. |
 | `Enable-WUWebsiteAccessToLanguageList` | Enables website access to the language list. |
 | `Enable-WUWidgets` | Enables Windows widgets. |
@@ -80,6 +82,10 @@ The following table is generated from the exported commands and their comment-ba
 | `Enable-WUWindowsSecurityNonCriticalNotifications` | Enables non-critical Windows Security notifications. |
 | `Enter-WUDockerContainer` | Runs an interactive command in a Docker container. |
 | `Expand-WUArchive` | Extracts an archive or selected entries from it. |
+| `Export-WUChromeBookmark` | Exports Chrome bookmarks from a profile directory. |
+| `Export-WUChromePreference` | Exports Chrome preferences from a profile directory. |
+| `Export-WUChromeUserData` | Exports bookmarks and preferences for matching Chrome profiles. |
+| `Find-WUChromeProfile` | Finds Chrome profiles whose recorded email address matches. |
 | `Format-WUUsbDisk` | Erases a USB disk and formats it as one volume. |
 | `Get-SystemArchitecture` | Gets the Windows system architecture. |
 | `Get-WUAndroidBuildToolVersion` | Lists stable Android SDK Build Tools versions. |
@@ -91,6 +97,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Get-WUAndroidSdkDirectory` | Gets the directory used by the Android SDK. |
 | `Get-WUAndroidSdkPlatformVersion` | Lists stable Android SDK Platform versions. |
 | `Get-WUAndroidSystemImage` | Gets available Android system image packages. |
+| `Get-WUChromeProfileEmail` | Gets the recorded email address from a Chrome profile. |
 | `Get-WUDockerContainer` | Lists containers in the active Docker context. |
 | `Get-WUEnvironmentVariable` | Reads environment variable values from Process, User, or Machine scope. |
 | `Get-WUFileTreeWithContent` | Lists a file tree and reads UTF-8 text content for each file. |
@@ -108,9 +115,11 @@ The following table is generated from the exported commands and their comment-ba
 | `Get-WURegistrySetting` | Gets a Windows registry setting state. |
 | `Get-WURubyVersion` | Lists installable versions of RubyInstaller with Devkit. |
 | `Get-WURustVersion` | Lists stable versions of the Rust compiler. |
+| `Get-WUSshPrivateKeyFile` | Lists files with a supported private SSH key header. |
 | `Get-WUStartupEntry` | Gets Windows startup entries. |
 | `Get-WUUnusedPort` | Gets a locally available TCP port. |
 | `Get-WUUsbDevice` | Lists USB storage disks. |
+| `Get-WUVisualStudioCodeExtension` | Lists installed Visual Studio Code extensions. |
 | `Get-WUWindowsAutoLogon` | Reads the Windows automatic logon configuration. |
 | `Import-WUCertificateAuthority` | Imports a public CA certificate into a Windows trusted root store. |
 | `Import-WUDotEnv` | Loads dotenv assignments into the current PowerShell process. |
@@ -302,6 +311,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Remove-WUKeyboardRemapping` | Removes Windows keyboard scan code mappings. |
 | `Remove-WUPathEnvironmentVariable` | Removes selected entries from Process, User, or Machine PATH values. |
 | `Remove-WURegistryProperty` | Removes a registry property. |
+| `Remove-WUVisualStudioCodeUserData` | Removes the current user data directory for Visual Studio Code. |
 | `Repair-WUUsbDisk` | Makes offline or read-only USB disks accessible again. |
 | `Repair-WUUsbFileSystem` | Scans or repairs the file system on a USB volume. |
 | `Resolve-WUPath` | Resolves PowerShell paths with optional single-result enforcement. |
@@ -332,6 +342,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Set-WUProgressPreference` | Sets the progress preference of the current PowerShell session. |
 | `Set-WURegistryProperty` | Sets a registry property. |
 | `Set-WURubyVersion` | Selects an installed Ruby by its directory. |
+| `Set-WUSshConfig` | Sets one supported SSH option for a host. |
 | `Set-WUStaticIPAddress` | Assigns a static IPv4 address to a Windows network interface. |
 | `Set-WUTaskbarAlignment` | Sets the Windows 11 taskbar alignment. |
 | `Set-WUTaskbarSearchMode` | Sets the Windows 11 taskbar search mode. |
@@ -356,6 +367,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Test-WUPathProperty` | Tests whether PowerShell paths exist and match optional item type requirements. |
 | `Unregister-WUStartupEntry` | Unregisters a Windows startup entry. |
 | `Update-WUProcessEnvironment` | Reloads Machine and User environment variables into the current PowerShell process. |
+| `Update-WUSshConfig` | Updates a managed SSH client host entry. |
 | `Wait-WUAndroidDevice` | Waits until an Android device is ready for ADB commands. |
 | `Wait-WUAndroidDevicePath` | Waits until a path exists on an Android device. |
 | `Watch-WUAndroidLog` | Follows the logs on an Android device. |
