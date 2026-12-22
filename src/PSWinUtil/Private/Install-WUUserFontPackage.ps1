@@ -14,6 +14,7 @@ function Install-WUUserFontPackage {
     $tempDirectory = Join-Path -Path ([IO.Path]::GetTempPath()) -ChildPath ([guid]::NewGuid().ToString('N'))
     [void][IO.Directory]::CreateDirectory($tempDirectory)
     $registryPath = 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\Fonts'
+    $fontChanged = $false
     $fontDirectory = Join-Path -Path $env:LOCALAPPDATA -ChildPath 'Microsoft\Windows\Fonts'
     try {
         $source = Join-Path -Path $tempDirectory -ChildPath 'font-package'
@@ -35,14 +36,32 @@ function Install-WUUserFontPackage {
             $existing = if ([IO.File]::Exists($destination)) {
                 (Get-FileHash -LiteralPath $destination -Algorithm SHA256 -ErrorAction Stop).Hash
             }
-            if ($existing -ne (Get-FileHash -LiteralPath $staged -Algorithm SHA256 -ErrorAction Stop).Hash) {
-                Move-Item -LiteralPath $staged -Destination $destination -Force -Confirm:$false -ErrorAction Stop
-            }
+            $changed = $existing -ne (Get-FileHash -LiteralPath $staged -Algorithm SHA256 -ErrorAction Stop).Hash
             $type = if ($name.EndsWith('.otf')) { 'OpenType' } else { 'TrueType' }
             $displayName = [IO.Path]::GetFileNameWithoutExtension($name) -replace '-', ' '
-            Set-WURegistryProperty -Path $registryPath -Name "$displayName ($type)" -Value $destination -Type String -Confirm:$false -ErrorAction Stop
+            $registryName = "$displayName ($type)"
+            $registered = Get-WURegistryProperty -Path $registryPath -Name $registryName -ErrorAction Stop
+            if (-not $changed -and $registered.Value -eq $destination) {
+                continue
+            }
+            if ($changed) {
+                Move-Item -LiteralPath $staged -Destination $destination -Force -Confirm:$false -ErrorAction Stop
+            }
+            if (-not [PSWinUtil.UserFontResource]::Load($destination)) {
+                throw "Windows could not load the font $destination."
+            }
+            try {
+                Set-WURegistryProperty -Path $registryPath -Name $registryName -Value $destination -Type String -Confirm:$false -ErrorAction Stop
+                $fontChanged = $true
+            } catch {
+                [void][PSWinUtil.UserFontResource]::Unload($destination)
+                throw
+            }
         }
     } finally {
+        if ($fontChanged) {
+            [void][PSWinUtil.UserFontResource]::Broadcast()
+        }
         Remove-Item -LiteralPath $tempDirectory -Recurse -Force -Confirm:$false -ErrorAction SilentlyContinue
     }
 }
