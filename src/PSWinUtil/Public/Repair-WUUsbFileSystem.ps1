@@ -32,6 +32,11 @@ function Repair-WUUsbFileSystem {
 
     $partition = Select-WUUsbPartition -DriveLetter $DriveLetter
     if ($ScanOnly) {
+        $volume = Get-Volume -DriveLetter $partition.DriveLetter -ErrorAction Stop
+        if ($volume.FileSystem -in @('FAT', 'FAT32', 'exFAT')) {
+            Invoke-WUNativeCommand -Command 'chkdsk.exe' -ArgumentList @("$($partition.DriveLetter):") -CaptureOutput -Confirm:$false -ErrorAction Stop
+            return
+        }
         Repair-Volume -DriveLetter $partition.DriveLetter -Scan -ErrorAction Stop
         return
     }

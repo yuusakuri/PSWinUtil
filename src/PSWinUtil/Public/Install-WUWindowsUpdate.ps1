@@ -4,7 +4,7 @@ function Install-WUWindowsUpdate {
     Installs the selected Windows update classification without restarting.
 
     .DESCRIPTION
-    Installs the selected Windows update classification without restarting.
+    Installs the selected Windows update classification without restarting. Exclusive updates install individually. If a batch requires a restart, returns the installed and pending titles.
 
     .PARAMETER UpdateType
     Selects quality updates or a Windows 11 feature update.
@@ -50,20 +50,36 @@ function Install-WUWindowsUpdate {
         throw "Windows Update download failed with result code $($downloadResult.ResultCode)."
     }
     $installer = $session.CreateUpdateInstaller()
-    $installer.Updates = $collection
-    $result = $installer.Install()
-    if ($result.ResultCode -ne 2) {
-        $failures = @(for ($index = 0; $index -lt $collection.Count; $index++) {
-                $item = $result.GetUpdateResult($index)
-                if ($item.ResultCode -ne 2) {
-                    "$($updates[$index].Title) (HRESULT $($item.HResult))"
-                }
-            })
-        throw "Windows Update install finished with result code $($result.ResultCode). $($failures -join '; ')"
+    $installed = [System.Collections.Generic.List[string]]::new()
+    $rebootRequired = $false
+    foreach ($batch in (Get-WUWindowsUpdateBatch -Update $updates)) {
+        $installCollection = New-Object -ComObject Microsoft.Update.UpdateColl -ErrorAction Stop
+        foreach ($update in $batch.Updates) {
+            [void]$installCollection.Add($update)
+        }
+        $installer.Updates = $installCollection
+        $result = $installer.Install()
+        if ($result.ResultCode -ne 2) {
+            $failures = @(0..($installCollection.Count - 1) | ForEach-Object {
+                    $item = $result.GetUpdateResult($_)
+                    if ($item.ResultCode -ne 2) {
+                        "$($batch.Updates[$_].Title) (HRESULT $($item.HResult))"
+                    }
+                })
+            throw "Windows Update install finished with result code $($result.ResultCode). $($failures -join '; ')"
+        }
+        foreach ($update in $batch.Updates) {
+            $installed.Add($update.Title)
+        }
+        if ($result.RebootRequired) {
+            $rebootRequired = $true
+            break
+        }
     }
     [pscustomobject]@{
         UpdateType = $UpdateType
-        Title = @($updates | ForEach-Object Title)
-        RebootRequired = $result.RebootRequired
+        Title = $installed.ToArray()
+        PendingTitle = @($updates | Select-Object -Skip $installed.Count | ForEach-Object Title)
+        RebootRequired = $rebootRequired
     }
 }
