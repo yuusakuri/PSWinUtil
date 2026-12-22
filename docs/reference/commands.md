@@ -376,6 +376,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Wait-WUAndroidDevicePath` | Waits until a path exists on an Android device. |
 | `Watch-WUAndroidLog` | Follows the logs on an Android device. |
 | `Watch-WUDockerContainerLog` | Follows logs from a Docker container. |
+| `Write-WUUsbDiskImage` | Writes a raw disk image to a specifically identified USB disk. |
 
 Read the complete help for a command with:
 
