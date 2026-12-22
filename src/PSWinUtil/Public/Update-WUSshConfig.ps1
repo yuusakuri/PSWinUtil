@@ -63,18 +63,21 @@ function Update-WUSshConfig {
     }
     $newLines = @($marker, "Host $HostAlias")
     foreach ($key in $settings.Keys) {
-        $newLines += ('    ' + $key + ' "' + $settings[$key].Replace('\', '/') + '"')
+        $value = $settings[$key]
+        if ($key -eq 'IdentityFile') {
+            $value = $value.Replace('\', '/')
+        }
+        $newLines += ('    ' + $key + ' "' + $value + '"')
     }
     $newLines += $endMarker
     $block = ($newLines -join [Environment]::NewLine) + [Environment]::NewLine
-    if ($existing.Success) {
-        $updated = $current.Remove($existing.Index, $existing.Length).Insert($existing.Index, $block)
-    } else {
-        $firstSection = [regex]::Match($current, '(?im)^\s*(Host|Match)\s+')
-        $index = if ($firstSection.Success) { $firstSection.Index } else { $current.Length }
-        $prefix = if ($index -gt 0 -and $current[$index - 1] -ne [char]10) { [Environment]::NewLine } else { '' }
-        $updated = $current.Insert($index, $prefix + $block)
+    $remaining = if ($existing.Success) { $current.Remove($existing.Index, $existing.Length) } else { $current }
+    $firstSection = [regex]::Match($remaining, '(?im)^[ \t]*(?:Host|Match)[ \t]+')
+    $preamble = if ($firstSection.Success) { $remaining.Substring(0, $firstSection.Index) } else { $remaining }
+    if ($preamble -match '(?m)^[ \t]*[^# \t\r\n]') {
+        $remaining = 'Host *' + [Environment]::NewLine + $remaining
     }
+    $updated = $block + $remaining
     if ($updated -ceq $current) { return }
 
     $directory = [IO.Path]::GetDirectoryName($config)

@@ -23,13 +23,23 @@ function Get-WUChromeProfileEmail {
     )
 
     $file = Join-Path -Path $ProfilePath -ChildPath 'Preferences'
-    $data = Get-Content -LiteralPath $file -Raw -Encoding UTF8 -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
-    foreach ($account in $data.account_info) {
-        if ($account.email -match '^[^\s@]+@[^\s@]+$') {
-            return [string]$account.email
+    Add-Type -AssemblyName System.Web.Extensions -ErrorAction Stop
+    $serializer = [System.Web.Script.Serialization.JavaScriptSerializer]::new()
+    $serializer.MaxJsonLength = [int]::MaxValue
+    $data = $serializer.DeserializeObject([IO.File]::ReadAllText($file))
+    if ($data -isnot [Collections.IDictionary]) {
+        return
+    }
+    foreach ($account in $data['account_info']) {
+        if ($account -is [Collections.IDictionary] -and $account['email'] -match '^[^\s@]+@[^\s@]+$') {
+            return [string]$account['email']
         }
     }
-    if ($data.google.services.username -match '^[^\s@]+@[^\s@]+$') {
-        [string]$data.google.services.username
+    $google = $data['google']
+    if ($google -is [Collections.IDictionary]) {
+        $services = $google['services']
+        if ($services -is [Collections.IDictionary] -and $services['username'] -match '^[^\s@]+@[^\s@]+$') {
+            [string]$services['username']
+        }
     }
 }
