@@ -6,6 +6,12 @@ function Get-WUAndroidDevice {
     .DESCRIPTION
     The Get-WUAndroidDevice cmdlet gets the hardware profile IDs available to the Android SDK tools. A hardware profile describes a device configuration, such as a Pixel phone, for an AVD.
 
+    .PARAMETER Connected
+    Lists devices known to ADB, including their connection state.
+
+    .PARAMETER First
+    Returns the first device that is ready for ADB commands.
+
     .EXAMPLE
     Get-WUAndroidDevice
 
@@ -15,11 +21,24 @@ function Get-WUAndroidDevice {
     None
 
     .OUTPUTS
-    System.String
+    System.String, System.Management.Automation.PSCustomObject
     #>
     [CmdletBinding()]
-    [OutputType([string])]
-    param()
+    [OutputType([string], [pscustomobject])]
+    param(
+        [switch]$Connected,
+
+        [switch]$First
+    )
+
+    if ($First) {
+        Get-WUConnectedAndroidDevice | Where-Object State -EQ 'device' | Select-Object -First 1
+        return
+    }
+    if ($Connected) {
+        Get-WUConnectedAndroidDevice
+        return
+    }
 
     Assert-WUCommand -Name 'avdmanager.bat'
 
