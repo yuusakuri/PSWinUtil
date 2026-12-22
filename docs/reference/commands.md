@@ -153,6 +153,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUCrystalDiskInfo` | Installs Crystal Disk Info with Windows Package Manager. |
 | `Install-WUCrystalDiskMark` | Installs Crystal Disk Mark with Windows Package Manager. |
 | `Install-WUCuda` | Installs NVIDIA CUDA Toolkit with Windows Package Manager. |
+| `Install-WUCudnn` | Installs the selected Windows cuDNN package for CUDA. |
 | `Install-WUCursor` | Installs Cursor with Windows Package Manager. |
 | `Install-WUDiscord` | Installs Discord with Windows Package Manager. |
 | `Install-WUDotNetFrameworkDeveloperPack` | Installs Dot Net Framework Developer Pack with Windows Package Manager. |
@@ -185,6 +186,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUJDownloader` | Installs JDownloader with Windows Package Manager. |
 | `Install-WUJdk` | Installs Temurin JDK with Windows Package Manager. |
 | `Install-WUKLiteCodecPack` | Installs KLite Codec Pack with Windows Package Manager. |
+| `Install-WULine` | Installs LINE Desktop from the Microsoft Store. |
 | `Install-WUMediaCreationTool` | Installs Media Creation Tool with Windows Package Manager. |
 | `Install-WUMegaSync` | Installs Mega Sync with Windows Package Manager. |
 | `Install-WUMicrosoftOffice` | Installs Office with a supplied Office Deployment Tool configuration. |
