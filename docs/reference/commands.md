@@ -255,6 +255,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Invoke-WUGitCommitAmend` | Amends the latest Git commit and keeps its message. |
 | `Invoke-WUGitCommitCreate` | Creates a Git commit with the specified message. |
 | `Invoke-WUGitCommitDiscard` | Restores selected paths in the index and worktree to HEAD. |
+| `Invoke-WUGitCommitEdit` | Starts an interactive rebase paused at one selected Git commit. |
 | `Invoke-WUGitCommitPatch` | Shows the patch introduced by a Git commit. |
 | `Invoke-WUGitCommitRevert` | Reverts a Git commit. |
 | `Invoke-WUGitCommitRevertWithoutCommit` | Reverts a Git commit and leaves the result staged. |
@@ -268,6 +269,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Invoke-WUGitConfigSetUsername` | Sets the author name recorded in Git commits. |
 | `Invoke-WUGitConfigUseCredentialManager` | Selects Git Credential Manager as the global Git credential helper. |
 | `Invoke-WUGitCredentialManagerConfigure` | Configures Git Credential Manager. |
+| `Invoke-WUGitCredentialsRemove` | Removes a saved HTTPS Git credential from the configured credential helper. |
 | `Invoke-WUGitDiffFiles` | Lists changed Git paths for a revision range or the latest commit. |
 | `Invoke-WUGitDiffPatch` | Shows the Git patch for a revision range or the latest commit. |
 | `Invoke-WUGitDiffUncommittedFiles` | Lists changed Git paths for uncommitted tracked changes. |
