@@ -55,7 +55,7 @@ Usage:
   .\dev.ps1 docs check
   .\dev.ps1 test unit
   .\dev.ps1 test integration
-  .\dev.ps1 test contract
+  .\dev.ps1 test tidy
   .\dev.ps1 test all
   .\dev.ps1 test-online-integration
   .\dev.ps1 verify
@@ -540,7 +540,7 @@ function Assert-WUDevOutput {
 function Invoke-WUDevTest {
     param(
         [Parameter(Mandatory = $true)]
-        [ValidateSet('unit', 'integration', 'contract', 'all')]
+        [ValidateSet('unit', 'integration', 'tidy', 'all')]
         [string]$SelectedTestType,
 
         [switch]$SkipBuild
@@ -552,7 +552,7 @@ function Invoke-WUDevTest {
 
     $testTypes = @($SelectedTestType)
     if ($SelectedTestType -eq 'all') {
-        $testTypes = @('unit', 'integration', 'contract')
+        $testTypes = @('unit', 'integration', 'tidy')
     }
 
     $testPaths = @(
@@ -1518,8 +1518,8 @@ switch ($Command) {
         if (-not [string]::IsNullOrWhiteSpace($Argument)) {
             $selectedTestType = $Argument
         }
-        if ($selectedTestType -notin @('unit', 'integration', 'contract', 'all')) {
-            throw "The test command accepts unit, integration, contract, or all: $selectedTestType"
+        if ($selectedTestType -notin @('unit', 'integration', 'tidy', 'all')) {
+            throw "The test command accepts unit, integration, tidy, or all: $selectedTestType"
         }
 
         Assert-WUDevSource

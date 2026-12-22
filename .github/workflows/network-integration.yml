@@ -1,4 +1,4 @@
-name: Network integration contracts
+name: Network integration tests
 
 on:
   workflow_dispatch:

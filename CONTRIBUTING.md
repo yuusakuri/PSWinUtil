@@ -36,7 +36,7 @@ git switch -c 'fix/describe-the-change'
 
 ## Source files
 
-Implement exported commands in `src/PSWinUtil/Public/` and internal functions in `src/PSWinUtil/Private/`, with one function per file. Put tests in `tests/unit/`, `tests/integration/`, or `tests/contract/` according to the behavior they verify. The [architecture explanation](docs/explanation/architecture.md) describes the build output and each test suite.
+Implement exported commands in `src/PSWinUtil/Public/` and internal functions in `src/PSWinUtil/Private/`, with one function per file. Put behavior tests in `tests/unit/` or `tests/integration/`. Put checks for the distribution, manifest, public help, and generated documentation in `tests/tidy/`. The [architecture explanation](docs/explanation/architecture.md) describes the build output and each test suite.
 
 ## Development commands
 
@@ -53,8 +53,8 @@ Implement exported commands in `src/PSWinUtil/Public/` and internal functions in
 | `.\dev.ps1 docs check` | Builds the module and compares the command reference with its exports and help. |
 | `.\dev.ps1 test unit` | Builds the module and runs unit tests. |
 | `.\dev.ps1 test integration` | Builds the module and runs Windows integration tests. |
-| `.\dev.ps1 test contract` | Builds the module and runs distribution and manifest contract tests. |
-| `.\dev.ps1 test all` | Builds the module and runs unit, integration, and contract tests without `Network` tests. |
+| `.\dev.ps1 test tidy` | Builds the module and runs tidy checks. |
+| `.\dev.ps1 test all` | Builds the module and runs unit and integration tests and tidy checks, excluding cases tagged `Online`. |
 | `.\dev.ps1 test-network-integration` | Builds the module and runs opt-in integration tests against network services. |
 | `.\dev.ps1 verify` | Checks source, formatting, analysis, build output, import, the command reference, and tests that do not require network services. |
 | `.\dev.ps1 ci` | Runs the same verification as `verify`. |

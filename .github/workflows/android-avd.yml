@@ -44,7 +44,7 @@ jobs:
         run: |
           .\install.ps1
           .\dev.ps1 build
-      - name: Verify real AVD creation and SDK CLI contracts
+      - name: Run Android SDK and AVD integration tests
         run: |
           $env:PSWINUTIL_RUN_ANDROID_INTEGRATION = '1'
           $env:PSWINUTIL_ANDROID_TEST_SDK = $env:ANDROID_HOME

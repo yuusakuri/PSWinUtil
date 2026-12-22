@@ -4,7 +4,7 @@ BeforeAll {
     . (Join-Path -Path $PSScriptRoot -ChildPath '../UnitTestBootstrap.ps1')
 }
 
-Describe 'Android SDK AVD integration and CLI contract' -Tag Android -Skip:(-not $runAndroidIntegration) {
+Describe 'Android SDK and AVD integration' -Tag Android -Skip:(-not $runAndroidIntegration) {
     BeforeAll {
         if ([string]::IsNullOrWhiteSpace($env:PSWINUTIL_ANDROID_TEST_SDK)) {
             throw 'Set PSWINUTIL_ANDROID_TEST_SDK to a prepared SDK with Command-Line Tools and accepted licenses.'
@@ -28,8 +28,8 @@ Describe 'Android SDK AVD integration and CLI contract' -Tag Android -Skip:(-not
     It 'creates a real AVD using the selected image and newest installed Pixel profile' {
         $deviceIds = @(Get-WUAndroidDevice)
         $deviceIds | Should -Contain 'pixel_8'
-        $result = New-WUAndroidEmulator -Name contract_device -PlatformVersion 29 -SystemImageTag default
-        $result.Name | Should -Be 'contract_device'
+        $result = New-WUAndroidEmulator -Name integration_device -PlatformVersion 29 -SystemImageTag default
+        $result.Name | Should -Be 'integration_device'
         $result.Device | Should -Match '^pixel_[0-9]+$'
         $deviceIds | Should -Contain $result.Device
         $imagePropertiesPath = Join-Path $env:PSWINUTIL_ANDROID_TEST_SDK 'system-images/android-29/default/x86_64/source.properties'
@@ -38,13 +38,13 @@ Describe 'Android SDK AVD integration and CLI contract' -Tag Android -Skip:(-not
         $revision.Success | Should -BeTrue
         $installedVersion = [version]::new([int]$revision.Groups[1].Value, [int]$revision.Groups[2].Value, [int]$revision.Groups[3].Value)
         [version]$result.SystemImageVersion | Should -Be $installedVersion
-        $config = [IO.File]::ReadAllText((Join-Path $script:AvdHome 'contract_device.avd/config.ini'))
+        $config = [IO.File]::ReadAllText((Join-Path $script:AvdHome 'integration_device.avd/config.ini'))
         $config | Should -Match ('(?m)^hw.device.name=' + [regex]::Escape($result.Device) + '\r?$')
         $config | Should -Match '(?m)^image.sysdir.1=system-images[\\/]android-29[\\/]default[\\/]x86_64[\\/]?\r?$'
         $config | Should -Match '(?m)^abi.type=x86_64\r?$'
-        [IO.File]::ReadAllText((Join-Path $script:AvdHome 'contract_device.ini')) |
+        [IO.File]::ReadAllText((Join-Path $script:AvdHome 'integration_device.ini')) |
             Should -Match '(?m)^target=android-29\r?$'
-        @(Get-WUAndroidEmulator) | Should -Contain 'contract_device'
+        @(Get-WUAndroidEmulator) | Should -Contain 'integration_device'
     }
 
     It 'rejects duplicate names without overwriting an existing configuration' {

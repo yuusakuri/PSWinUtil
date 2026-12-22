@@ -4,7 +4,7 @@ BeforeAll {
     Add-Type -LiteralPath (Join-Path $repositoryRoot 'output/FakeHttpServer/net472/PSWinUtil.FakeHttpServer.dll')
 }
 
-Describe 'HTTP download response server contract' {
+Describe 'HTTP download response server integration' {
     It 'rejects a 64-bit out-of-range offset without stopping the server' {
         $server = [PSWinUtil.Tests.DownloadResponseServer]::new([byte[]]@(1, 2, 3))
         $client = [Net.Http.HttpClient]::new()
