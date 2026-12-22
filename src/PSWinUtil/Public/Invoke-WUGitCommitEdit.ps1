@@ -57,15 +57,17 @@ awk -v commit="$commit" '
 ' "$todo" > "$tmp"
 cat "$tmp" > "$todo"
 '@
+    $originalEditor = $env:GIT_SEQUENCE_EDITOR
     try {
         [IO.File]::WriteAllText($scriptPath, ($editor -replace '\r\n', [string][char]10), [Text.UTF8Encoding]::new($false))
         $quote = [string][char]39
         $escapedPath = $scriptPath.Replace('\', '/').Replace($quote, ($quote + '\' + $quote + $quote))
-        $setting = "sequence.editor=sh $quote$escapedPath$quote $commit"
+        $env:GIT_SEQUENCE_EDITOR = "sh $quote$escapedPath$quote $commit"
         $upstream = if ($parts.Count -eq 1) { '--root' } else { $parts[1] }
-        $arguments = @('-C', $directory, '-c', $setting, 'rebase', '--interactive', '--rebase-merges', $upstream)
+        $arguments = @('-C', $directory, '-c', 'rebase.abbreviateCommands=false', 'rebase', '--interactive', '--rebase-merges', $upstream)
         [void](Invoke-WUNativeCommand -Command 'git' -ArgumentList $arguments -WhatIf:$false -Confirm:$false -ErrorAction Stop)
     } finally {
+        $env:GIT_SEQUENCE_EDITOR = $originalEditor
         if ([IO.File]::Exists($scriptPath)) { [IO.File]::Delete($scriptPath) }
     }
 }
