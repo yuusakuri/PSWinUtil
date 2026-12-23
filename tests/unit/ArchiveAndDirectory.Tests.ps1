@@ -78,4 +78,20 @@ Describe 'Archive and directory commands' {
         $result.RelativePath | Should -Be 'data.txt'
         $result.Status | Should -Be 'Changed'
     }
+
+    It 'mirrors archive folders when the source directory ends with a separator' {
+        $source = New-Item -Path (Join-Path $TestDrive 'trailing source') -ItemType Directory
+        $nested = New-Item -Path (Join-Path $source.FullName 'nested') -ItemType Directory
+        [void](New-Item -Path (Join-Path $source.FullName 'top.tar') -ItemType File)
+        [void](New-Item -Path (Join-Path $nested.FullName 'inner.tar') -ItemType File)
+        $destination = Join-Path $TestDrive 'trailing destination'
+        Mock Invoke-WUNativeCommand -ModuleName PSWinUtil {}
+
+        $extracted = @(Expand-WUArchive -LiteralPath ($source.FullName + '\') -Recurse -Destination $destination)
+
+        @($extracted.FullName | Sort-Object) | Should -Be @(
+            (Join-Path $destination 'nested\inner')
+            (Join-Path $destination 'top')
+        )
+    }
 }

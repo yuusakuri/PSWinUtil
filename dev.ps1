@@ -564,7 +564,7 @@ function Invoke-WUDevTest {
     $configuration.Run.Path = $testPaths
     $configuration.Run.PassThru = $true
     $configuration.Output.Verbosity = 'Detailed'
-    $configuration.Filter.ExcludeTag = @('Online')
+    $configuration.Filter.ExcludeTag = @('Online', 'Network')
 
     $testResult = Invoke-Pester -Configuration $configuration
     if (

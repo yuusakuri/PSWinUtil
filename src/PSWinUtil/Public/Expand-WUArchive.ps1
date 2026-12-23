@@ -58,8 +58,10 @@ function Expand-WUArchive {
             throw "Unsupported archive name: $($archive.Name)"
         }
         $directory = if ($Destination) { ConvertTo-WUFullPath -Path $Destination } else { $archive.DirectoryName }
-        if ($Destination -and $item.PSIsContainer -and $archive.DirectoryName -ne $item.FullName) {
-            $relativeDirectory = $archive.DirectoryName.Substring($item.FullName.Length).TrimStart([char[]]@('/', '\'))
+        $separators = [char[]]@('/', '\')
+        $sourceRoot = $item.FullName.TrimEnd($separators)
+        if ($Destination -and $item.PSIsContainer -and $archive.DirectoryName.TrimEnd($separators) -ne $sourceRoot) {
+            $relativeDirectory = $archive.DirectoryName.Substring($sourceRoot.Length).TrimStart($separators)
             $directory = Join-Path -Path $directory -ChildPath $relativeDirectory
         }
         if (-not $Destination -or $item.PSIsContainer) {

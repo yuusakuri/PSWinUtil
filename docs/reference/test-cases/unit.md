@@ -1,6 +1,6 @@
 # ユニットテストのケース
 
-[テストケース仕様書](../test-cases.md)のテストケース表。58 ファイルの 504 ケースを掲載する。
+[テストケース仕様書](../test-cases.md)のテストケース表。58 ファイルの 505 ケースを掲載する。
 
 ## AdditionalInstallers
 
@@ -62,6 +62,7 @@
 | [UT-04-05](../../../tests/unit/ArchiveAndDirectory.Tests.ps1#L51) | tar アーカイブを全件展開でき、項目名を指定して1件だけ展開できること。 | — | — | 1. <code>New-Item -Path (Join-Path $TestDrive &#x27;source files&#x27;) -ItemType Directory</code> を実行する。<br>2. <code>Invoke-WUNativeCommand -Command &#x27;tar.exe&#x27; -ArgumentList @( &#x27;-cf&#x27;, $archive, &#x27;-C&#x27;, $fixture.FullName, &#x27;one.txt&#x27;, &#x27;two.txt&#x27; ) -CaptureOutput -ErrorAction Stop</code> を実行する。<br>3. <code>Expand-WUArchive -LiteralPath $archive</code> を実行する。<br>4. <code>Expand-WUArchive -LiteralPath $archive -EntryPath &#x27;two.txt&#x27; -Destination (Join-Path $TestDrive &#x27;selected files&#x27;)</code> を実行する。 | <code>&#91;IO.File&#93;::ReadAllText((Join-Path $full.FullName &#x27;one.txt&#x27;))</code> が <code>&#x27;first&#x27;</code> と厳密に一致する。<br><code>&#91;IO.File&#93;::ReadAllText((Join-Path $full.FullName &#x27;two.txt&#x27;))</code> が <code>&#x27;second&#x27;</code> と厳密に一致する。<br><code>@(Get-ChildItem -LiteralPath $selected.FullName -Name)</code> が <code>@(&#x27;two.txt&#x27;)</code> と等しい。 |
 | [UT-04-06](../../../tests/unit/ArchiveAndDirectory.Tests.ps1#L68) | アーカイブを含むディレクトリを指定する場合に Recurse を要求すること。 | — | — | 1. <code>Expand-WUArchive -LiteralPath $TestDrive</code> を実行する。 | 例外が発生する。 |
 | [UT-04-07](../../../tests/unit/ArchiveAndDirectory.Tests.ps1#L72) | 名前と長さが同じファイルの内容の違いを検出できること。 | — | — | 1. <code>New-Item -Path (Join-Path $TestDrive &#x27;left&#x27;) -ItemType Directory</code> を実行する。<br>2. <code>New-Item -Path (Join-Path $TestDrive &#x27;right&#x27;) -ItemType Directory</code> を実行する。<br>3. <code>Compare-WUDirectory -Source $left.FullName -Destination $right.FullName</code> を実行する。 | <code>$result.RelativePath</code> が <code>&#x27;data.txt&#x27;</code> と等しい。<br><code>$result.Status</code> が <code>&#x27;Changed&#x27;</code> と等しい。 |
+| [UT-04-08](../../../tests/unit/ArchiveAndDirectory.Tests.ps1#L82) | 末尾に区切り文字が付いたディレクトリを指定しても、アーカイブのフォルダー構成を展開先に再現すること。 | — | — | 1. <code>New-Item -Path (Join-Path $TestDrive &#x27;trailing source&#x27;) -ItemType Directory</code> を実行する。<br>2. <code>Expand-WUArchive -LiteralPath ($source.FullName + &#x27;&#92;&#x27;) -Recurse -Destination $destination</code> を実行する。 | <code>@($extracted.FullName &#124; Sort-Object)</code> が <code>@((Join-Path $destination &#x27;nested&#92;inner&#x27;), (Join-Path $destination &#x27;top&#x27;))</code> と等しい。 |
 
 ## BoundParameter
 
