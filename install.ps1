@@ -191,11 +191,21 @@ param(
         try {
             Move-Item -LiteralPath $Source -Destination $Destination
         } catch {
+            $installError = $_
             if (Test-Path -LiteralPath $BackupPath) {
-                Move-Item -LiteralPath $BackupPath -Destination $Destination
+                try {
+                    Move-Item -LiteralPath $BackupPath -Destination $Destination
+                } catch {
+                    throw "Could not install PSWinUtil in $Destination or restore the previous installation. The previous installation is kept in $BackupPath. $($installError.Exception.Message)"
+                }
             }
 
-            throw
+            throw $installError
+        }
+
+        # Delete the previous installation only after the new one is in place.
+        if (Test-Path -LiteralPath $BackupPath) {
+            Remove-Item -LiteralPath $BackupPath -Recurse -Force -ErrorAction SilentlyContinue
         }
     }
 
@@ -274,10 +284,9 @@ param(
         $destination = Join-Path -Path $packageRoot -ChildPath $package.ModuleVersion
         Install-InstallerDirectory -Source $sourcePath -Destination $destination -BackupPath $backupPath
     } finally {
-        foreach ($temporaryPath in @($stagingPath, $backupPath)) {
-            if (Test-Path -LiteralPath $temporaryPath) {
-                Remove-Item -LiteralPath $temporaryPath -Recurse -Force -ErrorAction SilentlyContinue
-            }
+        # The backup is not deleted here: it may be the only copy of the previous installation.
+        if (Test-Path -LiteralPath $stagingPath) {
+            Remove-Item -LiteralPath $stagingPath -Recurse -Force -ErrorAction SilentlyContinue
         }
     }
 

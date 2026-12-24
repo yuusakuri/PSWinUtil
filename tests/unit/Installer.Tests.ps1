@@ -153,4 +153,20 @@ Describe 'PSWinUtil installer' {
         { & $script:InstallerPath -Version 'latest' -ModulePath $script:ModulePath 3>$null } | Should -Throw '*Invalid PSWinUtil version*'
         Test-Path -LiteralPath $script:ModulePath | Should -BeFalse
     }
+
+    It 'keeps the previous installation when it cannot be restored after a failed replacement' {
+        $script:Releases = @(
+            New-TestRelease -Version '2.0.0' -PublishedAt '2027-01-01T00:00:00Z' -Asset (New-TestReleasePackage -Version '2.0.0' -Content 'first')
+        )
+        & $script:InstallerPath -ModulePath $script:ModulePath 3>$null | Out-Null
+        $script:Releases = @(
+            New-TestRelease -Version '2.0.0' -PublishedAt '2027-01-01T00:00:00Z' -Asset (New-TestReleasePackage -Version '2.0.0' -Content 'second')
+        )
+        Mock Move-Item { throw 'The directory is locked.' } -ParameterFilter { $Destination -like '*2.0.0' }
+
+        { & $script:InstallerPath -ModulePath $script:ModulePath 3>$null } | Should -Throw '*previous installation is kept in*'
+        $backup = @(Get-ChildItem -LiteralPath (Join-Path -Path $script:ModulePath -ChildPath 'PSWinUtil') -Force -Filter '.previous-*')
+        $backup.Count | Should -Be 1
+        [IO.File]::ReadAllText((Join-Path -Path $backup[0].FullName -ChildPath 'PSWinUtil.psm1')) | Should -Be '# first'
+    }
 }

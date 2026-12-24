@@ -1,6 +1,6 @@
 # ユニットテストのケース
 
-[テストケース仕様書](../test-cases.md)のテストケース表。59 ファイルの 512 ケースを掲載する。
+[テストケース仕様書](../test-cases.md)のテストケース表。59 ファイルの 513 ケースを掲載する。
 
 ## AdditionalInstallers
 
@@ -926,3 +926,4 @@
 | [UT-59-05](../../../tests/unit/Installer.Tests.ps1#L127) | ダウンロードしたパッケージのSHA-256がリリースの値と一致しない場合に、インストール済みの内容を保つこと。 | 同じ版を一度インストール済みである。 | — | 1. ダイジェストを書き換えたリリースで <code>&amp; $script:InstallerPath -ModulePath $script:ModulePath</code> を実行する。 | 例外が発生し、<code>&#x27;&#42;SHA-256&#42;&#x27;</code> の条件を満たす。<br><code>PSWinUtil.psm1</code> の内容が <code>&#x27;# first&#x27;</code> のまま変わらない。<br><code>PSWinUtil</code> ディレクトリには <code>2.0.0</code> だけが残る。 |
 | [UT-59-06](../../../tests/unit/Installer.Tests.ps1#L141) | パッケージのモジュールの版がリリースの版と異なる場合に、インストールしないこと。 | — | — | 1. 版 2.0.1 のリリースに版 2.0.0 のパッケージを添付して、<code>&amp; $script:InstallerPath -ModulePath $script:ModulePath</code> を実行する。 | 例外が発生し、<code>&#x27;&#42;contains PSWinUtil 2.0.0, not 2.0.1&#42;&#x27;</code> の条件を満たす。<br><code>PSWinUtil</code> ディレクトリが空である。 |
 | [UT-59-07](../../../tests/unit/Installer.Tests.ps1#L152) | 不正な版を指定した場合に、何もインストールせずに中止すること。 | — | — | 1. <code>&amp; $script:InstallerPath -Version &#x27;latest&#x27; -ModulePath $script:ModulePath</code> を実行する。 | 例外が発生し、<code>&#x27;&#42;Invalid PSWinUtil version&#42;&#x27;</code> の条件を満たす。<br><code>$script:ModulePath</code> が存在しない。 |
+| [UT-59-08](../../../tests/unit/Installer.Tests.ps1#L157) | 置き換えに失敗し、旧版も戻せない場合に、旧版のバックアップを消さずに残すこと。 | 同じ版を一度インストール済みである。<br>版のディレクトリへの <code>Move-Item</code> が失敗する。 | — | 1. 内容の異なる同じ版のパッケージで <code>&amp; $script:InstallerPath -ModulePath $script:ModulePath</code> を実行する。 | 例外が発生し、<code>&#x27;&#42;previous installation is kept in&#42;&#x27;</code> の条件を満たす。<br><code>.previous-</code> で始まるディレクトリが1つ残り、その <code>PSWinUtil.psm1</code> の内容が <code>&#x27;# first&#x27;</code> である。 |
