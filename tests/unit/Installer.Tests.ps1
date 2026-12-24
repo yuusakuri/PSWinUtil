@@ -172,7 +172,8 @@ Describe 'PSWinUtil installer' {
         Write-TestReleaseList -Release @(
             Get-TestRelease -Version '2.0.0' -PublishedAt '2027-01-01T00:00:00Z' -Asset (Write-TestReleasePackage -Version '2.0.0' -Content 'second')
         )
-        Mock Move-Item { Microsoft.PowerShell.Management\Move-Item -LiteralPath $LiteralPath -Destination $Destination }
+        # Pester also intercepts module-qualified calls, so the default mock moves the directory with .NET.
+        Mock Move-Item { [IO.Directory]::Move($LiteralPath, $Destination) }
         Mock Move-Item { throw 'The directory is locked.' } -ParameterFilter { $Destination -like '*2.0.0' }
 
         { & $script:InstallerPath -ModulePath $script:ModulePath 3>$null } | Should -Throw '*previous installation is kept in*'
