@@ -1,6 +1,6 @@
 # ユニットテストのケース
 
-[テストケース仕様書](../test-cases.md)のテストケース表。58 ファイルの 505 ケースを掲載する。
+[テストケース仕様書](../test-cases.md)のテストケース表。59 ファイルの 512 ケースを掲載する。
 
 ## AdditionalInstallers
 
@@ -912,3 +912,17 @@
 | --- | --- | --- | --- | --- | --- |
 | [UT-58-01](../../../tests/unit/UsbDiskImage.Tests.ps1#L6) | WhatIf を指定したときに USB ディスクを検索せず、書き込みを行わないこと。 | — | — | 1. <code>Write-WUUsbDiskImage -LiteralPath &#x27;preview.img&#x27; -DiskNumber 7 -SerialNumber &#x27;USB123&#x27; -WhatIf</code> を実行する。 | モックの呼び出しが <code>Should -Invoke Get-WUUsbDisk -ModuleName PSWinUtil -Times 0 -Exactly</code> の条件を満たす。 |
 | [UT-58-02](../../../tests/unit/UsbDiskImage.Tests.ps1#L12) | シリアル番号が一致しない場合に、ディスクを開く前に処理を中止すること。 | — | — | 1. <code>Write-WUUsbDiskImage -LiteralPath &#x27;preview.img&#x27; -DiskNumber 7 -SerialNumber &#x27;USB123&#x27; -Confirm:$false</code> を実行する。 | 例外が発生し、<code>&#x27;&#42;serial number does not match&#42;&#x27;</code> の条件を満たす。 |
+
+## Installer
+
+実装は [Installer.Tests.ps1](../../../tests/unit/Installer.Tests.ps1)。
+
+| テストケースID | 目的 | 事前条件 | 入力 | 操作 | 期待結果 |
+| --- | --- | --- | --- | --- | --- |
+| [UT-59-01](../../../tests/unit/Installer.Tests.ps1#L76) | 安定版のうち最新のリリースパッケージを、現在のユーザーのモジュールディレクトリへインストールすること。 | プレビュー、ドラフト、パッケージのない旧リリースが混在する。 | — | 1. <code>&amp; $script:InstallerPath -ModulePath $script:ModulePath</code> を実行する。 | <code>PSWinUtil/2.0.0/PSWinUtil.psd1</code> の <code>ModuleVersion</code> が <code>&#x27;2.0.0&#x27;</code> になる。<br><code>PSWinUtil</code> ディレクトリには <code>2.0.0</code> だけが残る。<br>出力が <code>PSWinUtil 2.0.0 was installed in</code> で始まる。 |
+| [UT-59-02](../../../tests/unit/Installer.Tests.ps1#L92) | プレビューを要求した場合に、最新のプレビューをインストールすること。 | プレビューのリリースだけがある。 | — | 1. <code>&amp; $script:InstallerPath -Prerelease -ModulePath $script:ModulePath</code> を実行する。 | インストールしたマニフェストの <code>Prerelease</code> が <code>&#x27;preview1&#x27;</code> になる。 |
+| [UT-59-03](../../../tests/unit/Installer.Tests.ps1#L103) | 安定版のパッケージがない場合に、プレビューの指定を案内して中止すること。 | プレビューのリリースだけがある。 | — | 1. <code>&amp; $script:InstallerPath -ModulePath $script:ModulePath</code> を実行する。 | 例外が発生し、<code>&#x27;&#42;-Prerelease&#42;&#x27;</code> の条件を満たす。<br><code>PSWinUtil/2.0.0</code> が存在しない。 |
+| [UT-59-04](../../../tests/unit/Installer.Tests.ps1#L112) | 再実行した場合に、同じ版のインストール済みの内容を置き換えること。 | 同じ版を一度インストール済みである。 | — | 1. 内容の異なる同じ版のパッケージで <code>&amp; $script:InstallerPath -ModulePath $script:ModulePath</code> を実行する。 | <code>PSWinUtil.psm1</code> の内容が <code>&#x27;# second&#x27;</code> になる。<br><code>PSWinUtil</code> ディレクトリには <code>2.0.0</code> だけが残る。 |
+| [UT-59-05](../../../tests/unit/Installer.Tests.ps1#L127) | ダウンロードしたパッケージのSHA-256がリリースの値と一致しない場合に、インストール済みの内容を保つこと。 | 同じ版を一度インストール済みである。 | — | 1. ダイジェストを書き換えたリリースで <code>&amp; $script:InstallerPath -ModulePath $script:ModulePath</code> を実行する。 | 例外が発生し、<code>&#x27;&#42;SHA-256&#42;&#x27;</code> の条件を満たす。<br><code>PSWinUtil.psm1</code> の内容が <code>&#x27;# first&#x27;</code> のまま変わらない。<br><code>PSWinUtil</code> ディレクトリには <code>2.0.0</code> だけが残る。 |
+| [UT-59-06](../../../tests/unit/Installer.Tests.ps1#L141) | パッケージのモジュールの版がリリースの版と異なる場合に、インストールしないこと。 | — | — | 1. 版 2.0.1 のリリースに版 2.0.0 のパッケージを添付して、<code>&amp; $script:InstallerPath -ModulePath $script:ModulePath</code> を実行する。 | 例外が発生し、<code>&#x27;&#42;contains PSWinUtil 2.0.0, not 2.0.1&#42;&#x27;</code> の条件を満たす。<br><code>PSWinUtil</code> ディレクトリが空である。 |
+| [UT-59-07](../../../tests/unit/Installer.Tests.ps1#L152) | 不正な版を指定した場合に、何もインストールせずに中止すること。 | — | — | 1. <code>&amp; $script:InstallerPath -Version &#x27;latest&#x27; -ModulePath $script:ModulePath</code> を実行する。 | 例外が発生し、<code>&#x27;&#42;Invalid PSWinUtil version&#42;&#x27;</code> の条件を満たす。<br><code>$script:ModulePath</code> が存在しない。 |

@@ -16,6 +16,25 @@ It provides commands to:
 
 ## Installation
 
+### One-line installer
+
+Run this command in Windows PowerShell to install the latest stable release for the current user:
+
+```powershell
+irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1 | iex
+```
+
+Run the same command again to update PSWinUtil. The installer downloads the module package attached to a [GitHub release](https://github.com/yuusakuri/PSWinUtil/releases), checks its SHA-256 digest and module manifest, and installs it in `Documents\WindowsPowerShell\Modules`.
+
+To install the latest preview, or a specific version such as `2.0.0`, pass parameters to the installer:
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1))) -Prerelease
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1))) -Version 2.0.0
+```
+
+PSWinUtil is not signed. If the execution policy is `Restricted` or `AllSigned`, the installer shows a warning, and you can allow local modules for the current user with `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`.
+
 ### PowerShell Gallery
 
 Install PSWinUtil for the current user:

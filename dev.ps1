@@ -2,7 +2,7 @@
 param(
     [Parameter(Position = 0)]
     [ValidateSet(
-        'format', 'analyze', 'lint', 'build', 'import', 'test', 'verify', 'ci',
+        'setup', 'format', 'analyze', 'lint', 'build', 'import', 'test', 'verify', 'ci',
         'bump', 'release', 'docs', 'test-online-integration', 'test-network-integration'
     )]
     [string]$Command,
@@ -46,6 +46,7 @@ $commandReferencePath = Join-Path -Path $repositoryRoot -ChildPath 'docs/referen
 function Write-WUDevUsage {
     Write-Output -InputObject @'
 Usage:
+  .\dev.ps1 setup
   .\dev.ps1 format
   .\dev.ps1 analyze
   .\dev.ps1 lint
@@ -93,8 +94,87 @@ function Import-RequiredModule {
     try {
         Import-Module -Name $Name -RequiredVersion $requiredVersion -Force -ErrorAction Stop
     } catch {
-        throw "Install $Name $requiredVersion before running this command. $($_.Exception.Message)"
+        throw "Run .\dev.ps1 setup to install $Name $requiredVersion before running this command. $($_.Exception.Message)"
     }
+}
+
+function Install-WUDevPowerShellGet {
+    param(
+        [Parameter(Mandatory)]
+        [string]$Version
+    )
+
+    $availablePowerShellGet = Get-Module -Name 'PowerShellGet' -ListAvailable |
+        Where-Object { $_.Version -eq [version]$Version }
+
+    if ($availablePowerShellGet) {
+        Import-Module -Name 'PowerShellGet' -RequiredVersion $Version -Force -ErrorAction Stop
+    }
+
+    if ($null -eq (Get-PSRepository -Name 'PSGallery' -ErrorAction Ignore)) {
+        Register-PSRepository -Default -InstallationPolicy 'Trusted' -ErrorAction Stop
+    } else {
+        Set-PSRepository -Name 'PSGallery' -InstallationPolicy 'Trusted' -ErrorAction Stop
+    }
+
+    Install-PackageProvider -Name 'NuGet' -Scope 'CurrentUser' -Force -ErrorAction Stop | Out-Null
+
+    if (-not $availablePowerShellGet) {
+        PowerShellGet\Install-Module -Name 'PowerShellGet' -RequiredVersion $Version -Repository 'PSGallery' -Scope 'CurrentUser' -Force -AllowClobber -ErrorAction Stop
+        Import-Module -Name 'PowerShellGet' -RequiredVersion $Version -Force -ErrorAction Stop
+    }
+}
+
+function Install-WUDevPSResourceGet {
+    param(
+        [Parameter(Mandatory)]
+        [string]$Version
+    )
+
+    $availablePSResourceGet = Get-Module -Name 'Microsoft.PowerShell.PSResourceGet' -ListAvailable |
+        Where-Object { $_.Version -eq [version]$Version }
+
+    if (-not $availablePSResourceGet) {
+        Install-WUDevPowerShellGet -Version '2.2.5'
+        PowerShellGet\Install-Module -Name 'Microsoft.PowerShell.PSResourceGet' -RequiredVersion $Version -Repository 'PSGallery' -Scope 'CurrentUser' -Force -AllowClobber -ErrorAction Stop
+    }
+
+    Import-Module -Name 'Microsoft.PowerShell.PSResourceGet' -RequiredVersion $Version -Force -ErrorAction Stop
+    if ($null -eq (Get-PSResourceRepository -Name 'PSGallery' -ErrorAction Ignore)) {
+        Register-PSResourceRepository -PSGallery -Trusted -ErrorAction Stop
+    } else {
+        Set-PSResourceRepository -Name 'PSGallery' -Trusted -ErrorAction Stop
+    }
+}
+
+function Install-WUDevModuleDependency {
+    param(
+        [Parameter(Mandatory)]
+        [hashtable]$Requirements
+    )
+
+    foreach ($moduleName in $Requirements.Keys) {
+        if ($moduleName -eq 'Microsoft.PowerShell.PSResourceGet') {
+            continue
+        }
+
+        Install-PSResource -Name $moduleName -Version $Requirements[$moduleName] -Scope 'CurrentUser' -TrustRepository -Quiet -ErrorAction Stop
+    }
+}
+
+function Install-WUDevModule {
+    [CmdletBinding()]
+    param()
+
+    if (-not $requirements.ContainsKey('Microsoft.PowerShell.PSResourceGet')) {
+        throw 'A required development module is not pinned: Microsoft.PowerShell.PSResourceGet'
+    }
+
+    [Net.ServicePointManager]::SecurityProtocol =
+    [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+
+    Install-WUDevPSResourceGet -Version $requirements['Microsoft.PowerShell.PSResourceGet']
+    Install-WUDevModuleDependency -Requirements $requirements
 }
 
 if (-not $isDotSourced) {
@@ -1479,6 +1559,9 @@ function Invoke-WUDevVerify {
 }
 
 switch ($Command) {
+    'setup' {
+        Install-WUDevModule
+    }
     'format' {
         Assert-WUDevSource
         Import-RequiredModule -Name 'PSScriptAnalyzer'
