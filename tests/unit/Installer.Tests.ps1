@@ -1,6 +1,16 @@
 BeforeAll {
     $script:InstallerPath = Join-Path -Path $PSScriptRoot -ChildPath '../../install.ps1'
 
+    # Mock bodies run in the installer's script scope, so the release fixtures are passed through TestDrive files.
+    function Write-TestReleaseList {
+        param(
+            [Parameter(Mandatory = $true)]
+            [object[]]$Release
+        )
+
+        Export-Clixml -LiteralPath (Join-Path -Path $TestDrive -ChildPath 'releases.xml') -InputObject $Release
+    }
+
     function Write-TestReleasePackage {
         param(
             [Parameter(Mandatory = $true)]
@@ -30,7 +40,9 @@ BeforeAll {
         [IO.File]::WriteAllText((Join-Path -Path $moduleDirectory -ChildPath 'PSWinUtil.psd1'), $manifest)
         $archivePath = Join-Path -Path $packageDirectory -ChildPath "PSWinUtil-$Version.zip"
         Compress-Archive -LiteralPath $moduleDirectory -DestinationPath $archivePath
-        $script:PackagePaths["https://example.test/PSWinUtil-$Version.zip"] = $archivePath
+        $packagesDirectory = Join-Path -Path $TestDrive -ChildPath 'packages'
+        New-Item -Path $packagesDirectory -ItemType Directory -Force | Out-Null
+        Copy-Item -LiteralPath $archivePath -Destination $packagesDirectory -Force
 
         [pscustomobject]@{
             name = "PSWinUtil-$Version.zip"
@@ -66,15 +78,13 @@ BeforeAll {
 
 Describe 'PSWinUtil installer' {
     BeforeEach {
-        $script:PackagePaths = @{}
-        $script:Releases = @()
         $script:ModulePath = Join-Path -Path $TestDrive -ChildPath ([guid]::NewGuid().ToString('N'))
-        Mock Invoke-RestMethod { $script:Releases }
-        Mock Invoke-WebRequest { Copy-Item -LiteralPath $script:PackagePaths[$Uri] -Destination $OutFile }
+        Mock Invoke-RestMethod { Import-Clixml -LiteralPath 'TestDrive:\releases.xml' }
+        Mock Invoke-WebRequest { Copy-Item -LiteralPath ('TestDrive:\packages\' + ([uri]$Uri).Segments[-1]) -Destination $OutFile }
     }
 
     It 'installs the newest stable release package for the current user' {
-        $script:Releases = @(
+        Write-TestReleaseList -Release @(
             Get-TestRelease -Version '2.1.0-preview1' -PublishedAt '2027-03-01T00:00:00Z' -Prerelease -Asset (Write-TestReleasePackage -Version '2.1.0-preview1')
             Get-TestRelease -Version '2.0.1' -PublishedAt '2027-02-01T00:00:00Z' -Draft -Asset (Write-TestReleasePackage -Version '2.0.1')
             Get-TestRelease -Version '2.0.0' -PublishedAt '2027-01-01T00:00:00Z' -Asset (Write-TestReleasePackage -Version '2.0.0')
@@ -90,7 +100,7 @@ Describe 'PSWinUtil installer' {
     }
 
     It 'installs the newest preview when previews are requested' {
-        $script:Releases = @(
+        Write-TestReleaseList -Release @(
             Get-TestRelease -Version '2.0.0-preview1' -PublishedAt '2027-01-01T00:00:00Z' -Prerelease -Asset (Write-TestReleasePackage -Version '2.0.0-preview1')
         )
 
@@ -101,7 +111,7 @@ Describe 'PSWinUtil installer' {
     }
 
     It 'asks for previews when no stable release package exists' {
-        $script:Releases = @(
+        Write-TestReleaseList -Release @(
             Get-TestRelease -Version '2.0.0-preview1' -PublishedAt '2027-01-01T00:00:00Z' -Prerelease -Asset (Write-TestReleasePackage -Version '2.0.0-preview1')
         )
 
@@ -110,11 +120,11 @@ Describe 'PSWinUtil installer' {
     }
 
     It 'replaces an installed copy of the same version when run again' {
-        $script:Releases = @(
+        Write-TestReleaseList -Release @(
             Get-TestRelease -Version '2.0.0' -PublishedAt '2027-01-01T00:00:00Z' -Asset (Write-TestReleasePackage -Version '2.0.0' -Content 'first')
         )
         & $script:InstallerPath -ModulePath $script:ModulePath 3>$null | Out-Null
-        $script:Releases = @(
+        Write-TestReleaseList -Release @(
             Get-TestRelease -Version '2.0.0' -PublishedAt '2027-01-01T00:00:00Z' -Asset (Write-TestReleasePackage -Version '2.0.0' -Content 'second')
         )
 
@@ -125,13 +135,13 @@ Describe 'PSWinUtil installer' {
     }
 
     It 'keeps the installed copy when the downloaded package does not match its digest' {
-        $script:Releases = @(
+        Write-TestReleaseList -Release @(
             Get-TestRelease -Version '2.0.0' -PublishedAt '2027-01-01T00:00:00Z' -Asset (Write-TestReleasePackage -Version '2.0.0' -Content 'first')
         )
         & $script:InstallerPath -ModulePath $script:ModulePath 3>$null | Out-Null
         $asset = Write-TestReleasePackage -Version '2.0.0' -Content 'second'
         $asset.digest = 'sha256:' + ('0' * 64)
-        $script:Releases = @(Get-TestRelease -Version '2.0.0' -PublishedAt '2027-01-01T00:00:00Z' -Asset $asset)
+        Write-TestReleaseList -Release @(Get-TestRelease -Version '2.0.0' -PublishedAt '2027-01-01T00:00:00Z' -Asset $asset)
 
         { & $script:InstallerPath -ModulePath $script:ModulePath 3>$null } | Should -Throw '*SHA-256*'
         [IO.File]::ReadAllText((Join-Path -Path $script:ModulePath -ChildPath 'PSWinUtil/2.0.0/PSWinUtil.psm1')) | Should -Be '# first'
@@ -140,10 +150,10 @@ Describe 'PSWinUtil installer' {
 
     It 'rejects a package whose module version differs from the release' {
         $asset = Write-TestReleasePackage -Version '2.0.0'
-        $script:PackagePaths['https://example.test/PSWinUtil-2.0.1.zip'] = $script:PackagePaths[$asset.browser_download_url]
+        Copy-Item -LiteralPath (Join-Path -Path $TestDrive -ChildPath 'packages/PSWinUtil-2.0.0.zip') -Destination (Join-Path -Path $TestDrive -ChildPath 'packages/PSWinUtil-2.0.1.zip')
         $asset.name = 'PSWinUtil-2.0.1.zip'
         $asset.browser_download_url = 'https://example.test/PSWinUtil-2.0.1.zip'
-        $script:Releases = @(Get-TestRelease -Version '2.0.1' -PublishedAt '2027-01-01T00:00:00Z' -Asset $asset)
+        Write-TestReleaseList -Release @(Get-TestRelease -Version '2.0.1' -PublishedAt '2027-01-01T00:00:00Z' -Asset $asset)
 
         { & $script:InstallerPath -ModulePath $script:ModulePath 3>$null } | Should -Throw '*contains PSWinUtil 2.0.0, not 2.0.1*'
         @(Get-ChildItem -LiteralPath (Join-Path -Path $script:ModulePath -ChildPath 'PSWinUtil') -Force).Count | Should -Be 0
@@ -155,11 +165,11 @@ Describe 'PSWinUtil installer' {
     }
 
     It 'keeps the previous installation when it cannot be restored after a failed replacement' {
-        $script:Releases = @(
+        Write-TestReleaseList -Release @(
             Get-TestRelease -Version '2.0.0' -PublishedAt '2027-01-01T00:00:00Z' -Asset (Write-TestReleasePackage -Version '2.0.0' -Content 'first')
         )
         & $script:InstallerPath -ModulePath $script:ModulePath 3>$null | Out-Null
-        $script:Releases = @(
+        Write-TestReleaseList -Release @(
             Get-TestRelease -Version '2.0.0' -PublishedAt '2027-01-01T00:00:00Z' -Asset (Write-TestReleasePackage -Version '2.0.0' -Content 'second')
         )
         Mock Move-Item { throw 'The directory is locked.' } -ParameterFilter { $Destination -like '*2.0.0' }
