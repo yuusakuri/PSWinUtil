@@ -4,52 +4,24 @@ BeforeAll {
 
 Describe 'Install-WUNotoSansJp' {
     BeforeEach {
-        $script:OriginalLocalAppData = $env:LOCALAPPDATA
-        $env:LOCALAPPDATA = Join-Path -Path $TestDrive -ChildPath ([guid]::NewGuid().ToString())
-        $script:FontPath = Join-Path -Path $env:LOCALAPPDATA -ChildPath 'Microsoft\Windows\Fonts\NotoSansJP.ttf'
-
-        Mock -CommandName Invoke-WUHttpFileDownload -ModuleName PSWinUtil -MockWith {
-            [System.IO.Directory]::CreateDirectory((Split-Path -Path $Path -Parent)) | Out-Null
-            [System.IO.File]::WriteAllText($Path, 'font data')
-        }
-        Mock -CommandName Get-FileHash -ModuleName PSWinUtil -MockWith {
-            [pscustomobject]@{ Hash = 'c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f' }
-        }
-        Mock -CommandName Set-WURegistryProperty -ModuleName PSWinUtil -MockWith {}
+        Mock -CommandName Install-WUUserFontPackage -ModuleName PSWinUtil -MockWith {}
     }
 
-    AfterEach {
-        $env:LOCALAPPDATA = $script:OriginalLocalAppData
-    }
-
-    It 'installs and registers the font and reuses it on subsequent calls' {
-        Install-WUNotoSansJp
+    It 'installs the pinned font under the registry name of earlier versions' {
         Install-WUNotoSansJp
 
-        $script:FontPath | Should -Exist
-        Should -Invoke -CommandName Invoke-WUHttpFileDownload -ModuleName PSWinUtil -Exactly -Times 1
-        Should -Invoke -CommandName Set-WURegistryProperty -ModuleName PSWinUtil -Exactly -Times 2 -ParameterFilter {
-            $Path -eq 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows NT\CurrentVersion\Fonts' -and
-            $Name -eq 'Noto Sans JP (TrueType)' -and
-            $Value -like '*NotoSansJP.ttf' -and
-            $Type -eq 'String'
+        Should -Invoke -CommandName Install-WUUserFontPackage -ModuleName PSWinUtil -Exactly -Times 1 -ParameterFilter {
+            ([uri]$Uri).AbsoluteUri -like 'https://raw.githubusercontent.com/google/fonts/*/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf' -and
+            $Sha256 -eq 'c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f' -and
+            -not $Archive -and
+            ($FontFile -join ',') -eq 'NotoSansJP.ttf' -and
+            $DisplayName['NotoSansJP.ttf'] -eq 'Noto Sans JP'
         }
     }
 
-    It 'discards a download with a mismatched digest' {
-        Mock -CommandName Get-FileHash -ModuleName PSWinUtil -MockWith { [pscustomobject]@{ Hash = 'invalid' } }
-
-        { Install-WUNotoSansJp } | Should -Throw '*expected SHA-256 digest*'
-
-        $script:FontPath | Should -Not -Exist
-        @(Get-ChildItem -LiteralPath (Split-Path -Path $script:FontPath -Parent) -File) | Should -HaveCount 0
-        Should -Invoke -CommandName Set-WURegistryProperty -ModuleName PSWinUtil -Exactly -Times 0
-    }
-
-    It 'skips the download and registration under WhatIf' {
+    It 'skips the installation under WhatIf' {
         Install-WUNotoSansJp -WhatIf
 
-        Should -Invoke -CommandName Invoke-WUHttpFileDownload -ModuleName PSWinUtil -Exactly -Times 0
-        Should -Invoke -CommandName Set-WURegistryProperty -ModuleName PSWinUtil -Exactly -Times 0
+        Should -Invoke -CommandName Install-WUUserFontPackage -ModuleName PSWinUtil -Exactly -Times 0
     }
 }
