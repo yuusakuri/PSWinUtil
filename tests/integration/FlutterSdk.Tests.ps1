@@ -1,5 +1,5 @@
 BeforeAll {
-    . (Join-Path -Path $PSScriptRoot -ChildPath '../UnitTestBootstrap.ps1')
+    . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
 
     $script:Module = Get-Module -Name 'PSWinUtil' -ErrorAction Stop
 

@@ -4,9 +4,7 @@ $isAdministrator = ([Security.Principal.WindowsPrincipal][Security.Principal.Win
 $runDestructiveIntegration = $isAdministrator -and $env:PSWINUTIL_RUN_AUTOLOGON_INTEGRATION -eq '1'
 
 BeforeAll {
-    $repositoryRoot = Split-Path -Path (Split-Path -Path $PSScriptRoot -Parent) -Parent
-    $manifestPath = Join-Path -Path $repositoryRoot -ChildPath 'output/PSWinUtil/PSWinUtil.psd1'
-    Import-Module -Name $manifestPath -Force -ErrorAction Stop
+    . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
 
     $script:WinlogonPath = 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon'
 }

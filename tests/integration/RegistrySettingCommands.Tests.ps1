@@ -1,7 +1,7 @@
 $runRegistrySettings = $env:PSWINUTIL_RUN_REGISTRY_SETTINGS_INTEGRATION -eq '1'
 
 BeforeAll {
-    . (Join-Path -Path $PSScriptRoot -ChildPath '../UnitTestBootstrap.ps1')
+    . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
     $script:RegistryConfig = Import-PowerShellDataFile (Join-Path $repositoryRoot 'output/PSWinUtil/data/RegistryConfig.psd1')
 }
 

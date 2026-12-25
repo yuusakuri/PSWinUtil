@@ -1,5 +1,5 @@
 BeforeAll {
-    . (Join-Path -Path $PSScriptRoot -ChildPath '../UnitTestBootstrap.ps1')
+    . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
 }
 
 Describe 'Raw image writer on a disposable virtual disk' -Skip:($env:PSWINUTIL_RUN_VIRTUAL_DISK_INTEGRATION -ne '1') {

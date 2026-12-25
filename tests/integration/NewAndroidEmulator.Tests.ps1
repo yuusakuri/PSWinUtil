@@ -1,7 +1,7 @@
 $runAndroidIntegration = $env:PSWINUTIL_RUN_ANDROID_INTEGRATION -eq '1'
 
 BeforeAll {
-    . (Join-Path -Path $PSScriptRoot -ChildPath '../UnitTestBootstrap.ps1')
+    . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
 }
 
 Describe 'Android SDK and AVD integration' -Tag Android -Skip:(-not $runAndroidIntegration) {

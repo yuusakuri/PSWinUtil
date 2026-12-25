@@ -1,5 +1,5 @@
 BeforeAll {
-    Import-Module (Join-Path -Path $PSScriptRoot -ChildPath '../../output/PSWinUtil/PSWinUtil.psd1') -Force
+    . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
     if (-not ('PSWinUtil.GoogleJapaneseInputConfig' -as [type])) {
         Add-Type -Path (Join-Path $PSScriptRoot '../../src/PSWinUtil.Native/GoogleJapaneseInputConfig.cs') -ErrorAction Stop
     }
