@@ -170,7 +170,7 @@ Describe 'Get-WUFileTreeWithContent' {
     It 'rejects a missing path' {
         $missingPath = Join-Path -Path $TestDrive -ChildPath 'missing'
 
-        { Get-WUFileTreeWithContent -LiteralPath $missingPath -ErrorAction Stop } | Should -Throw '*does not exist*'
+        { Get-WUFileTreeWithContent -LiteralPath $missingPath -ErrorAction Stop } | Should -Throw -ErrorId 'PathNotFound*'
     }
 
     It 'rejects an invalid depth range' {
