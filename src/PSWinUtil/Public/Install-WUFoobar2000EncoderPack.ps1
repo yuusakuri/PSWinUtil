@@ -25,6 +25,6 @@ function Install-WUFoobar2000EncoderPack {
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 
-    $parameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
-    Install-WUWingetPackage -Id 'PeterPawlowski.foobar2000.EncoderPack' @parameters
+    $shouldProcessParameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
+    Install-WUWingetPackage -Id 'PeterPawlowski.foobar2000.EncoderPack' @shouldProcessParameters
 }

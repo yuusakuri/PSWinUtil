@@ -25,6 +25,6 @@ function Install-WUChromeRemoteDesktopHost {
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 
-    $parameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
-    Install-WUWingetPackage -Id 'Google.ChromeRemoteDesktopHost' @parameters
+    $shouldProcessParameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
+    Install-WUWingetPackage -Id 'Google.ChromeRemoteDesktopHost' @shouldProcessParameters
 }

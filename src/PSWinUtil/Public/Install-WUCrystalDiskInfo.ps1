@@ -25,6 +25,6 @@ function Install-WUCrystalDiskInfo {
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 
-    $parameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
-    Install-WUWingetPackage -Id 'CrystalDewWorld.CrystalDiskInfo' @parameters
+    $shouldProcessParameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
+    Install-WUWingetPackage -Id 'CrystalDewWorld.CrystalDiskInfo' @shouldProcessParameters
 }

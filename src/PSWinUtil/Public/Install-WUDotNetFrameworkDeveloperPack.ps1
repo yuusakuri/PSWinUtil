@@ -25,6 +25,6 @@ function Install-WUDotNetFrameworkDeveloperPack {
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 
-    $parameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
-    Install-WUWingetPackage -Id 'Microsoft.DotNet.Framework.DeveloperPack_4' @parameters
+    $shouldProcessParameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
+    Install-WUWingetPackage -Id 'Microsoft.DotNet.Framework.DeveloperPack_4' @shouldProcessParameters
 }

@@ -28,7 +28,7 @@ function Install-WUAndroidCli {
         return
     }
 
-    Install-WUWingetPackage -Id 'Google.AndroidCLI' -Confirm:$false
+    Install-WUWingetPackage -Id 'Google.AndroidCLI' -WhatIf:$false -Confirm:$false -ErrorAction Stop
     Update-WUProcessEnvironment
     Assert-WUCommand -Name 'android.exe'
 }

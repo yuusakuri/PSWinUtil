@@ -25,6 +25,6 @@ function Install-WUAdobeAcrobatReader {
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 
-    $parameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
-    Install-WUWingetPackage -Id 'Adobe.Acrobat.Reader.64-bit' @parameters
+    $shouldProcessParameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
+    Install-WUWingetPackage -Id 'Adobe.Acrobat.Reader.64-bit' @shouldProcessParameters
 }
