@@ -15,7 +15,28 @@ BeforeAll {
 
     # The release package is the built module, as dev.ps1 release attaches it to a GitHub release.
     $script:PackagePath = Join-Path -Path $TestDrive -ChildPath "PSWinUtil-$version.zip"
-    Compress-Archive -LiteralPath $builtModule -DestinationPath $script:PackagePath
+    # Compress-Archive cannot read PSWinUtil.Native.dll while the test session has the module loaded, so the files are
+    # read with sharing that allows the loaded assembly.
+    Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+    $archive = [IO.Compression.ZipFile]::Open($script:PackagePath, [IO.Compression.ZipArchiveMode]::Create)
+    try {
+        foreach ($file in Get-ChildItem -LiteralPath $builtModule -Recurse -File) {
+            $entryName = 'PSWinUtil/' + $file.FullName.Substring($builtModule.Length).TrimStart('\', '/').Replace('\', '/')
+            $source = [IO.File]::Open($file.FullName, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete)
+            try {
+                $destination = $archive.CreateEntry($entryName).Open()
+                try {
+                    $source.CopyTo($destination)
+                } finally {
+                    $destination.Dispose()
+                }
+            } finally {
+                $source.Dispose()
+            }
+        }
+    } finally {
+        $archive.Dispose()
+    }
     $script:ReleasesPath = Join-Path -Path $TestDrive -ChildPath 'releases.xml'
     Export-Clixml -LiteralPath $script:ReleasesPath -InputObject @(
         [pscustomobject]@{
