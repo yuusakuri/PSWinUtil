@@ -194,7 +194,7 @@ Describe 'Windows 11 user setting registry changes' {
 
 Describe 'Japanese keyboard layout device behavior' {
     BeforeEach {
-        if (-not $runKeyboardLayoutIntegration) {
+        if ($env:PSWINUTIL_RUN_KEYBOARD_LAYOUT_INTEGRATION -ne '1') {
             return
         }
         $script:SavedKeyboardProperties = Save-PSWinUtilRegistryProperty -Property $script:KeyboardRegistryProperties
@@ -202,7 +202,7 @@ Describe 'Japanese keyboard layout device behavior' {
     }
 
     AfterEach {
-        if (-not $runKeyboardLayoutIntegration) {
+        if ($env:PSWINUTIL_RUN_KEYBOARD_LAYOUT_INTEGRATION -ne '1') {
             return
         }
         Restore-PSWinUtilRegistryProperty -Property $script:SavedKeyboardProperties

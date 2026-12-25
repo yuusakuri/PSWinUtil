@@ -4,7 +4,7 @@ function Enable-WUWindowsAutoLogon {
     Enables Windows auto logon.
 
     .DESCRIPTION
-    Stores the user name and optional domain in the Winlogon registry key, stores the password as LSA private data, and enables auto logon last. The password is never stored in the registry or returned. The command does not start an elevated process.
+    Stores the user name and optional domain in the Winlogon registry key, stores the password as LSA private data, and enables auto logon last. The password is never stored in the registry or returned, and a plain-text DefaultPassword registry value is removed. The command does not start an elevated process.
 
     .PARAMETER UserName
     Specifies the Windows account user name.
@@ -78,6 +78,8 @@ function Enable-WUWindowsAutoLogon {
     }
 
     Set-WUAutoLogonPassword -Password $Password @shouldProcessParameters
+    # Winlogon also reads a plain-text DefaultPassword value. Remove it so that only the encrypted secret holds the password.
+    Remove-WURegistryProperty -Path $registryPath -Name 'DefaultPassword' @shouldProcessParameters
 
     $enabledParameters = @{
         Path = $registryPath

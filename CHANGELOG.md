@@ -42,6 +42,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `Clear-WUDirectory` removes read-only files instead of failing on them.
 - `Import-WUCertificateAuthority` reports a file that is not a certificate as an invalid certificate instead of failing with an internal error.
 - `Invoke-WUGitCredentialsRemove` and `Connect-WUDockerArtifactory` work when Git for Windows puts more than one `git.exe` on `PATH`, and pass standard input without a UTF-8 byte order mark, which Git and Docker read as part of the first line.
+- `Enable-WUWindowsAutoLogon` and `Disable-WUWindowsAutoLogon` remove a plain-text `DefaultPassword` registry value, so the password is kept only as the encrypted LSA secret.
 - `Get-WUAndroidDeviceScreenshot` and the 7-Zip lookup use the first matching executable when several are on `PATH`.
 
 ### Removed

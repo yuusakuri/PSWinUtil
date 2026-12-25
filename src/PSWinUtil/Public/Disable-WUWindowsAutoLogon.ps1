@@ -43,6 +43,7 @@ function Disable-WUWindowsAutoLogon {
     }
     Set-WURegistryProperty @disabledParameters @shouldProcessParameters
     Set-WUAutoLogonPassword -Password $null @shouldProcessParameters
+    Remove-WURegistryProperty -Path $registryPath -Name 'DefaultPassword' @shouldProcessParameters
     Remove-WURegistryProperty -Path $registryPath -Name 'DefaultUserName' @shouldProcessParameters
     Remove-WURegistryProperty -Path $registryPath -Name 'DefaultDomainName' @shouldProcessParameters
 

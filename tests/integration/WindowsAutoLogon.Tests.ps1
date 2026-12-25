@@ -20,7 +20,8 @@ Describe 'Windows auto logon commands' {
     }
 
     It 'sets and removes auto logon data in a dedicated test environment' -Skip:(-not $runDestructiveIntegration) {
-        $propertyNames = @('AutoAdminLogon', 'DefaultUserName', 'DefaultDomainName')
+        # The runner image signs in automatically with a plain-text DefaultPassword, which the test restores afterwards.
+        $propertyNames = @('AutoAdminLogon', 'DefaultUserName', 'DefaultDomainName', 'DefaultPassword')
         $savedProperties = @{}
         foreach ($propertyName in $propertyNames) {
             $savedProperties[$propertyName] = Get-WURegistryProperty -Path $script:WinlogonPath -Name $propertyName
