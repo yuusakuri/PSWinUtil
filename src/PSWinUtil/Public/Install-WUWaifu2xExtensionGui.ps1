@@ -75,7 +75,7 @@ function Install-WUWaifu2xExtensionGui {
 
         [System.IO.Directory]::CreateDirectory($extractPath) | Out-Null
         $arguments = @('-xf', $archivePath, '-C', $extractPath)
-        Invoke-WUNativeCommand -Command 'tar.exe' -ArgumentList $arguments -ErrorAction Stop | Out-Null
+        Invoke-WUNativeCommand -Command 'tar.exe' -ArgumentList $arguments -WhatIf:$false -Confirm:$false -ErrorAction Stop | Out-Null
         $packagePath = Join-Path -Path $extractPath -ChildPath 'waifu2x-extension-gui'
         $packageExecutable = Join-Path -Path $packagePath -ChildPath $executableName
         if (-not (Test-Path -LiteralPath $packageExecutable -PathType Leaf)) {
