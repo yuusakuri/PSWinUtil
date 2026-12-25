@@ -59,6 +59,17 @@ Describe 'Android SDK and AVD integration' -Tag Android -Skip:(-not $runAndroidI
         [IO.File]::ReadAllText($configPath) | Should -Match '(?m)^hw.device.name=pixel_9\r?$'
     }
 
+    It 'removes a real AVD and keeps it with WhatIf' {
+        New-WUAndroidEmulator -Name removable -Device pixel_8 -PlatformVersion 29 -SystemImageTag default | Out-Null
+
+        Remove-WUAndroidEmulator -Name removable -WhatIf
+        @(Get-WUAndroidEmulator) | Should -Contain 'removable'
+
+        Remove-WUAndroidEmulator -Name removable -Confirm:$false
+        @(Get-WUAndroidEmulator) | Should -Not -Contain 'removable'
+        Test-Path -LiteralPath (Join-Path $script:AvdHome 'removable.ini') | Should -BeFalse
+    }
+
     It 'leaves the isolated AVD home unchanged with WhatIf' {
         New-WUAndroidEmulator -Name preview -WhatIf
         Test-Path -LiteralPath (Join-Path $script:AvdHome 'preview.ini') | Should -BeFalse
