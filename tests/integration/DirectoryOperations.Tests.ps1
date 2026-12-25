@@ -1,7 +1,7 @@
 BeforeAll {
     . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
 
-    function New-TestTree {
+    function Write-TestTree {
         param([string]$Path)
 
         New-Item -Path (Join-Path -Path $Path -ChildPath 'nested/deeper') -ItemType Directory -Force | Out-Null
@@ -19,7 +19,7 @@ BeforeAll {
 Describe 'Clear-WUDirectory' {
     BeforeEach {
         $script:Target = Join-Path -Path $TestDrive -ChildPath "clear target $([guid]::NewGuid())"
-        New-TestTree -Path $script:Target
+        Write-TestTree -Path $script:Target
     }
 
     It 'removes every entry, including hidden and read-only files, and keeps the directory' {
@@ -31,7 +31,7 @@ Describe 'Clear-WUDirectory' {
 
     It 'removes a directory link inside the directory without touching the linked directory' {
         $outside = Join-Path -Path $TestDrive -ChildPath "outside $([guid]::NewGuid())"
-        New-TestTree -Path $outside
+        Write-TestTree -Path $outside
         New-Item -Path (Join-Path -Path $script:Target -ChildPath 'link') -ItemType Junction -Value $outside | Out-Null
 
         Clear-WUDirectory -LiteralPath $script:Target -Confirm:$false

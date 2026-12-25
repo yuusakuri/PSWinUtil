@@ -3,7 +3,7 @@ BeforeDiscovery {
 
     # Every installer that only hands a fixed package ID to Install-WUWingetPackage is found from its source, so a new
     # installer is tested without copying its ID here. The network contract test checks that each ID exists in WinGet.
-    $installers = foreach ($command in Get-Command -Module PSWinUtil -Name 'Install-WU*' -CommandType Function) {
+    $script:Installers = foreach ($command in Get-Command -Module PSWinUtil -Name 'Install-WU*' -CommandType Function) {
         $calls = @($command.ScriptBlock.Ast.FindAll({
                     param($node)
                     $node -is [System.Management.Automation.Language.CommandAst] -and
@@ -66,7 +66,7 @@ Describe 'WinGet package installers' {
         }
     }
 
-    It 'installs <PackageId> with <Installer>' -ForEach $installers {
+    It 'installs <PackageId> with <Installer>' -ForEach $script:Installers {
         $parameters = @{ Confirm = $false }
         if ($HasVersion) { $parameters.Version = '1.2.3' }
 
@@ -77,7 +77,7 @@ Describe 'WinGet package installers' {
         if ($HasVersion) { $script:InstalledPackages[0].Version | Should -BeExactly '1.2.3' }
     }
 
-    It 'installs another release of the package with <Installer> -<IdParameter>' -ForEach @($installers | Where-Object { $_.IdParameter }) {
+    It 'installs another release of the package with <Installer> -<IdParameter>' -ForEach @($script:Installers | Where-Object { $_.IdParameter }) {
         $override = @{ $IdParameter = 'Example.Package.Next' }
 
         & $Installer -Confirm:$false @override
@@ -85,7 +85,7 @@ Describe 'WinGet package installers' {
         $script:InstalledPackages.Id | Should -BeExactly 'Example.Package.Next'
     }
 
-    It 'installs nothing when <Installer> runs with WhatIf' -ForEach $installers {
+    It 'installs nothing when <Installer> runs with WhatIf' -ForEach $script:Installers {
         & $Installer -WhatIf
 
         $script:InstalledPackages | Should -HaveCount 0

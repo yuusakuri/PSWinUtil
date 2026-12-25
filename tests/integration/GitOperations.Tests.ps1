@@ -14,7 +14,7 @@ BeforeAll {
         $result.StandardOutput.Trim()
     }
 
-    function New-TestCommit {
+    function Add-TestCommit {
         param([string]$Path, [string]$FileName, [string]$Content)
 
         [IO.File]::WriteAllText((Join-Path -Path $Path -ChildPath $FileName), $Content)
@@ -23,7 +23,7 @@ BeforeAll {
         Invoke-TestGit $Path rev-parse HEAD
     }
 
-    function New-TestBareRepository {
+    function Initialize-TestBareRepository {
         param([string]$Name)
 
         $path = Join-Path -Path $TestDrive -ChildPath "$Name $([guid]::NewGuid()).git"
@@ -134,9 +134,9 @@ Describe 'Git operations in a temporary repository' {
     }
 
     It 'fetches every configured remote with All' {
-        $first = New-TestBareRepository -Name 'first'
-        $second = New-TestBareRepository -Name 'second'
-        $commit = New-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'shared'
+        $first = Initialize-TestBareRepository -Name 'first'
+        $second = Initialize-TestBareRepository -Name 'second'
+        $commit = Add-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'shared'
         foreach ($remote in @{ Name = 'first'; Path = $first }, @{ Name = 'second'; Path = $second }) {
             Invoke-TestGit $script:Repository remote add $remote.Name $remote.Path | Out-Null
             Invoke-TestGit $script:Repository push --quiet $remote.Name main | Out-Null
@@ -151,9 +151,9 @@ Describe 'Git operations in a temporary repository' {
     }
 
     It 'replaces a rewritten branch on the remote but refuses when the remote moved' {
-        $remote = New-TestBareRepository -Name 'origin'
+        $remote = Initialize-TestBareRepository -Name 'origin'
         Invoke-TestGit $script:Repository remote add origin $remote | Out-Null
-        New-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'first' | Out-Null
+        Add-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'first' | Out-Null
         Invoke-TestGit $script:Repository push --quiet --set-upstream origin main | Out-Null
         Invoke-TestGit $script:Repository commit --quiet --amend -m 'rewritten' | Out-Null
         $rewritten = Invoke-TestGit $script:Repository rev-parse HEAD
@@ -167,7 +167,7 @@ Describe 'Git operations in a temporary repository' {
         Invoke-WUNativeCommand -Command git -ArgumentList @('clone', '--quiet', $remote, $other) -CaptureOutput -ErrorAction Stop | Out-Null
         Invoke-TestGit $other config user.name 'Other' | Out-Null
         Invoke-TestGit $other config user.email 'other@example.invalid' | Out-Null
-        $theirs = New-TestCommit -Path $other -FileName 'theirs.txt' -Content 'theirs'
+        $theirs = Add-TestCommit -Path $other -FileName 'theirs.txt' -Content 'theirs'
         Invoke-TestGit $other push --quiet origin main | Out-Null
         Invoke-TestGit $script:Repository commit --quiet --amend -m 'rewritten again' | Out-Null
 
@@ -176,9 +176,9 @@ Describe 'Git operations in a temporary repository' {
     }
 
     It 'checks out one selected submodule and its nested submodule with Recurse' {
-        $nested = New-TestBareRepository -Name 'nested'
-        $library = New-TestBareRepository -Name 'library'
-        $other = New-TestBareRepository -Name 'other'
+        $nested = Initialize-TestBareRepository -Name 'nested'
+        $library = Initialize-TestBareRepository -Name 'library'
+        $other = Initialize-TestBareRepository -Name 'other'
         $work = Join-Path -Path $TestDrive -ChildPath "seed $([guid]::NewGuid())"
         $fileProtocol = @('-c', 'protocol.file.allow=always')
         foreach ($item in @(
@@ -193,10 +193,10 @@ Describe 'Git operations in a temporary repository' {
             if ($item.Submodule) {
                 Invoke-TestGit $work @fileProtocol submodule --quiet add $item.Submodule nested | Out-Null
             }
-            New-TestCommit -Path $work -FileName 'readme.txt' -Content 'seed' | Out-Null
+            Add-TestCommit -Path $work -FileName 'readme.txt' -Content 'seed' | Out-Null
             Invoke-TestGit $work push --quiet origin main | Out-Null
         }
-        New-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'root' | Out-Null
+        Add-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'root' | Out-Null
         Invoke-TestGit $script:Repository @fileProtocol submodule --quiet add $library 'modules/library' | Out-Null
         Invoke-TestGit $script:Repository @fileProtocol submodule --quiet add $other 'modules/other' | Out-Null
         Invoke-TestGit $script:Repository commit --quiet -m 'Add submodules' | Out-Null
@@ -220,7 +220,7 @@ Describe 'Git operations in a temporary repository' {
     }
 
     It 'keeps working tree changes when a hard reset runs under WhatIf' {
-        New-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'committed' | Out-Null
+        Add-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'committed' | Out-Null
         $path = Join-Path -Path $script:Repository -ChildPath 'data.txt'
         [IO.File]::WriteAllText($path, 'changed')
 
@@ -230,8 +230,8 @@ Describe 'Git operations in a temporary repository' {
     }
 
     It 'starts no rebase when a commit edit runs under WhatIf' {
-        New-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'first' | Out-Null
-        New-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'second' | Out-Null
+        Add-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'first' | Out-Null
+        Add-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'second' | Out-Null
         $head = Invoke-TestGit $script:Repository rev-parse HEAD
 
         Invoke-WUGitCommitEdit -Revision HEAD~1 -Path $script:Repository -WhatIf
@@ -241,7 +241,7 @@ Describe 'Git operations in a temporary repository' {
     }
 
     It 'restores only the selected paths to HEAD in the index and the working tree' {
-        New-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'committed' | Out-Null
+        Add-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'committed' | Out-Null
         [IO.File]::WriteAllText((Join-Path -Path $script:Repository -ChildPath 'other.txt'), 'other')
         Invoke-TestGit $script:Repository add -- other.txt | Out-Null
         Invoke-TestGit $script:Repository commit --quiet -m 'other' | Out-Null
@@ -260,14 +260,14 @@ Describe 'Git operations in a temporary repository' {
 
     Context 'with a bare remote' {
         BeforeEach {
-            $script:Remote = New-TestBareRepository -Name 'origin'
+            $script:Remote = Initialize-TestBareRepository -Name 'origin'
             Invoke-TestGit $script:Repository remote add origin $script:Remote | Out-Null
-            $script:Pushed = New-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'pushed'
+            $script:Pushed = Add-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'pushed'
             Invoke-TestGit $script:Repository push --quiet --set-upstream origin main | Out-Null
         }
 
         It 'pushes the current branch, and pushes nothing with WhatIf' {
-            $local = New-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'local'
+            $local = Add-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'local'
 
             Invoke-WUGitPush -Path $script:Repository -WhatIf
             Invoke-TestGit $script:Remote rev-parse main | Should -BeExactly $script:Pushed
@@ -277,7 +277,7 @@ Describe 'Git operations in a temporary repository' {
         }
 
         It 'resets the current branch to the remote branch and discards local commits and changes' {
-            New-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'local' | Out-Null
+            Add-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'local' | Out-Null
             [IO.File]::WriteAllText((Join-Path -Path $script:Repository -ChildPath 'data.txt'), 'uncommitted')
 
             Invoke-WUGitResetRemote -Path $script:Repository -Confirm:$false
@@ -299,7 +299,7 @@ Describe 'Git operations in a temporary repository' {
     }
 
     It 'drops only the selected stash' {
-        New-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'committed' | Out-Null
+        Add-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'committed' | Out-Null
         foreach ($message in 'older', 'newer') {
             [IO.File]::WriteAllText((Join-Path -Path $script:Repository -ChildPath 'data.txt'), $message)
             Invoke-TestGit $script:Repository stash push --quiet -m $message | Out-Null
@@ -375,8 +375,8 @@ Describe 'Git operations in a temporary repository' {
 
     Context 'commits and the working tree' {
         BeforeEach {
-            $script:First = New-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'first'
-            $script:Second = New-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'second'
+            $script:First = Add-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'first'
+            $script:Second = Add-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'second'
         }
 
         It 'shows the patch of a commit, a range, and uncommitted changes' {
@@ -449,8 +449,8 @@ Describe 'Git operations in a temporary repository' {
 
         It 'applies a commit from another branch, and stops, continues, or aborts on a conflict' {
             Invoke-TestGit $script:Repository switch --quiet -c feature $script:First | Out-Null
-            $feature = New-TestCommit -Path $script:Repository -FileName 'feature.txt' -Content 'feature'
-            $conflict = New-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'feature change'
+            $feature = Add-TestCommit -Path $script:Repository -FileName 'feature.txt' -Content 'feature'
+            $conflict = Add-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'feature change'
             Invoke-TestGit $script:Repository switch --quiet main | Out-Null
 
             Invoke-WUGitCherryPick -Revision $feature -Path $script:Repository
@@ -499,8 +499,8 @@ Describe 'Git operations in a temporary repository' {
 
     Context 'with an updated remote' {
         BeforeEach {
-            $script:Remote = New-TestBareRepository -Name 'shared'
-            New-TestCommit -Path $script:Repository -FileName 'base.txt' -Content 'base' | Out-Null
+            $script:Remote = Initialize-TestBareRepository -Name 'shared'
+            Add-TestCommit -Path $script:Repository -FileName 'base.txt' -Content 'base' | Out-Null
             Invoke-TestGit $script:Repository remote add origin $script:Remote | Out-Null
             Invoke-TestGit $script:Repository remote add upstream $script:Remote | Out-Null
             Invoke-TestGit $script:Repository push --quiet --set-upstream origin main | Out-Null
@@ -508,7 +508,7 @@ Describe 'Git operations in a temporary repository' {
             Invoke-WUNativeCommand -Command git -ArgumentList @('clone', '--quiet', $script:Remote, $script:Other) -CaptureOutput -ErrorAction Stop | Out-Null
             Invoke-TestGit $script:Other config user.name 'Other' | Out-Null
             Invoke-TestGit $script:Other config user.email 'other@example.invalid' | Out-Null
-            $script:Theirs = New-TestCommit -Path $script:Other -FileName 'theirs.txt' -Content 'theirs'
+            $script:Theirs = Add-TestCommit -Path $script:Other -FileName 'theirs.txt' -Content 'theirs'
             Invoke-TestGit $script:Other push --quiet origin main | Out-Null
         }
 
@@ -516,7 +516,7 @@ Describe 'Git operations in a temporary repository' {
             @{ Command = 'Invoke-WUGitPullRebase'; Parameters = @{ Remote = 'origin'; Branch = 'main' } }
             @{ Command = 'Invoke-WUGitRebaseBase'; Parameters = @{} }
         ) {
-            New-TestCommit -Path $script:Repository -FileName 'mine.txt' -Content 'mine' | Out-Null
+            Add-TestCommit -Path $script:Repository -FileName 'mine.txt' -Content 'mine' | Out-Null
 
             & $Command @Parameters -Path $script:Repository
 
@@ -526,7 +526,7 @@ Describe 'Git operations in a temporary repository' {
 
         It 'fast-forwards the base branch and rebases the current branch on it' {
             Invoke-TestGit $script:Repository switch --quiet -c topic | Out-Null
-            New-TestCommit -Path $script:Repository -FileName 'topic.txt' -Content 'topic' | Out-Null
+            Add-TestCommit -Path $script:Repository -FileName 'topic.txt' -Content 'topic' | Out-Null
 
             Invoke-WUGitPullBase -Path $script:Repository
 

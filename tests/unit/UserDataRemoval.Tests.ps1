@@ -101,7 +101,7 @@ Describe 'Remove-WUAndroidEmulator' {
 
 Describe 'Import-WUCertificateAuthority' {
     BeforeAll {
-        function New-TestCertificateFile {
+        function Write-TestCertificateFile {
             param([bool]$CertificateAuthority, [string]$Name)
 
             $key = [Security.Cryptography.RSA]::Create(2048)
@@ -138,8 +138,8 @@ Describe 'Import-WUCertificateAuthority' {
             }
         }
 
-        $script:Authority = New-TestCertificateFile -CertificateAuthority $true -Name 'authority'
-        $script:Leaf = New-TestCertificateFile -CertificateAuthority $false -Name 'leaf'
+        $script:Authority = Write-TestCertificateFile -CertificateAuthority $true -Name 'authority'
+        $script:Leaf = Write-TestCertificateFile -CertificateAuthority $false -Name 'leaf'
         $script:NotCertificate = Join-Path -Path $TestDrive -ChildPath 'not-a-certificate.cer'
         [IO.File]::WriteAllText($script:NotCertificate, 'not a certificate')
     }

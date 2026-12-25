@@ -27,7 +27,10 @@ Describe 'Connect-WUDockerArtifactory' {
         $env:Path = "$script:FakeDirectory;$env:Path"
         $env:PSWINUTIL_FAKE_DOCKER_LOG = Join-Path -Path $TestDrive -ChildPath "docker $([guid]::NewGuid()).log"
         $env:PSWINUTIL_FAKE_DOCKER_FAIL = $null
-        $script:Token = ConvertTo-SecureString -String 'tok-123+/=' -AsPlainText -Force
+        $script:Token = [securestring]::new()
+        foreach ($character in 'tok-123+/='.ToCharArray()) {
+            $script:Token.AppendChar($character)
+        }
     }
 
     AfterEach {

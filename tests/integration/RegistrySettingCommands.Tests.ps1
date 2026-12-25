@@ -88,3 +88,55 @@ Describe 'Windows setting command state transitions' -Skip:(-not $runRegistrySet
         }
     }
 }
+
+# The expected values come from the "Display options for update notifications" policy in WindowsUpdate.admx, not from
+# the module's registry catalog, and the test reads them through the .NET registry API instead of the module.
+Describe 'Set-WUWindowsUpdateNotificationLevel policy values' -Skip:(-not $runRegistrySettings) {
+    BeforeAll {
+        $script:PolicyKey = 'Software\Policies\Microsoft\Windows\WindowsUpdate'
+        $script:PolicyValueNames = @('SetUpdateNotificationLevel', 'UpdateNotificationLevel')
+
+        function Get-TestPolicyValue {
+            $key = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey($script:PolicyKey)
+            try {
+                foreach ($name in $script:PolicyValueNames) {
+                    if ($key -and $key.GetValueNames() -contains $name) {
+                        '{0}={1}:{2}' -f $name, $key.GetValueKind($name), $key.GetValue($name)
+                    } else {
+                        "$name=absent"
+                    }
+                }
+            } finally {
+                if ($key) { $key.Dispose() }
+            }
+        }
+    }
+
+    BeforeEach {
+        $script:Saved = @(
+            foreach ($name in $script:PolicyValueNames) {
+                [pscustomobject]@{ Name = $name; Stored = (Get-WURegistryProperty -Path "Registry::HKEY_LOCAL_MACHINE\$script:PolicyKey" -Name $name) }
+            }
+        )
+    }
+
+    AfterEach {
+        foreach ($property in $script:Saved) {
+            if ($null -eq $property.Stored) {
+                Remove-WURegistryProperty -Path "Registry::HKEY_LOCAL_MACHINE\$script:PolicyKey" -Name $property.Name
+            } else {
+                Set-WURegistryProperty -Path "Registry::HKEY_LOCAL_MACHINE\$script:PolicyKey" -Name $property.Name -Value $property.Stored.Value -Type $property.Stored.Type
+            }
+        }
+    }
+
+    It 'writes the policy values for <Level>' -TestCases @(
+        @{ Level = 'RestartWarningsOnly'; Expected = @('SetUpdateNotificationLevel=DWord:1', 'UpdateNotificationLevel=DWord:1') }
+        @{ Level = 'None'; Expected = @('SetUpdateNotificationLevel=DWord:1', 'UpdateNotificationLevel=DWord:2') }
+        @{ Level = 'Default'; Expected = @('SetUpdateNotificationLevel=absent', 'UpdateNotificationLevel=absent') }
+    ) {
+        Set-WUWindowsUpdateNotificationLevel -Level $Level
+
+        @(Get-TestPolicyValue) | Should -Be $Expected
+    }
+}

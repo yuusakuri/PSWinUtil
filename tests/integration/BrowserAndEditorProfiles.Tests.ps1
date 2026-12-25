@@ -2,7 +2,7 @@ BeforeAll {
     . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
 
     # A fake Chrome user data directory with the files Chrome keeps in each profile.
-    function New-TestChromeProfile {
+    function Write-TestChromeProfile {
         param([string]$UserData, [string]$Name, [string]$PreferencesJson)
 
         $directory = Join-Path -Path $UserData -ChildPath $Name
@@ -18,11 +18,11 @@ BeforeAll {
 Describe 'Chrome profiles' {
     BeforeEach {
         $script:UserData = Join-Path -Path $TestDrive -ChildPath "User Data $([guid]::NewGuid())"
-        $script:Default = New-TestChromeProfile -UserData $script:UserData -Name 'Default' -PreferencesJson '{"account_info":[{"email":"person@example.com"}]}'
-        $script:Work = New-TestChromeProfile -UserData $script:UserData -Name 'Profile 2' -PreferencesJson '{"google":{"services":{"username":"Work@Example.com"}}}'
-        New-TestChromeProfile -UserData $script:UserData -Name 'System Profile' -PreferencesJson '{"account_info":[{"email":"person@example.com"}]}' | Out-Null
-        New-TestChromeProfile -UserData $script:UserData -Name 'Profile 3' -PreferencesJson $null | Out-Null
-        New-TestChromeProfile -UserData $script:UserData -Name 'Profile 4' -PreferencesJson '{"account_info":[{"email":"not an address"}]}' | Out-Null
+        $script:Default = Write-TestChromeProfile -UserData $script:UserData -Name 'Default' -PreferencesJson '{"account_info":[{"email":"person@example.com"}]}'
+        $script:Work = Write-TestChromeProfile -UserData $script:UserData -Name 'Profile 2' -PreferencesJson '{"google":{"services":{"username":"Work@Example.com"}}}'
+        Write-TestChromeProfile -UserData $script:UserData -Name 'System Profile' -PreferencesJson '{"account_info":[{"email":"person@example.com"}]}' | Out-Null
+        Write-TestChromeProfile -UserData $script:UserData -Name 'Profile 3' -PreferencesJson $null | Out-Null
+        Write-TestChromeProfile -UserData $script:UserData -Name 'Profile 4' -PreferencesJson '{"account_info":[{"email":"not an address"}]}' | Out-Null
     }
 
     It 'reads the signed-in address from <Source>' -ForEach @(
