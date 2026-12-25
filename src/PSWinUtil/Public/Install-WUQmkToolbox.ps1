@@ -25,6 +25,6 @@ function Install-WUQmkToolbox {
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 
-    $parameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
-    Install-WUWingetPackage -Id 'QMK.QMKToolbox' @parameters
+    $shouldProcessParameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
+    Install-WUWingetPackage -Id 'QMK.QMKToolbox' @shouldProcessParameters
 }

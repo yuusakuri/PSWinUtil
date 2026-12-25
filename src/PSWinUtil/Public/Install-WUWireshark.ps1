@@ -25,6 +25,6 @@ function Install-WUWireshark {
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 
-    $parameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
-    Install-WUWingetPackage -Id 'WiresharkFoundation.Wireshark' @parameters
+    $shouldProcessParameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
+    Install-WUWingetPackage -Id 'WiresharkFoundation.Wireshark' @shouldProcessParameters
 }

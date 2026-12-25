@@ -25,6 +25,6 @@ function Install-WUGraphviz {
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 
-    $parameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
-    Install-WUWingetPackage -Id 'Graphviz.Graphviz' @parameters
+    $shouldProcessParameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
+    Install-WUWingetPackage -Id 'Graphviz.Graphviz' @shouldProcessParameters
 }

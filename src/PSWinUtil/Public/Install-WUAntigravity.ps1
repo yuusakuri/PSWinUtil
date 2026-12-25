@@ -25,6 +25,6 @@ function Install-WUAntigravity {
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 
-    $parameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
-    Install-WUWingetPackage -Id 'Google.Antigravity' @parameters
+    $shouldProcessParameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
+    Install-WUWingetPackage -Id 'Google.Antigravity' @shouldProcessParameters
 }

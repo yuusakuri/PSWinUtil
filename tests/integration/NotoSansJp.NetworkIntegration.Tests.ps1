@@ -7,6 +7,8 @@ Describe 'Noto Sans JP publisher download' -Tag Network, Online {
         $originalLocalAppData = $env:LOCALAPPDATA
         $env:LOCALAPPDATA = $TestDrive
         Mock -CommandName Set-WURegistryProperty -ModuleName PSWinUtil
+        Mock -CommandName Get-WURegistryProperty -ModuleName PSWinUtil
+        Mock -CommandName Invoke-WUUserFontResource -ModuleName PSWinUtil -MockWith { $true }
 
         try {
             Install-WUNotoSansJp -Confirm:$false

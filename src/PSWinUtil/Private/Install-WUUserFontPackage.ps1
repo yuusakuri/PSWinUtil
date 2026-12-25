@@ -8,6 +8,8 @@ function Install-WUUserFontPackage {
 
         [string[]]$FontFile,
 
+        [hashtable]$DisplayName = @{},
+
         [switch]$Archive
     )
 
@@ -38,29 +40,29 @@ function Install-WUUserFontPackage {
             }
             $changed = $existing -ne (Get-FileHash -LiteralPath $staged -Algorithm SHA256 -ErrorAction Stop).Hash
             $type = if ($name.EndsWith('.otf')) { 'OpenType' } else { 'TrueType' }
-            $displayName = [IO.Path]::GetFileNameWithoutExtension($name) -replace '-', ' '
-            $registryName = "$displayName ($type)"
+            $fontName = if ($DisplayName.ContainsKey($name)) { $DisplayName[$name] } else { [IO.Path]::GetFileNameWithoutExtension($name) -replace '-', ' ' }
+            $registryName = "$fontName ($type)"
             $registered = Get-WURegistryProperty -Path $registryPath -Name $registryName -ErrorAction Stop
             if (-not $changed -and $registered.Value -eq $destination) {
                 continue
             }
             if ($changed) {
-                Move-Item -LiteralPath $staged -Destination $destination -Force -Confirm:$false -ErrorAction Stop
+                Update-WUUserFontFile -Source $staged -Destination $destination -Replace:($null -ne $existing)
             }
-            if (-not [PSWinUtil.UserFontResource]::Load($destination)) {
+            if (-not (Invoke-WUUserFontResource -Action Load -Path $destination)) {
                 throw "Windows could not load the font $destination."
             }
             try {
                 Set-WURegistryProperty -Path $registryPath -Name $registryName -Value $destination -Type String -Confirm:$false -ErrorAction Stop
                 $fontChanged = $true
             } catch {
-                [void][PSWinUtil.UserFontResource]::Unload($destination)
+                [void](Invoke-WUUserFontResource -Action Unload -Path $destination)
                 throw
             }
         }
     } finally {
         if ($fontChanged) {
-            [void][PSWinUtil.UserFontResource]::Broadcast()
+            [void](Invoke-WUUserFontResource -Action Broadcast)
         }
         Remove-Item -LiteralPath $tempDirectory -Recurse -Force -Confirm:$false -ErrorAction SilentlyContinue
     }

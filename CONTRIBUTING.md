@@ -38,6 +38,13 @@ git switch -c 'fix/describe-the-change'
 
 Implement exported commands in `src/PSWinUtil/Public/` and internal functions in `src/PSWinUtil/Private/`, with one function per file. Put behavior tests in `tests/unit/` or `tests/integration/`. Put checks for the distribution, manifest, public help, and generated documentation in `tests/tidy/`. The [architecture explanation](docs/explanation/architecture.md) describes the build output and each test suite.
 
+Commands that change the system declare `SupportsShouldProcess`, so users get `-WhatIf` and `-Confirm`. Use one of these two forms:
+
+- A command that only calls another command, such as a WinGet package wrapper, passes `-WhatIf` and `-Confirm` through: `$shouldProcessParameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'`, then `@shouldProcessParameters`.
+- A command that does more than one step calls `$PSCmdlet.ShouldProcess()` once before the first change, then calls the commands inside it with `-WhatIf:$false -Confirm:$false`, so the user is asked only once.
+
+To ask the user a yes-or-no question outside `-Confirm`, use `Confirm-WUAction`, which uses the host's choice prompt with No as the default.
+
 ## Development commands
 
 `dev.ps1` provides the same verification entry points locally and in CI. Running it without a command displays its usage.

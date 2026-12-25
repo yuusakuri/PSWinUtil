@@ -1,6 +1,6 @@
 # 統合テストのケース
 
-[テストケース仕様書](../test-cases.md)のテストケース表。47 ファイルの 458 ケースを掲載する。
+[テストケース仕様書](../test-cases.md)のテストケース表。50 ファイルの 461 ケースを掲載する。
 
 ## CommandReference
 
@@ -788,3 +788,27 @@
 | テストケースID | 目的 | 事前条件 | 入力 | 操作 | 期待結果 |
 | --- | --- | --- | --- | --- | --- |
 | [IT-47-01](../../../tests/integration/UsbDiskImageVirtualDisk.Tests.ps1#L6) | 仮想ディスクにセクター単位でイメージを書き込み、対象範囲より後ろのデータを保持すること。 | 管理者権限の Windows で DiskPart とディスクイメージのマウントを利用できるようにし、<code>PSWINUTIL&#95;RUN&#95;VIRTUAL&#95;DISK&#95;INTEGRATION=1</code> を設定する。 | — | 1. 32 MiB の固定 VHD を作成してマウントし、書き込み対象がこの VHD であることを確認する。<br>2. テストイメージをセクター単位で書き込む。<br>3. VHD をアンマウントし、先頭からイメージの長さと、その直後の1バイトを読み戻す。 | 読み戻したバイト列が元のイメージと一致し、直後の1バイトは 0 のままである。 |
+
+## ArchiveExtraction
+
+実装は [ArchiveExtraction.Tests.ps1](../../../tests/integration/ArchiveExtraction.Tests.ps1)。
+
+| テストケースID | 目的 | 事前条件 | 入力 | 操作 | 期待結果 |
+| --- | --- | --- | --- | --- | --- |
+| [IT-48-01](../../../tests/integration/ArchiveExtraction.Tests.ps1#L6) | tar アーカイブを全件展開でき、項目名を指定して1件だけ展開できること。 | — | — | 1. <code>New-Item -Path (Join-Path $TestDrive &#x27;source files&#x27;) -ItemType Directory</code> を実行する。<br>2. <code>Invoke-WUNativeCommand -Command &#x27;tar.exe&#x27; -ArgumentList @( &#x27;-cf&#x27;, $archive, &#x27;-C&#x27;, $fixture.FullName, &#x27;one.txt&#x27;, &#x27;two.txt&#x27; ) -CaptureOutput -ErrorAction Stop</code> を実行する。<br>3. <code>Expand-WUArchive -LiteralPath $archive</code> を実行する。<br>4. <code>Expand-WUArchive -LiteralPath $archive -EntryPath &#x27;two.txt&#x27; -Destination (Join-Path $TestDrive &#x27;selected files&#x27;)</code> を実行する。 | <code>&#91;IO.File&#93;::ReadAllText((Join-Path $full.FullName &#x27;one.txt&#x27;))</code> が <code>&#x27;first&#x27;</code> と厳密に一致する。<br><code>&#91;IO.File&#93;::ReadAllText((Join-Path $full.FullName &#x27;two.txt&#x27;))</code> が <code>&#x27;second&#x27;</code> と厳密に一致する。<br><code>@(Get-ChildItem -LiteralPath $selected.FullName -Name)</code> が <code>@(&#x27;two.txt&#x27;)</code> と等しい。 |
+
+## UserFontResource
+
+実装は [UserFontResource.Tests.ps1](../../../tests/integration/UserFontResource.Tests.ps1)。
+
+| テストケースID | 目的 | 事前条件 | 入力 | 操作 | 期待結果 |
+| --- | --- | --- | --- | --- | --- |
+| [IT-49-01](../../../tests/integration/UserFontResource.Tests.ps1#L6) | フォントファイルを Windows のセッションへ読み込み、解除できること。 | Windows のフォントをテスト用のディレクトリへ複製する。 | — | 1. 複製したフォントを読み込む。<br>2. 同じフォントを解除する。 | 読み込みと解除の両方が成功を返す。 |
+
+## Waifu2xExtensionGuiArchive
+
+実装は [Waifu2xExtensionGuiArchive.Tests.ps1](../../../tests/integration/Waifu2xExtensionGuiArchive.Tests.ps1)。
+
+| テストケースID | 目的 | 事前条件 | 入力 | 操作 | 期待結果 |
+| --- | --- | --- | --- | --- | --- |
+| [IT-50-01](../../../tests/integration/Waifu2xExtensionGuiArchive.Tests.ps1#L10) | 実際のネイティブコマンドでアーカイブを検証・展開すること。 | — | — | 1. <code>New-Item -Path $package -ItemType Directory -Force</code> を実行する。<br>2. <code>Invoke-WUNativeCommand -Command &#x27;tar.exe&#x27; -ArgumentList @( &#x27;-cf&#x27;, $script:ArchiveFixture, &#x27;-C&#x27;, $fixture, &#x27;waifu2x-extension-gui&#x27; ) -CaptureOutput -ErrorAction Stop</code> を実行する。<br>3. <code>Get-FileHash -LiteralPath $script:ArchiveFixture -Algorithm SHA256</code> を実行する。<br>4. <code>Install-WUWaifu2xExtensionGui -Destination $script:Destination -Confirm:$false</code> を実行する。 | <code>$result.Succeeded</code> が真になる。<br><code>&#91;IO.File&#93;::ReadAllText($path)</code> が <code>&#x27;fixture executable&#x27;</code> と等しい。<br><code>@(Get-ChildItem -LiteralPath $script:Destination).Name</code> が <code>&#x27;v3.2.1&#x27;</code> と等しい。 |
