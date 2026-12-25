@@ -348,4 +348,219 @@ Describe 'Git operations in a temporary repository' {
             [IO.File]::ReadAllText($script:CredentialStore) | Should -BeExactly $before
         }
     }
+
+    Context 'configuration' {
+        It 'writes <Key> to the <Scope> configuration with <Command>' -ForEach @(
+            @{ Command = 'Invoke-WUGitConfigSetDefaultBranch'; Parameters = @{ Branch = 'trunk' }; Key = 'init.defaultBranch'; Expected = 'trunk'; Scope = 'global' }
+            @{ Command = 'Invoke-WUGitConfigSetEmail'; Parameters = @{ Email = 'new@example.invalid' }; Key = 'user.email'; Expected = 'new@example.invalid'; Scope = 'global' }
+            @{ Command = 'Invoke-WUGitConfigSetUsername'; Parameters = @{ Username = 'New Name' }; Key = 'user.name'; Expected = 'New Name'; Scope = 'global' }
+            @{ Command = 'Invoke-WUGitConfigSetHttpBuffer'; Parameters = @{ Bytes = 524288000 }; Key = 'http.postBuffer'; Expected = '524288000'; Scope = 'global' }
+            @{ Command = 'Invoke-WUGitConfigEnablePruneFetch'; Parameters = @{}; Key = 'fetch.prune'; Expected = 'true'; Scope = 'global' }
+            @{ Command = 'Invoke-WUGitConfigEnableRebaseOnPull'; Parameters = @{}; Key = 'pull.rebase'; Expected = 'true'; Scope = 'global' }
+            @{ Command = 'Invoke-WUGitConfigUseCredentialManager'; Parameters = @{}; Key = 'credential.helper'; Expected = 'manager'; Scope = 'global' }
+            @{ Command = 'Invoke-WUGitConfigSetEmail'; Parameters = @{ Email = 'local@example.invalid'; Local = $true }; Key = 'user.email'; Expected = 'local@example.invalid'; Scope = 'local' }
+            @{ Command = 'Invoke-WUGitConfigEnableRebaseOnPull'; Parameters = @{ Local = $true }; Key = 'pull.rebase'; Expected = 'true'; Scope = 'local' }
+            @{ Command = 'Invoke-WUGitConfigEnableOriginAllFetch'; Parameters = @{}; Key = 'remote.origin.fetch'; Expected = '+refs/heads/*:refs/remotes/origin/*'; Scope = 'local' }
+        ) {
+            Invoke-TestGit $script:Repository config "--$Scope" $Key 'previous' | Out-Null
+            Invoke-TestGit $script:Repository config "--$Scope" --add $Key 'duplicate' | Out-Null
+
+            & $Command @Parameters -Path $script:Repository -WhatIf
+            Invoke-TestGit $script:Repository config "--$Scope" --get-all $Key | Should -BeExactly "previous`nduplicate"
+
+            & $Command @Parameters -Path $script:Repository
+            Invoke-TestGit $script:Repository config "--$Scope" --get-all $Key | Should -BeExactly $Expected
+        }
+    }
+
+    Context 'commits and the working tree' {
+        BeforeEach {
+            $script:First = New-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'first'
+            $script:Second = New-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'second'
+        }
+
+        It 'shows the patch of a commit, a range, and uncommitted changes' {
+            Invoke-WUGitCommitPatch -Path $script:Repository | Should -Match '(?m)^\+second$'
+            Invoke-WUGitDiffPatch -Latest -Path $script:Repository | Should -Match '(?m)^\+second$'
+            Invoke-WUGitDiffPatch -BaseRevision $script:First -TargetRevision $script:Second -Path $script:Repository | Should -Match '(?m)^-first$'
+
+            [IO.File]::WriteAllText((Join-Path -Path $script:Repository -ChildPath 'data.txt'), 'changed')
+            New-Item -Path (Join-Path -Path $script:Repository -ChildPath 'sub dir') -ItemType Directory | Out-Null
+            [IO.File]::WriteAllText((Join-Path -Path $script:Repository -ChildPath 'sub dir/new file.txt'), 'new')
+            Invoke-TestGit $script:Repository add -- 'sub dir/new file.txt' | Out-Null
+
+            Invoke-WUGitDiffUncommittedPatch -Path $script:Repository | Should -Match '(?m)^\+changed$'
+            @(Invoke-WUGitDiffUncommittedFiles -Path $script:Repository) | Should -Be @('data.txt', 'sub dir/new file.txt')
+        }
+
+        It 'amends the last commit with staged changes and keeps its message' {
+            [IO.File]::WriteAllText((Join-Path -Path $script:Repository -ChildPath 'data.txt'), 'amended')
+            Invoke-TestGit $script:Repository add -- data.txt | Out-Null
+
+            Invoke-WUGitCommitAmend -Path $script:Repository
+
+            Invoke-TestGit $script:Repository rev-parse HEAD~1 | Should -BeExactly $script:First
+            Invoke-TestGit $script:Repository log -1 --format=%s | Should -BeExactly 'second'
+            Invoke-TestGit $script:Repository show HEAD:data.txt | Should -BeExactly 'amended'
+        }
+
+        It 'removes the last commit and keeps its changes staged' {
+            Invoke-WUGitCommitUncommit -Path $script:Repository -WhatIf
+            Invoke-TestGit $script:Repository rev-parse HEAD | Should -BeExactly $script:Second
+
+            Invoke-WUGitCommitUncommit -Path $script:Repository
+
+            Invoke-TestGit $script:Repository rev-parse HEAD | Should -BeExactly $script:First
+            Invoke-TestGit $script:Repository diff --cached --name-only | Should -BeExactly 'data.txt'
+            [IO.File]::ReadAllText((Join-Path -Path $script:Repository -ChildPath 'data.txt')) | Should -BeExactly 'second'
+        }
+
+        It 'reverts a commit with a new commit or only in the working tree' {
+            Invoke-WUGitCommitRevertWithoutCommit -Revision HEAD -Path $script:Repository
+
+            Invoke-TestGit $script:Repository rev-parse HEAD | Should -BeExactly $script:Second
+            [IO.File]::ReadAllText((Join-Path -Path $script:Repository -ChildPath 'data.txt')) | Should -BeExactly 'first'
+            Invoke-TestGit $script:Repository revert --abort | Out-Null
+
+            Invoke-WUGitCommitRevert -Revision HEAD -Path $script:Repository
+
+            Invoke-TestGit $script:Repository rev-parse HEAD~1 | Should -BeExactly $script:Second
+            Invoke-TestGit $script:Repository show HEAD:data.txt | Should -BeExactly 'first'
+        }
+
+        It 'stashes tracked and untracked changes, lists and shows them, and pops them back' {
+            [IO.File]::WriteAllText((Join-Path -Path $script:Repository -ChildPath 'data.txt'), 'work in progress')
+            [IO.File]::WriteAllText((Join-Path -Path $script:Repository -ChildPath 'untracked.txt'), 'untracked')
+
+            Invoke-WUGitStashPush -Message 'parked work' -Path $script:Repository
+
+            [IO.File]::ReadAllText((Join-Path -Path $script:Repository -ChildPath 'data.txt')) | Should -BeExactly 'second'
+            Join-Path -Path $script:Repository -ChildPath 'untracked.txt' | Should -Not -Exist
+            @(Invoke-WUGitStashList -Path $script:Repository) | Should -HaveCount 1
+            Invoke-WUGitStashList -Path $script:Repository | Should -BeLike '*parked work'
+            Invoke-WUGitStashPatch -Path $script:Repository | Should -Match '(?m)^\+work in progress$'
+
+            Invoke-WUGitStashPop -Path $script:Repository
+
+            [IO.File]::ReadAllText((Join-Path -Path $script:Repository -ChildPath 'data.txt')) | Should -BeExactly 'work in progress'
+            Join-Path -Path $script:Repository -ChildPath 'untracked.txt' | Should -Exist
+            Invoke-WUGitStashList -Path $script:Repository | Should -BeNullOrEmpty
+        }
+
+        It 'applies a commit from another branch, and stops, continues, or aborts on a conflict' {
+            Invoke-TestGit $script:Repository switch --quiet -c feature $script:First | Out-Null
+            $feature = New-TestCommit -Path $script:Repository -FileName 'feature.txt' -Content 'feature'
+            $conflict = New-TestCommit -Path $script:Repository -FileName 'data.txt' -Content 'feature change'
+            Invoke-TestGit $script:Repository switch --quiet main | Out-Null
+
+            Invoke-WUGitCherryPick -Revision $feature -Path $script:Repository
+            Invoke-TestGit $script:Repository show HEAD:feature.txt | Should -BeExactly 'feature'
+            $picked = Invoke-TestGit $script:Repository rev-parse HEAD
+
+            { Invoke-WUGitCherryPick -Revision $conflict -Path $script:Repository } | Should -Throw
+            Invoke-WUGitCherryPickAbort -Path $script:Repository
+            Invoke-TestGit $script:Repository rev-parse HEAD | Should -BeExactly $picked
+            Invoke-TestGit $script:Repository status --porcelain | Should -BeNullOrEmpty
+
+            { Invoke-WUGitCherryPick -Revision $conflict -Path $script:Repository } | Should -Throw
+            [IO.File]::WriteAllText((Join-Path -Path $script:Repository -ChildPath 'data.txt'), 'resolved')
+            Invoke-TestGit $script:Repository add -- data.txt | Out-Null
+            $editor = $env:GIT_EDITOR
+            try {
+                $env:GIT_EDITOR = 'true'
+                Invoke-WUGitCherryPickContinue -Path $script:Repository
+            } finally {
+                $env:GIT_EDITOR = $editor
+            }
+            Invoke-TestGit $script:Repository show HEAD:data.txt | Should -BeExactly 'resolved'
+            Invoke-TestGit $script:Repository rev-parse HEAD~1 | Should -BeExactly $picked
+        }
+
+        It 'continues or aborts a paused rebase' {
+            $editor = $env:GIT_SEQUENCE_EDITOR
+            try {
+                $env:GIT_SEQUENCE_EDITOR = ':'
+                Invoke-WUGitCommitEdit -Revision HEAD~1 -Path $script:Repository
+                Invoke-WUGitRebaseAbort -Path $script:Repository
+                Join-Path -Path $script:Repository -ChildPath '.git/rebase-merge' | Should -Not -Exist
+                Invoke-TestGit $script:Repository rev-parse HEAD | Should -BeExactly $script:Second
+
+                Invoke-WUGitCommitEdit -Revision HEAD~1 -Path $script:Repository
+                Invoke-TestGit $script:Repository commit --quiet --amend -m 'first, edited' | Out-Null
+                Invoke-WUGitRebaseContinue -Path $script:Repository
+            } finally {
+                $env:GIT_SEQUENCE_EDITOR = $editor
+            }
+
+            Join-Path -Path $script:Repository -ChildPath '.git/rebase-merge' | Should -Not -Exist
+            Invoke-TestGit $script:Repository log -2 --format=%s | Should -BeExactly "second`nfirst, edited"
+        }
+    }
+
+    Context 'with an updated remote' {
+        BeforeEach {
+            $script:Remote = New-TestBareRepository -Name 'shared'
+            New-TestCommit -Path $script:Repository -FileName 'base.txt' -Content 'base' | Out-Null
+            Invoke-TestGit $script:Repository remote add origin $script:Remote | Out-Null
+            Invoke-TestGit $script:Repository remote add upstream $script:Remote | Out-Null
+            Invoke-TestGit $script:Repository push --quiet --set-upstream origin main | Out-Null
+            $script:Other = Join-Path -Path $TestDrive -ChildPath "other $([guid]::NewGuid())"
+            Invoke-WUNativeCommand -Command git -ArgumentList @('clone', '--quiet', $script:Remote, $script:Other) -CaptureOutput -ErrorAction Stop | Out-Null
+            Invoke-TestGit $script:Other config user.name 'Other' | Out-Null
+            Invoke-TestGit $script:Other config user.email 'other@example.invalid' | Out-Null
+            $script:Theirs = New-TestCommit -Path $script:Other -FileName 'theirs.txt' -Content 'theirs'
+            Invoke-TestGit $script:Other push --quiet origin main | Out-Null
+        }
+
+        It 'rebases local commits on the remote branch with <Command>' -ForEach @(
+            @{ Command = 'Invoke-WUGitPullRebase'; Parameters = @{ Remote = 'origin'; Branch = 'main' } }
+            @{ Command = 'Invoke-WUGitRebaseBase'; Parameters = @{} }
+        ) {
+            New-TestCommit -Path $script:Repository -FileName 'mine.txt' -Content 'mine' | Out-Null
+
+            & $Command @Parameters -Path $script:Repository
+
+            Invoke-TestGit $script:Repository rev-parse HEAD~1 | Should -BeExactly $script:Theirs
+            Invoke-TestGit $script:Repository log -1 --format=%s | Should -BeExactly 'mine'
+        }
+
+        It 'fast-forwards the base branch and rebases the current branch on it' {
+            Invoke-TestGit $script:Repository switch --quiet -c topic | Out-Null
+            New-TestCommit -Path $script:Repository -FileName 'topic.txt' -Content 'topic' | Out-Null
+
+            Invoke-WUGitPullBase -Path $script:Repository
+
+            Invoke-TestGit $script:Repository branch --show-current | Should -BeExactly 'topic'
+            Invoke-TestGit $script:Repository rev-parse main | Should -BeExactly $script:Theirs
+            Invoke-TestGit $script:Repository rev-parse HEAD~1 | Should -BeExactly $script:Theirs
+        }
+
+        It 'refuses to update the base branch with uncommitted changes' {
+            [IO.File]::WriteAllText((Join-Path -Path $script:Repository -ChildPath 'base.txt'), 'uncommitted')
+
+            { Invoke-WUGitPullBase -Path $script:Repository } | Should -Throw '*working tree must be clean*'
+            Invoke-TestGit $script:Repository rev-parse main | Should -Not -Be $script:Theirs
+        }
+
+        It 'fetches a commit that is not available locally before applying it' {
+            $local = Invoke-WUNativeCommand -Command git -ArgumentList @('-C', $script:Repository, 'cat-file', '-e', "$($script:Theirs)^{commit}") -CaptureOutput -ContinueExitCodes 128 -ErrorAction Stop
+            $local.ExitCode | Should -Be 128
+
+            Invoke-WUGitCherryPick -Revision $script:Theirs -Remote origin -Path $script:Repository
+
+            Invoke-TestGit $script:Repository show HEAD:theirs.txt | Should -BeExactly 'theirs'
+        }
+
+        It 'clones only the latest commit and later fetches the full history' {
+            $clone = Join-Path -Path $TestDrive -ChildPath "shallow $([guid]::NewGuid())"
+            # Git ignores the depth for a plain local path, so the clone uses a file URL.
+            $remoteUri = ([uri]$script:Remote).AbsoluteUri
+
+            Invoke-WUGitCloneShallow -Repository $remoteUri -Destination $clone -Path $TestDrive
+
+            Invoke-TestGit $clone rev-list --count HEAD | Should -BeExactly '1'
+            Invoke-WUGitFetchUnshallow -Path $clone
+            Invoke-TestGit $clone rev-list --count HEAD | Should -BeExactly '2'
+        }
+    }
 }
