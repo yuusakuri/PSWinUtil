@@ -173,7 +173,7 @@ Describe 'Windows 11 user setting registry changes' {
         @{ Command = 'Set-WUJapaneseImeHalfWidthInput'; Parameters = @{} }
     ) {
         # Start from the opposite state of every setting, so a write by mistake would show as a change.
-        Set-WUTaskbarAlignment -Alignment $(if ($Parameters.Alignment -eq 'Left') { 'Center' } else { 'Left' })
+        Set-WUTaskbarAlignment -Alignment $(if ($Parameters['Alignment'] -eq 'Left') { 'Center' } else { 'Left' })
         Set-WUTaskbarSearchMode -Mode Icon
         foreach ($property in $script:Windows11RegistryProperties[4..6]) {
             Set-WURegistryProperty -Path $property.Path -Name $property.Name -Value 1 -Type DWord

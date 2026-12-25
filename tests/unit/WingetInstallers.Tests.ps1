@@ -62,7 +62,7 @@ Describe 'WinGet package installers' {
         $script:InstalledPackages = [Collections.Generic.List[pscustomobject]]::new()
         Mock Install-WUWingetPackage -ModuleName PSWinUtil {
             if ($PesterBoundParameters['WhatIf'] -or $WhatIfPreference) { return }
-            $script:InstalledPackages.Add([pscustomobject]@{ Id = $Id; Version = $Version })
+            $script:InstalledPackages.Add([pscustomobject]@{ Id = $Id; Version = $PesterBoundParameters['Version'] })
         }
     }
 

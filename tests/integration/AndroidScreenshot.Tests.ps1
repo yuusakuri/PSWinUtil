@@ -5,32 +5,8 @@ BeforeAll {
     # lists one ready emulator. Hosted runners cannot boot a real emulator.
     $script:FakeDirectory = Join-Path -Path $TestDrive -ChildPath 'fake adb'
     New-Item -Path $script:FakeDirectory -ItemType Directory | Out-Null
-    $source = @'
-using System;
-using System.IO;
-using System.Text;
-public static class FakeAdb {
-    public static int Main(string[] args) {
-        string joined = string.Join(" ", args);
-        if (joined.Contains("devices")) {
-            Console.Out.Write("List of devices attached\nemulator-5554\tdevice\n\n");
-            return 0;
-        }
-        if (joined.Contains("exec-out screencap -p")) {
-            if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("PSWINUTIL_FAKE_ADB_EMPTY"))) { return 0; }
-            byte[] signature = { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A };
-            byte[] serial = Encoding.ASCII.GetBytes(args[1]);
-            using (Stream output = Console.OpenStandardOutput()) {
-                output.Write(signature, 0, signature.Length);
-                output.Write(serial, 0, serial.Length);
-            }
-            return 0;
-        }
-        return 0;
-    }
-}
-'@
-    Add-Type -TypeDefinition $source -OutputAssembly (Join-Path -Path $script:FakeDirectory -ChildPath 'adb.exe') -OutputType ConsoleApplication
+    $fakeCommand = Join-Path -Path $repositoryRoot -ChildPath 'artifacts/bin/PSWinUtil.FakeCommand/net472/PSWinUtil.FakeCommand.exe'
+    Copy-Item -LiteralPath $fakeCommand -Destination (Join-Path -Path $script:FakeDirectory -ChildPath 'adb.exe')
 }
 
 Describe 'Android screenshots' {

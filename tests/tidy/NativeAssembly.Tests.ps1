@@ -40,8 +40,13 @@ Describe 'C# source layout' {
             ChildPath = 'tests/PSWinUtil.FakeHttpServer/PSWinUtil.FakeHttpServer.csproj'
         }
         $fakeHttpServerProjectPath = Join-Path @fakeHttpServerProjectPathParameters
+        $fakeCommandProjectPathParameters = @{
+            Path = $script:RepositoryRoot
+            ChildPath = 'tests/PSWinUtil.FakeCommand/PSWinUtil.FakeCommand.csproj'
+        }
+        $fakeCommandProjectPath = Join-Path @fakeCommandProjectPathParameters
 
-        foreach ($projectPath in @($nativeProjectPath, $fakeHttpServerProjectPath)) {
+        foreach ($projectPath in @($nativeProjectPath, $fakeHttpServerProjectPath, $fakeCommandProjectPath)) {
             Test-Path -LiteralPath $projectPath -PathType Leaf |
                 Should -BeTrue -Because "$projectPath must exist"
         }

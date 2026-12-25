@@ -4,21 +4,8 @@ BeforeAll {
     # A fake docker.exe that records its arguments and the exact bytes it reads from standard input.
     $script:FakeDirectory = Join-Path -Path $TestDrive -ChildPath 'fake docker'
     New-Item -Path $script:FakeDirectory -ItemType Directory | Out-Null
-    $source = @'
-using System;
-using System.IO;
-public static class FakeDocker {
-    public static int Main(string[] args) {
-        string log = Environment.GetEnvironmentVariable("PSWINUTIL_FAKE_DOCKER_LOG");
-        using (Stream input = Console.OpenStandardInput()) using (MemoryStream buffer = new MemoryStream()) {
-            input.CopyTo(buffer);
-            File.WriteAllLines(log, new[] { string.Join("|", args), BitConverter.ToString(buffer.ToArray()) });
-        }
-        return string.IsNullOrEmpty(Environment.GetEnvironmentVariable("PSWINUTIL_FAKE_DOCKER_FAIL")) ? 0 : 1;
-    }
-}
-'@
-    Add-Type -TypeDefinition $source -OutputAssembly (Join-Path -Path $script:FakeDirectory -ChildPath 'docker.exe') -OutputType ConsoleApplication
+    $fakeCommand = Join-Path -Path $repositoryRoot -ChildPath 'artifacts/bin/PSWinUtil.FakeCommand/net472/PSWinUtil.FakeCommand.exe'
+    Copy-Item -LiteralPath $fakeCommand -Destination (Join-Path -Path $script:FakeDirectory -ChildPath 'docker.exe')
 }
 
 Describe 'Connect-WUDockerArtifactory' {

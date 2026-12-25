@@ -41,6 +41,11 @@ $fakeHttpServerProjectPathParameters = @{
     ChildPath = 'tests/PSWinUtil.FakeHttpServer/PSWinUtil.FakeHttpServer.csproj'
 }
 $fakeHttpServerProjectPath = Join-Path @fakeHttpServerProjectPathParameters
+$fakeCommandProjectPathParameters = @{
+    Path = $repositoryRoot
+    ChildPath = 'tests/PSWinUtil.FakeCommand/PSWinUtil.FakeCommand.csproj'
+}
+$fakeCommandProjectPath = Join-Path @fakeCommandProjectPathParameters
 $formatterSettingsPath = Join-Path -Path $repositoryRoot -ChildPath 'PSScriptFormatterSettings.psd1'
 $analyzerSettingsPath = Join-Path -Path $repositoryRoot -ChildPath 'PSScriptAnalyzerSettings.psd1'
 $analyzerRulesPath = Join-Path -Path $repositoryRoot -ChildPath 'tools/PSScriptAnalyzerRules.psm1'
@@ -170,6 +175,7 @@ function Get-WUDevDotnetSourceFile {
     $projectDirectories = @(
         (Split-Path -Path $nativeProjectPath -Parent)
         (Split-Path -Path $fakeHttpServerProjectPath -Parent)
+        (Split-Path -Path $fakeCommandProjectPath -Parent)
     )
     $files = @()
 
@@ -279,6 +285,7 @@ function Assert-WUDevSource {
         $analyzerSettingsPath
         $nativeProjectPath
         $fakeHttpServerProjectPath
+        $fakeCommandProjectPath
     )
     foreach ($requiredPath in $requiredPaths) {
         if (-not (Test-Path -LiteralPath $requiredPath)) {
@@ -439,7 +446,7 @@ function Publish-WUDevDotnetAssembly {
 function Invoke-WUDevBuild {
     $staleDirectories = @(
         $outputModuleDirectory
-        foreach ($projectPath in @($nativeProjectPath, $fakeHttpServerProjectPath)) {
+        foreach ($projectPath in @($nativeProjectPath, $fakeHttpServerProjectPath, $fakeCommandProjectPath)) {
             Join-Path -Path $artifactsBinDirectory -ChildPath ([System.IO.Path]::GetFileNameWithoutExtension($projectPath))
         }
     )
@@ -474,6 +481,14 @@ function Invoke-WUDevBuild {
         AssemblyFileName = 'PSWinUtil.FakeHttpServer.dll'
     }
     Publish-WUDevDotnetAssembly @fakeHttpServerAssemblyParameters
+
+    # Tests copy this executable as adb.exe or docker.exe.
+    $fakeCommandAssemblyParameters = @{
+        ProjectPath = $fakeCommandProjectPath
+        TargetFramework = 'net472'
+        AssemblyFileName = 'PSWinUtil.FakeCommand.exe'
+    }
+    Publish-WUDevDotnetAssembly @fakeCommandAssemblyParameters
 
     $generatedPowerShellFiles = @(
         Get-ChildItem -LiteralPath $outputModuleDirectory -File -Recurse |

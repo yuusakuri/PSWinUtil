@@ -19,7 +19,7 @@ Describe 'Android device commands' {
         }
         Mock Get-WUConnectedAndroidDevice -ModuleName PSWinUtil { $script:Adb.Devices }
         Mock Invoke-WUAdbCommand -ModuleName PSWinUtil {
-            $target = if ($Serial) { $Serial } elseif ($env:ANDROID_SERIAL) { $env:ANDROID_SERIAL } else { 'emulator-5554' }
+            $target = if ($PesterBoundParameters['Serial']) { $PesterBoundParameters['Serial'] } elseif ($env:ANDROID_SERIAL) { $env:ANDROID_SERIAL } else { 'emulator-5554' }
             switch ($ArgumentList[0]) {
                 'start-server' { $script:Adb.ServerRunning = $true; $script:Adb.ServerStarts++ }
                 'kill-server' { $script:Adb.ServerRunning = $false }
