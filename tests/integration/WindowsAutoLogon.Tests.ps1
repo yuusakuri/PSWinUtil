@@ -50,6 +50,7 @@ Describe 'Windows auto logon commands' {
             $disabledState.Enabled | Should -BeFalse
             $disabledState.UserName | Should -BeNullOrEmpty
             $disabledState.Domain | Should -BeNullOrEmpty
+            { Disable-WUWindowsAutoLogon } | Should -Not -Throw
         } finally {
             $passwordCleanupError = $null
             try {
