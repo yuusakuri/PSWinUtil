@@ -686,7 +686,6 @@ Describe 'Android virtual devices' {
         @{ InvalidPort = 5683 }
     ) {
         { Test-WUAndroidEmulatorPort -Port 5554, $InvalidPort } | Should -Throw
-
     }
 
     It 'rejects an invalid pipeline port' {

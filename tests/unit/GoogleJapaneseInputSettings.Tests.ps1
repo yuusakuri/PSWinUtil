@@ -15,7 +15,6 @@ Describe 'Google Japanese Input configuration' {
     It 'rejects a truncated settings file' {
         { [PSWinUtil.GoogleJapaneseInputConfig]::SetEnum([byte[]]@(0xca, 2, 5, 8), 41, 2) } | Should -Throw
     }
-
 }
 
 Describe 'Google Japanese Input settings file writes' {
