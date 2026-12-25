@@ -41,7 +41,7 @@ function Invoke-WUGitCredentialsRemove {
         throw 'Specify an HTTPS repository URI without user information, query, or fragment.'
     }
     $directory = ConvertTo-WUFullPath -Path $Path
-    $application = Get-Command -Name 'git' -CommandType Application -ErrorAction Stop
+    $application = Get-Command -Name 'git' -CommandType Application -ErrorAction Stop | Select-Object -First 1
     $arguments = @('-C', $directory, 'credential', 'reject')
     $process = [Diagnostics.Process]::new()
     try {
@@ -50,7 +50,7 @@ function Invoke-WUGitCredentialsRemove {
         $process.StartInfo.UseShellExecute = $false
         $process.StartInfo.RedirectStandardInput = $true
         $process.StartInfo.EnvironmentVariables['GIT_TERMINAL_PROMPT'] = '0'
-        [void]$process.Start()
+        Start-WURedirectedInputProcess -Process $process
         try {
             $process.StandardInput.WriteLine("url=$($RepositoryUri.AbsoluteUri)")
             $process.StandardInput.WriteLine()

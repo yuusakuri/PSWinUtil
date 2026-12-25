@@ -112,6 +112,7 @@ Describe 'Get-WUFlutterSdkUrl' {
     }
 }
 
+# Install-WUFlutterSdk downloads the SDK before this check, so the check is tested directly against a local archive.
 Describe 'Assert-WUFlutterSdkInstallation' {
     BeforeEach {
         $script:CommandDirectory = Join-Path -Path $TestDrive -ChildPath 'FlutterCommands'

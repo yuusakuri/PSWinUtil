@@ -30,6 +30,7 @@ Describe 'Get-SystemArchitecture' {
     }
 }
 
+# Get-WUFlutterSdkUrl uses the architecture of the machine running the tests, so only a direct call can cover the others.
 Describe 'Format-FlutterSystemArchitectureString' {
     It 'formats supported system architectures for Flutter' {
         & $script:Module {

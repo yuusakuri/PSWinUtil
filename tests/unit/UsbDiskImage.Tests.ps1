@@ -4,9 +4,12 @@ BeforeAll {
 
 Describe 'Writing a raw USB disk image' {
     It 'does not look up or write to a USB disk under WhatIf' {
-        Mock Get-WUUsbDisk -ModuleName PSWinUtil {}
-        Write-WUUsbDiskImage -LiteralPath 'preview.img' -DiskNumber 7 -SerialNumber 'USB123' -WhatIf
-        Should -Invoke Get-WUUsbDisk -ModuleName PSWinUtil -Times 0 -Exactly
+        # A disk lookup would find a different disk and fail, so the preview must stop before it.
+        Mock Get-WUUsbDisk -ModuleName PSWinUtil {
+            [pscustomobject]@{ SerialNumber = 'Different'; IsReadOnly = $false; IsOffline = $false }
+        }
+
+        { Write-WUUsbDiskImage -LiteralPath 'preview.img' -DiskNumber 7 -SerialNumber 'USB123' -WhatIf } | Should -Not -Throw
     }
 
     It 'stops before opening the disk when its serial does not match' {

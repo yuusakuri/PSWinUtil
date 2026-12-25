@@ -148,6 +148,7 @@ Describe 'Windows auto logon configuration' {
     }
 }
 
+# The public auto logon commands store the password through the Windows LSA API, which only an administrator can call.
 Describe 'Set-WUAutoLogonPassword' {
     It 'does not load or call the Windows LSA API with WhatIf' {
         InModuleScope -ModuleName PSWinUtil {

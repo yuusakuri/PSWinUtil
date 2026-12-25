@@ -3,7 +3,7 @@ function Get-WUSevenZipCommand {
     [OutputType([string])]
     param()
 
-    $application = Get-Command -Name '7z.exe' -CommandType Application -ErrorAction SilentlyContinue
+    $application = Get-Command -Name '7z.exe' -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($application) {
         return $application.Path
     }

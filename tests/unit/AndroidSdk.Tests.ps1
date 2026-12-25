@@ -140,13 +140,8 @@ Describe 'Android SDK availability' {
     }
 
     It 'returns all stable package versions or only the latest version' {
-        InModuleScope -ModuleName PSWinUtil {
-            Get-WUAndroidSdkPackageVersion -Component Platform
-        } | Should -Be @('36', '35', '9')
-
-        InModuleScope -ModuleName PSWinUtil {
-            Get-WUAndroidSdkPackageVersion -Component BuildTools -Latest
-        } | Should -Be '36.0.0'
+        Get-WUAndroidSdkPlatformVersion | Should -Be @('36', '35', '9')
+        Get-WUAndroidBuildToolVersion -Latest | Should -Be '36.0.0'
     }
 
     It 'installs into the standard Windows SDK location when ANDROID_HOME is unset' {

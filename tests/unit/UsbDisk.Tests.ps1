@@ -246,6 +246,7 @@ Describe 'Format-WUUsbDisk' {
     }
 }
 
+# Format-WUUsbDisk erases a real USB disk, so the partitioning step is tested directly against stubbed storage commands.
 Describe 'Initialize-WUUsbDiskVolume' {
     BeforeEach {
         Mock -CommandName Set-Disk -ModuleName PSWinUtil -MockWith { }
@@ -486,6 +487,7 @@ Describe 'New-WUBootableUsbDisk' {
     }
 }
 
+# New-WUBootableUsbDisk needs a real USB disk and ISO image, so the content checks are tested directly.
 Describe 'Assert-WUIsoContent' {
     BeforeEach {
         $script:IsoRoot = Join-Path -Path $TestDrive -ChildPath ('iso' + [guid]::NewGuid().ToString('N'))
@@ -521,6 +523,7 @@ Describe 'Assert-WUIsoContent' {
     }
 }
 
+# New-WUBootableUsbDisk needs a real USB disk and ISO image, so the copy step is tested directly.
 Describe 'Copy-WUIsoContent' {
     BeforeEach {
         $testRoot = Join-Path -Path $TestDrive -ChildPath ([guid]::NewGuid().ToString('N'))

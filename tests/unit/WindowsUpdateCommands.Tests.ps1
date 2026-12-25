@@ -3,12 +3,22 @@ BeforeAll {
 }
 
 Describe 'Windows Update commands' {
-    It 'reports a pending feature update' {
-        Mock Get-WUAvailableWindowsUpdate -ModuleName PSWinUtil { [pscustomobject]@{ Title = 'Windows 11' } }
-        Test-WUNewWindowsFeatureUpdate | Should -BeTrue
-        Should -Invoke Get-WUAvailableWindowsUpdate -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter { $UpdateType -eq 'FeatureUpdate' }
+    It 'reports <Expected> when <Available> updates are available' -ForEach @(
+        @{ Available = 'feature'; Expected = $true }
+        @{ Available = 'only quality'; Expected = $false }
+    ) {
+        Set-Content -LiteralPath (Join-Path -Path $TestDrive -ChildPath 'available.txt') -Value $Available
+        # The stub answers like Windows Update: each classification has its own updates.
+        Mock Get-WUAvailableWindowsUpdate -ModuleName PSWinUtil {
+            $available = Get-Content -LiteralPath 'TestDrive:\available.txt'
+            if ($UpdateType -eq 'FeatureUpdate' -and $available -eq 'feature') { [pscustomobject]@{ Title = 'Windows 11, version 25H2' } }
+            if ($UpdateType -eq 'QualityUpdate') { [pscustomobject]@{ Title = 'Cumulative Update' } }
+        }
+
+        Test-WUNewWindowsFeatureUpdate | Should -Be $Expected
     }
 
+    # Install-WUWindowsUpdate needs administrator rights and real Windows Update results, so the batching rule is tested directly.
     It 'places each exclusive update in its own batch without reordering' {
         InModuleScope PSWinUtil {
             $updates = @(
@@ -25,9 +35,9 @@ Describe 'Windows Update commands' {
     }
 
     It 'does not search or install updates under WhatIf' {
-        Mock Get-WUAvailableWindowsUpdate -ModuleName PSWinUtil {}
-        Install-WUWindowsUpdate -WhatIf
-        Should -Invoke Get-WUAvailableWindowsUpdate -ModuleName PSWinUtil -Times 0 -Exactly
+        Mock Get-WUAvailableWindowsUpdate -ModuleName PSWinUtil { throw 'Windows Update was searched.' }
+
+        { Install-WUWindowsUpdate -WhatIf } | Should -Not -Throw
     }
 }
 

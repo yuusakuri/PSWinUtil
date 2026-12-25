@@ -240,6 +240,7 @@ Describe 'Add-Content UTF-8 and LF default' -Skip:(-not $contentCommandOverrides
 }
 
 Describe 'Content file attribute restoration' {
+    # Add-Content restores the attributes only after a write that the file system rejects, which a test cannot cause reliably.
     It 'restores ReadOnly without replacing other current attributes' {
         $path = Join-Path -Path $TestDrive -ChildPath 'restore-readonly.txt'
         [System.IO.File]::WriteAllText($path, 'content', $script:Utf8NoBom)

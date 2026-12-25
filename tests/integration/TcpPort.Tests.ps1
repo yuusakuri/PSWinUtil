@@ -3,6 +3,7 @@ BeforeAll {
 }
 
 Describe 'Local TCP port binding integration' {
+    # The Android emulator commands reach this port check only through adb, so it is tested directly against real listeners.
     It 'rejects port zero because it requests dynamic port allocation' {
         InModuleScope -ModuleName PSWinUtil {
             { Test-WUTcpPort -LocalAddress ([System.Net.IPAddress]::Loopback) -Port 0 } |

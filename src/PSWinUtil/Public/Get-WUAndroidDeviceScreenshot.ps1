@@ -42,7 +42,7 @@ function Get-WUAndroidDeviceScreenshot {
     if (-not $Force -and (Test-Path -LiteralPath $destination)) {
         throw "A file already exists: $destination"
     }
-    $application = Get-Command -Name 'adb.exe' -CommandType Application -ErrorAction Stop
+    $application = Get-Command -Name 'adb.exe' -CommandType Application -ErrorAction Stop | Select-Object -First 1
     $temporaryPath = Join-Path -Path ([IO.Path]::GetDirectoryName($destination)) -ChildPath ([guid]::NewGuid().ToString('N') + '.tmp')
     $process = [Diagnostics.Process]::new()
     try {

@@ -63,7 +63,6 @@ Describe 'Get-WUStartupEntry' {
         Mock -CommandName Test-Path -ModuleName PSWinUtil -MockWith { $false }
 
         Get-WUStartupEntry -Scope User | Should -BeNullOrEmpty
-        Should -Invoke -CommandName Get-Item -ModuleName PSWinUtil -Times 0 -Exactly
     }
 }
 

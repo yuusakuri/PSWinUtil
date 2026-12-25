@@ -50,6 +50,7 @@ Describe 'Japanese font installers' {
     }
 }
 
+# Every font installer downloads its archive first; the shared installation step is tested directly with local font files.
 Describe 'Install-WUUserFontPackage' {
     BeforeEach {
         $script:OriginalLocalAppData = $env:LOCALAPPDATA
