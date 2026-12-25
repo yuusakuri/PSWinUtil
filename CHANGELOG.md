@@ -37,6 +37,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Removed third-party module and executable installation from module import.
 - Standardized public command help, error handling, pipeline behavior, and `ShouldProcess` support.
 
+### Fixed
+
+- `Clear-WUDirectory` removes read-only files instead of failing on them.
+- `Import-WUCertificateAuthority` reports a file that is not a certificate as an invalid certificate instead of failing with an internal error.
+- `Invoke-WUGitCredentialsRemove` and `Connect-WUDockerArtifactory` work when Git for Windows puts more than one `git.exe` on `PATH`, and pass standard input without a UTF-8 byte order mark, which Git and Docker read as part of the first line.
+- `Get-WUAndroidDeviceScreenshot` and the 7-Zip lookup use the first matching executable when several are on `PATH`.
+
 ### Removed
 
 - The legacy source layout and obsolete public commands from the 1.x module.

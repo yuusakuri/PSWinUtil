@@ -36,7 +36,7 @@ git switch -c 'fix/describe-the-change'
 
 ## Source files
 
-Implement exported commands in `src/PSWinUtil/Public/` and internal functions in `src/PSWinUtil/Private/`, with one function per file. Put behavior tests in `tests/unit/` or `tests/integration/`. Put checks for the distribution, manifest, public help, and generated documentation in `tests/tidy/`, and tests of `dev.ps1` and `tools/` in `tests/tools/`. The [architecture explanation](docs/explanation/architecture.md) describes the build output and each test suite.
+Implement exported commands in `src/PSWinUtil/Public/` and internal functions in `src/PSWinUtil/Private/`, with one function per file. Put behavior tests in `tests/unit/` or `tests/integration/`. Put checks for the distribution, manifest, public help, and generated documentation in `tests/tidy/`, and tests of `dev.ps1` and `tools/` in `tests/tools/`. The [architecture explanation](docs/explanation/architecture.md) describes the build output and each test suite. Name each test `It` after the behavior it checks: the tests are the test-case specification. The [test plan](docs/reference/test-plan.md) and the [test model](docs/reference/test-model.md) describe the risks, techniques, and coverage criteria they follow.
 
 Commands that change the system declare `SupportsShouldProcess`, so users get `-WhatIf` and `-Confirm`. Use one of these two forms:
 
