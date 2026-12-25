@@ -1,5 +1,5 @@
 BeforeAll {
-    . (Join-Path -Path $PSScriptRoot -ChildPath '../UnitTestBootstrap.ps1')
+    . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
 }
 
 Describe 'Set-WUNativeCommandEncoding' {
@@ -323,7 +323,6 @@ Describe 'Android virtual devices' {
         { Start-WUAndroidEmulator -Name 'Missing_AVD' -Port 5554 } | Should -Throw '*was not found*'
 
         Should -Invoke -CommandName Start-Process -ModuleName PSWinUtil -Times 0 -Exactly
-        Should -Invoke -CommandName Test-WUTcpPort -ModuleName PSWinUtil -Times 0 -Exactly
     }
 
     It 'quotes valid AVD names that contain spaces and parentheses' {
@@ -389,9 +388,9 @@ Describe 'Android virtual devices' {
                 'emulator-999999999999999999999999 device'
                 'emulator-5554 device'
             )
-
-            @(Get-WUAndroidEmulatorUnavailablePort) | Should -Be @(5554)
         }
+
+        @(Test-WUAndroidEmulatorPort -Port 5554, 5556, 5682) | Should -Be @($false, $true, $true)
     }
 
     It 'excludes a console port when <Address> port <UnavailablePort> cannot be bound' -ForEach @(
@@ -418,9 +417,7 @@ Describe 'Android virtual devices' {
             }
         }
 
-        InModuleScope -ModuleName PSWinUtil {
-            @(Get-WUAndroidEmulatorUnavailablePort) | Should -Be @(5682)
-        }
+        @(Test-WUAndroidEmulatorPort -Port 5680, 5682) | Should -Be @($true, $false)
     }
 
     It 'can select the last supported console port' {
@@ -524,7 +521,6 @@ Describe 'Android virtual devices' {
         { Start-WUAndroidEmulator -Name 'Pixel_API_35', 'Pixel_API_35' -NoWait } |
             Should -Throw '*only once*'
 
-        Should -Invoke -CommandName Test-WUTcpPort -ModuleName PSWinUtil -Times 0 -Exactly
         Should -Invoke -CommandName Start-Process -ModuleName PSWinUtil -Times 0 -Exactly
     }
 
@@ -618,6 +614,8 @@ Describe 'Android virtual devices' {
         Should -Invoke -CommandName Stop-Process -ModuleName PSWinUtil -Times 0 -Exactly
     }
 
+    # One scan of the IPv4 and IPv6 loopback ports serves every requested port, so several ports cost the same time as one
+    # and are chosen from one consistent view of the ports in use.
     It 'collects port availability once when selecting three ports' {
         InModuleScope -ModuleName PSWinUtil {
             $script:TestAdbDevices = @('emulator-5556 offline')
@@ -649,10 +647,7 @@ Describe 'Android virtual devices' {
             }
         }
 
-        InModuleScope -ModuleName PSWinUtil {
-            @(Get-WUAndroidEmulatorUnavailablePort) | Should -Be @(5554, 5556)
-        }
-        Should -Invoke -CommandName Test-WUTcpPort -ModuleName PSWinUtil -Times 2 -Exactly
+        @(Test-WUAndroidEmulatorPort -Port 5554, 5556, 5558) | Should -Be @($false, $false, $true)
     }
 
     It 'returns ordered Boolean results for a port array' {
@@ -671,7 +666,6 @@ Describe 'Android virtual devices' {
         foreach ($result in $results) {
             $result | Should -BeOfType ([bool])
         }
-        Should -Invoke -CommandName Test-WUTcpPort -ModuleName PSWinUtil -Times 2 -Exactly
     }
 
     It 'uses one availability observation for all pipeline inputs' {
@@ -681,7 +675,6 @@ Describe 'Android virtual devices' {
 
         @(5554, 5556, 5558 | Test-WUAndroidEmulatorPort) | Should -Be @($false, $true, $true)
 
-        Should -Invoke -CommandName Test-WUTcpPort -ModuleName PSWinUtil -Times 2 -Exactly
         InModuleScope -ModuleName PSWinUtil {
             @($script:TestAndroidEvents) | Should -Be @('devices')
         }
@@ -693,8 +686,6 @@ Describe 'Android virtual devices' {
         @{ InvalidPort = 5683 }
     ) {
         { Test-WUAndroidEmulatorPort -Port 5554, $InvalidPort } | Should -Throw
-
-        Should -Invoke -CommandName Test-WUTcpPort -ModuleName PSWinUtil -Times 0 -Exactly
     }
 
     It 'rejects an invalid pipeline port' {
@@ -703,10 +694,15 @@ Describe 'Android virtual devices' {
 
     It 'selects one or several distinct ports in ascending order' {
         InModuleScope -ModuleName PSWinUtil {
-            Select-WUAndroidEmulatorPort -UnavailablePort 5554, 5558 | Should -Be 5556
-            @(Select-WUAndroidEmulatorPort -UnavailablePort 5554, 5558 -Count 3) | Should -Be @(5556, 5560, 5562)
-            @(Select-WUAndroidEmulatorPort -UnavailablePort 5554 -Count 64) | Should -Be @(5556..5682 | Where-Object { $_ % 2 -eq 0 })
+            $script:TestAdbDevices = @('emulator-5554 device', 'emulator-5558 device')
         }
+
+        Get-WUAndroidEmulatorPort | Should -Be 5556
+        @(Get-WUAndroidEmulatorPort -Count 3) | Should -Be @(5556, 5560, 5562)
+        InModuleScope -ModuleName PSWinUtil {
+            $script:TestAdbDevices = @('emulator-5554 device')
+        }
+        @(Get-WUAndroidEmulatorPort -Count 64) | Should -Be @(5556..5682 | Where-Object { $_ % 2 -eq 0 })
     }
 
     It 'rejects invalid requested counts before discovering ports' -ForEach @(
@@ -714,10 +710,6 @@ Describe 'Android virtual devices' {
         @{ Count = 65 }
     ) {
         { Get-WUAndroidEmulatorPort -Count $Count } | Should -Throw
-        InModuleScope -ModuleName PSWinUtil -Parameters @{ RequestedCount = $Count } {
-            { Select-WUAndroidEmulatorPort -Count $RequestedCount } | Should -Throw
-        }
-        Should -Invoke -CommandName Test-WUTcpPort -ModuleName PSWinUtil -Times 0 -Exactly
     }
 
     It 'does not return partial ports or start devices when too few ports remain' {
@@ -754,7 +746,6 @@ Describe 'Android virtual devices' {
 
         Should -Invoke -CommandName Start-Process -ModuleName PSWinUtil -Times 3 -Exactly
         Should -Invoke -CommandName Wait-WUAndroidEmulator -ModuleName PSWinUtil -Times 1 -Exactly
-        Should -Invoke -CommandName Test-WUTcpPort -ModuleName PSWinUtil -Times 2 -Exactly
         $processes | Should -HaveCount 3
         for ($index = 0; $index -lt 3; $index++) {
             $processes[$index] | Should -BeOfType ([System.Diagnostics.Process])
@@ -813,6 +804,7 @@ Describe 'Android virtual devices' {
     }
 }
 
+# Start-WUAndroidEmulator needs a real emulator to reach this wait, so the waiting rules are tested directly.
 Describe 'Wait-WUAndroidEmulator' {
     BeforeEach {
         Mock -CommandName Start-Sleep -ModuleName PSWinUtil

@@ -1,5 +1,5 @@
 BeforeAll {
-    . (Join-Path -Path $PSScriptRoot -ChildPath '../UnitTestBootstrap.ps1')
+    . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
 
     $script:AndroidCliUri = [uri]'https://dl.google.com/android/cli/latest/windows_x86_64/android.exe'
     $script:ReferencePath = Join-Path -Path $TestDrive -ChildPath 'android-reference.exe'

@@ -1,10 +1,9 @@
 BeforeAll {
-    $repositoryRoot = Split-Path -Path (Split-Path -Path $PSScriptRoot -Parent) -Parent
-    $manifestPath = Join-Path -Path $repositoryRoot -ChildPath 'output/PSWinUtil/PSWinUtil.psd1'
-    Import-Module -Name $manifestPath -Force -ErrorAction Stop
+    . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
 }
 
 Describe 'Local TCP port binding integration' {
+    # The Android emulator commands reach this port check only through adb, so it is tested directly against real listeners.
     It 'rejects port zero because it requests dynamic port allocation' {
         InModuleScope -ModuleName PSWinUtil {
             { Test-WUTcpPort -LocalAddress ([System.Net.IPAddress]::Loopback) -Port 0 } |

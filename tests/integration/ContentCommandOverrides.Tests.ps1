@@ -1,7 +1,5 @@
 BeforeAll {
-    $repositoryRoot = Split-Path -Path (Split-Path -Path $PSScriptRoot -Parent) -Parent
-    $manifestPath = Join-Path -Path $repositoryRoot -ChildPath 'output/PSWinUtil/PSWinUtil.psd1'
-    Import-Module -Name $manifestPath -Force -ErrorAction Stop
+    . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
     function Assert-PSWinUtilUtf8LfFile {
         param([string]$Path)
 
@@ -25,9 +23,7 @@ Describe 'Content command override integration' -Skip:(-not $contentCommandOverr
     It 'restores every proxy when the module is imported again' {
         Disable-WUCommandOverride -Name 'Get-Content', 'Set-Content', 'Add-Content', 'Out-File'
 
-        $repositoryRoot = Split-Path -Path (Split-Path -Path $PSScriptRoot -Parent) -Parent
-        $manifestPath = Join-Path -Path $repositoryRoot -ChildPath 'output/PSWinUtil/PSWinUtil.psd1'
-        Import-Module -Name $manifestPath -Force -ErrorAction Stop
+        . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
 
         foreach ($commandName in @('Get-Content', 'Set-Content', 'Add-Content', 'Out-File')) {
             (Get-Command -Name $commandName).ModuleName | Should -Be 'PSWinUtil'

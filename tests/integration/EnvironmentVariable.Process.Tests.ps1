@@ -1,8 +1,6 @@
 Describe 'Process environment variable integration' {
     BeforeAll {
-        $repositoryRoot = Split-Path -Path (Split-Path -Path $PSScriptRoot -Parent) -Parent
-        $manifestPath = Join-Path -Path $repositoryRoot -ChildPath 'output/PSWinUtil/PSWinUtil.psd1'
-        Import-Module -Name $manifestPath -Force -ErrorAction Stop
+        . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
 
         $script:EnvironmentTarget = [System.EnvironmentVariableTarget]::Process
         $script:EnvironmentName = 'PSWINUTIL_TEST_' + [guid]::NewGuid().ToString('N')

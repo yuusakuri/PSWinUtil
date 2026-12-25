@@ -1,5 +1,5 @@
 BeforeAll {
-    Import-Module (Join-Path -Path $PSScriptRoot -ChildPath '../../output/PSWinUtil/PSWinUtil.psd1') -Force
+    . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
 }
 
 Describe 'Archive and directory commands' {
@@ -31,6 +31,9 @@ Describe 'Archive and directory commands' {
             [PSWinUtil.NativeCommandResult]::new($true, 2, '', 'ERROR: CRC Failed : sample.txt')
         }
 
+        Remove-WUBrokenArchive -LiteralPath $archive.FullName -WhatIf
+        $archive.FullName | Should -Exist
+
         Remove-WUBrokenArchive -LiteralPath $archive.FullName -Confirm:$false
         $archive.FullName | Should -Not -Exist
     }
@@ -41,6 +44,9 @@ Describe 'Archive and directory commands' {
         [IO.File]::WriteAllText($file, $name + '="production" # "development" is disabled')
 
         try {
+            Import-WUDotEnv -LiteralPath $file -WhatIf
+            [Environment]::GetEnvironmentVariable($name, 'Process') | Should -BeNullOrEmpty
+
             Import-WUDotEnv -LiteralPath $file
             [Environment]::GetEnvironmentVariable($name, 'Process') | Should -BeExactly 'production'
         } finally {

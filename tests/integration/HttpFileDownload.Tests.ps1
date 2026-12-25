@@ -1,15 +1,10 @@
 BeforeAll {
-    . (Join-Path -Path $PSScriptRoot -ChildPath '../UnitTestBootstrap.ps1')
+    . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
 
     if ($null -eq ('PSWinUtil.Tests.DownloadInterruptionServer' -as [type])) {
-        $fakeHttpServerTargetFramework = 'netstandard2.0'
-        if ($PSVersionTable.PSEdition -eq 'Desktop') {
-            $fakeHttpServerTargetFramework = 'net472'
-        }
-
         $fakeHttpServerAssemblyPathParameters = @{
             Path = $repositoryRoot
-            ChildPath = "output/FakeHttpServer/$fakeHttpServerTargetFramework/PSWinUtil.FakeHttpServer.dll"
+            ChildPath = 'artifacts/bin/PSWinUtil.FakeHttpServer/net472/PSWinUtil.FakeHttpServer.dll'
         }
         $fakeHttpServerAssemblyPath = Join-Path @fakeHttpServerAssemblyPathParameters
         if (-not (Test-Path -LiteralPath $fakeHttpServerAssemblyPath -PathType Leaf)) {

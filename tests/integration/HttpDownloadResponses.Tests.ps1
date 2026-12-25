@@ -1,6 +1,6 @@
 BeforeAll {
-    . (Join-Path -Path $PSScriptRoot -ChildPath '../UnitTestBootstrap.ps1')
-    Add-Type -LiteralPath (Join-Path $repositoryRoot 'output/FakeHttpServer/net472/PSWinUtil.FakeHttpServer.dll')
+    . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
+    Add-Type -LiteralPath (Join-Path $repositoryRoot 'artifacts/bin/PSWinUtil.FakeHttpServer/net472/PSWinUtil.FakeHttpServer.dll')
 }
 
 Describe 'HTTP download transport integration' {

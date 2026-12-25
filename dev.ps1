@@ -11,7 +11,11 @@ param(
     [string]$Argument,
 
     [Parameter()]
-    [string]$Branch
+    [string]$Branch,
+
+    # Measures code coverage of the built module with the test command.
+    [Parameter()]
+    [switch]$Coverage
 )
 
 Set-StrictMode -Version 2.0
@@ -25,8 +29,8 @@ $outputModuleDirectory = Join-Path -Path $repositoryRoot -ChildPath 'output/PSWi
 $outputManifestPath = Join-Path -Path $outputModuleDirectory -ChildPath 'PSWinUtil.psd1'
 $outputModulePath = Join-Path -Path $outputModuleDirectory -ChildPath 'PSWinUtil.psm1'
 $outputLibraryDirectory = Join-Path -Path $outputModuleDirectory -ChildPath 'lib'
-$outputFakeHttpServerDirectory = Join-Path -Path $repositoryRoot -ChildPath 'output/FakeHttpServer'
-$dotnetBuildDirectory = Join-Path -Path $repositoryRoot -ChildPath 'output/dotnet'
+# C# build output, as the .NET artifacts output layout: artifacts/bin/<ProjectName>/<TargetFramework>/.
+$artifactsBinDirectory = Join-Path -Path $repositoryRoot -ChildPath 'artifacts/bin'
 $nativeProjectPathParameters = @{
     Path = $repositoryRoot
     ChildPath = 'src/PSWinUtil.Native/PSWinUtil.Native.csproj'
@@ -37,6 +41,11 @@ $fakeHttpServerProjectPathParameters = @{
     ChildPath = 'tests/PSWinUtil.FakeHttpServer/PSWinUtil.FakeHttpServer.csproj'
 }
 $fakeHttpServerProjectPath = Join-Path @fakeHttpServerProjectPathParameters
+$fakeCommandProjectPathParameters = @{
+    Path = $repositoryRoot
+    ChildPath = 'tests/PSWinUtil.FakeCommand/PSWinUtil.FakeCommand.csproj'
+}
+$fakeCommandProjectPath = Join-Path @fakeCommandProjectPathParameters
 $formatterSettingsPath = Join-Path -Path $repositoryRoot -ChildPath 'PSScriptFormatterSettings.psd1'
 $analyzerSettingsPath = Join-Path -Path $repositoryRoot -ChildPath 'PSScriptAnalyzerSettings.psd1'
 $analyzerRulesPath = Join-Path -Path $repositoryRoot -ChildPath 'tools/PSScriptAnalyzerRules.psm1'
@@ -246,6 +255,7 @@ function Get-WUDevDotnetSourceFile {
     $projectDirectories = @(
         (Split-Path -Path $nativeProjectPath -Parent)
         (Split-Path -Path $fakeHttpServerProjectPath -Parent)
+        (Split-Path -Path $fakeCommandProjectPath -Parent)
     )
     $files = @()
 
@@ -355,6 +365,7 @@ function Assert-WUDevSource {
         $analyzerSettingsPath
         $nativeProjectPath
         $fakeHttpServerProjectPath
+        $fakeCommandProjectPath
     )
     foreach ($requiredPath in $requiredPaths) {
         if (-not (Test-Path -LiteralPath $requiredPath)) {
@@ -475,14 +486,14 @@ function Publish-WUDevDotnetAssembly {
         [Parameter(Mandatory = $true)]
         [string]$AssemblyFileName,
 
-        [Parameter(Mandatory = $true)]
+        # Copies the assembly here as well. Test assemblies are loaded from the build output, so they omit it.
         [string]$DestinationDirectory
     )
 
     Assert-WUCommand -Name 'dotnet' -Purpose 'Install the .NET SDK 8.0 or later. The dotnet command compiles the PSWinUtil assemblies.'
 
     $projectName = [System.IO.Path]::GetFileNameWithoutExtension($ProjectPath)
-    $intermediateDirectory = Join-Path -Path $dotnetBuildDirectory -ChildPath "$projectName/$TargetFramework"
+    $intermediateDirectory = Join-Path -Path $artifactsBinDirectory -ChildPath "$projectName/$TargetFramework"
     $previousErrorActionPreference = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
     try {
@@ -501,6 +512,10 @@ function Publish-WUDevDotnetAssembly {
         throw "The dotnet build did not generate an expected assembly: $builtAssemblyPath"
     }
 
+    if (-not $DestinationDirectory) {
+        return
+    }
+
     if (-not (Test-Path -LiteralPath $DestinationDirectory -PathType Container)) {
         New-Item -Path $DestinationDirectory -ItemType 'Directory' -Force | Out-Null
     }
@@ -509,7 +524,13 @@ function Publish-WUDevDotnetAssembly {
 }
 
 function Invoke-WUDevBuild {
-    foreach ($staleDirectory in @($outputModuleDirectory, $outputFakeHttpServerDirectory)) {
+    $staleDirectories = @(
+        $outputModuleDirectory
+        foreach ($projectPath in @($nativeProjectPath, $fakeHttpServerProjectPath, $fakeCommandProjectPath)) {
+            Join-Path -Path $artifactsBinDirectory -ChildPath ([System.IO.Path]::GetFileNameWithoutExtension($projectPath))
+        }
+    )
+    foreach ($staleDirectory in $staleDirectories) {
         if (Test-Path -LiteralPath $staleDirectory) {
             Remove-Item -LiteralPath $staleDirectory -Recurse -Force
         }
@@ -533,20 +554,21 @@ function Invoke-WUDevBuild {
     }
     Publish-WUDevDotnetAssembly @nativeAssemblyParameters
 
-    foreach ($fakeHttpServerTargetFramework in @('net472', 'netstandard2.0')) {
-        $fakeHttpServerDestinationParameters = @{
-            Path = $outputFakeHttpServerDirectory
-            ChildPath = $fakeHttpServerTargetFramework
-        }
-        $fakeHttpServerDestination = Join-Path @fakeHttpServerDestinationParameters
-        $fakeHttpServerAssemblyParameters = @{
-            ProjectPath = $fakeHttpServerProjectPath
-            TargetFramework = $fakeHttpServerTargetFramework
-            AssemblyFileName = 'PSWinUtil.FakeHttpServer.dll'
-            DestinationDirectory = $fakeHttpServerDestination
-        }
-        Publish-WUDevDotnetAssembly @fakeHttpServerAssemblyParameters
+    # The tests run only in Windows PowerShell 5.1, which loads .NET Framework assemblies.
+    $fakeHttpServerAssemblyParameters = @{
+        ProjectPath = $fakeHttpServerProjectPath
+        TargetFramework = 'net472'
+        AssemblyFileName = 'PSWinUtil.FakeHttpServer.dll'
     }
+    Publish-WUDevDotnetAssembly @fakeHttpServerAssemblyParameters
+
+    # Tests copy this executable as adb.exe or docker.exe.
+    $fakeCommandAssemblyParameters = @{
+        ProjectPath = $fakeCommandProjectPath
+        TargetFramework = 'net472'
+        AssemblyFileName = 'PSWinUtil.FakeCommand.exe'
+    }
+    Publish-WUDevDotnetAssembly @fakeCommandAssemblyParameters
 
     $generatedPowerShellFiles = @(
         Get-ChildItem -LiteralPath $outputModuleDirectory -File -Recurse |
@@ -620,10 +642,12 @@ function Assert-WUDevOutput {
 function Invoke-WUDevTest {
     param(
         [Parameter(Mandatory = $true)]
-        [ValidateSet('unit', 'integration', 'tidy', 'all')]
+        [ValidateSet('unit', 'integration', 'tidy', 'tools', 'all')]
         [string]$SelectedTestType,
 
-        [switch]$SkipBuild
+        [switch]$SkipBuild,
+
+        [switch]$Coverage
     )
 
     if (-not $SkipBuild) {
@@ -632,7 +656,7 @@ function Invoke-WUDevTest {
 
     $testTypes = @($SelectedTestType)
     if ($SelectedTestType -eq 'all') {
-        $testTypes = @('unit', 'integration', 'tidy')
+        $testTypes = @('unit', 'integration', 'tidy', 'tools')
     }
 
     $testPaths = @(
@@ -645,8 +669,18 @@ function Invoke-WUDevTest {
     $configuration.Run.PassThru = $true
     $configuration.Output.Verbosity = 'Detailed'
     $configuration.Filter.ExcludeTag = @('Online', 'Network')
+    if ($Coverage) {
+        # Coverage is measured on the built module that the tests import, not on the source files.
+        $configuration.CodeCoverage.Enabled = $true
+        $configuration.CodeCoverage.Path = @($outputModulePath)
+        $configuration.CodeCoverage.OutputFormat = 'JaCoCo'
+        $configuration.CodeCoverage.OutputPath = Join-Path -Path $repositoryRoot -ChildPath 'TestResults/coverage.xml'
+    }
 
     $testResult = Invoke-Pester -Configuration $configuration
+    if ($Coverage -and $null -ne $testResult -and $null -ne $testResult.CodeCoverage) {
+        Write-Output ('Code coverage: {0:N1}% of commands. Report: {1}' -f $testResult.CodeCoverage.CoveragePercent, $configuration.CodeCoverage.OutputPath.Value)
+    }
     if (
         $null -eq $testResult -or
         $testResult.FailedCount -gt 0 -or
@@ -1612,14 +1646,14 @@ switch ($Command) {
         if (-not [string]::IsNullOrWhiteSpace($Argument)) {
             $selectedTestType = $Argument
         }
-        if ($selectedTestType -notin @('unit', 'integration', 'tidy', 'all')) {
-            throw "The test command accepts unit, integration, tidy, or all: $selectedTestType"
+        if ($selectedTestType -notin @('unit', 'integration', 'tidy', 'tools', 'all')) {
+            throw "The test command accepts unit, integration, tidy, tools, or all: $selectedTestType"
         }
 
         Assert-WUDevSource
         Import-RequiredModule -Name 'ModuleBuilder'
         Import-RequiredModule -Name 'Pester'
-        Invoke-WUDevTest -SelectedTestType $selectedTestType
+        Invoke-WUDevTest -SelectedTestType $selectedTestType -Coverage:$Coverage
     }
     'test-online-integration' {
         Assert-WUDevSource

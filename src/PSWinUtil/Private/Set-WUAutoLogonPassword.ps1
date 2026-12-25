@@ -94,6 +94,11 @@ function Set-WUAutoLogonPassword {
             )
         }
 
+        # STATUS_OBJECT_NAME_NOT_FOUND on removal means that there is no secret, which is the requested state.
+        $statusObjectNameNotFound = [Convert]::ToUInt32('C0000034', 16)
+        if ($null -eq $Password -and $storeStatus -eq $statusObjectNameNotFound) {
+            $storeStatus = 0
+        }
         if ($storeStatus -ne 0) {
             $win32Error = [PSWinUtil.NativeMethods.LsaPolicy]::LsaNtStatusToWinError($storeStatus)
             throw [ComponentModel.Win32Exception]::new([int]$win32Error)

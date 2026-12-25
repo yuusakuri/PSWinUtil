@@ -1,5 +1,5 @@
 BeforeAll {
-    . (Join-Path -Path $PSScriptRoot -ChildPath '../UnitTestBootstrap.ps1')
+    . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
 
     $script:Module = Get-Module -Name 'PSWinUtil' -ErrorAction Stop
 
@@ -112,6 +112,7 @@ Describe 'Get-WUFlutterSdkUrl' {
     }
 }
 
+# Install-WUFlutterSdk downloads the SDK before this check, so the check is tested directly against a local archive.
 Describe 'Assert-WUFlutterSdkInstallation' {
     BeforeEach {
         $script:CommandDirectory = Join-Path -Path $TestDrive -ChildPath 'FlutterCommands'

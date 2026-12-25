@@ -1,5 +1,5 @@
 BeforeAll {
-    . (Join-Path -Path $PSScriptRoot -ChildPath '../UnitTestBootstrap.ps1')
+    . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
 }
 
 Describe 'Docker on the Windows runner' -Skip:($env:PSWINUTIL_RUN_DOCKER_INTEGRATION -ne '1') {

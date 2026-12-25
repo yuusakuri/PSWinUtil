@@ -1,5 +1,5 @@
 BeforeAll {
-    Import-Module (Join-Path -Path $PSScriptRoot -ChildPath '../../output/PSWinUtil/PSWinUtil.psd1') -Force
+    . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
 
     function Write-TestFontPackageFile {
         param(
@@ -41,6 +41,24 @@ Describe 'Japanese font installers' {
         }
     }
 
+    It 'installs no font when <Command> runs with WhatIf' -ForEach @(
+        @{ Command = 'Install-WUNotoSansJp' }
+        @{ Command = 'Install-WUNotoSansMonoCjkJp' }
+        @{ Command = 'Install-WUNotoSerifJp' }
+        @{ Command = 'Install-WUSourceHanMono' }
+        @{ Command = 'Install-WUMonaspace' }
+        @{ Command = 'Install-WUCica' }
+        @{ Command = 'Install-WUUdevGothic' }
+    ) {
+        $script:InstalledFonts = [Collections.Generic.List[string]]::new()
+        Mock Install-WUUserFontPackage -ModuleName PSWinUtil { $script:InstalledFonts.AddRange([string[]]$FontFile) }
+        Mock Invoke-WUHttpFileDownload -ModuleName PSWinUtil { throw 'A font was downloaded.' }
+
+        & $Command -WhatIf
+
+        $script:InstalledFonts | Should -HaveCount 0
+    }
+
     It 'selects the five Monaspace variable fonts' {
         Mock Install-WUUserFontPackage -ModuleName PSWinUtil {}
         Install-WUMonaspace
@@ -50,6 +68,7 @@ Describe 'Japanese font installers' {
     }
 }
 
+# Every font installer downloads its archive first; the shared installation step is tested directly with local font files.
 Describe 'Install-WUUserFontPackage' {
     BeforeEach {
         $script:OriginalLocalAppData = $env:LOCALAPPDATA

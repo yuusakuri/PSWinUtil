@@ -1,9 +1,7 @@
 $runKeyboardLayoutIntegration = $env:PSWINUTIL_RUN_KEYBOARD_LAYOUT_INTEGRATION -eq '1'
 
 BeforeAll {
-    $repositoryRoot = Split-Path -Path (Split-Path -Path $PSScriptRoot -Parent) -Parent
-    $manifestPath = Join-Path -Path $repositoryRoot -ChildPath 'output/PSWinUtil/PSWinUtil.psd1'
-    Import-Module -Name $manifestPath -Force -ErrorAction Stop
+    . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
 
     function Save-PSWinUtilRegistryProperty {
         param([hashtable[]]$Property)
@@ -162,11 +160,41 @@ Describe 'Windows 11 user setting registry changes' {
             $storedProperty.Type | Should -Be 'DWord'
         }
     }
+
+    It 'changes no registry value when <Command> runs with WhatIf' -ForEach @(
+        @{ Command = 'Enable-WUDeviceSetupSuggestions'; Parameters = @{} }
+        @{ Command = 'Disable-WUDeviceSetupSuggestions'; Parameters = @{} }
+        @{ Command = 'Set-WUTaskbarAlignment'; Parameters = @{ Alignment = 'Left' } }
+        @{ Command = 'Set-WUTaskbarAlignment'; Parameters = @{ Alignment = 'Center' } }
+        @{ Command = 'Set-WUTaskbarSearchMode'; Parameters = @{ Mode = 'Hidden' } }
+        @{ Command = 'Set-WUTaskbarSearchMode'; Parameters = @{ Mode = 'SearchBox' } }
+        @{ Command = 'Enable-WUClassicContextMenu'; Parameters = @{} }
+        @{ Command = 'Disable-WUClassicContextMenu'; Parameters = @{} }
+        @{ Command = 'Set-WUJapaneseImeHalfWidthInput'; Parameters = @{} }
+    ) {
+        # Start from the opposite state of every setting, so a write by mistake would show as a change.
+        Set-WUTaskbarAlignment -Alignment $(if ($Parameters['Alignment'] -eq 'Left') { 'Center' } else { 'Left' })
+        Set-WUTaskbarSearchMode -Mode Icon
+        foreach ($property in $script:Windows11RegistryProperties[4..6]) {
+            Set-WURegistryProperty -Path $property.Path -Name $property.Name -Value 1 -Type DWord
+        }
+        if ($Command -like 'Enable-*') { & ($Command -replace '^Enable-', 'Disable-') } elseif ($Command -like 'Disable-*') { & ($Command -replace '^Disable-', 'Enable-') }
+        $before = foreach ($property in $script:Windows11RegistryProperties) {
+            Get-WURegistryProperty -Path $property.Path -Name $property.Name | ConvertTo-Json -Compress
+        }
+
+        & $Command @Parameters -WhatIf
+
+        $after = foreach ($property in $script:Windows11RegistryProperties) {
+            Get-WURegistryProperty -Path $property.Path -Name $property.Name | ConvertTo-Json -Compress
+        }
+        $after | Should -Be $before
+    }
 }
 
 Describe 'Japanese keyboard layout device behavior' {
     BeforeEach {
-        if (-not $runKeyboardLayoutIntegration) {
+        if ($env:PSWINUTIL_RUN_KEYBOARD_LAYOUT_INTEGRATION -ne '1') {
             return
         }
         $script:SavedKeyboardProperties = Save-PSWinUtilRegistryProperty -Property $script:KeyboardRegistryProperties
@@ -174,7 +202,7 @@ Describe 'Japanese keyboard layout device behavior' {
     }
 
     AfterEach {
-        if (-not $runKeyboardLayoutIntegration) {
+        if ($env:PSWINUTIL_RUN_KEYBOARD_LAYOUT_INTEGRATION -ne '1') {
             return
         }
         Restore-PSWinUtilRegistryProperty -Property $script:SavedKeyboardProperties

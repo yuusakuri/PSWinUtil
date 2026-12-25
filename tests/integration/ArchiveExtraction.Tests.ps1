@@ -1,5 +1,5 @@
 BeforeAll {
-    . (Join-Path -Path $PSScriptRoot -ChildPath '../UnitTestBootstrap.ps1')
+    . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
 }
 
 Describe 'Archive extraction with tar' {
@@ -18,5 +18,9 @@ Describe 'Archive extraction with tar' {
 
         $selected = Expand-WUArchive -LiteralPath $archive -EntryPath 'two.txt' -Destination (Join-Path $TestDrive 'selected files')
         @(Get-ChildItem -LiteralPath $selected.FullName -Name) | Should -Be @('two.txt')
+
+        $preview = Join-Path $TestDrive 'preview files'
+        Expand-WUArchive -LiteralPath $archive -Destination $preview -WhatIf
+        $preview | Should -Not -Exist
     }
 }

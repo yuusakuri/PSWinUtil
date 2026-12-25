@@ -1,5 +1,5 @@
 BeforeAll {
-    Import-Module (Join-Path -Path $PSScriptRoot -ChildPath '../../output/PSWinUtil/PSWinUtil.psd1') -Force
+    . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
 }
 
 Describe 'Development tool versions' {
@@ -41,6 +41,9 @@ Describe 'Development tool versions' {
         $originalRubyHome = $env:RUBY_HOME
         try {
             $env:Path = "C:\Unrelated;$secondBin;$firstBin"
+            & $Command -LiteralPath $first -Scope Process -WhatIf
+            $env:Path | Should -BeExactly "C:\Unrelated;$secondBin;$firstBin"
+
             & $Command -LiteralPath $first -Scope Process
             ($env:Path -split ';') | Should -Be @($firstBin, 'C:\Unrelated', $secondBin)
         } finally {

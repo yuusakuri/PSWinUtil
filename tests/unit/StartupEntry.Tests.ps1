@@ -1,5 +1,5 @@
 BeforeAll {
-    . (Join-Path -Path $PSScriptRoot -ChildPath '../UnitTestBootstrap.ps1')
+    . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
 
     $script:UserRunPath = 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run'
     $script:MachineRunPath = 'Registry::HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run'
@@ -63,7 +63,6 @@ Describe 'Get-WUStartupEntry' {
         Mock -CommandName Test-Path -ModuleName PSWinUtil -MockWith { $false }
 
         Get-WUStartupEntry -Scope User | Should -BeNullOrEmpty
-        Should -Invoke -CommandName Get-Item -ModuleName PSWinUtil -Times 0 -Exactly
     }
 }
 

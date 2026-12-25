@@ -1,5 +1,5 @@
 BeforeAll {
-    . (Join-Path -Path $PSScriptRoot -ChildPath '../UnitTestBootstrap.ps1')
+    . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
 
     $script:WinlogonPath = 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon'
     $script:SecurePassword = [securestring]::new()
@@ -17,9 +17,10 @@ Describe 'Windows auto logon configuration' {
             "$($script:WinlogonPath)|DefaultDomainName" = [pscustomobject]@{ Value = 'EXAMPLE'; Type = 'String' }
         }
         $script:StoredPassword = $script:SecurePassword
+        $script:PasswordReadCount = 0
         Mock -CommandName Get-WURegistryProperty -ModuleName PSWinUtil -MockWith {
             if ($Name -eq 'DefaultPassword') {
-                throw 'The registry password must never be read.'
+                $script:PasswordReadCount++
             }
             $script:Registry["$Path|$Name"]
         }
@@ -47,7 +48,11 @@ Describe 'Windows auto logon configuration' {
     }
 
     It 'returns enabled account information without reading or exposing a password' {
+        $script:Registry["$($script:WinlogonPath)|DefaultPassword"] = [pscustomobject]@{ Value = 'PlainText'; Type = 'String' }
+
         $result = Get-WUWindowsAutoLogon
+
+        $script:PasswordReadCount | Should -Be 0
 
         $result.Enabled | Should -BeTrue
         $result.UserName | Should -Be 'ExampleUser'
@@ -68,6 +73,7 @@ Describe 'Windows auto logon configuration' {
 
     It 'enables auto logon for the selected account with a secure credential' {
         $script:Registry["$($script:WinlogonPath)|AutoAdminLogon"].Value = '0'
+        $script:Registry["$($script:WinlogonPath)|DefaultPassword"] = [pscustomobject]@{ Value = 'PlainText'; Type = 'String' }
         $script:StoredPassword = $null
 
         Enable-WUWindowsAutoLogon -UserName 'NewUser' -Password $script:SecurePassword -Domain 'NEWDOMAIN'
@@ -116,6 +122,8 @@ Describe 'Windows auto logon configuration' {
     }
 
     It 'disables auto logon and removes its account and credential' {
+        $script:Registry["$($script:WinlogonPath)|DefaultPassword"] = [pscustomobject]@{ Value = 'PlainText'; Type = 'String' }
+
         Disable-WUWindowsAutoLogon
         $result = Get-WUWindowsAutoLogon
 
@@ -148,6 +156,7 @@ Describe 'Windows auto logon configuration' {
     }
 }
 
+# The public auto logon commands store the password through the Windows LSA API, which only an administrator can call.
 Describe 'Set-WUAutoLogonPassword' {
     It 'does not load or call the Windows LSA API with WhatIf' {
         InModuleScope -ModuleName PSWinUtil {

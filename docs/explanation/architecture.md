@@ -24,7 +24,7 @@ Each public command's help describes its inputs, outputs, and behavior.
 
 Follow the [testing guidelines](https://github.com/yuusakuri/dev-rules/blob/main/guidelines/software/testing-guidelines.md).
 
-Tests import the generated manifest from `output/PSWinUtil`. Behavior tests are in `tests/unit/` and `tests/integration/`. The tidy checks in `tests/tidy/` verify the distribution, manifest, assembly loading, public parameter conventions, public command help, and generated command reference.
+Tests import the generated manifest from `output/PSWinUtil`. Behavior tests are in `tests/unit/` and `tests/integration/`. The tidy checks in `tests/tidy/` verify the distribution, manifest, assembly loading, public parameter conventions, public command help, and generated command reference. Tests in `tests/tools/` check `dev.ps1` and the custom analyzer rules in `tools/` rather than the module.
 
 `dev.ps1 verify` checks the source, formatting, analysis, build output, import, command reference, and tests that do not require external network access. Integration tests requiring external services carry the `Network` tag and run with `dev.ps1 test-network-integration`; loopback HTTP and TCP tests run in normal verification.
 

@@ -38,7 +38,13 @@ function Import-WUCertificateAuthority {
     }
 
     $file = Get-Item -LiteralPath $LiteralPath -ErrorAction Stop
-    if ([Security.Cryptography.X509Certificates.X509Certificate2]::GetCertContentType($file.FullName) -ne 'Cert') {
+    # GetCertContentType throws for a file that holds no certificate data at all.
+    $contentType = try {
+        [Security.Cryptography.X509Certificates.X509Certificate2]::GetCertContentType($file.FullName)
+    } catch {
+        [Security.Cryptography.X509Certificates.X509ContentType]::Unknown
+    }
+    if ($contentType -ne [Security.Cryptography.X509Certificates.X509ContentType]::Cert) {
         throw 'Specify a single public certificate file.'
     }
     $certificate = [Security.Cryptography.X509Certificates.X509Certificate2]::new($file.FullName)

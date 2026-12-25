@@ -40,8 +40,13 @@ Describe 'C# source layout' {
             ChildPath = 'tests/PSWinUtil.FakeHttpServer/PSWinUtil.FakeHttpServer.csproj'
         }
         $fakeHttpServerProjectPath = Join-Path @fakeHttpServerProjectPathParameters
+        $fakeCommandProjectPathParameters = @{
+            Path = $script:RepositoryRoot
+            ChildPath = 'tests/PSWinUtil.FakeCommand/PSWinUtil.FakeCommand.csproj'
+        }
+        $fakeCommandProjectPath = Join-Path @fakeCommandProjectPathParameters
 
-        foreach ($projectPath in @($nativeProjectPath, $fakeHttpServerProjectPath)) {
+        foreach ($projectPath in @($nativeProjectPath, $fakeHttpServerProjectPath, $fakeCommandProjectPath)) {
             Test-Path -LiteralPath $projectPath -PathType Leaf |
                 Should -BeTrue -Because "$projectPath must exist"
         }
@@ -83,17 +88,33 @@ Describe 'Native assembly distribution' {
     }
 }
 
-Describe 'HTTP fake server assembly distribution' {
-    It 'builds the HTTP fake server assembly for both PowerShell editions' {
-        foreach ($targetFramework in @('net472', 'netstandard2.0')) {
-            $fakeHttpServerAssemblyPathParameters = @{
-                Path = $script:RepositoryRoot
-                ChildPath = "output/FakeHttpServer/$targetFramework/PSWinUtil.FakeHttpServer.dll"
-            }
-            $fakeHttpServerAssemblyPath = Join-Path @fakeHttpServerAssemblyPathParameters
+Describe 'Native assembly dependencies' {
+    It 'resolves every assembly that the native assembly references' {
+        Import-Module -Name $script:ManifestPath -Force -ErrorAction Stop
+        $references = [PSWinUtil.NativeMethods.LsaPolicy].Assembly.GetReferencedAssemblies()
 
-            Test-Path -LiteralPath $fakeHttpServerAssemblyPath -PathType Leaf |
-                Should -BeTrue -Because "$fakeHttpServerAssemblyPath must exist"
+        foreach ($reference in $references) {
+            { [System.Reflection.Assembly]::Load($reference) } | Should -Not -Throw -Because "$($reference.FullName) must load in Windows PowerShell"
         }
+    }
+}
+
+Describe 'Module distribution contents' {
+    It 'contains no test assemblies, test scripts, or debug symbols' {
+        $binaryFiles = @(
+            Get-ChildItem -LiteralPath $script:OutputModuleDirectory -File -Recurse |
+                Where-Object { $_.Extension -in @('.dll', '.exe', '.pdb') -or $_.Name -like '*.Tests.ps1' } |
+                ForEach-Object { $_.FullName.Substring($script:OutputModuleDirectory.Length + 1).Replace('\', '/') }
+        )
+
+        $binaryFiles | Should -Be @('lib/PSWinUtil.Native.dll')
+    }
+}
+
+Describe 'HTTP fake server assembly' {
+    It 'is built for Windows PowerShell outside the module' {
+        $fakeHttpServerAssemblyPath = Join-Path -Path $script:RepositoryRoot -ChildPath 'artifacts/bin/PSWinUtil.FakeHttpServer/net472/PSWinUtil.FakeHttpServer.dll'
+
+        Test-Path -LiteralPath $fakeHttpServerAssemblyPath -PathType Leaf | Should -BeTrue
     }
 }

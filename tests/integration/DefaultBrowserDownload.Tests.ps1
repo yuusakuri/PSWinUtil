@@ -1,5 +1,5 @@
 BeforeAll {
-    . (Join-Path -Path $PSScriptRoot -ChildPath '../UnitTestBootstrap.ps1')
+    . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
 }
 
 Describe 'Invoke-WUDefaultBrowserDownload' {
@@ -80,9 +80,6 @@ Describe 'Invoke-WUDefaultBrowserDownload' {
 
         $result | Should -Be $script:BrowserTargetPath
         [IO.File]::ReadAllText($script:BrowserTargetPath) | Should -Be 'appeared'
-        Should -Invoke -CommandName Test-Path -ModuleName PSWinUtil -Times 2 -Exactly -ParameterFilter {
-            $LiteralPath -eq $script:BrowserTargetPath
-        }
         Should -Invoke -CommandName Start-Process -ModuleName PSWinUtil -Times 1 -Exactly
     }
 

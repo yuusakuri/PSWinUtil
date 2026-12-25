@@ -37,7 +37,7 @@ function Connect-WUDockerArtifactory {
         return
     }
 
-    $application = Get-Command -Name 'docker.exe' -CommandType Application -ErrorAction Stop
+    $application = Get-Command -Name 'docker.exe' -CommandType Application -ErrorAction Stop | Select-Object -First 1
     $arguments = @('login', '--username', $Username, '--password-stdin', '--', $Registry)
     $secret = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($AccessToken)
     $process = [Diagnostics.Process]::new()
@@ -46,7 +46,7 @@ function Connect-WUDockerArtifactory {
         $process.StartInfo.Arguments = ($arguments | ForEach-Object { ConvertTo-WUCommandLineArgument -Argument $_ }) -join ' '
         $process.StartInfo.UseShellExecute = $false
         $process.StartInfo.RedirectStandardInput = $true
-        [void]$process.Start()
+        Start-WURedirectedInputProcess -Process $process
 
         try {
             for ($index = 0; $index -lt $AccessToken.Length; $index++) {
