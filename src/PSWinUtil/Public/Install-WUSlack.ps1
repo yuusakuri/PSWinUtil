@@ -25,6 +25,6 @@ function Install-WUSlack {
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 
-    $parameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
-    Install-WUWingetPackage -Id 'SlackTechnologies.Slack' @parameters
+    $shouldProcessParameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
+    Install-WUWingetPackage -Id 'SlackTechnologies.Slack' @shouldProcessParameters
 }

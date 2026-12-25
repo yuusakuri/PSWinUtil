@@ -33,7 +33,7 @@ Describe 'Invoke-WUDefaultBrowserDownload' {
         $missingDirectory = Join-Path -Path $TestDrive -ChildPath 'missing'
 
         { Invoke-WUDefaultBrowserDownload -Uri 'https://example.com/file.zip' -DownloadDirectory $missingDirectory } |
-            Should -Throw '*does not exist*'
+            Should -Throw -ErrorId 'PathNotFound*'
     }
 
     It 'requires Force when the target file exists' {

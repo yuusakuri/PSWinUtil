@@ -19,6 +19,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `Enable-WUCommandOverride` and `Disable-WUCommandOverride` control content command overrides.
 - `Set-WUProgressPreference` controls progress display for the current session.
 - `Install-WUGit` installs Git for Windows and configures its path.
+- `Install-WUNotoSerifJp` installs the Japanese serif (Mincho) font Noto Serif JP, and `Install-WUMonaspace` installs the five Monaspace variable fonts, for the current user.
+- `Confirm-WUAction` asks a Yes or No question with the host's choice prompt; the default answer is No unless `-Default Yes` is given.
 - `dev.ps1 bump` and `dev.ps1 release` prepare and publish releases.
 - Preview versions publish to PowerShell Gallery and GitHub Releases without replacing the corresponding stable release.
 - `dev.ps1 docs` generates the command reference from exported commands and their help; `docs check` verifies the committed reference.
@@ -28,6 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- `Install-WUNotoSansJp` uses the shared user font installer, so it also loads the font into the current Windows session and notifies running apps. User font installers unload a loaded font before replacing its file.
 - `dev.ps1 setup` installs the pinned development modules, which `install.ps1` installed before.
 - Direct HTTP SDK downloads use progress-based resume without retry-count or timeout parameters.
 - `Start-WUAndroidEmulator` assigns ports, starts the selected virtual devices, and waits for ADB availability. `-Name` selects one device, `-Port` sets its console port, and `-NoWait` returns after launch.

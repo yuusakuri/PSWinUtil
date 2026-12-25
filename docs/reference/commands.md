@@ -13,8 +13,7 @@ The following table is generated from the exported commands and their comment-ba
 | `Clear-WUDirectory` | Removes the contents of a directory. |
 | `Compare-WUDirectory` | Compares relative file paths and content in two directories. |
 | `Compare-WUPath` | Compares two PATH environment variable items. |
-| `Confirm-WUAction` | Prompts for confirmation and returns the selected decision. |
-| `Confirm-WUOrCancel` | Prompts for a Yes, No, or Cancel decision. |
+| `Confirm-WUAction` | Prompts for a yes-or-no decision and returns whether the answer is yes. |
 | `Connect-WUDockerArtifactory` | Signs in to an Artifactory Docker registry with an access token. |
 | `Convert-WUUri` | Converts a URI by removing selected components. |
 | `ConvertTo-WUCmdArgument` | Quotes supported argument values for a Windows batch command. |
@@ -191,12 +190,14 @@ The following table is generated from the exported commands and their comment-ba
 | `Install-WUMegaSync` | Installs Mega Sync with Windows Package Manager. |
 | `Install-WUMicrosoftOffice` | Installs Office with a supplied Office Deployment Tool configuration. |
 | `Install-WUMicrosoftTeams` | Installs Microsoft Teams with Windows Package Manager. |
+| `Install-WUMonaspace` | Installs the Monaspace variable fonts for the current user. |
 | `Install-WUMpvNet` | Installs mpv.net with Windows Package Manager. |
 | `Install-WUNeeView` | Installs NeeView with Windows Package Manager. |
 | `Install-WUNodeJs` | Installs Node.js with Windows Package Manager. |
 | `Install-WUNordVpn` | Installs Nord Vpn with Windows Package Manager. |
 | `Install-WUNotoSansJp` | Installs the Noto Sans JP variable font for the current user. |
 | `Install-WUNotoSansMonoCjkJp` | Installs Noto Sans Mono CJK JP for the current Windows user. |
+| `Install-WUNotoSerifJp` | Installs the Noto Serif JP variable font for the current user. |
 | `Install-WUNuGet` | Installs NuGet with Windows Package Manager. |
 | `Install-WUObsStudio` | Installs OBS Studio with Windows Package Manager. |
 | `Install-WUOneDrive` | Installs OneDrive with Windows Package Manager. |

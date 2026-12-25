@@ -686,7 +686,11 @@ function Get-CommandReference {
     [OutputType([string])]
     param(
         [Parameter(Mandatory = $true)]
-        [string]$ManifestPath
+        [string]$ManifestPath,
+
+        # Help objects already read for the commands, keyed by command name. Get-Help is slow in Windows PowerShell 5.1.
+        [Parameter()]
+        [System.Collections.IDictionary]$HelpCache = @{}
     )
 
     $moduleName = [System.IO.Path]::GetFileNameWithoutExtension($ManifestPath)
@@ -713,7 +717,11 @@ function Get-CommandReference {
         '| Command | Synopsis |'
         '| --- | --- |'
         foreach ($commandName in $commandNames) {
-            $help = Get-Help -Name "$($module.Name)\$commandName" -ErrorAction Stop
+            $help = if ($HelpCache.Contains($commandName)) {
+                $HelpCache[$commandName]
+            } else {
+                Get-Help -Name "$($module.Name)\$commandName" -ErrorAction Stop
+            }
             $synopsis = [string]$help.Synopsis
             if (
                 [string]::IsNullOrWhiteSpace($synopsis) -or
@@ -755,10 +763,13 @@ function Update-CommandReference {
         [string]$Path,
 
         [Parameter()]
-        [switch]$Check
+        [switch]$Check,
+
+        [Parameter()]
+        [System.Collections.IDictionary]$HelpCache = @{}
     )
 
-    $reference = Get-CommandReference -ManifestPath $ManifestPath
+    $reference = Get-CommandReference -ManifestPath $ManifestPath -HelpCache $HelpCache
     $expectedBytes = [System.Text.UTF8Encoding]::new($false).GetBytes($reference)
     if ($Check) {
         if (-not [System.IO.File]::Exists($Path)) {
