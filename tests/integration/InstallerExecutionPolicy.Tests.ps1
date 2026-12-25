@@ -97,6 +97,9 @@ function Expand-Archive {
         if ($ModulePath) {
             $prefix = "`$env:PSModulePath = '$ModulePath;' + `$env:PSModulePath`n"
         }
+        # Windows PowerShell 5.1 writes warnings from the installer's advanced script block to the console even when the
+        # caller redirects the warning stream, so the test replaces Write-Warning with a function that prints the same line.
+        $prefix += "function Write-Warning { param([string]`$Message) 'WARNING: ' + `$Message }`n"
         $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($prefix + $Command))
 
         # The test runner's -ExecutionPolicy reaches child processes through this variable, which would hide the policy under test.
