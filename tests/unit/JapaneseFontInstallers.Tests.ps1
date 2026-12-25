@@ -41,6 +41,22 @@ Describe 'Japanese font installers' {
         }
     }
 
+    It 'installs no font when <Command> runs with WhatIf' -ForEach @(
+        @{ Command = 'Install-WUNotoSansJp' }
+        @{ Command = 'Install-WUNotoSansMonoCjkJp' }
+        @{ Command = 'Install-WUNotoSerifJp' }
+        @{ Command = 'Install-WUSourceHanMono' }
+        @{ Command = 'Install-WUMonaspace' }
+    ) {
+        $script:InstalledFonts = [Collections.Generic.List[string]]::new()
+        Mock Install-WUUserFontPackage -ModuleName PSWinUtil { $script:InstalledFonts.AddRange([string[]]$FontFile) }
+        Mock Invoke-WUHttpFileDownload -ModuleName PSWinUtil { throw 'A font was downloaded.' }
+
+        & $Command -WhatIf
+
+        $script:InstalledFonts | Should -HaveCount 0
+    }
+
     It 'selects the five Monaspace variable fonts' {
         Mock Install-WUUserFontPackage -ModuleName PSWinUtil {}
         Install-WUMonaspace

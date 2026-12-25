@@ -16,13 +16,6 @@ Describe 'Google Japanese Input configuration' {
         { [PSWinUtil.GoogleJapaneseInputConfig]::SetEnum([byte[]]@(0xca, 2, 5, 8), 41, 2) } | Should -Throw
     }
 
-    It 'chooses the Windows-style keymap by default' {
-        Mock Set-WUGoogleJapaneseInputSetting -ModuleName PSWinUtil {}
-        Set-WUGoogleJapaneseInputKeymap -LiteralPath (Join-Path $TestDrive 'config1.db')
-        Should -Invoke Set-WUGoogleJapaneseInputSetting -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
-            $Field -eq 41 -and $Value -eq 2
-        }
-    }
 }
 
 Describe 'Google Japanese Input settings file writes' {
@@ -45,6 +38,28 @@ Describe 'Google Japanese Input settings file writes' {
         $backups = @(Get-ChildItem -LiteralPath $script:ConfigDirectory -Filter '*.bak' -File | Sort-Object Name)
         $backups | Should -HaveCount 2
         [BitConverter]::ToString([IO.File]::ReadAllBytes($backups[0].FullName)) | Should -BeExactly ([BitConverter]::ToString($original))
+    }
+
+    It 'chooses the MS-IME keymap by default' {
+        [IO.File]::WriteAllBytes($script:ConfigPath, [byte[]]@(0xc8, 2, 1, 8, 9))
+
+        Set-WUGoogleJapaneseInputKeymap -LiteralPath $script:ConfigPath
+
+        # Field 41 is the keymap style, and value 2 selects MS-IME.
+        [BitConverter]::ToString([IO.File]::ReadAllBytes($script:ConfigPath)) | Should -BeExactly '08-09-C8-02-02'
+    }
+
+    It 'changes no byte and creates no backup when <Command> runs with WhatIf' -ForEach @(
+        @{ Command = 'Set-WUGoogleJapaneseInputHalfWidthSpace' }
+        @{ Command = 'Set-WUGoogleJapaneseInputKeymap' }
+    ) {
+        $original = [byte[]]@(0xf8, 2, 1, 0xc8, 2, 1, 8, 9)
+        [IO.File]::WriteAllBytes($script:ConfigPath, $original)
+
+        & $Command -LiteralPath $script:ConfigPath -WhatIf
+
+        [BitConverter]::ToString([IO.File]::ReadAllBytes($script:ConfigPath)) | Should -BeExactly ([BitConverter]::ToString($original))
+        @(Get-ChildItem -LiteralPath $script:ConfigDirectory -Filter '*.bak' -File) | Should -HaveCount 0
     }
 
     It 'preserves a truncated file without creating a backup' {

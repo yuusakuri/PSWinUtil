@@ -18,5 +18,9 @@ Describe 'Archive extraction with tar' {
 
         $selected = Expand-WUArchive -LiteralPath $archive -EntryPath 'two.txt' -Destination (Join-Path $TestDrive 'selected files')
         @(Get-ChildItem -LiteralPath $selected.FullName -Name) | Should -Be @('two.txt')
+
+        $preview = Join-Path $TestDrive 'preview files'
+        Expand-WUArchive -LiteralPath $archive -Destination $preview -WhatIf
+        $preview | Should -Not -Exist
     }
 }
