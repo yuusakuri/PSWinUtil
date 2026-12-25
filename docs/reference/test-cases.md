@@ -10,7 +10,7 @@
 
 ### 1.1 範囲
 
-この仕様書を含むリビジョンの Pester 992 ケースを対象とする。データ駆動テストは入力の組み合わせごとに1行とし、環境条件によりスキップされるケースも含める。
+この仕様書を含むリビジョンの Pester 1024 ケースを対象とする。データ駆動テストは入力の組み合わせごとに1行とし、環境条件によりスキップされるケースも含める。
 
 ### 1.2 上位文書
 
@@ -41,10 +41,10 @@
 
 | 区分 | ファイル数 | ケース数 |
 | --- | ---: | ---: |
-| [ユニットテスト](test-cases/unit.md) | 59 | 510 |
-| [統合テスト](test-cases/integration.md) | 50 | 461 |
+| [ユニットテスト](test-cases/unit.md) | 60 | 529 |
+| [統合テスト](test-cases/integration.md) | 51 | 474 |
 | [tidy](test-cases/tidy.md) | 4 | 21 |
-| 合計 | 113 | 992 |
+| 合計 | 115 | 1024 |
 
 - テストケースIDのリンク先は、該当する PowerShell テストの It 定義を示す。
 - 入力欄には Pester がケースごとに渡す値を示す。コマンドに直接渡す引数は操作欄に記載する。
@@ -62,6 +62,7 @@ Machine スコープを変更するテストは管理者権限を持つ使い捨
 | TP-03 | Android SDK と AVD の連携を確認する。 | [Android AVD ワークフロー](../../.github/workflows/android-avd.yml)の手順で SDK とシステムイメージを準備する。 | Android タグを持つケース。 | [実装](../../tests/integration/NewAndroidEmulator.Tests.ps1)の後処理でテスト用の AVD と環境設定を片付ける。 |
 | TP-04 | 配布物、公開ヘルプ、生成ドキュメントを検査する。 | <code>.&#92;dev.ps1 test tidy</code> を実行する。 | tidy の全ケース。 | Pester の後処理でテストデータを片付ける。 |
 | TP-05 | 仮想ディスクへのイメージ書き込みと読み戻しを確認する。 | [Windows CI](../../.github/workflows/ci.yml) の手順でディスク書き込みの統合テストを有効にする。 | UsbDiskImageVirtualDisk のケース。 | VHD をアンマウントし、テストの一時ファイルを片付ける。 |
+| TP-06 | 実行ポリシーの各設定で、README のインストールコマンドを確認する。 | [Windows CI](../../.github/workflows/ci.yml) の手順で <code>PSWINUTIL_RUN_EXECUTION_POLICY_INTEGRATION</code> を有効にする。 | InstallerExecutionPolicy のケース。 | [実装](../../tests/integration/InstallerExecutionPolicy.Tests.ps1)の後処理で実行ポリシー、グループポリシー、ユーザーのモジュールディレクトリを元に戻す。 |
 
 ## 参考文献
 
@@ -78,3 +79,4 @@ Machine スコープを変更するテストは管理者権限を持つ使い捨
 | 1.0 | 2026-12-22 | 実装済みテストケースの仕様を初版として記載。 |
 | 1.1 | 2026-12-22 | .NET SDK の既定パッケージと詳細バージョンの指定を反映。 |
 | 1.2 | 2026-12-26 | 確認プロンプトとフォント導入のケースを追加し、実物の tar を使うケースを統合テストへ、公開ヘルプの検査を CommandReference へ移動。 |
+| 1.3 | 2026-12-26 | 1行インストーラーの実行ポリシーごとのケースと TP-06 を追加。 |

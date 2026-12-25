@@ -42,7 +42,7 @@ jobs:
           $global:LASTEXITCODE = 0
       - name: Build the module
         run: |
-          .\install.ps1
+          .\dev.ps1 setup
           .\dev.ps1 build
       - name: Run Android SDK and AVD integration tests
         run: |

@@ -54,7 +54,7 @@ jobs:
           dotnet-version: "8.0.x"
 
       - name: Install development modules
-        run: .\install.ps1
+        run: .\dev.ps1 setup
 
       - name: Run final verification
         run: powershell.exe -ExecutionPolicy Bypass -File .\dev.ps1 verify

@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- `install.ps1` installs or updates PSWinUtil for the current user from GitHub Releases with one command.
 - `Repair-WUUsbDisk` brings offline or read-only USB disks online and assigns missing drive letters.
 - `Format-WUUsbDisk` erases a USB disk and formats it as one volume.
 - `New-WUBootableUsbDisk` writes an ISO image to a USB disk to create UEFI boot media.
@@ -30,6 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - `Install-WUNotoSansJp` uses the shared user font installer, so it also loads the font into the current Windows session and notifies running apps. User font installers unload a loaded font before replacing its file.
+- `dev.ps1 setup` installs the pinned development modules, which `install.ps1` installed before.
 - Direct HTTP SDK downloads use progress-based resume without retry-count or timeout parameters.
 - `Start-WUAndroidEmulator` assigns ports, starts the selected virtual devices, and waits for ADB availability. `-Name` selects one device, `-Port` sets its console port, and `-NoWait` returns after launch.
 - Rebuilt the module around one public or private function per source file and a generated distribution under `output/PSWinUtil`.
