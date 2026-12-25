@@ -18,9 +18,10 @@ It provides commands to:
 
 ### One-line installer
 
-Run this command in Windows PowerShell to install the latest stable release for the current user:
+Run these commands in Windows PowerShell to install the latest stable release for the current user. The first command lets the current user run local scripts and modules, which PSWinUtil needs because it is not signed:
 
 ```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
 irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1 | iex
 ```
 
@@ -29,11 +30,16 @@ Run the same command again to update PSWinUtil. The installer downloads the modu
 To install the latest preview, or a specific version such as `2.0.0`, pass parameters to the installer:
 
 ```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1))) -Prerelease
+```
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1))) -Version 2.0.0
 ```
 
-PSWinUtil is not signed. If the execution policy is `Restricted` or `AllSigned`, the installer shows a warning, and you can allow local modules for the current user with `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`.
+`RemoteSigned` still blocks unsigned files that are marked as downloaded from the internet, so the installer unblocks the files it installs. If Group Policy sets the execution policy, `Set-ExecutionPolicy` cannot override it, and the installer shows a warning when the policy prevents loading PSWinUtil.
 
 ### PowerShell Gallery
 
@@ -54,7 +60,7 @@ Install-PSResource -Name 'PSWinUtil' -Scope CurrentUser -Repository PSGallery -P
 
 ### Release ZIP
 
-Download a ZIP from [Releases](https://github.com/yuusakuri/PSWinUtil/releases), extract it, and import the included `PSWinUtil.psd1` by its full path.
+Download a ZIP from [Releases](https://github.com/yuusakuri/PSWinUtil/releases), unblock it with `Unblock-File`, extract it, and import the included `PSWinUtil.psd1` by its full path. Without `Unblock-File`, the `RemoteSigned` execution policy blocks the extracted files, because the browser marks the ZIP as downloaded from the internet and extracting it in File Explorer carries the mark to its files.
 
 ## Quick start
 

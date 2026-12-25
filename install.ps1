@@ -281,6 +281,8 @@ param(
             throw "The release package contains PSWinUtil $($package.Version), not $($selection.Version)."
         }
 
+        # RemoteSigned blocks unsigned files marked as downloaded from the internet.
+        Get-ChildItem -LiteralPath $sourcePath -Recurse -File | Unblock-File
         $destination = Join-Path -Path $packageRoot -ChildPath $package.ModuleVersion
         Install-InstallerDirectory -Source $sourcePath -Destination $destination -BackupPath $backupPath
     } finally {
