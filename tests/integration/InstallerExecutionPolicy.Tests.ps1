@@ -102,9 +102,13 @@ function Expand-Archive {
         # The test runner's -ExecutionPolicy reaches child processes through this variable, which would hide the policy under test.
         $savedPreference = $env:PSExecutionPolicyPreference
         Remove-Item -Path Env:\PSExecutionPolicyPreference -ErrorAction SilentlyContinue
+        # The child's error stream is part of what the user sees, so it is captured with the output instead of stopping the test.
+        $savedErrorAction = $ErrorActionPreference
+        $ErrorActionPreference = 'Continue'
         try {
             (& powershell.exe @arguments -EncodedCommand $encoded 2>&1 | Out-String)
         } finally {
+            $ErrorActionPreference = $savedErrorAction
             if ($null -ne $savedPreference) {
                 $env:PSExecutionPolicyPreference = $savedPreference
             }
@@ -173,7 +177,7 @@ Describe 'One-line installer under each execution policy of its window' {
         $output | Should -BeLike '*PSWinUtil * was installed in *'
         $installedPath = Join-Path -Path $modulePath -ChildPath "PSWinUtil/$script:ModuleVersion"
         Join-Path -Path $installedPath -ChildPath 'PSWinUtil.psd1' | Should -Exist
-        (Get-TestMarkedFile -Path $installedPath).Count | Should -Be 0
+        @(Get-TestMarkedFile -Path $installedPath) | Should -HaveCount 0
         if ($Import -eq 'loads') {
             $output | Should -BeLike "*Imported PSWinUtil $script:ModuleVersion*"
         } else {
@@ -254,7 +258,7 @@ Describe 'README installation command under machine and user execution policies'
         $importOutput = Invoke-TestPowerShell -Command $script:ImportCommand
 
         $installOutput | Should -BeLike '*PSWinUtil * was installed in *'
-        (Get-TestMarkedFile -Path $script:InstalledModule).Count | Should -Be 0
+        @(Get-TestMarkedFile -Path $script:InstalledModule) | Should -HaveCount 0
         if ($Loads) {
             $importOutput | Should -BeLike "*Imported PSWinUtil $script:ModuleVersion*"
         } else {
