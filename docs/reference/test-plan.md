@@ -167,6 +167,7 @@ Pester のアサーションが全て成功したテストを合格とする。�
 | TP-02 | 外部の配布元との連携を確認する。 | ネットワークに接続して `.\dev.ps1 test-network-integration` を実行する。 | `Network` タグのテスト | Pester の後処理で一時ファイルを片付ける。 |
 | TP-03 | Android SDK と AVD の連携を確認する。 | [Android AVD ワークフロー](../../.github/workflows/android-avd.yml)の手順で SDK とシステムイメージを準備する。 | `Android` タグのテスト | テスト用の AVD と環境設定を後処理で片付ける。 |
 | TP-04 | Machine スコープ、自動ログオン、キーボードレイアウト及び仮想ディスクへの書き込みを確認する。 | [Windows CI](../../.github/workflows/ci.yml) の使い捨てランナーで、対応する環境変数を設定してテストを実行する。 | 環境変数で有効にする統合テスト | VHD をアンマウントし、設定を元に戻す。 |
+| TP-05 | 実行ポリシーの各設定で、README のインストールコマンドを確認する。 | [Windows CI](../../.github/workflows/ci.yml) の管理者のランナーで `PSWINUTIL_RUN_EXECUTION_POLICY_INTEGRATION` を設定してテストを実行する。 | `integration/InstallerExecutionPolicy` | テストの後処理で実行ポリシー、グループポリシー及びユーザーのモジュールディレクトリを元に戻す。 |
 
 ## 参考文献
 

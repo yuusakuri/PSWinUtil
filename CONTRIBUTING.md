@@ -14,12 +14,12 @@ Integration tests exercise machine-level Windows configuration. Use a disposable
 
 ## Setup
 
-Clone the repository and install the pinned development modules for the current user. `install.ps1` installs the versions declared in `build.requirements.psd1` from PowerShell Gallery:
+Clone the repository and install the pinned development modules for the current user. `dev.ps1 setup` installs the versions declared in `build.requirements.psd1` from PowerShell Gallery:
 
 ```powershell
 git clone https://github.com/yuusakuri/PSWinUtil.git
 Set-Location -Path '.\PSWinUtil'
-powershell.exe -ExecutionPolicy Bypass -File '.\install.ps1'
+powershell.exe -ExecutionPolicy Bypass -File '.\dev.ps1' setup
 ```
 
 ## Development workflow
@@ -51,6 +51,7 @@ To ask the user a yes-or-no question outside `-Confirm`, use `Confirm-WUAction`,
 
 | Command | Result |
 | --- | --- |
+| `.\dev.ps1 setup` | Installs the development modules pinned in `build.requirements.psd1` for the current user. |
 | `.\dev.ps1 format` | Formats PowerShell source files with the repository settings. |
 | `.\dev.ps1 analyze` | Runs PSScriptAnalyzer with the repository settings. |
 | `.\dev.ps1 lint` | Checks formatting and runs static analysis. |

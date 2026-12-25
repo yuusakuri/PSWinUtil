@@ -47,7 +47,7 @@
 | F10 | USB ディスクとブートメディア | A | `unit/UsbDisk`、`unit/UsbDiskImage`、`integration/UsbDiskImageVirtualDisk` |
 | F11 | Windows Update | B | `unit/WindowsUpdateCommands` |
 | F12 | 共通基盤（外部コマンドの実行、引数の引用、確認、エンコーディング） | A | `integration/NativeCommand`、`unit/CommandLineArgument`、`unit/ConfirmAction`、`unit/NativeEncodingAndAndroid` |
-| F13 | 開発ツールと配布物 | B | `tools/*`、`tidy/*` |
+| F13 | 開発ツール、配布物及びインストーラー | B | `tools/*`、`tidy/*`、`unit/Installer`、`integration/InstallerExecutionPolicy` |
 
 ### 4.2 テスト観点一覧
 
@@ -97,6 +97,7 @@
 | TM-07 | F07 | V01 | B | 状態遷移テスト | ADB サーバー：停止 → 起動 → 停止 → 再起動。全ての有効遷移（`unit/AndroidDeviceCommands`）。 |
 | TM-08 | 全て | V03 | A | 同値分割法 | 変更を伴うコマンドごとに `-WhatIf` で実行し、実行前と同じ状態であること。winget を使うインストーラーは `unit/WingetInstallers` がコマンドを自動で見つけて確認する。 |
 | TM-09 | F08、F06 | V06 | A | 同値分割法 | 標準入力のエンコーディング：コンソールが UTF-8（BOM あり）、UTF-8 以外のコードページ。docker.exe が受け取るバイト列が BOM のない UTF-8 であること（`integration/DockerLogin`）。Git が資格情報の削除を受け付けること（`integration/GitOperations`）。 |
+| TM-10 | F13 | V01 | A | デシジョンテーブルテスト | 条件：実行ポリシーの値（未設定、Default、Restricted、AllSigned、RemoteSigned、Unrestricted、Bypass）と、それを決めるスコープ（グループポリシー、ユーザー、コンピューター、ウィンドウ）。動作：インストールの完了、新しいウィンドウでの読み込み可否、案内する警告（`unit/Installer`、`integration/InstallerExecutionPolicy`）。 |
 
 ## 5 トレーサビリティ
 
