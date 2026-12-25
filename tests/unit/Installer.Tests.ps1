@@ -182,3 +182,60 @@ Describe 'PSWinUtil installer' {
         [IO.File]::ReadAllText((Join-Path -Path $backup[0].FullName -ChildPath 'PSWinUtil.psm1')) | Should -Be '# first'
     }
 }
+
+Describe 'PSWinUtil installer execution policy warning' {
+    BeforeAll {
+        Write-TestReleaseList -Release @(
+            Get-TestRelease -Version '2.0.0' -PublishedAt '2027-01-01T00:00:00Z' -Asset (Write-TestReleasePackage -Version '2.0.0')
+        )
+    }
+
+    BeforeEach {
+        Mock Invoke-RestMethod { Import-Clixml -LiteralPath 'TestDrive:\releases.xml' }
+        Mock Invoke-WebRequest { Copy-Item -LiteralPath ('TestDrive:\packages\' + ([uri]$Uri).Segments[-1]) -Destination $OutFile }
+        Mock Get-ExecutionPolicy {
+            $policies = Import-Clixml -LiteralPath 'TestDrive:\policies.xml'
+            if ($policies.ContainsKey([string]$Scope)) { $policies[[string]$Scope] } else { 'Undefined' }
+        }
+        Mock Get-CimInstance { [pscustomobject]@{ ProductType = Get-Content -LiteralPath 'TestDrive:\product-type.txt' } }
+    }
+
+    # New windows take the first defined policy in this order: MachinePolicy, UserPolicy, CurrentUser, LocalMachine.
+    # The Process scope belongs to the installer's window only, and an undefined policy falls back to the edition default.
+    It 'warns <Expected> for <Name>' -ForEach @(
+        @{ Name = 'a client with no policy set'; Policies = @{}; ProductType = 1; Expected = 'Restricted' }
+        @{ Name = 'a server with no policy set'; Policies = @{}; ProductType = 3; Expected = 'nothing' }
+        @{ Name = 'Default on a client'; Policies = @{ LocalMachine = 'Default' }; ProductType = 1; Expected = 'Restricted' }
+        @{ Name = 'Restricted for the machine and RemoteSigned for the user'; Policies = @{ LocalMachine = 'Restricted'; CurrentUser = 'RemoteSigned' }; ProductType = 1; Expected = 'nothing' }
+        @{ Name = 'AllSigned for the user'; Policies = @{ CurrentUser = 'AllSigned'; LocalMachine = 'RemoteSigned' }; ProductType = 1; Expected = 'AllSigned' }
+        @{ Name = 'Unrestricted for the user'; Policies = @{ CurrentUser = 'Unrestricted' }; ProductType = 1; Expected = 'nothing' }
+        @{ Name = 'Bypass for the user'; Policies = @{ CurrentUser = 'Bypass' }; ProductType = 1; Expected = 'nothing' }
+        @{ Name = 'Bypass only for the installer window'; Policies = @{ Process = 'Bypass' }; ProductType = 1; Expected = 'Restricted' }
+        @{ Name = 'AllSigned from computer Group Policy'; Policies = @{ MachinePolicy = 'AllSigned'; CurrentUser = 'RemoteSigned' }; ProductType = 1; Expected = 'Group Policy AllSigned' }
+        @{ Name = 'Restricted from user Group Policy'; Policies = @{ UserPolicy = 'Restricted'; CurrentUser = 'Bypass' }; ProductType = 1; Expected = 'Group Policy Restricted' }
+        @{ Name = 'RemoteSigned from Group Policy over a Restricted user policy'; Policies = @{ MachinePolicy = 'RemoteSigned'; CurrentUser = 'Restricted' }; ProductType = 1; Expected = 'nothing' }
+    ) {
+        Export-Clixml -LiteralPath (Join-Path -Path $TestDrive -ChildPath 'policies.xml') -InputObject $Policies
+        Set-Content -LiteralPath (Join-Path -Path $TestDrive -ChildPath 'product-type.txt') -Value $ProductType
+        $modulePath = Join-Path -Path $TestDrive -ChildPath ([guid]::NewGuid().ToString('N'))
+
+        # The test directory is not in PSModulePath, so that warning is left out.
+        $output = & $script:InstallerPath -ModulePath $modulePath 3>&1
+        $warnings = @($output | Where-Object { $_ -is [Management.Automation.WarningRecord] } | ForEach-Object { $_.Message } | Where-Object { $_ -like '*execution policy*' })
+
+        Test-Path -LiteralPath (Join-Path -Path $modulePath -ChildPath 'PSWinUtil/2.0.0/PSWinUtil.psd1') | Should -BeTrue
+        switch -Wildcard ($Expected) {
+            'nothing' {
+                $warnings.Count | Should -Be 0
+            }
+            'Group Policy *' {
+                $warnings.Count | Should -Be 1
+                $warnings[0] | Should -BeLike "Group Policy sets the execution policy to $($Expected.Split(' ')[-1])*ask your administrator*"
+            }
+            default {
+                $warnings.Count | Should -Be 1
+                $warnings[0] | Should -BeLike "The execution policy $Expected prevents*Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned*"
+            }
+        }
+    }
+}

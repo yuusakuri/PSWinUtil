@@ -39,7 +39,7 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1))) -Version 2.0.0
 ```
 
-`RemoteSigned` still blocks unsigned files that are marked as downloaded from the internet, so the installer unblocks the files it installs. If Group Policy sets the execution policy, `Set-ExecutionPolicy` cannot override it, and the installer shows a warning when the policy prevents loading PSWinUtil.
+The installer runs under any execution policy, because `irm` passes it to PowerShell as text rather than as a script file. Loading the module afterwards runs its script files, which `Restricted` and `AllSigned` block. `RemoteSigned` still blocks unsigned files that are marked as downloaded from the internet, so the installer unblocks the files it installs. If Group Policy sets the execution policy, `Set-ExecutionPolicy` cannot override it, and the installer shows a warning when the policy prevents loading PSWinUtil.
 
 ### PowerShell Gallery
 

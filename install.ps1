@@ -225,6 +225,27 @@ param(
         $false
     }
 
+    function Get-InstallerSessionExecutionPolicy {
+        # The Process scope ends with this window, so it is skipped: new windows use the other scopes.
+        foreach ($scope in @('MachinePolicy', 'UserPolicy', 'CurrentUser', 'LocalMachine')) {
+            $policy = [string](Get-ExecutionPolicy -Scope $scope)
+            if ($policy -ne 'Undefined') {
+                break
+            }
+        }
+
+        if ($policy -eq 'Undefined' -or $policy -eq 'Default') {
+            # Windows uses Restricted on client editions and RemoteSigned on server editions.
+            $productType = (Get-CimInstance -ClassName Win32_OperatingSystem -Property ProductType).ProductType
+            $policy = if ($productType -eq 1) { 'Restricted' } else { 'RemoteSigned' }
+        }
+
+        [pscustomobject]@{
+            Policy = $policy
+            GroupPolicy = $scope -eq 'MachinePolicy' -or $scope -eq 'UserPolicy'
+        }
+    }
+
     if ($PSVersionTable.PSEdition -ne 'Desktop' -or $PSVersionTable.PSVersion -lt [version]'5.1') {
         throw 'PSWinUtil requires Windows PowerShell 5.1. Run this command in Windows PowerShell (powershell.exe).'
     }
@@ -296,9 +317,13 @@ param(
         Write-Warning "$modulesRoot is not in PSModulePath. Import PSWinUtil by its full path or add the directory to PSModulePath."
     }
 
-    $executionPolicy = [string](Get-ExecutionPolicy)
-    if ($executionPolicy -eq 'Restricted' -or $executionPolicy -eq 'AllSigned') {
-        Write-Warning "The execution policy $executionPolicy prevents loading PSWinUtil. To allow it for the current user, run: Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned"
+    $sessionPolicy = Get-InstallerSessionExecutionPolicy
+    if ($sessionPolicy.Policy -eq 'Restricted' -or $sessionPolicy.Policy -eq 'AllSigned') {
+        if ($sessionPolicy.GroupPolicy) {
+            Write-Warning "Group Policy sets the execution policy to $($sessionPolicy.Policy), which prevents loading PSWinUtil. Set-ExecutionPolicy cannot change it; ask your administrator to allow RemoteSigned."
+        } else {
+            Write-Warning "The execution policy $($sessionPolicy.Policy) prevents loading PSWinUtil in new windows. To allow it for the current user, run: Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force"
+        }
     }
 
     "PSWinUtil $($selection.Version) was installed in $destination. Open a new Windows PowerShell window to use it."
