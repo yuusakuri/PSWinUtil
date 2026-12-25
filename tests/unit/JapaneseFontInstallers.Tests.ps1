@@ -47,6 +47,8 @@ Describe 'Japanese font installers' {
         @{ Command = 'Install-WUNotoSerifJp' }
         @{ Command = 'Install-WUSourceHanMono' }
         @{ Command = 'Install-WUMonaspace' }
+        @{ Command = 'Install-WUCica' }
+        @{ Command = 'Install-WUUdevGothic' }
     ) {
         $script:InstalledFonts = [Collections.Generic.List[string]]::new()
         Mock Install-WUUserFontPackage -ModuleName PSWinUtil { $script:InstalledFonts.AddRange([string[]]$FontFile) }
