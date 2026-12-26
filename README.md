@@ -16,12 +16,25 @@ It provides commands to:
 
 ## Installation
 
-### One-line installer
+### Execution policy
 
-Run these commands in Windows PowerShell to install the latest stable release for the current user. The first command lets the current user run local scripts and modules, which PSWinUtil needs because it is not signed:
+PSWinUtil is not signed, so the execution policy must allow unsigned local scripts before PowerShell can load it. This applies to every installation method below. Run these two commands in Windows PowerShell first:
 
 ```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
 Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
+```
+
+- The first command applies `Bypass` to the current window only. It is not saved, and it ends when you close the window.
+- The second command applies `RemoteSigned` to the current user and is saved, so PSWinUtil also loads in new windows. Without it, PSWinUtil loads only in the window where you ran the first command.
+
+`Set-ExecutionPolicy` accepts one scope per call, so each scope needs its own command. If Group Policy sets the execution policy, neither command can override it.
+
+### One-line installer
+
+Run this command in Windows PowerShell to install the latest stable release for the current user:
+
+```powershell
 irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1 | iex
 ```
 
@@ -30,16 +43,14 @@ Run the same command again to update PSWinUtil. The installer downloads the modu
 To install the latest preview, or a specific version such as `2.0.0`, pass parameters to the installer:
 
 ```powershell
-Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1))) -Prerelease
 ```
 
 ```powershell
-Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1))) -Version 2.0.0
 ```
 
-The installer runs under any execution policy, because `irm` passes it to PowerShell as text rather than as a script file. Loading the module afterwards runs its script files, which `Restricted` and `AllSigned` block. `RemoteSigned` still blocks unsigned files that are marked as downloaded from the internet, so the installer unblocks the files it installs. If Group Policy sets the execution policy, `Set-ExecutionPolicy` cannot override it, and the installer shows a warning when the policy prevents loading PSWinUtil.
+The installer runs under any execution policy, because `irm` passes it to PowerShell as text rather than as a script file. Loading the module afterwards runs its script files, which `Restricted` and `AllSigned` block. `RemoteSigned` still blocks unsigned files that are marked as downloaded from the internet, so the installer unblocks the files it installs. If Group Policy sets the execution policy, the installer shows a warning when the policy prevents loading PSWinUtil.
 
 ### PowerShell Gallery
 
