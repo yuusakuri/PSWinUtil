@@ -4,10 +4,10 @@ function Install-WUDotNetSdk {
     Installs the .NET SDK for a selected major release with Windows Package Manager.
 
     .DESCRIPTION
-    Installs the .NET SDK for a selected major release. The default package is Microsoft.DotNet.SDK.8.
+    Installs the .NET SDK for a selected major release. The default package is Microsoft.DotNet.SDK.10, the current long-term support (LTS) release.
 
     .PARAMETER MajorVersion
-    Specifies the .NET SDK major version. The default is 8.
+    Specifies the .NET SDK major version. The default is 10. Specify an older major version only when a project requires it.
 
     .PARAMETER Version
     Specifies the exact SDK version within the selected major release. The default is the latest version offered by WinGet for that release.
@@ -15,17 +15,22 @@ function Install-WUDotNetSdk {
     .EXAMPLE
     Install-WUDotNetSdk
 
-    Installs the latest .NET 8 SDK offered by WinGet.
+    Installs the latest .NET 10 SDK offered by WinGet.
 
     .EXAMPLE
     Install-WUDotNetSdk -MajorVersion 10 -Version '10.0.100'
 
     Installs version 10.0.100 of the .NET SDK.
+
+    .EXAMPLE
+    Install-WUDotNetSdk -MajorVersion 8
+
+    Installs the latest .NET 8 SDK offered by WinGet for a project that still targets .NET 8.
     #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [ValidateRange(5, 99)]
-        [int]$MajorVersion = 8,
+        [int]$MajorVersion = 10,
 
         [ValidateNotNullOrEmpty()]
         [string]$Version

@@ -25,11 +25,11 @@ Describe 'Additional Windows installation commands' {
         }
     }
 
-    It 'defaults to the .NET 8 SDK package' {
+    It 'defaults to the .NET 10 SDK package' {
         Mock Install-WUWingetPackage -ModuleName PSWinUtil {}
         Install-WUDotNetSdk
         Should -Invoke Install-WUWingetPackage -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
-            $Id -eq 'Microsoft.DotNet.SDK.8' -and -not $Version
+            $Id -eq 'Microsoft.DotNet.SDK.10' -and -not $Version
         }
     }
 }
