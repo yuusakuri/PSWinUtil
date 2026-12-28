@@ -192,11 +192,15 @@ Describe 'One-line installer under each execution policy of its window' {
 Describe 'README installation command under machine and user execution policies' {
     BeforeAll {
         $readme = [IO.File]::ReadAllText((Join-Path -Path $repositoryRoot -ChildPath 'README.md'))
+        if ($readme -notmatch '(?s)### Execution policy.*?```powershell\r?\n(?<Code>.*?)```') {
+            throw 'README.md has no execution policy commands.'
+        }
+        $policyCommand = $Matches['Code']
         if ($readme -notmatch '(?s)### One-line installer.*?```powershell\r?\n(?<Code>.*?)```') {
             throw 'README.md has no one-line installer command.'
         }
-        # The command is run as it is written in README.md.
-        $script:ReadmeCommand = $Matches['Code']
+        # The commands are run as they are written in README.md, in the order that README.md gives them.
+        $script:ReadmeCommand = $policyCommand + $Matches['Code']
         $script:UserModulePath = Join-Path -Path ([Environment]::GetFolderPath('MyDocuments')) -ChildPath 'WindowsPowerShell\Modules'
         $script:PolicyKey = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell'
     }
