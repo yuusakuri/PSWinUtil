@@ -93,6 +93,14 @@ After changing an exported command or its synopsis, regenerate and commit the co
 
 `docs/reference/commands.md` contains the exported command names and their help summaries. `dev.ps1 verify` checks that this file matches the current build.
 
+Write `README.md` and every document in `docs/` in both English and Japanese:
+
+- Name the English file `name.md` and the Japanese file `name.ja.md`, in the same directory.
+- Put a language line right after the title: `English | [日本語](name.ja.md)` in the English file, and `[English](name.md) | 日本語` in the Japanese file.
+- Change both files in the same pull request.
+
+`docs/reference/commands.md` is generated from the English command help, so it has no Japanese version. The tidy tests check that every other document has both files, that the language lines link to each other, and that relative links point to existing files.
+
 ## Verification
 
 Run the complete repository verification before submitting a pull request:

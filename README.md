@@ -1,5 +1,7 @@
 # PSWinUtil
 
+English | [日本語](README.ja.md)
+
 PSWinUtil provides Windows PowerShell 5.1 commands for configuring Windows settings and development tools from scripts.
 
 It provides commands to:
@@ -9,12 +11,12 @@ It provides commands to:
 - Work with UTF-8 text files, paths, URIs, SSH keys, downloads, and development tools.
 - Repair and format USB disks, and write ISO images to them as UEFI boot media.
 
-## Requirements
+## Install
+
+### Requirements
 
 - Windows.
 - Windows PowerShell 5.1 with the `Desktop` edition.
-
-## Installation
 
 ### Execution policy
 
@@ -73,7 +75,7 @@ Install-PSResource -Name 'PSWinUtil' -Scope CurrentUser -Repository PSGallery -P
 
 Download a ZIP from [Releases](https://github.com/yuusakuri/PSWinUtil/releases), unblock it with `Unblock-File`, extract it, and import the included `PSWinUtil.psd1` by its full path. Without `Unblock-File`, the `RemoteSigned` execution policy blocks the extracted files, because the browser marks the ZIP as downloaded from the internet and extracting it in File Explorer carries the mark to its files.
 
-## Quick start
+## Usage
 
 Import the installed module and list its commands:
 
@@ -102,12 +104,16 @@ Get-Help -Name 'Set-WUEnvironmentVariable' -Full
 
 ## Documentation
 
-- [Command reference](docs/reference/commands.md) lists the exported commands and their summaries generated from PowerShell help.
-- [Android SDK tool compatibility](docs/explanation/android-sdk.md) explains Android CLI, Command-Line Tools, and Flutter version considerations.
-- [Architecture](docs/explanation/architecture.md) explains the source, build, distribution, and test boundaries.
-- [Contributing](CONTRIBUTING.md) describes the development workflow and repository-specific verification.
+- [Command reference](docs/reference/commands.md) (English only) lists the exported commands and their summaries generated from PowerShell help.
+- [Why Android SDK tools need version care](docs/explanation/android-sdk.md) explains Android CLI, Command-Line Tools, and Flutter version considerations.
+- [How PSWinUtil separates source, distribution, and tests](docs/explanation/architecture.md) explains the source, build, distribution, and test boundaries.
+- [Test plan](docs/reference/test-plan.md) and [test model specification](docs/reference/test-model.md) define what the tests cover and why.
 - [Releasing](RELEASING.md) describes version preparation and publication.
 - [Changelog](CHANGELOG.md) records released and unreleased changes.
+
+## Contributing
+
+See [Contributing](CONTRIBUTING.md) for the development workflow, documentation rules, and verification.
 
 ## License
 

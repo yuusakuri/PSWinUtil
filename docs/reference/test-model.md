@@ -1,116 +1,153 @@
-# テストモデル仕様書 PSWinUtil
+# Test model specification for PSWinUtil
 
-| 項目 | 内容 |
+English | [日本語](test-model.ja.md)
+
+| Item | Value |
 | --- | --- |
-| 文書番号 | PSWINUTIL-TM |
-| バージョン | 1.0 |
-| ステータス | 原案 |
-| 発行者 | PSWinUtil のメンテナー |
-| 責任者 | PSWinUtil のメンテナー |
+| Document number | PSWINUTIL-TM |
+| Version | 1.1 |
+| Status | Draft |
+| Issuer | PSWinUtil maintainer |
+| Owner | PSWinUtil maintainer |
 
-## 1 はじめに
+## 1 Introduction
 
-### 1.1 範囲
+### 1.1 Scope
 
-[テスト計画書](test-plan.md)のテストアイテムのうち、公開コマンドと開発ツールを対象とする。テストケースはテストコードに書く（[テスト計画書 3章](test-plan.md#3-テストケース仕様書の扱い)）。この仕様書には、テストケースを導くための機能の分類、観点及びテスト技法ごとのモデルだけを書く。
+This specification covers the public commands and development tools among the test items in the [test plan](test-plan.md). Test cases are written in test code ([test plan 5.4](test-plan.md#54-test-deliverables)). This specification only contains the function groups, perspectives, and per-technique models used to derive test cases.
 
-### 1.2 上位文書
+### 1.2 Parent documents
 
-| 名称 | 適用内容 |
+The parent documents are listed in [Table 1](#table-1).
+
+<a id="table-1"></a>Table 1 – Parent documents
+
+| Document number | Name |
 | --- | --- |
-| [テスト計画書](test-plan.md) | テストの目的、観点の優先度、テスト技法及びカバレッジ基準 |
-| [コマンドリファレンス](commands.md) | 公開コマンドと機能の分類 |
+| PSWINUTIL-TP | [Test plan](test-plan.md) |
+| – | [Command reference](commands.md) |
 
-## 2 テストの目的及び優先度
+### 1.3 Terms and definitions
 
-[テスト計画書 2.1](test-plan.md#21-テストの目的) による。破壊的な操作、`-WhatIf` 及び外部コマンドへの引き渡しを優先する。
+Terms follow [test plan 1.3](test-plan.md#13-terms-and-definitions).
 
-## 3 テストアプローチの抜粋
+## 2 Test objectives and priorities
 
-[テスト計画書 5.2](test-plan.md#52-テスト技法及びカバレッジ基準) による。
+As in [test plan 2.1](test-plan.md#21-test-objectives). Destructive operations, `-WhatIf`, and values passed to external commands have priority.
 
-## 4 テストモデル
+## 3 Excerpt of the test approach
 
-### 4.1 テスト対象機能一覧
+The test techniques and coverage criteria are given in [Table 2](#table-2). The table contains the rows of [test plan 5.2](test-plan.md#52-test-techniques-and-coverage-criteria) that relate to the models in this specification.
 
-| 機能ID | 機能 | 優先度 | 主なテストファイル |
-| --- | --- | --- | --- |
-| F01 | 環境変数と PATH | A | `integration/*EnvironmentVariable.*`、`integration/PathEnvironmentVariable.*`、`unit/PathEnvironment` |
-| F02 | レジストリ設定と Windows の設定（Windows 11、IME、キーボード、自動ログオン、スタートアップ） | B | `integration/RegistrySettingCommands`、`integration/Windows11Settings`、`unit/WindowsPreferenceSettings`、`unit/GoogleJapaneseInputSettings`、`*/KeyboardRemapping`、`*/WindowsAutoLogon`、`*/StartupEntry` |
-| F03 | ファイル、ディレクトリ及びアーカイブ | A | `integration/DirectoryOperations`、`integration/ArchiveExtraction`、`unit/ArchiveAndDirectory`、`integration/FileTreeContent`、`integration/ContentCommand*` |
-| F04 | ダウンロード | A | `integration/HttpFileDownload`、`integration/HttpDownloadResponses`、`integration/DownloadResponseServer` |
-| F05 | パッケージ、ツール及びフォントのインストール | B | `unit/WingetInstallers`、`unit/ConfiguredInstallers`、`unit/Install*`、`unit/*Installers`、`integration/UserFontResource` |
-| F06 | Git | A | `integration/GitOperations` |
-| F07 | Android SDK、エミュレーター及びデバイス | B | `unit/Android*`、`unit/InstallAndroid*`、`unit/NewAndroidEmulator`、`integration/NewAndroidEmulator`、`integration/AndroidScreenshot` |
-| F08 | Docker と JFrog | B | `unit/DockerCommands`、`unit/DockerContainerCommands`、`integration/DockerDaemon`、`integration/DockerLogin` |
-| F09 | ネットワーク、証明書及び SSH | A | `unit/NetworkSettings`、`unit/UserDataRemoval`、`integration/SshKey`、`integration/RuntimeCertificateSettings`、`integration/TcpPort` |
-| F10 | USB ディスクとブートメディア | A | `unit/UsbDisk`、`unit/UsbDiskImage`、`integration/UsbDiskImageVirtualDisk` |
-| F11 | Windows Update | B | `unit/WindowsUpdateCommands` |
-| F12 | 共通基盤（外部コマンドの実行、引数の引用、確認、エンコーディング） | A | `integration/NativeCommand`、`unit/CommandLineArgument`、`unit/ConfirmAction`、`unit/NativeEncodingAndAndroid` |
-| F13 | 開発ツール、配布物及びインストーラー | B | `tools/*`、`tidy/*`、`unit/Installer`、`integration/InstallerExecutionPolicy` |
+<a id="table-2"></a>Table 2 – Test techniques and coverage criteria
 
-### 4.2 テスト観点一覧
-
-| 観点ID | 機能要素 | 検証アングル | テストパラメーター | 確認ポイント | 優先度 |
-| --- | --- | --- | --- | --- | --- |
-| V01 | 変更を伴うコマンド | 機能動作 | 通常の入力 | 実行後のファイル、レジストリ、環境変数又はフェイクの状態 | B |
-| V02 | パラメーター | 入力検証 | 境界値、無効な形式、オプションに見える値 | 拒否されること、及び何も変わらないこと | B |
-| V03 | 変更を伴うコマンド | プレビュー | `-WhatIf` | 状態が変わらないこと | A |
-| V04 | インストールと設定 | 冪等性 | 既に適用済みの状態 | 再実行で何も変えないこと、又は指定したときだけ再インストールすること | B |
-| V05 | 外部コマンドとダウンロード | 失敗時の挙動 | 終了コード、途切れた応答、チェックサムの不一致 | エラーを報告し、途中のファイルを残さないこと | B |
-| V06 | 外部コマンド | 引き渡し | 空白を含むパス、記号、標準入力、同名の実行ファイル | 受け取った引数と標準入力のバイト列 | A |
-| V07 | 破壊的な操作 | 安全性 | ルート、ジャンクション、自分自身を含む範囲、資格情報を含む URI | 拒否されること、及び対象外が変わらないこと | A |
-| V08 | スコープとアーキテクチャ | 環境差異 | Process、User、Machine、x64、ARM64 | 指定したスコープとアーキテクチャだけが対象になること | C |
-
-### 4.3 テストマップ
-
-| 機能ID | 機能の優先度 | V01 | V02 | V03 | V04 | V05 | V06 | V07 | V08 | 備考 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| F01 | A | A | A | A | A | B | − | B | A | 外部コマンドを使わない。 |
-| F02 | B | B | A | A | B | C | − | − | C | 外部コマンドと破壊的操作を含まない。 |
-| F03 | A | A | A | A | B | A | B | A | − | スコープを持たない。 |
-| F04 | A | A | B | A | B | A | − | B | − | 外部コマンドを使わない。スコープを持たない。 |
-| F05 | B | B | B | A | A | B | B | B | C | |
-| F06 | A | A | B | A | B | B | A | A | − | スコープを持たない。 |
-| F07 | B | B | A | A | A | B | A | B | − | デバイス操作はフェイク、AVD は実物で確認する。 |
-| F08 | B | B | B | A | − | B | A | − | − | 冪等性と破壊的操作を含まない。 |
-| F09 | A | A | A | A | B | B | B | A | − | |
-| F10 | A | A | A | A | − | A | B | A | − | 実機のメディアは範囲外。仮想ディスクで確認する。 |
-| F11 | B | B | B | A | B | B | − | − | − | |
-| F12 | A | A | A | B | − | A | A | − | − | |
-| F13 | B | A | B | B | B | B | − | − | − | |
-
-### 4.4 機能動作確認一覧
-
-観点 V01 の機能要件と確認内容は、各テストファイルの `Describe` と `It` に書く。`It` の名前は “〜すると〜する” 又は “〜しない” の形で、条件と結果が分かるように書く。
-
-### 4.5 テスト技法ごとのテストモデル
-
-| テストモデルID | 機能ID | 観点ID | 優先度 | テスト技法 | テストモデル |
-| --- | --- | --- | --- | --- | --- |
-| TM-01 | F09 | V02 | A | 境界値分析（2値BVA） | IPv4 のプレフィックス長：無効 −1 以下と 33 以上、有効 0〜32。境界値 0、32、33 と代表値 1、24（`unit/NetworkSettings`）。 |
-| TM-02 | F07 | V02 | A | 境界値分析（2値BVA） | `Wait-WUAndroidDevice -TimeoutSeconds`：有効 1〜86400。境界値 0、1、86400、86401（`unit/AndroidDeviceCommands`）。 |
-| TM-03 | F02 | V02 | A | 境界値分析（2値BVA） | キーボードの繰り返し、ポインターの速度、ホイールのスクロール行数、自動ロックとスリープの時間の各範囲の両端とその外側（`unit/WindowsPreferenceSettings`）。 |
-| TM-04 | F05、F07 | V04 | A | デシジョンテーブルテスト | 条件：インストール済みか、バージョンを指定したか。動作：省略、インストール、強制再インストール。全4ルール（`unit/AndroidDeviceCommands`、`unit/QueryAndSdkComponentCommands`）。 |
-| TM-05 | F03 | V07 | A | 同値分割法 | `Clear-WUDirectory` と `Merge-WUDirectory` の対象：通常、隠し属性と読み取り専用、ジャンクション、ルート、自分自身又は内側、名前の前方が一致する兄弟（`integration/DirectoryOperations`）。 |
-| TM-06 | F06 | V01 | A | 状態遷移テスト | cherry-pick と rebase：開始 → 競合 → 中断又は解決して再開 → 完了。全ての有効遷移（`integration/GitOperations`）。 |
-| TM-07 | F07 | V01 | B | 状態遷移テスト | ADB サーバー：停止 → 起動 → 停止 → 再起動。全ての有効遷移（`unit/AndroidDeviceCommands`）。 |
-| TM-08 | 全て | V03 | A | 同値分割法 | 変更を伴うコマンドごとに `-WhatIf` で実行し、実行前と同じ状態であること。winget を使うインストーラーは `unit/WingetInstallers` がコマンドを自動で見つけて確認する。 |
-| TM-09 | F08、F06 | V06 | A | 同値分割法 | 標準入力のエンコーディング：コンソールが UTF-8（BOM あり）、UTF-8 以外のコードページ。docker.exe が受け取るバイト列が BOM のない UTF-8 であること（`integration/DockerLogin`）。Git が資格情報の削除を受け付けること（`integration/GitOperations`）。 |
-| TM-10 | F13 | V01 | A | デシジョンテーブルテスト | 条件：実行ポリシーの値（未設定、Default、Restricted、AllSigned、RemoteSigned、Unrestricted、Bypass）と、それを決めるスコープ（グループポリシー、ユーザー、コンピューター、ウィンドウ）。動作：インストールの完了、新しいウィンドウでの読み込み可否、案内する警告（`unit/Installer`、`integration/InstallerExecutionPolicy`）。 |
-
-## 5 トレーサビリティ
-
-PSWinUtil は要求IDを付けていない。機能とテストとの対応は、4.1 のテストファイルと、テストファイルの `Describe` に書いたコマンド名で示す。
-
-## 参考文献
-
-| 名称 | 適用内容 |
-| --- | --- |
-| [Dev-rules のテストモデル仕様書テンプレート](https://github.com/yuusakuri/dev-rules/blob/main/templates/documentation/test-model-specification.md) | 章立て |
-
-## 変更履歴
-
-| バージョン | 日付 | 変更内容 |
+| Target | Test technique | Coverage criterion |
 | --- | --- | --- |
-| 1.0 | 2026-12-26 | 初版。 |
+| Parameters with a numeric range | Boundary value analysis | All boundary values of 2-value BVA |
+| Kinds of input (paths, URIs, names, scopes) | Equivalence partitioning | All equivalence partitions, including invalid partitions |
+| Behavior that depends on the existing state and parameters | Decision table testing | All rules |
+| Stateful operations | State transition testing | 100 % valid transitions coverage |
+| `-WhatIf` on commands that make changes | Equivalence partitioning | All commands that make changes |
+
+## 4 Test model
+
+### 4.1 Functions under test
+
+The functions under test are listed in [Table 3](#table-3). The notes give the main test files.
+
+<a id="table-3"></a>Table 3 – Functions under test
+
+| Function ID | Function | Priority | Notes |
+| --- | --- | --- | --- |
+| F01 | Environment variables and `PATH` | A | `integration/*EnvironmentVariable.*`, `integration/PathEnvironmentVariable.*`, `unit/PathEnvironment` |
+| F02 | Registry and Windows settings (Windows 11, IME, keyboard, automatic logon, startup) | B | `integration/RegistrySettingCommands`, `integration/Windows11Settings`, `unit/WindowsPreferenceSettings`, `unit/GoogleJapaneseInputSettings`, `*/KeyboardRemapping`, `*/WindowsAutoLogon`, `*/StartupEntry` |
+| F03 | Files, directories, and archives | A | `integration/DirectoryOperations`, `integration/ArchiveExtraction`, `unit/ArchiveAndDirectory`, `integration/FileTreeContent`, `integration/ContentCommand*` |
+| F04 | Downloads | A | `integration/HttpFileDownload`, `integration/HttpDownloadResponses`, `integration/DownloadResponseServer` |
+| F05 | Installing packages, tools, and fonts | B | `unit/WingetInstallers`, `unit/ConfiguredInstallers`, `unit/Install*`, `unit/*Installers`, `integration/UserFontResource` |
+| F06 | Git | A | `integration/GitOperations` |
+| F07 | Android SDK, emulator, and devices | B | `unit/Android*`, `unit/InstallAndroid*`, `unit/NewAndroidEmulator`, `integration/NewAndroidEmulator`, `integration/AndroidScreenshot` |
+| F08 | Docker and JFrog | B | `unit/DockerCommands`, `unit/DockerContainerCommands`, `integration/DockerDaemon`, `integration/DockerLogin` |
+| F09 | Network, certificates, and SSH | A | `unit/NetworkSettings`, `unit/UserDataRemoval`, `integration/SshKey`, `integration/RuntimeCertificateSettings`, `integration/TcpPort` |
+| F10 | USB disks and boot media | A | `unit/UsbDisk`, `unit/UsbDiskImage`, `integration/UsbDiskImageVirtualDisk` |
+| F11 | Windows Update | B | `unit/WindowsUpdateCommands` |
+| F12 | Common foundation (running external commands, quoting arguments, confirmation, encoding) | A | `integration/NativeCommand`, `unit/CommandLineArgument`, `unit/ConfirmAction`, `unit/NativeEncodingAndAndroid` |
+| F13 | Development tools, distribution, and installer | B | `tools/*`, `tidy/*`, `unit/Installer`, `integration/InstallerExecutionPolicy` |
+
+### 4.2 Test perspectives
+
+The test perspectives are listed in [Table 4](#table-4).
+
+<a id="table-4"></a>Table 4 – Test perspectives
+
+| Perspective ID | Function element | Angle | Test parameters | Check points | Priority |
+| --- | --- | --- | --- | --- | --- |
+| V01 | Commands that make changes | Function behavior | Normal input | Files, registry, environment variables, or fake state after the run | B |
+| V02 | Parameters | Input validation | Boundary values, invalid formats, values that look like options | Rejected, and nothing changes | B |
+| V03 | Commands that make changes | Preview | `-WhatIf` | The state does not change | A |
+| V04 | Installation and configuration | Idempotence | A state that is already applied | Running again changes nothing, or reinstalls only when asked | B |
+| V05 | External commands and downloads | Behavior on failure | Exit codes, interrupted responses, checksum mismatches | Reports an error and leaves no partial files | B |
+| V06 | External commands | Passing values | Paths with spaces, symbols, standard input, executables with the same name | Arguments and standard input bytes received | A |
+| V07 | Destructive operations | Safety | Roots, junctions, ranges that include the target itself, URIs with credentials | Rejected, and nothing outside the target changes | A |
+| V08 | Scopes and architectures | Environment differences | Process, User, Machine, x64, ARM64 | Only the given scope and architecture are affected | C |
+
+### 4.3 Test map
+
+The test map is given in [Table 5](#table-5). The symbols follow Table 15 in [test plan 5.3](test-plan.md#53-test-perspective-policy).
+
+<a id="table-5"></a>Table 5 – Test map
+
+| Function ID | Function priority | V01 | V02 | V03 | V04 | V05 | V06 | V07 | V08 | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| F01 | A | A | A | A | A | B | – | B | A | Uses no external commands. |
+| F02 | B | B | A | A | B | C | – | – | C | Has no external commands or destructive operations. |
+| F03 | A | A | A | A | B | A | B | A | – | Has no scopes. |
+| F04 | A | A | B | A | B | A | – | B | – | Uses no external commands. Has no scopes. |
+| F05 | B | B | B | A | A | B | B | B | C | |
+| F06 | A | A | B | A | B | B | A | A | – | Has no scopes. |
+| F07 | B | B | A | A | A | B | A | B | – | Device operations are tested with fakes, and AVDs with the real tools. |
+| F08 | B | B | B | A | – | B | A | – | – | Has no idempotence or destructive operations. |
+| F09 | A | A | A | A | B | B | B | A | – | |
+| F10 | A | A | A | A | – | A | B | A | – | Physical media are out of scope. Tested with virtual disks. |
+| F11 | B | B | B | A | B | B | – | – | – | |
+| F12 | A | A | A | B | – | A | A | – | – | |
+| F13 | B | A | B | B | B | B | – | – | – | |
+
+### 4.4 Function behavior checks
+
+The functional requirements and checks for perspective V01 are written in the `Describe` and `It` blocks of each test file. Each `It` name states the condition and the result, in the form "does X when Y" or "does not do X".
+
+### 4.5 Test models per technique
+
+The test models per technique are listed in [Table 6](#table-6).
+
+<a id="table-6"></a>Table 6 – Test models per technique
+
+| Test model ID | Function ID | Perspective ID | Priority | Test technique | Test model |
+| --- | --- | --- | --- | --- | --- |
+| TM-01 | F09 | V02 | A | Boundary value analysis (2-value BVA) | IPv4 prefix length: invalid −1 or less and 33 or more, valid 0 to 32. Boundary values 0, 32, 33 and representative values 1, 24 (`unit/NetworkSettings`). |
+| TM-02 | F07 | V02 | A | Boundary value analysis (2-value BVA) | `Wait-WUAndroidDevice -TimeoutSeconds`: valid 1 to 86400. Boundary values 0, 1, 86400, 86401 (`unit/AndroidDeviceCommands`). |
+| TM-03 | F02 | V02 | A | Boundary value analysis (2-value BVA) | Both ends of each range, and the values just outside them, for keyboard repeat, pointer speed, wheel scroll lines, and automatic lock and sleep times (`unit/WindowsPreferenceSettings`). |
+| TM-04 | F05, F07 | V04 | A | Decision table testing | Conditions: already installed or not, version given or not. Actions: skip, install, force reinstall. All 4 rules (`unit/AndroidDeviceCommands`, `unit/QueryAndSdkComponentCommands`). |
+| TM-05 | F03 | V07 | A | Equivalence partitioning | Targets of `Clear-WUDirectory` and `Merge-WUDirectory`: normal, hidden and read-only, junction, root, the target itself or inside it, a sibling whose name starts with the same text (`integration/DirectoryOperations`). |
+| TM-06 | F06 | V01 | A | State transition testing | cherry-pick and rebase: start → conflict → abort, or resolve and continue → done. All valid transitions (`integration/GitOperations`). |
+| TM-07 | F07 | V01 | B | State transition testing | ADB server: stopped → started → stopped → restarted. All valid transitions (`unit/AndroidDeviceCommands`). |
+| TM-08 | All | V03 | A | Equivalence partitioning | Each command that makes changes is run with `-WhatIf`, and the state stays as before. `unit/WingetInstallers` finds and checks the installers that use winget automatically. |
+| TM-09 | F08, F06 | V06 | A | Equivalence partitioning | Standard input encoding: console in UTF-8 (with BOM), and a code page other than UTF-8. The bytes docker.exe receives are UTF-8 without a BOM (`integration/DockerLogin`). Git accepts credential removal (`integration/GitOperations`). |
+| TM-10 | F13 | V01 | A | Decision table testing | Conditions: the execution policy value (not set, Default, Restricted, AllSigned, RemoteSigned, Unrestricted, Bypass) and the scope that sets it (Group Policy, user, computer, window). Actions: installation completes, the module loads in a new window or not, and the warning shown (`unit/Installer`, `integration/InstallerExecutionPolicy`). |
+
+## 5 Traceability
+
+PSWinUtil does not assign requirement IDs. The test files in 4.1 and the command names in each test file's `Describe` show the link between functions and tests.
+
+## References
+
+| Chapter | Reference | Summary |
+| --- | --- | --- |
+| All | [Dev-rules test model specification template](https://github.com/yuusakuri/dev-rules/blob/main/templates/documentation/test-model-specification.md) | Gives the chapters and items of a test model specification. |
+
+## Revision history
+
+| Version | Date | Changes |
+| --- | --- | --- |
+| 1.0 | 2026-12-26 | First version. |
+| 1.1 | 2027-01-01 | Added 1.3 and the table in chapter 3, and numbered the tables, to match the Dev-rules template. Added the English version. |

@@ -1,184 +1,404 @@
-# テスト計画書 PSWinUtil
+# Test plan for PSWinUtil
 
-| 項目 | 内容 |
+English | [日本語](test-plan.ja.md)
+
+| Item | Value |
 | --- | --- |
-| 文書番号 | PSWINUTIL-TP |
-| バージョン | 1.0 |
-| ステータス | 原案 |
-| 発行者 | PSWinUtil のメンテナー |
-| 責任者 | PSWinUtil のメンテナー |
+| Document number | PSWINUTIL-TP |
+| Version | 1.1 |
+| Status | Draft |
+| Issuer | PSWinUtil maintainer |
+| Owner | PSWinUtil maintainer |
 
-## 1 はじめに
+## 1 Introduction
 
-### 1.1 目的
+### 1.1 Scope
 
-PSWinUtil のテストの目的、範囲、アプローチ、リスク及び基準を定める。
+This plan applies to the unit tests and integration tests of PSWinUtil, built from `src/PSWinUtil`, and of `dev.ps1` and `tools/`, in the revision that contains this plan.
 
-### 1.2 範囲
+### 1.2 Parent documents
 
-この計画書を含むリビジョンの `src/PSWinUtil` から生成するモジュール、`dev.ps1` 及び `tools/` を対象とする。
+The parent documents are listed in [Table 1](#table-1).
 
-### 1.3 上位文書
+<a id="table-1"></a>Table 1 – Parent documents
 
-| 名称 | 適用内容 |
+| Document number | Name |
 | --- | --- |
-| [PSWinUtil のアーキテクチャ](../explanation/architecture.md) | テスト対象の構成とテストの配置 |
-| [開発ガイド](../../CONTRIBUTING.md#development-commands) | テストを実行するコマンド |
-| [コマンドリファレンス](commands.md) | テストベースとする公開コマンドとヘルプ |
+| – | [How PSWinUtil separates source, distribution, and tests](../explanation/architecture.md) |
+| – | [Contributing: Development commands](../../CONTRIBUTING.md#development-commands) |
+| – | [Command reference](commands.md) |
 
-### 1.4 用語及び定義
+### 1.3 Terms and definitions
 
-| 用語 | 定義 |
+The main terms used in this plan are defined in [Table 2](#table-2).
+
+<a id="table-2"></a>Table 2 – Terms and definitions
+
+| Term | Definition |
 | --- | --- |
-| フェイク | 実物の代わりに状態を持ち、テストがその状態を読み返せる置き換え。偽の `adb.exe` や、コンテナーの状態を持つ Docker のモックを含む。 |
-| WhatIf | 変更を伴う操作のプレビューを要求する共通パラメーター。 |
-| tidy | ビルド済みの配布物、マニフェスト、公開ヘルプ及びコマンドリファレンスを検査するテスト区分。 |
+| Fake | A replacement that holds state instead of the real thing, so that a test can read the state back. Includes the fake `adb.exe` and the Docker mock that holds container state. |
+| WhatIf | The common parameter that asks for a preview of an operation that makes changes. |
+| Tidy | The test category that checks the built distribution, the manifest, public help, the command reference, and the pairing of English and Japanese documents. |
 
-## 2 テストの概要
+## 2 Test overview
 
-### 2.1 テストの目的
+### 2.1 Test objectives
 
-- 公開コマンドが、ヘルプに書かれたとおりに Windows の状態を変えること、又は値を返すことを確認する。
-- 破壊的な操作が、指定した対象の外を変えないこと、及び `-WhatIf` で何も変えないことを確認する。
-- 外部コマンド、ダウンロード及びネイティブ API への引き渡しが正しいことを確認する。
+The test objectives are given in [Table 3](#table-3).
 
-### 2.2 テストアイテム及びテストの範囲
+<a id="table-3"></a>Table 3 – Test objectives
 
-| テストアイテム | 範囲 |
+| Item | Value |
 | --- | --- |
-| 公開コマンド | 全ての公開コマンド。機能の分類は[テストモデル仕様書](test-model.md#41-テスト対象機能一覧)による。 |
-| 内部関数 | 公開コマンドから到達できる振る舞いは公開コマンドを通して確認する。公開コマンドから再現できない分岐だけを直接確認し、その理由をテストにコメントで書く。 |
-| `dev.ps1`、`tools/` | リリース、バージョン、コマンドリファレンスの生成及び独自の解析ルール。 |
-| 範囲外 | 実機の USB メディアへの書き込み、Windows 11 25H2 の実機だけで確認できる設定、外部サービスの可用性そのもの。 |
+| Current situation | PSWinUtil exports commands that change Windows settings, files, the registry, and disks. One maintainer develops it, and CI verifies every pull request. |
+| Objectives | Objective 1: Confirm that public commands change the Windows state, or return values, as their help describes.<br>Objective 2: Confirm that destructive operations change nothing outside the given target, and that `-WhatIf` changes nothing.<br>Objective 3: Confirm that values passed to external commands, downloads, and native APIs are correct. |
+| Goals | At least one unit test or integration test calls every public command. All coverage criteria in [Table 13](#table-13) are met. Statement coverage of changed code is 90 % or higher. |
 
-### 2.3 テストベース
+### 2.2 Test object
 
-公開コマンドのコメントベースのヘルプ（概要、パラメーター、例）、[CHANGELOG](../../CHANGELOG.md) 及び Microsoft と各配布元の一次資料。要求IDは付けていない。テストベースとの対応はテスト名とテストファイル名で示す。
+The test object is described in [Table 4](#table-4).
 
-### 2.4 前提条件及び制約事項
+<a id="table-4"></a>Table 4 – Test object
 
-- 実行環境は Windows PowerShell 5.1 とする。
-- GitHub のホストランナーでは Android エミュレーターを起動できない。デバイス操作はフェイクで確認し、AVD の作成と削除は実物で確認する。
-- Machine スコープ、管理者権限及び仮想ディスクを使うテストは、使い捨ての CI 環境でだけ有効にする。
+| Item | Value |
+| --- | --- |
+| Name | PSWinUtil |
+| Users | Windows PowerShell 5.1 users who configure Windows settings and development tools from scripts |
+| Summary | A PowerShell module for Windows settings, environment variables, files, downloads, development tools, and USB disks |
+| Development type | Modification |
+| Changed parts | Different for each pull request. The changes in each pull request are tested. |
 
-## 3 テストケース仕様書の扱い
+### 2.3 Test items
 
-テストケース仕様書の代わりにテストコードを使う（[テスト文書作成ガイドライン 2.2](https://github.com/yuusakuri/dev-rules/blob/main/guidelines/documentation/test-documentation-guidelines.md#22-テストコード及び自動テストの実行記録の利用)）。各テストの `It` には確認する振る舞いを書く。テスト結果記録の代わりに、CI が出力する Pester の NUnit XML とワークフローの実行記録を使う。
+The test items are listed in [Table 5](#table-5).
 
-## 4 リスクレジスター
+<a id="table-5"></a>Table 5 – Test items
 
-### 4.1 プロダクトリスク
-
-| リスク | 可能性 | 影響度 | リスクレベル | 低減策 |
+| Test item | Version | Summary | Priority | Reason |
 | --- | --- | --- | --- | --- |
-| 破壊的な操作（ディレクトリの消去、Git の reset と push、資格情報やユーザーデータの削除、ディスクの初期化）が対象外を変える。 | 中 | 高 | 高 | 一時ディレクトリと一時リポジトリで実行し、実行後の状態を確認する。ルートやジャンクションなど危険な入力の拒否と `-WhatIf` を全ての破壊的コマンドで確認する。 |
-| `-WhatIf` を指定しても状態が変わる。 | 中 | 高 | 高 | 変更を伴うコマンドを `-WhatIf` で実行し、レジストリ、ファイル、環境変数又はフェイクの状態が変わらないことを確認する。 |
-| 外部コマンドへの引数や標準入力が壊れる（引用符、空白を含むパス、BOM、PATH 上の同名の実行ファイル）。 | 中 | 高 | 高 | 受け取った引数と標準入力のバイト列を記録する偽の実行ファイルで確認する。 |
-| ダウンロードしたファイルが改ざんされている、又は途中で途切れる。 | 低 | 高 | 中 | SHA-256 の不一致で何も配置しないこと、及び再開と失敗をローカル HTTP サーバーで確認する。 |
-| 配布元の URL、アセット名又はカタログの形式が変わる。 | 高 | 中 | 高 | `Network` タグのテストで、実際の配布元から取得できることを確認する。 |
-| Windows のスコープ（Process、User、Machine）による違いを取り違える。 | 中 | 中 | 中 | スコープごとに統合テストを分け、Machine スコープは CI で確認する。 |
-| Windows のビルドによって設定の場所が変わる。 | 中 | 中 | 中 | レジストリの値を統合テストで確認し、実機でしか確認できない設定は Issue で追跡する。 |
+| Public commands | The revision that contains this plan | All public commands. The [test model specification](test-model.md#41-functions-under-test) groups them by function. | A | Users call them directly, and they change the Windows state. |
+| Internal functions | The revision that contains this plan | Behavior reachable from public commands is tested through public commands. Only branches that public commands cannot reproduce are tested directly, with a comment in the test that gives the reason. | B | Tests of public commands cover most of them. |
+| `dev.ps1`, `tools/` | The revision that contains this plan | Releases, versions, command reference generation, and the custom analyzer rules | B | Errors break releases and verification, but do not change the user's environment. |
 
-### 4.2 プロジェクトリスク
+### 2.4 Test scope
 
-| リスク | 可能性 | 影響度 | 対応方針 |
+The test scope is given in [Table 6](#table-6).
+
+<a id="table-6"></a>Table 6 – Test scope
+
+| Function | Summary | Scope | Priority | Reason |
+| --- | --- | --- | --- | --- |
+| Public command functions | F01 to F13 in [test model specification 4.1](test-model.md#41-functions-under-test) | In scope | A or B, per function | Set by the priorities in the test model specification. |
+| Writing to physical USB media | Commands such as `New-WUBootableUsbDisk` writing to physical USB media | Out of scope | – | CI cannot attach physical media. Virtual disks are tested instead. |
+| Settings that only exist on physical Windows 11 25H2 devices | Setting locations that exist only in specific builds | Out of scope | – | CI runners cannot reproduce them. They are tracked in issues. |
+| Availability of external services | Download sources and registries responding | Out of scope | – | PSWinUtil cannot control it. Tests with the `Network` tag check that downloads work. |
+
+### 2.5 Test basis
+
+The test basis is listed in [Table 7](#table-7).
+
+<a id="table-7"></a>Table 7 – Test basis
+
+| Document | Version | Notes |
+| --- | --- | --- |
+| Comment-based help of public commands (synopsis, parameters, examples) | The revision that contains this plan | No requirement IDs are assigned. Test names and test file names show the link to the test basis. |
+| [CHANGELOG](../../CHANGELOG.md) | The revision that contains this plan | Added or changed behavior |
+| Primary sources from Microsoft and each distributor | The version at the time of reference | Specifications of external commands, the registry, and distributed files |
+
+### 2.6 Assumptions and constraints
+
+- Tests run in Windows PowerShell 5.1.
+- GitHub-hosted runners cannot start the Android emulator. Device operations are tested with fakes, and AVD creation and deletion with the real tools.
+- Tests that use Machine scope, administrator rights, or virtual disks run only in disposable CI environments.
+
+### 2.7 Stakeholders
+
+The stakeholders are listed in [Table 8](#table-8).
+
+<a id="table-8"></a>Table 8 – Stakeholders
+
+| Role | Name or organization | Involvement in testing | Contact |
 | --- | --- | --- | --- |
-| メンテナーが一人で、レビューの独立性が低い。 | 高 | 中 | テストと静的解析を CI で必須にし、プルリクエストごとに自動レビューを受ける。 |
-| ネットワークのテストが外部要因で失敗する。 | 中 | 低 | ネットワークのテストを既定のテストから分け、失敗したときは配布元の変化か一時的な障害かを切り分けてから直す。 |
+| Development lead and tester | PSWinUtil maintainer | Plans, writes, runs, and reviews tests | [GitHub issues](https://github.com/yuusakuri/PSWinUtil/issues) |
+| Contributors | Pull request authors | Write tests for the behavior they change | Each pull request |
+| Users | PSWinUtil users | Report defects | [GitHub issues](https://github.com/yuusakuri/PSWinUtil/issues) |
 
-## 5 テストアプローチ
+## 3 Communication
 
-### 5.1 テストレベル及びテストタイプ
+The communication methods are given in [Table 9](#table-9).
 
-テストレベルは、ユニットテスト（`tests/unit`）と、Windows、外部コマンド及びローカルサーバーとの統合テスト（`tests/integration`）とする。配布物の検査（`tests/tidy`）と開発ツールのテスト（`tests/tools`）を加える。
+<a id="table-9"></a>Table 9 – Communication methods
 
-| テストタイプ | 確認する内容 | 対象 |
+| Content | Means | Timing |
 | --- | --- | --- |
-| 機能テスト | ヘルプに書かれた結果と状態の変化 | ○ |
-| 互換性テスト | 外部コマンド、Windows API、配布元との連携 | ○ |
-| 信頼性テスト | 外部コマンドの失敗、途切れたダウンロード、既に適用済みの状態 | ○ |
-| セキュリティテスト | 破壊的操作の拒否、チェックサム、資格情報の受け渡し | ○ |
-| 保守性テスト | 静的解析、書式、配布物の構成 | ○ |
-| 確認テスト | 修正した欠陥の再発防止 | ○ |
-| リグレッションテスト | 全てのテストをプルリクエストごとに実行 | ○ |
+| Questions about the test basis | GitHub issues | Any time |
+| Test status reports | CI results on the pull request | Each time the pull request is updated |
+| Defect reports | GitHub issues (`bug` label) | Any time |
+| Urgent contact | GitHub issues | Any time |
 
-### 5.2 テスト技法及びカバレッジ基準
+A defect is reported in an issue. The pull request that fixes it adds a confirmation test, and the issue is closed when the pull request is merged.
 
-| 対象 | テスト技法 | カバレッジ基準 |
-| --- | --- | --- |
-| 数値の範囲を持つパラメーター（`ValidateRange`、プレフィックス長、タイムアウトなど） | 境界値分析 | 2値BVAの全ての境界値 |
-| 入力の種類（パス、URI、名前、スコープ） | 同値分割法 | 全ての同値パーティション（無効パーティションを含む） |
-| 既存の状態とパラメーターの組み合わせで処理が変わるもの（インストールの省略と再インストール、上書きの有無） | デシジョンテーブルテスト | 全てのルール |
-| 状態を持つ操作（Git の cherry-pick と rebase の中断と再開、ADB サーバー、エミュレーターの起動） | 状態遷移テスト | 有効遷移カバレッジ 100 % |
-| 変更を伴うコマンドの `-WhatIf` | 同値分割法 | 変更を伴う全てのコマンド |
+## 4 Risk register
 
-### 5.3 テスト観点の方針
+### 4.1 Product risks
 
-| テスト観点 | 優先度 | 理由 |
-| --- | --- | --- |
-| 破壊的操作の安全性 | A | 失ったデータを戻せない。 |
-| `-WhatIf` で何も変えないこと | A | 利用者がプレビューを信頼して実行を判断する。 |
-| 外部コマンドへの引き渡し | A | 壊れても外部コマンドが別の意味に解釈して成功することがある。 |
-| 機能動作 | B | 全ての公開コマンドで確認する。 |
-| 入力検証 | B | 不正な入力を外部コマンドに渡す前に止める。 |
-| 冪等性 | B | 設定スクリプトとして繰り返し実行される。 |
-| 失敗時の挙動 | B | 途中の状態を残さないことを確認する。 |
-| 環境差異 | C | CI と開発機で確認できる範囲に限る。 |
+The product risks are listed in [Table 10](#table-10).
 
-テストマップの記号は、A（重点的にテストする）、B（標準の量でテストする）、C（最低限テストする）、−（適用できない）とする。
+<a id="table-10"></a>Table 10 – Product risks
 
-### 5.4 テスト成果物
-
-| 成果物 | 作成する時期 |
-| --- | --- |
-| [テストモデル仕様書](test-model.md) | 機能の分類又はテスト観点を変えたとき |
-| テストコード（`tests/`） | 振る舞いを追加又は変更したとき |
-| Pester の NUnit XML とカバレッジレポート | テストを実行するたび |
-
-### 5.5 開始基準、終了基準、中断基準及び再開基準
-
-| 基準 | 条件 |
-| --- | --- |
-| 開始基準 | `.\dev.ps1 build` が成功し、依存モジュールを読み込める。 |
-| 終了基準 | `.\dev.ps1 verify` と CI の全てのジョブが成功する。全ての公開コマンドを、少なくとも一つのユニットテスト又は統合テストが呼び出す。 |
-| 中断基準 | ビルド又はモジュールの読み込みが失敗する。 |
-| 再開基準 | ビルドとモジュールの読み込みが成功する。 |
-
-### 5.6 判定基準
-
-Pester のアサーションが全て成功したテストを合格とする。環境条件を満たさないためにスキップしたテストは、スキップした理由をテストに書き、合否に含めない。
-
-### 5.7 メトリクス
-
-| メトリクス | 測定方法 |
-| --- | --- |
-| テストの件数と結果 | Pester の NUnit XML |
-| コードカバレッジ | `.\dev.ps1 test unit -Coverage` の JaCoCo レポート。基準にはせず、変更したコードのテストされていない分岐を探すために使う。 |
-
-### 5.8 テストデータ要件
-
-テストデータは Pester の `TestDrive`、一時リポジトリ、ローカル HTTP サーバー及びテスト中にコンパイルする偽の実行ファイルで作り、テストの後処理で片付ける。利用者のプロファイル、レジストリ及び環境変数は、テスト用の値に差し替えてから変更し、後処理で元に戻す。
-
-### 5.9 テスト環境要件
-
-| テストプロシジャーID | 目的 | 開始の手順 | 実行するテスト | 終了の手順 |
+| Risk | Likelihood | Impact | Risk level | Mitigation |
 | --- | --- | --- | --- | --- |
-| TP-01 | 通常のテストを実行する。 | [開発ガイド](../../CONTRIBUTING.md#development-commands)に従って依存モジュールを準備し、`.\dev.ps1 verify` を実行する。 | `Online` タグと `Network` タグを除くテスト | Pester の後処理でテストデータを片付ける。 |
-| TP-02 | 外部の配布元との連携を確認する。 | ネットワークに接続して `.\dev.ps1 test-network-integration` を実行する。 | `Network` タグのテスト | Pester の後処理で一時ファイルを片付ける。 |
-| TP-03 | Android SDK と AVD の連携を確認する。 | [Android AVD ワークフロー](../../.github/workflows/android-avd.yml)の手順で SDK とシステムイメージを準備する。 | `Android` タグのテスト | テスト用の AVD と環境設定を後処理で片付ける。 |
-| TP-04 | Machine スコープ、自動ログオン、キーボードレイアウト及び仮想ディスクへの書き込みを確認する。 | [Windows CI](../../.github/workflows/ci.yml) の使い捨てランナーで、対応する環境変数を設定してテストを実行する。 | 環境変数で有効にする統合テスト | VHD をアンマウントし、設定を元に戻す。 |
-| TP-05 | 実行ポリシーの各設定で、README のインストールコマンドを確認する。 | [Windows CI](../../.github/workflows/ci.yml) の管理者のランナーで `PSWINUTIL_RUN_EXECUTION_POLICY_INTEGRATION` を設定してテストを実行する。 | `integration/InstallerExecutionPolicy` | テストの後処理で実行ポリシー、グループポリシー及びユーザーのモジュールディレクトリを元に戻す。 |
+| A destructive operation (clearing a directory, Git reset and push, deleting credentials or user data, initializing a disk) changes something outside its target. | Medium | High | High | Run in temporary directories and temporary repositories, and check the state afterwards. Test that every destructive command rejects dangerous input such as a root or a junction, and supports `-WhatIf`. |
+| The state changes even with `-WhatIf`. | Medium | High | High | Run commands that make changes with `-WhatIf`, and check that the registry, files, environment variables, or fake state do not change. |
+| Arguments or standard input passed to external commands are broken (quotes, paths with spaces, BOM, an executable with the same name on PATH). | Medium | High | High | Test with fake executables that record the arguments and standard input bytes they receive. |
+| A downloaded file is tampered with or cut off. | Low | High | Medium | Test with a local HTTP server that a SHA-256 mismatch places nothing, and that resuming and failures work. |
+| A distributor changes its URL, asset name, or catalog format. | High | Medium | High | Tests with the `Network` tag check that files can be downloaded from the real distributors. |
+| Differences between Windows scopes (Process, User, Machine) are confused. | Medium | Medium | Medium | Separate integration tests by scope, and test Machine scope in CI. |
+| The location of a setting changes between Windows builds. | Medium | Medium | Medium | Check registry values in integration tests, and track settings that only physical devices can confirm in issues. |
 
-## 参考文献
+### 4.2 Project risks
 
-| 名称 | 適用内容 |
-| --- | --- |
-| [Dev-rules のテスト計画書テンプレート](https://github.com/yuusakuri/dev-rules/blob/main/templates/documentation/test-plan.md) | 章立て |
-| [Dev-rules のテストガイドライン](https://github.com/yuusakuri/dev-rules/blob/main/guidelines/software/testing-guidelines.md) | テスト技法、カバレッジ基準、テストダブルの使い方 |
-| [Dev-rules のテスト文書作成ガイドライン](https://github.com/yuusakuri/dev-rules/blob/main/guidelines/documentation/test-documentation-guidelines.md) | テストコードをテストケース仕様書として使う条件 |
+The project risks are listed in [Table 11](#table-11).
 
-## 変更履歴
+<a id="table-11"></a>Table 11 – Project risks
 
-| バージョン | 日付 | 変更内容 |
+| Risk | Likelihood | Impact | Response |
+| --- | --- | --- | --- |
+| There is one maintainer, so reviews are not very independent. | High | Medium | Require tests and static analysis in CI, and get an automated review on every pull request. |
+| Network tests fail for external reasons. | Medium | Low | Keep network tests out of the default tests. When one fails, find out whether the distributor changed or the failure is temporary before fixing it. |
+
+## 5 Test approach
+
+### 5.1 Test levels and test types
+
+The test levels are unit tests (`tests/unit`) and integration tests with Windows, external commands, and local servers (`tests/integration`). Distribution checks (`tests/tidy`) and development tool tests (`tests/tools`) are added.
+
+The test types are given in [Table 12](#table-12).
+
+<a id="table-12"></a>Table 12 – Test types
+
+| Test type | What is checked | In scope |
 | --- | --- | --- |
-| 1.0 | 2026-12-26 | 初版。テストケース仕様書をテストコードに置き換え、テストプロシジャーをこの計画書に移動。 |
+| Functional testing | Results and state changes described in the help | ○ |
+| Compatibility testing | Interaction with external commands, Windows APIs, and distributors | ○ |
+| Reliability testing | Failures of external commands, interrupted downloads, states that are already applied | ○ |
+| Security testing | Rejection of destructive operations, checksums, passing credentials | ○ |
+| Maintainability testing | Static analysis, formatting, distribution layout, pairing of English and Japanese documents | ○ |
+| Confirmation testing | Preventing fixed defects from coming back | ○ |
+| Regression testing | All tests run on every pull request | ○ |
+
+### 5.2 Test techniques and coverage criteria
+
+The test techniques and coverage criteria are given in [Table 13](#table-13).
+
+<a id="table-13"></a>Table 13 – Test techniques and coverage criteria
+
+| Target | Test technique | Coverage criterion |
+| --- | --- | --- |
+| Parameters with a numeric range (`ValidateRange`, prefix length, timeouts, and so on) | Boundary value analysis | All boundary values of 2-value BVA |
+| Kinds of input (paths, URIs, names, scopes) | Equivalence partitioning | All equivalence partitions, including invalid partitions |
+| Behavior that depends on the existing state and parameters (skipping or reinstalling, overwriting or not) | Decision table testing | All rules |
+| Stateful operations (aborting and continuing Git cherry-pick and rebase, the ADB server, starting the emulator) | State transition testing | 100 % valid transitions coverage |
+| `-WhatIf` on commands that make changes | Equivalence partitioning | All commands that make changes |
+| Changed code | White-box testing | Statement coverage of 90 % or higher |
+
+### 5.3 Test perspective policy
+
+The priorities of the test perspectives are given in [Table 14](#table-14).
+
+<a id="table-14"></a>Table 14 – Priorities of test perspectives
+
+| Test perspective (function element) | Priority | Reason |
+| --- | --- | --- |
+| Safety of destructive operations | A | Lost data cannot be recovered. |
+| `-WhatIf` changes nothing | A | Users trust the preview to decide whether to run a command. |
+| Passing values to external commands | A | A broken value can make an external command succeed with a different meaning. |
+| Function behavior | B | Tested for every public command. |
+| Input validation | B | Invalid input is stopped before it reaches an external command. |
+| Idempotence | B | Commands run repeatedly as configuration scripts. |
+| Behavior on failure | B | Confirms that no partial state is left behind. |
+| Environment differences | C | Limited to what CI and development machines can check. |
+
+The symbols used in the test map are given in [Table 15](#table-15).
+
+<a id="table-15"></a>Table 15 – Test map symbols
+
+| Symbol | Meaning |
+| --- | --- |
+| A | Test thoroughly. |
+| B | Test with a standard amount of tests. |
+| C | Test minimally. |
+| – | Not applicable. The reason is given in the notes. |
+
+### 5.4 Test deliverables
+
+Test code replaces the test case specification ([test documentation guidelines 2.2](https://github.com/yuusakuri/dev-rules/blob/main/guidelines/documentation/test-documentation-guidelines.md#22-テストコード及び自動テストの実行記録の利用)). Each `It` block names the behavior it checks. The Pester NUnit XML that CI outputs and the workflow run records replace the test log.
+
+The test deliverables are listed in [Table 16](#table-16).
+
+<a id="table-16"></a>Table 16 – Test deliverables
+
+| Deliverable | When it is created |
+| --- | --- |
+| [Test model specification](test-model.md) | When the function groups or test perspectives change |
+| Test code (`tests/`) | When behavior is added or changed |
+| Pester NUnit XML and coverage reports | Each time the tests run |
+
+### 5.5 Entry, exit, suspension, and resumption criteria
+
+The entry, exit, suspension, and resumption criteria are given in [Table 17](#table-17).
+
+<a id="table-17"></a>Table 17 – Entry, exit, suspension, and resumption criteria
+
+| Criterion | Condition |
+| --- | --- |
+| Entry | `.\dev.ps1 build` succeeds and the required modules load. |
+| Exit | `.\dev.ps1 verify` and every CI job succeed. At least one unit test or integration test calls every public command. Statement coverage of changed code is 90 % or higher. |
+| Suspension | The build or module import fails. |
+| Resumption | The build and module import succeed. |
+
+### 5.6 Test independence
+
+The maintainer both develops and tests, so tests are not written independently of development. CI's required checks and the automated review of every pull request make up for the lack of independence.
+
+### 5.7 Pass and fail criteria
+
+The criteria for test results are given in [Table 18](#table-18).
+
+<a id="table-18"></a>Table 18 – Criteria for test results
+
+| Test result | Meaning | Example |
+| --- | --- | --- |
+| Pass | The actual result matched the expected result. | All Pester assertions succeeded. |
+| Fail | The actual result did not match the expected result. | One or more Pester assertions failed. |
+| Blocked | Running the test was postponed for a reason. | Skipped because an environment condition is not met. The test states the reason, and the result is not counted as a pass or a fail. |
+| NT | Not tested. | Tests with the `Network` tag, which the default verification does not run |
+
+The severity of defects is given in [Table 19](#table-19).
+
+<a id="table-19"></a>Table 19 – Defect severity
+
+| Severity | Description |
+| --- | --- |
+| A | User data or Windows state is lost or broken outside the given target. |
+| B | A command does not behave as its help describes, but no data is lost. |
+| C | An error in output, messages, or documentation that does not affect behavior. |
+
+### 5.8 Confirmation and regression testing
+
+The conditions for confirmation and regression testing are given in [Table 20](#table-20).
+
+<a id="table-20"></a>Table 20 – Conditions for confirmation and regression testing
+
+| Test type | When | Scope |
+| --- | --- | --- |
+| Confirmation testing | When a pull request that fixes a defect is opened | Add a test that reproduces the defect, and confirm that it fails before the fix and passes after it. |
+| Regression testing | When a pull request is opened or updated | All tests in `.\dev.ps1 verify`. The scope is not narrowed by impact analysis. |
+
+### 5.9 Metrics
+
+The metrics collected are listed in [Table 21](#table-21).
+
+<a id="table-21"></a>Table 21 – Metrics
+
+| Metric | Data needed |
+| --- | --- |
+| Number and results of tests | Pester NUnit XML |
+| Code coverage | The JaCoCo report from `.\dev.ps1 test unit -Coverage`. Used to check the statement coverage of changed code and to find untested branches. |
+| Defects per function | Issues with the `bug` label |
+
+### 5.10 Test data requirements
+
+The test data requirements are given in [Table 22](#table-22).
+
+<a id="table-22"></a>Table 22 – Test data requirements
+
+| Test data | Description | Owner | Period needed | Initialization | Retention or disposal |
+| --- | --- | --- | --- | --- | --- |
+| Temporary files and directories | Files created in Pester's `TestDrive` | Test author | While the test runs | Created anew for each test. | Pester deletes them in cleanup. |
+| Temporary repositories | Repositories for testing Git operations | Test author | While the test runs | Created in test setup. | Deleted in test cleanup. |
+| Local HTTP servers and fake executables | Stand-ins for downloads and external commands. Fake executables are compiled during the test. | Test author | While the test runs | Started or compiled in test setup. | Stopped or deleted in test cleanup. |
+| User profile, registry, and environment variables | Settings changed after replacing them with test values | Test author | While the test runs | The values before the change are saved. | Restored in test cleanup. |
+
+### 5.11 Test environment requirements
+
+The test environment requirements are given in [Table 23](#table-23).
+
+<a id="table-23"></a>Table 23 – Test environment requirements
+
+| Test environment item | Description | Owner | Period needed |
+| --- | --- | --- | --- |
+| Windows PowerShell 5.1 | The PowerShell that runs the tests | Person running the tests | Always |
+| Pester and ModuleBuilder | Required modules prepared by `.\dev.ps1 setup` | Person running the tests | Always |
+| GitHub Actions Windows runners | Tests that need CI or a disposable environment | PSWinUtil maintainer | Always |
+| Android SDK and system images | Tests that create and delete AVDs | PSWinUtil maintainer | While tests with the `Android` tag run |
+
+The test procedures are listed in [Table 24](#table-24).
+
+<a id="table-24"></a>Table 24 – Test procedures
+
+| Test procedure ID | Purpose | Start | Tests run | Finish |
+| --- | --- | --- | --- | --- |
+| TP-01 | Run the normal tests. | Prepare the required modules as described in [Contributing: Development commands](../../CONTRIBUTING.md#development-commands), then run `.\dev.ps1 verify`. | Tests except those with the `Online` and `Network` tags | Pester cleanup removes the test data. |
+| TP-02 | Check interaction with external distributors. | Connect to the network and run `.\dev.ps1 test-network-integration`. | Tests with the `Network` tag | Pester cleanup removes temporary files. |
+| TP-03 | Check interaction with the Android SDK and AVDs. | Prepare the SDK and system image as in the [Android AVD workflow](../../.github/workflows/android-avd.yml). | Tests with the `Android` tag | Cleanup removes the test AVD and environment settings. |
+| TP-04 | Check Machine scope, automatic logon, keyboard layouts, and writing to virtual disks. | On a disposable runner in [Windows CI](../../.github/workflows/ci.yml), set the matching environment variables and run the tests. | Integration tests enabled by environment variables | Dismount the VHD and restore the settings. |
+| TP-05 | Check the README installation commands under each execution policy. | On an administrator runner in [Windows CI](../../.github/workflows/ci.yml), set `PSWINUTIL_RUN_EXECUTION_POLICY_INTEGRATION` and run the tests. | `integration/InstallerExecutionPolicy` | Test cleanup restores the execution policy, Group Policy, and the user's module directory. |
+
+## 6 Test activities and estimates
+
+Test activities run as one flow in each pull request. The effort depends on the size of the change, so it is not estimated per activity.
+
+The test activities and estimates are given in [Table 25](#table-25).
+
+<a id="table-25"></a>Table 25 – Test activities and estimates
+
+| Test activity | Work | Effort |
+| --- | --- | --- |
+| Test planning | Update this plan and the test model specification when function groups or test perspectives change. | Depends on the change. |
+| Test analysis | Identify the test basis and test perspectives of the changed behavior. | Depends on the change. |
+| Test design | Derive test conditions with the techniques in [Table 13](#table-13). | Depends on the change. |
+| Test implementation | Write test code. | Depends on the change. |
+| Test execution | Run `.\dev.ps1 verify` and CI. | CI run time |
+| Test completion | Check the CI results and merge the pull request. | Depends on the change. |
+
+## 7 Staffing
+
+The staffing is given in [Table 26](#table-26).
+
+<a id="table-26"></a>Table 26 – Staffing
+
+| Role | Number | Skills needed | Additional staff | Training needed |
+| --- | --- | --- | --- | --- |
+| Maintainer (development, testing, and review) | 1 | Windows PowerShell 5.1, Pester, Windows settings | Not needed | Not needed |
+| Contributors | Varies | Windows PowerShell 5.1, Pester | Not needed | Read [CONTRIBUTING.md](../../CONTRIBUTING.md). |
+
+## 8 Schedule
+
+Tests run on every pull request and before each release.
+
+The schedule is given in [Table 27](#table-27).
+
+<a id="table-27"></a>Table 27 – Schedule
+
+| Test activity | Planned period | Milestone |
+| --- | --- | --- |
+| Test planning through test implementation | From opening to updating a pull request | Review requested on the pull request |
+| Test execution | Each time a pull request is opened or updated | All CI jobs succeed |
+| Test completion | Before the pull request is merged | Pull request merged |
+| Pre-release testing | While following [RELEASING.md](../../RELEASING.md) | Release published |
+
+## References
+
+| Chapter | Reference | Summary |
+| --- | --- | --- |
+| All | [Dev-rules test plan template](https://github.com/yuusakuri/dev-rules/blob/main/templates/documentation/test-plan.md) | Gives the chapters and items of a test plan. |
+| 5 | [Dev-rules testing guidelines](https://github.com/yuusakuri/dev-rules/blob/main/guidelines/software/testing-guidelines.md) | Defines test techniques, coverage criteria, and the use of test doubles. |
+| 5 | [Dev-rules test documentation guidelines](https://github.com/yuusakuri/dev-rules/blob/main/guidelines/documentation/test-documentation-guidelines.md) | Defines when test code can serve as the test case specification. |
+
+## Revision history
+
+| Version | Date | Changes |
+| --- | --- | --- |
+| 1.0 | 2026-12-26 | First version. Replaced the test case specification with test code, and moved the test procedures into this plan. |
+| 1.1 | 2027-01-01 | Added 2.2 to 2.7, chapter 3, 5.6, 5.8, and chapters 6 to 8 to match the Dev-rules template. Added the statement coverage of changed code to the goals and exit criteria. Added the English version. |
