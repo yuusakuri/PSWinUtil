@@ -65,7 +65,7 @@ Install-PSResource -Name 'PSWinUtil' -Scope CurrentUser -Repository PSGallery -P
 
 ### Release ZIP
 
-Download a ZIP from [Releases](https://github.com/yuusakuri/PSWinUtil/releases), unblock it with `Unblock-File`, extract it, and import the included `PSWinUtil.psd1` by its full path. Without `Unblock-File`, the `RemoteSigned` execution policy blocks the extracted files, because the browser marks the ZIP as downloaded from the internet and extracting it in File Explorer carries the mark to its files.
+Download a ZIP from [Releases](https://github.com/yuusakuri/PSWinUtil/releases), unblock it with `Unblock-File`, extract it, and import the included `PSWinUtil.psd1` by its full path.
 
 ## Usage
 

@@ -65,7 +65,7 @@ Install-PSResource -Name 'PSWinUtil' -Scope CurrentUser -Repository PSGallery -P
 
 ### リリースの ZIP
 
-[リリース](https://github.com/yuusakuri/PSWinUtil/releases)から ZIP をダウンロードし、`Unblock-File` でブロックを解除してから展開し、同梱の `PSWinUtil.psd1` をフルパスで読み込みます。ブラウザーは ZIP にインターネットからダウンロードした印を付け、エクスプローラーで展開するとその印が中のファイルにも付きます。そのため、`Unblock-File` を実行しないと、`RemoteSigned` の実行ポリシーで展開したファイルを実行できません。
+[リリース](https://github.com/yuusakuri/PSWinUtil/releases)から ZIP をダウンロードし、`Unblock-File` でブロックを解除してから展開し、同梱の `PSWinUtil.psd1` をフルパスで読み込みます。
 
 ## 使い方
 
