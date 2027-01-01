@@ -25,7 +25,7 @@ PSWinUtil には署名がありません。PowerShell が PSWinUtil を読み込
 Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
 ```
 
-このコマンドは、今のユーザーの実行ポリシーを `RemoteSigned` にして保存します。変更はすぐに効き、新しいウィンドウにも引き継がれます。ただし、グループポリシーが実行ポリシーを設定している場合は、このコマンドでその設定を変えられません。
+このコマンドは、今のユーザーの実行ポリシーを `RemoteSigned` にして保存します。ただし、グループポリシーが実行ポリシーを設定している場合は、このコマンドでその設定を変えられません。
 
 ### インストーラー
 
