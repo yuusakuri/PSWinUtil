@@ -59,6 +59,12 @@ $commandHelpCultures = [ordered]@{
     'en-US' = '.md'
     'ja-JP' = '.ja.md'
 }
+$testCaseSpecificationPath = Join-Path -Path $repositoryRoot -ChildPath 'docs/reference/test-cases.md'
+# Fixed text of the test case specification and the Japanese test names, in UTF-8 JSON for the same reason.
+$testCaseTextPath = Join-Path -Path $repositoryRoot -ChildPath 'tools/TestCaseText.json'
+$testCaseNamePath = Join-Path -Path $repositoryRoot -ChildPath 'tools/TestCaseNames.ja.json'
+$testCaseSuites = @('unit', 'integration', 'tidy', 'tools')
+$testCaseTranslationPlaceholder = '{{ Translate }}'
 
 function Write-WUDevUsage {
     Write-Output -InputObject @'
@@ -1202,6 +1208,433 @@ function Update-CommandReference {
     }
 }
 
+function ConvertTo-WUDevMarkdownCell {
+    [CmdletBinding()]
+    [OutputType([string])]
+    param(
+        [Parameter(Mandatory = $true)]
+        [AllowEmptyString()]
+        [string]$Text
+    )
+
+    $cell = [System.Net.WebUtility]::HtmlEncode($Text)
+    $cell = $cell.Replace('\', '\\').Replace('`', '\`').Replace('|', '&#124;')
+    $cell -replace '\r?\n', '<br>'
+}
+
+function Get-WUDevTestBlockName {
+    [CmdletBinding()]
+    [OutputType([string])]
+    param(
+        [Parameter(Mandatory = $true)]
+        [System.Management.Automation.Language.CommandAst]$CommandAst
+    )
+
+    $nameAst = $CommandAst.CommandElements[1]
+    if ($nameAst -is [System.Management.Automation.Language.StringConstantExpressionAst]) {
+        return $nameAst.Value
+    }
+    if ($nameAst -is [System.Management.Automation.Language.ExpandableStringExpressionAst]) {
+        return $nameAst.Value
+    }
+
+    throw "The test block name must be a string: $($CommandAst.Extent.File):$($CommandAst.Extent.StartLineNumber)"
+}
+
+function Get-WUDevTestInput {
+    [CmdletBinding()]
+    [OutputType([System.Management.Automation.PSCustomObject])]
+    param(
+        [Parameter(Mandatory = $true)]
+        [System.Management.Automation.Language.CommandAst]$CommandAst
+    )
+
+    $elements = $CommandAst.CommandElements
+    for ($index = 1; $index -lt $elements.Count; $index++) {
+        $element = $elements[$index]
+        if ($element -isnot [System.Management.Automation.Language.CommandParameterAst] -or $element.ParameterName -notin @('ForEach', 'TestCases')) {
+            continue
+        }
+
+        $valueAst = $element.Argument
+        if ($null -eq $valueAst) {
+            $valueAst = $elements[$index + 1]
+        }
+        try {
+            $value = $valueAst.SafeGetValue()
+        } catch {
+            # Values that are computed, such as variables and casts, are known only when the tests run.
+            return [pscustomobject]@{ Kind = 'Dynamic'; Items = @() }
+        }
+
+        return [pscustomobject]@{ Kind = 'Literal'; Items = @($value) }
+    }
+
+    $null
+}
+
+function Format-WUDevTestValue {
+    [CmdletBinding()]
+    [OutputType([string])]
+    param(
+        [Parameter()]
+        [AllowNull()]
+        [object]$Value
+    )
+
+    if ($null -eq $Value) {
+        return '$null'
+    }
+    if ($Value -is [string]) {
+        if ($Value.Length -eq 0) {
+            return "''"
+        }
+        return $Value
+    }
+    if ($Value -is [bool]) {
+        return '$' + ([string]$Value).ToLowerInvariant()
+    }
+    if ($Value -is [System.ValueType]) {
+        return [string]::Format([cultureinfo]::InvariantCulture, '{0}', $Value)
+    }
+    if ($Value -is [System.Collections.IEnumerable] -and $Value -isnot [System.Collections.IDictionary]) {
+        $items = @(foreach ($item in $Value) { Format-WUDevTestValue -Value $item })
+        return '@(' + ($items -join ', ') + ')'
+    }
+
+    $Value.GetType().Name
+}
+
+function Format-WUDevTestInput {
+    [CmdletBinding()]
+    [OutputType([string])]
+    param(
+        [Parameter()]
+        [AllowNull()]
+        [object]$TestInput,
+
+        [Parameter(Mandatory = $true)]
+        [object]$Text
+    )
+
+    # Inputs are listed for up to this many data sets. Larger sets show only their count.
+    $maximumListedInputs = 10
+    if ($null -eq $TestInput) {
+        return ''
+    }
+    if ($TestInput.Kind -eq 'Dynamic') {
+        return [string]$Text.DynamicInputs
+    }
+
+    $items = @($TestInput.Items)
+    if ($items.Count -gt $maximumListedInputs) {
+        return [string]::Format([string]$Text.InputCount, $items.Count)
+    }
+
+    $lines = @(
+        foreach ($item in $items) {
+            if ($item -is [System.Collections.IDictionary]) {
+                $keys = [string[]]@($item.Keys)
+                [System.Array]::Sort($keys, [System.StringComparer]::Ordinal)
+                (@(foreach ($key in $keys) { '{0}={1}' -f $key, (Format-WUDevTestValue -Value $item[$key]) })) -join ', '
+            } else {
+                Format-WUDevTestValue -Value $item
+            }
+        }
+    )
+    $lines -join "`n"
+}
+
+function Get-WUDevTestTarget {
+    [CmdletBinding()]
+    [OutputType([string[]])]
+    param(
+        [Parameter(Mandatory = $true)]
+        [System.Management.Automation.Language.CommandAst]$CommandAst
+    )
+
+    $target = [System.Collections.Generic.List[string]]::new()
+    for ($parent = $CommandAst.Parent; $null -ne $parent; $parent = $parent.Parent) {
+        if ($parent -is [System.Management.Automation.Language.CommandAst] -and $parent.GetCommandName() -in @('Describe', 'Context')) {
+            $target.Insert(0, (Get-WUDevTestBlockName -CommandAst $parent))
+        }
+    }
+    , [string[]]$target.ToArray()
+}
+
+function Get-WUDevTestCaseId {
+    [CmdletBinding()]
+    [OutputType([string])]
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$Key
+    )
+
+    $sha256 = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        $hash = $sha256.ComputeHash([System.Text.UTF8Encoding]::new($false).GetBytes($Key))
+    } finally {
+        $sha256.Dispose()
+    }
+    'TC-' + [System.BitConverter]::ToString($hash, 0, 4).Replace('-', '').ToLowerInvariant()
+}
+
+function Get-WUDevTestFileCase {
+    [CmdletBinding()]
+    [OutputType([System.Management.Automation.PSCustomObject])]
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$Path,
+
+        [Parameter(Mandatory = $true)]
+        [string]$Suite
+    )
+
+    $tokens = $null
+    $errors = $null
+    $ast = [System.Management.Automation.Language.Parser]::ParseFile($Path, [ref]$tokens, [ref]$errors)
+    if ($errors.Count -gt 0) {
+        throw "The test file has syntax errors: $Path"
+    }
+
+    $relativePath = Get-WUDevRelativePath -Path $Path
+    $blocks = $ast.FindAll({
+            param($node)
+            $node -is [System.Management.Automation.Language.CommandAst] -and $node.GetCommandName() -eq 'It'
+        }, $true)
+    $seen = @{}
+    foreach ($block in $blocks) {
+        $name = Get-WUDevTestBlockName -CommandAst $block
+        $target = Get-WUDevTestTarget -CommandAst $block
+        # The ID hashes the file, the enclosing blocks, and the name, so inserting a test keeps the other IDs.
+        $key = (@($relativePath) + @($target) + @($name)) -join "`n"
+        $seen[$key] = 1 + [int]$seen[$key]
+        if ($seen[$key] -gt 1) {
+            $key = "$key`n$($seen[$key])"
+        }
+
+        [pscustomobject]@{
+            Id = Get-WUDevTestCaseId -Key $key
+            Suite = $Suite
+            RelativePath = $relativePath
+            Target = $target
+            Name = $name
+            TestInput = Get-WUDevTestInput -CommandAst $block
+        }
+    }
+}
+
+function Get-WUDevTestCase {
+    [CmdletBinding()]
+    [OutputType([System.Management.Automation.PSCustomObject])]
+    param()
+
+    $testCases = @(
+        foreach ($suite in $testCaseSuites) {
+            $suiteDirectory = Join-Path -Path $repositoryRoot -ChildPath "tests/$suite"
+            $paths = [string[]]@(Get-ChildItem -LiteralPath $suiteDirectory -Filter '*.Tests.ps1' -File -Recurse | ForEach-Object { $_.FullName })
+            [System.Array]::Sort($paths, [System.StringComparer]::Ordinal)
+            foreach ($path in $paths) {
+                Get-WUDevTestFileCase -Path $path -Suite $suite
+            }
+        }
+    )
+    $duplicates = @($testCases | Group-Object -Property Id | Where-Object { $_.Count -gt 1 })
+    if ($duplicates.Count -gt 0) {
+        throw "Two test cases have the same ID: $(@($duplicates | ForEach-Object { $_.Name }) -join ', ')"
+    }
+    $testCases
+}
+
+function Get-WUDevTestCaseName {
+    [CmdletBinding()]
+    [OutputType([string])]
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$English,
+
+        [Parameter(Mandatory = $true)]
+        [string]$Culture,
+
+        [Parameter(Mandatory = $true)]
+        [System.Collections.Generic.Dictionary[string, string]]$Name
+    )
+
+    # Names without a space, such as command names, are the same in every language.
+    if ($Culture -eq 'en-US' -or $English -notmatch '\s') {
+        return $English
+    }
+    if ($Name.ContainsKey($English)) {
+        return $Name[$English]
+    }
+    $testCaseTranslationPlaceholder
+}
+
+function Read-WUDevTestCaseName {
+    [CmdletBinding()]
+    [OutputType([System.Collections.Generic.Dictionary[string, string]])]
+    param()
+
+    $names = [System.Collections.Generic.Dictionary[string, string]]::new([System.StringComparer]::Ordinal)
+    if (-not (Test-Path -LiteralPath $testCaseNamePath -PathType Leaf)) {
+        return , $names
+    }
+
+    $json = [System.IO.File]::ReadAllText($testCaseNamePath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+    foreach ($property in $json.PSObject.Properties) {
+        $names[$property.Name] = [string]$property.Value
+    }
+    , $names
+}
+
+function ConvertTo-WUDevJsonString {
+    [CmdletBinding()]
+    [OutputType([string])]
+    param(
+        [Parameter(Mandatory = $true)]
+        [AllowEmptyString()]
+        [string]$Value
+    )
+
+    $builder = [System.Text.StringBuilder]::new('"')
+    foreach ($character in $Value.ToCharArray()) {
+        switch ($character) {
+            '"' { [void]$builder.Append('\"') }
+            '\' { [void]$builder.Append('\\') }
+            "`n" { [void]$builder.Append('\n') }
+            "`r" { [void]$builder.Append('\r') }
+            "`t" { [void]$builder.Append('\t') }
+            default {
+                if ([int]$character -lt 0x20) {
+                    [void]$builder.Append(('\u{0:x4}' -f [int]$character))
+                } else {
+                    [void]$builder.Append($character)
+                }
+            }
+        }
+    }
+    [void]$builder.Append('"')
+    $builder.ToString()
+}
+
+function Get-WUDevTestCaseSpecification {
+    [CmdletBinding()]
+    [OutputType([string])]
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$Culture,
+
+        [Parameter(Mandatory = $true)]
+        [object[]]$TestCase,
+
+        [Parameter(Mandatory = $true)]
+        [System.Collections.Generic.Dictionary[string, string]]$Name
+    )
+
+    $allText = [System.IO.File]::ReadAllText($testCaseTextPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+    $textProperty = $allText.PSObject.Properties[$Culture]
+    if ($null -eq $textProperty) {
+        throw "The test case specification text is not defined for the culture: $Culture"
+    }
+    $text = $textProperty.Value
+    $lines = [System.Collections.Generic.List[string]]::new()
+    foreach ($line in @("# $($text.Title)", '', [string]$text.LanguageLine, '', [string]$text.Introduction, '', "## $($text.ProcedureHeading)", '', [string]$text.Procedure, '', "## $($text.CasesHeading)")) {
+        $lines.Add($line)
+    }
+    foreach ($suite in $testCaseSuites) {
+        $suiteCases = @($TestCase | Where-Object { $_.Suite -eq $suite })
+        if ($suiteCases.Count -eq 0) {
+            continue
+        }
+        $lines.Add('')
+        $lines.Add("### $($text.Suites.$suite)")
+        $currentPath = $null
+        foreach ($case in $suiteCases) {
+            if ($case.RelativePath -ne $currentPath) {
+                $currentPath = $case.RelativePath
+                $lines.Add('')
+                $lines.Add("#### [$(Split-Path -Path $currentPath -Leaf)](../../$currentPath)")
+                $lines.Add('')
+                $lines.Add('| ' + (@($text.Columns) -join ' | ') + ' |')
+                $lines.Add('| --- | --- | --- | --- |')
+            }
+
+            $target = @(foreach ($part in $case.Target) { Get-WUDevTestCaseName -English $part -Culture $Culture -Name $Name }) -join ' > '
+            $cells = @(
+                $case.Id
+                ConvertTo-WUDevMarkdownCell -Text $target
+                ConvertTo-WUDevMarkdownCell -Text (Get-WUDevTestCaseName -English $case.Name -Culture $Culture -Name $Name)
+                ConvertTo-WUDevMarkdownCell -Text (Format-WUDevTestInput -TestInput $case.TestInput -Text $text)
+            )
+            $lines.Add('| ' + ($cells -join ' | ') + ' |')
+        }
+    }
+
+    ($lines -join "`n") + "`n"
+}
+
+function Update-WUDevTestCaseSpecification {
+    [CmdletBinding(SupportsShouldProcess = $true)]
+    param(
+        [Parameter()]
+        [switch]$Check
+    )
+
+    $testCases = @(Get-WUDevTestCase)
+    $names = Read-WUDevTestCaseName
+    $required = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+    foreach ($case in $testCases) {
+        foreach ($part in @($case.Target) + @($case.Name)) {
+            if ($part -match '\s') {
+                [void]$required.Add($part)
+            }
+        }
+    }
+    $missing = @($required | Where-Object { -not $names.ContainsKey($_) })
+    $stale = @(@($names.Keys) | Where-Object { -not $required.Contains($_) })
+    $nameFile = Get-WUDevRelativePath -Path $testCaseNamePath
+    if ($Check) {
+        if ($missing.Count -gt 0 -or $stale.Count -gt 0) {
+            throw "$nameFile does not match the test names. Run '.\dev.ps1 docs' and translate the new names: $(@($missing + $stale) -join ', ')"
+        }
+        $untranslated = @(@($names.Keys) | Where-Object { $names[$_] -eq $testCaseTranslationPlaceholder })
+        if ($untranslated.Count -gt 0) {
+            throw "Translate the test names marked $testCaseTranslationPlaceholder in $nameFile`: $($untranslated -join ', ')"
+        }
+    } elseif ($missing.Count -gt 0 -or $stale.Count -gt 0) {
+        foreach ($key in $missing) {
+            $names[$key] = $testCaseTranslationPlaceholder
+        }
+        foreach ($key in $stale) {
+            $names.Remove($key)
+        }
+        $keys = [string[]]@($names.Keys)
+        [System.Array]::Sort($keys, [System.StringComparer]::Ordinal)
+        $entries = @(foreach ($key in $keys) { '  {0}: {1}' -f (ConvertTo-WUDevJsonString -Value $key), (ConvertTo-WUDevJsonString -Value $names[$key]) })
+        $json = "{`n" + ($entries -join ",`n") + "`n}`n"
+        if ($PSCmdlet.ShouldProcess($testCaseNamePath, 'Write the Japanese test names')) {
+            [System.IO.File]::WriteAllText($testCaseNamePath, $json, [System.Text.UTF8Encoding]::new($false))
+        }
+    }
+
+    foreach ($culture in $commandHelpCultures.Keys) {
+        $path = [System.IO.Path]::ChangeExtension($testCaseSpecificationPath, $null).TrimEnd('.') + $commandHelpCultures[$culture]
+        $specification = Get-WUDevTestCaseSpecification -Culture $culture -TestCase $testCases -Name $names
+        $expectedBytes = [System.Text.UTF8Encoding]::new($false).GetBytes($specification)
+        $relativePath = Get-WUDevRelativePath -Path $path
+        if ($Check) {
+            if (-not (Test-Path -LiteralPath $path -PathType Leaf) -or -not [System.Linq.Enumerable]::SequenceEqual($expectedBytes, [System.IO.File]::ReadAllBytes($path))) {
+                throw "$relativePath is out of date. Run '.\dev.ps1 docs' and commit the generated file."
+            }
+            continue
+        }
+
+        if ($PSCmdlet.ShouldProcess($path, 'Write the generated test case specification')) {
+            [System.IO.File]::WriteAllBytes($path, $expectedBytes)
+        }
+    }
+}
+
 function Update-WUDevDocumentation {
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
@@ -1215,6 +1648,7 @@ function Update-WUDevDocumentation {
         $referencePath = [System.IO.Path]::ChangeExtension($commandReferencePath, $null).TrimEnd('.') + $commandHelpCultures[$culture]
         Update-CommandReference -Path $referencePath -HelpDirectory $commandHelpDirectory -Culture $culture -CommandName $commandNames -Check:$Check
     }
+    Update-WUDevTestCaseSpecification -Check:$Check
 }
 
 function Invoke-NativeCommand {

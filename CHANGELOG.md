@@ -24,7 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `dev.ps1 bump` and `dev.ps1 release` prepare and publish releases.
 - Preview versions publish to PowerShell Gallery and GitHub Releases without replacing the corresponding stable release.
 - Command help in English and Japanese. `Get-Help` shows the help for the PowerShell UI culture, and English for any other culture. The help sources are in `docs/reference/commands/`.
-- `dev.ps1 docs` refreshes the command help sources and generates the English and Japanese command references; `docs check` verifies them.
+- `dev.ps1 docs` refreshes the command help sources and generates the English and Japanese command references and test case specifications; `docs check` verifies them.
 - A ModuleBuilder-based build, PSScriptAnalyzer checks, unit and integration tests, and tidy checks for Windows PowerShell 5.1.
 - Commands for environment variables, registry settings, startup entries, automatic logon, keyboard remapping, Windows 11 settings, certificate trust, downloads, package installation, and Android and Flutter tooling.
 - A compiled `PSWinUtil.Native` assembly for Windows native interoperability.

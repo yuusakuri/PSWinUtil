@@ -104,7 +104,7 @@ Get-Help -Name 'Add-WUPathEnvironmentVariable' -Full
 - [コマンドリファレンス](docs/reference/commands.ja.md)
 - [Android SDKのツールでバージョンに注意が必要な理由](docs/explanation/android-sdk.ja.md)
 - [PSWinUtilがソース、配布物及びテストを分ける仕組み](docs/explanation/architecture.ja.md)
-- [テスト計画書](docs/reference/test-plan.ja.md)と[テストモデル仕様書](docs/reference/test-model.ja.md)
+- [テストケース仕様書](docs/reference/test-cases.ja.md)
 - [リリース手順](RELEASING.md)
 - [変更履歴](CHANGELOG.md)
 

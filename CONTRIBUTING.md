@@ -34,7 +34,7 @@ git switch -c 'fix/describe-the-change'
 
 ## Source files
 
-Implement exported commands in `src/PSWinUtil/Public/` and internal functions in `src/PSWinUtil/Private/`, with one function per file. Put each test in the directory of its test suite, which the [architecture explanation](docs/explanation/architecture.md) describes. Name each test `It` after the behavior it checks: the tests are the test-case specification. The [test plan](docs/reference/test-plan.md) and the [test model](docs/reference/test-model.md) describe the risks, techniques, and coverage criteria they follow.
+Implement exported commands in `src/PSWinUtil/Public/` and internal functions in `src/PSWinUtil/Private/`, with one function per file. Put each test in the directory of its test suite, which the [architecture explanation](docs/explanation/architecture.md) describes. Name each test `It` after the behavior it checks. `.\dev.ps1 docs` generates the [test case specification](docs/reference/test-cases.md) from the tests and marks each new name with `{{ Translate }}` in `tools/TestCaseNames.ja.json`; replace the mark with the Japanese name.
 
 Commands that change the system declare `SupportsShouldProcess`, so users get `-WhatIf` and `-Confirm`. Use one of these two forms:
 
@@ -55,8 +55,8 @@ To ask the user a yes-or-no question outside `-Confirm`, use `Confirm-WUAction`,
 | `.\dev.ps1 lint` | Checks formatting and runs static analysis. |
 | `.\dev.ps1 build` | Builds the PowerShell module, native assembly, and test-support assemblies into `output/`. |
 | `.\dev.ps1 import` | Imports the previously built module into the current Windows PowerShell session. |
-| `.\dev.ps1 docs` | Builds the module, refreshes the syntax and parameters of the command help sources, and generates the command references. |
-| `.\dev.ps1 docs check` | Builds the module and checks that the command help sources and the command references match it. |
+| `.\dev.ps1 docs` | Builds the module, refreshes the syntax and parameters of the command help sources, and generates the command references and the test case specification. |
+| `.\dev.ps1 docs check` | Builds the module and checks that the command help sources, the command references, and the test case specification match it and the tests. |
 | `.\dev.ps1 test unit` | Builds the module and runs unit tests. |
 | `.\dev.ps1 test integration` | Builds the module and runs Windows integration tests. |
 | `.\dev.ps1 test tidy` | Builds the module and runs tidy checks. |
