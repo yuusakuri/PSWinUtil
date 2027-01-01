@@ -78,7 +78,7 @@ Follow the [Windows PowerShell module development guidelines](https://github.com
 
 ### Command help
 
-Write the help of each exported command in `docs/reference/commands/`, not as comment-based help in `src/PSWinUtil/Public/`. Each command has an English file `<Command>.md` and a Japanese file `<Command>.ja.md` in the PlatyPS Markdown format. `dev.ps1 build` converts them into `en-US/PSWinUtil-help.xml` and `ja-JP/PSWinUtil-help.xml` in the module, so `Get-Help` shows the help in the language of the PowerShell UI culture, and in English for any other culture.
+Write the help of each exported command in `docs/reference/commands/`, not as comment-based help in `src/PSWinUtil/Public/`. Each command has an English file `<Command>.md` and a Japanese file `<Command>.ja.md` in the PlatyPS Markdown format. `dev.ps1 build` converts them into `en-US/PSWinUtil-help.xml` and `ja-JP/PSWinUtil-help.xml` in the module, so `Get-Help` shows the help in the language of the PowerShell UI culture.
 
 After adding or removing an exported command, or changing its parameters, run `docs` in Windows PowerShell 5.1:
 

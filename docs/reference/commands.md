@@ -2,7 +2,7 @@
 
 English | [日本語](commands.ja.md)
 
-The following table lists the exported commands. Each command name links to its help. `Get-Help` shows the same help in English or Japanese, according to the PowerShell UI culture, and in English for any other culture.
+The following table lists the exported commands. Each command name links to its help. `Get-Help` shows the same help in English or Japanese, according to the PowerShell UI culture.
 
 | Command | Synopsis |
 | --- | --- |
