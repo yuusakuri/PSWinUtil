@@ -2,7 +2,7 @@
 
 [English](android-sdk.md) | 日本語
 
-`Install-WUAndroidSdk`は、新しいAndroid CLIでAndroid SDKをインストールしますが、従来のツールも使えるようにします。このページでは、その理由と、注意が必要なバージョンを説明します。
+`Install-WUAndroidSdk`は、新しいAndroid CLIでAndroid SDKをインストールしますが、従来のツールも使えるようにします。
 
 ## Android CLIと従来のツール
 
@@ -17,11 +17,11 @@ android sdk list 'cmdline-tools/*' --all
 android sdk install 'cmdline-tools/latest'
 ```
 
-従来の`sdkmanager`のパッケージ名は、`cmdline-tools;latest`のようにセミコロンで区切ります。`sdkmanager.bat`を直接実行するときは、この書き方を使ってください。
+従来の`sdkmanager`のパッケージ名は、`cmdline-tools;latest`のようにセミコロンで区切ります。
 
 ## モジュールが`android emulator`を使わない理由
 
-Android CLIには`android emulator`コマンドの説明もありますが、Windowsでの実装は現在無効になっています。そのため、`Install-WUAndroidSdk`は`emulator`のSDKパッケージをインストールし、エミュレーターの操作にはモジュールの既存のPowerShellの関数を使います。Android CLIのエミュレーターのサブコマンドには依存しません。
+Android CLIには`android emulator`コマンドの説明もありますが、Windowsでの実装は現在無効になっています。そのため、`Install-WUAndroidSdk`は`emulator`のSDKパッケージをインストールし、エミュレーターの操作にはモジュールの既存のPowerShellの関数を使います。
 
 ## Command-Line Tools 23.0と使うFlutterは3.47.3以降が必要です
 

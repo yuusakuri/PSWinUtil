@@ -2,7 +2,7 @@
 
 English | [日本語](android-sdk.ja.md)
 
-`Install-WUAndroidSdk` installs the Android SDK with the new Android CLI, but it also keeps the older tools available. This page explains why, and which versions need care.
+`Install-WUAndroidSdk` installs the Android SDK with the new Android CLI, but it also keeps the older tools available.
 
 ## Android CLI and the established tools
 
@@ -17,11 +17,11 @@ android sdk list 'cmdline-tools/*' --all
 android sdk install 'cmdline-tools/latest'
 ```
 
-The older `sdkmanager` command uses semicolon-separated package names, for example `cmdline-tools;latest`. Keep that syntax when invoking `sdkmanager.bat` directly.
+The older `sdkmanager` command uses semicolon-separated package names, for example `cmdline-tools;latest`.
 
 ## Why the module does not use `android emulator`
 
-Android CLI also documents an `android emulator` command, but its Windows implementation is currently disabled. `Install-WUAndroidSdk` therefore installs the `emulator` SDK package and leaves the module's existing PowerShell emulator functions in place; it does not depend on an Android CLI emulator subcommand.
+Android CLI also documents an `android emulator` command, but its Windows implementation is currently disabled. `Install-WUAndroidSdk` therefore installs the `emulator` SDK package and leaves the module's existing PowerShell emulator functions in place.
 
 ## Flutter needs 3.47.3 or later with Command-Line Tools 23.0
 

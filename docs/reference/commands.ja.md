@@ -2,8 +2,6 @@
 
 [English](commands.md) | 日本語
 
-次の表に、公開コマンドを示します。コマンド名から各コマンドのヘルプを開けます。`Get-Help`は、PowerShellのUIカルチャーに応じて同じヘルプを日本語又は英語で表示します。
-
 | コマンド | 概要 |
 | --- | --- |
 | [`Add-Content`](commands/Add-Content.ja.md) | 既定でBOMなしのUTF-8及びLFを使ってコンテンツを追加する。 |

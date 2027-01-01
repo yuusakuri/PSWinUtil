@@ -13,23 +13,19 @@ PSWinUtilは、Windowsの設定と開発ツールをスクリプトから構成�
 
 ## インストール
 
-### 動作環境
-
-- Windows PowerShell 5.1。
-
 ### 実行ポリシー
 
-PSWinUtilには署名がありません。PowerShellがPSWinUtilを読み込むには、署名のないローカルのスクリプトを実行ポリシーで許可する必要があります。これは、以降の全てのインストール方法に当てはまります。最初に、Windows PowerShellで次のコマンドを実行してください。
+PSWinUtilには署名がありません。PowerShellがPSWinUtilを読み込むには、署名のないローカルのスクリプトを実行ポリシーで許可する必要があります。最初に、Windows PowerShellで次のコマンドを実行してください。
 
 ```powershell
 Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
 ```
 
-このコマンドは、今のユーザーの実行ポリシーを`RemoteSigned`にして保存します。ただし、グループポリシーが実行ポリシーを設定している場合は、このコマンドでその設定を変えられません。
+このコマンドは、現在のユーザーの実行ポリシーを`RemoteSigned`にして保存します。ただし、グループポリシーが実行ポリシーを設定している場合は、このコマンドでその設定を変えられません。
 
 ### インストーラー
 
-Windows PowerShellで次のコマンドを実行すると、最新の安定版を今のユーザーにインストールします。
+Windows PowerShellで次のコマンドを実行すると、最新の安定版を現在のユーザーにインストールします。
 
 ```powershell
 irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1 | iex
@@ -51,7 +47,7 @@ PSWinUtilを更新するときも、同じコマンドを実行します。イ�
 
 ### PowerShell Gallery
 
-PSWinUtilを今のユーザーにインストールします。
+PSWinUtilを現在のユーザーにインストールします。
 
 ```powershell
 Install-Module -Name 'Microsoft.PowerShell.PSResourceGet' -Scope CurrentUser
@@ -59,7 +55,7 @@ Set-PSResourceRepository -Name 'PSGallery' -Trusted
 Install-PSResource -Name 'PSWinUtil' -Scope CurrentUser -Repository PSGallery
 ```
 
-最新のプレビュー版を今のユーザーにインストールします。
+最新のプレビュー版を現在のユーザーにインストールします。
 
 ```powershell
 Install-PSResource -Name 'PSWinUtil' -Scope CurrentUser -Repository PSGallery -Prerelease
@@ -71,13 +67,13 @@ Install-PSResource -Name 'PSWinUtil' -Scope CurrentUser -Repository PSGallery -P
 
 ## 使い方
 
-PSWinUtilのコマンドの一覧を表示します。モジュールは、使うときにPowerShellが自動で読み込みます。
+PSWinUtilのコマンドの一覧を表示します。
 
 ```powershell
 Get-Command -Module 'PSWinUtil'
 ```
 
-例えば、次のコマンドは、今のユーザーのPATHの末尾に`C:\Tools`を追加します。
+例えば、次のコマンドは、現在のユーザーのPATHの末尾に`C:\Tools`を追加します。
 
 ```powershell
 Add-WUPathEnvironmentVariable -Path 'C:\Tools' -Scope User
@@ -100,7 +96,7 @@ Get-Help -Name 'Add-WUPathEnvironmentVariable' -Full
 
 ## 貢献方法
 
-開発の流れ、ドキュメントの規則及び検証の方法は、[Contributing](CONTRIBUTING.md)を参照してください。
+PSWinUtilの開発に参加するには、[Contributing](CONTRIBUTING.md)を参照してください。
 
 ## ライセンス
 
