@@ -2,8 +2,6 @@
 
 English | [日本語](commands.ja.md)
 
-The following table lists the exported commands. Each command name links to its help. `Get-Help` shows the same help in English or Japanese, according to the PowerShell UI culture, and in English for any other culture.
-
 | Command | Synopsis |
 | --- | --- |
 | [`Add-Content`](commands/Add-Content.md) | Appends content with UTF-8 without BOM and LF by default. |

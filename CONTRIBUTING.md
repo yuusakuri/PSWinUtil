@@ -1,7 +1,5 @@
 # Contributing to PSWinUtil
 
-After cloning the repository, you can build and test it by running development commands from its root in Windows PowerShell 5.1.
-
 ## Development environment
 
 Development and verification require:
@@ -47,7 +45,7 @@ To ask the user a yes-or-no question outside `-Confirm`, use `Confirm-WUAction`,
 
 ## Development commands
 
-`dev.ps1` provides the same verification entry points locally and in CI. Running it without a command displays its usage.
+`dev.ps1` provides the same verification entry points locally and in CI.
 
 | Command | Result |
 | --- | --- |
@@ -68,7 +66,7 @@ To ask the user a yes-or-no question outside `-Confirm`, use `Confirm-WUAction`,
 | `.\dev.ps1 test-network-integration` | Builds the module and runs opt-in integration tests against network services. |
 | `.\dev.ps1 verify` | Checks source, formatting, analysis, build output, import, the command reference, and tests that do not require network services. |
 
-The analyzer also reports warnings for backtick line continuations and control-flow nesting deeper than three levels per function. All analyzer findings, including these style warnings, fail verification.
+The analyzer also reports warnings for backtick line continuations and control-flow nesting deeper than three levels per function. All analyzer findings fail verification.
 
 Version preparation and publication commands are described in [Releasing](RELEASING.md).
 
@@ -78,7 +76,7 @@ Follow the [Windows PowerShell module development guidelines](https://github.com
 
 ### Command help
 
-Write the help of each exported command in `docs/reference/commands/`, not as comment-based help in `src/PSWinUtil/Public/`. Each command has an English file `<Command>.md` and a Japanese file `<Command>.ja.md` in the PlatyPS Markdown format. `dev.ps1 build` converts them into `en-US/PSWinUtil-help.xml` and `ja-JP/PSWinUtil-help.xml` in the module, so `Get-Help` shows the help in the language of the PowerShell UI culture, and in English for any other culture.
+Write the help of each exported command in `docs/reference/commands/`, not as comment-based help in `src/PSWinUtil/Public/`. Each command has an English file `<Command>.md` and a Japanese file `<Command>.ja.md` in the PlatyPS Markdown format. `dev.ps1 build` converts them into `en-US/PSWinUtil-help.xml` and `ja-JP/PSWinUtil-help.xml` in the module, so `Get-Help` shows the help in the language of the PowerShell UI culture.
 
 After adding or removing an exported command, or changing its parameters, run `docs` in Windows PowerShell 5.1:
 
@@ -96,14 +94,6 @@ Write `README.md` and every document in `docs/` in both English and Japanese:
 
 The command help files in `docs/reference/commands/` follow the same pairing without a language line, because PlatyPS owns their layout. The tidy tests check that every document has both files, that the language lines link to each other, and that relative links point to existing files.
 
-## Verification
-
-Run the complete repository verification before submitting a pull request:
-
-```powershell
-powershell.exe -ExecutionPolicy Bypass -File '.\dev.ps1' verify
-```
-
 ## Pull requests
 
-Push the branch and open a pull request into `master`, then complete every section of the [pull request template](.github/PULL_REQUEST_TEMPLATE.md).
+Push the branch and open a pull request into `master`, then complete the [pull request template](.github/PULL_REQUEST_TEMPLATE.md). Remove the optional sections that do not apply.

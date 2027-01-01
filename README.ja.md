@@ -13,23 +13,19 @@ PSWinUtilは、Windowsの設定と開発ツールをスクリプトから構成�
 
 ## インストール
 
-### 動作環境
-
-- Windows PowerShell 5.1。
-
 ### 実行ポリシー
 
-PSWinUtilには署名がありません。PowerShellがPSWinUtilを読み込むには、署名のないローカルのスクリプトを実行ポリシーで許可する必要があります。これは、以降の全てのインストール方法に当てはまります。最初に、Windows PowerShellで次のコマンドを実行してください。
+PSWinUtilには署名がありません。PowerShellがPSWinUtilを読み込むには、署名のないローカルのスクリプトを実行ポリシーで許可する必要があります。最初に、Windows PowerShellで次のコマンドを実行してください。
 
 ```powershell
 Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
 ```
 
-このコマンドは、今のユーザーの実行ポリシーを`RemoteSigned`にして保存します。ただし、グループポリシーが実行ポリシーを設定している場合は、このコマンドでその設定を変えられません。
+このコマンドは、現在のユーザーの実行ポリシーを`RemoteSigned`にして保存します。ただし、グループポリシーが実行ポリシーを設定している場合は、このコマンドでその設定を変えられません。
 
 ### インストーラー
 
-Windows PowerShellで次のコマンドを実行すると、最新の安定版を今のユーザーにインストールします。
+Windows PowerShellで次のコマンドを実行すると、最新の安定版を現在のユーザーにインストールします。
 
 ```powershell
 irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1 | iex
@@ -51,7 +47,7 @@ PSWinUtilを更新するときも、同じコマンドを実行します。イ�
 
 ### PowerShell Gallery
 
-PSWinUtilを今のユーザーにインストールします。
+PSWinUtilを現在のユーザーにインストールします。
 
 ```powershell
 Install-Module -Name 'Microsoft.PowerShell.PSResourceGet' -Scope CurrentUser
@@ -59,7 +55,7 @@ Set-PSResourceRepository -Name 'PSGallery' -Trusted
 Install-PSResource -Name 'PSWinUtil' -Scope CurrentUser -Repository PSGallery
 ```
 
-最新のプレビュー版を今のユーザーにインストールします。
+最新のプレビュー版を現在のユーザーにインストールします。
 
 ```powershell
 Install-PSResource -Name 'PSWinUtil' -Scope CurrentUser -Repository PSGallery -Prerelease
@@ -71,19 +67,19 @@ Install-PSResource -Name 'PSWinUtil' -Scope CurrentUser -Repository PSGallery -P
 
 ## 使い方
 
-PSWinUtilのコマンドの一覧を表示します。モジュールは、使うときにPowerShellが自動で読み込みます。
+PSWinUtilのコマンドの一覧を表示します。
 
 ```powershell
 Get-Command -Module 'PSWinUtil'
 ```
 
-例えば、次のコマンドは、今のユーザーのPATHの末尾に`C:\Tools`を追加します。
+例えば、次のコマンドは、現在のユーザーのPATHの末尾に`C:\Tools`を追加します。
 
 ```powershell
 Add-WUPathEnvironmentVariable -Path 'C:\Tools' -Scope User
 ```
 
-コマンドの全てのパラメーター、動作及び例は、`Get-Help`で表示します。ヘルプは、PowerShellのUIカルチャーに応じて日本語又は英語で表示します。
+`Get-Help`で、コマンドの詳しいヘルプを日本語又は英語で表示します。
 
 ```powershell
 Get-Help -Name 'Add-WUPathEnvironmentVariable' -Full
@@ -95,12 +91,12 @@ Get-Help -Name 'Add-WUPathEnvironmentVariable' -Full
 - [Android SDKのツールでバージョンに注意が必要な理由](docs/explanation/android-sdk.ja.md)
 - [PSWinUtilがソース、配布物及びテストを分ける仕組み](docs/explanation/architecture.ja.md)
 - [テスト計画書](docs/reference/test-plan.ja.md)と[テストモデル仕様書](docs/reference/test-model.ja.md)
-- [リリース手順](RELEASING.md)（英語のみ）
-- [変更履歴](CHANGELOG.md)（英語のみ）
+- [リリース手順](RELEASING.md)
+- [変更履歴](CHANGELOG.md)
 
 ## 貢献方法
 
-開発の流れ、ドキュメントの規則及び検証の方法は、[Contributing](CONTRIBUTING.md)（英語のみ）を参照してください。
+PSWinUtilの開発に参加するには、[Contributing](CONTRIBUTING.md)を参照してください。
 
 ## ライセンス
 

@@ -13,13 +13,9 @@ It provides commands to:
 
 ## Install
 
-### Requirements
-
-- Windows PowerShell 5.1.
-
 ### Execution policy
 
-PSWinUtil is not signed, so the execution policy must allow unsigned local scripts before PowerShell can load it. This applies to every installation method below. Run this command in Windows PowerShell first:
+PSWinUtil is not signed, so the execution policy must allow unsigned local scripts before PowerShell can load it. Run this command in Windows PowerShell first:
 
 ```powershell
 Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
@@ -71,7 +67,7 @@ Download a ZIP from [Releases](https://github.com/yuusakuri/PSWinUtil/releases),
 
 ## Usage
 
-List the commands of PSWinUtil. PowerShell imports the module automatically when you use it:
+List the commands of PSWinUtil:
 
 ```powershell
 Get-Command -Module 'PSWinUtil'
@@ -83,7 +79,7 @@ For example, this command adds `C:\Tools` to the end of the current user's PATH:
 Add-WUPathEnvironmentVariable -Path 'C:\Tools' -Scope User
 ```
 
-Use `Get-Help` for a command's complete parameters, behavior, and examples. The help is in English or Japanese, according to the PowerShell UI culture:
+`Get-Help` shows the full help of a command in English or Japanese:
 
 ```powershell
 Get-Help -Name 'Add-WUPathEnvironmentVariable' -Full
@@ -100,7 +96,7 @@ Get-Help -Name 'Add-WUPathEnvironmentVariable' -Full
 
 ## Contributing
 
-See [Contributing](CONTRIBUTING.md) for the development workflow, documentation rules, and verification.
+To take part in the development of PSWinUtil, see [Contributing](CONTRIBUTING.md).
 
 ## License
 
