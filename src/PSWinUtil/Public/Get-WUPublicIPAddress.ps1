@@ -1,19 +1,4 @@
 function Get-WUPublicIPAddress {
-    <#
-    .SYNOPSIS
-    Gets the public IP address seen by the selected internet endpoint.
-
-    .DESCRIPTION
-    Gets the public IP address seen by the selected internet endpoint.
-
-    .PARAMETER AddressFamily
-    Selects the IPv4 or IPv6 address family.
-
-    .EXAMPLE
-    Get-WUPublicIPAddress
-
-    Gets the public IP address seen by the selected internet endpoint.
-    #>
     [CmdletBinding()]
     [OutputType([Net.IPAddress])]
     param(

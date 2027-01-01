@@ -1,22 +1,4 @@
 function Set-WUGoogleDns {
-    <#
-    .SYNOPSIS
-    Sets Google Public DNS on a selected network interface.
-
-    .DESCRIPTION
-    Sets Google Public DNS on a selected network interface.
-
-    .PARAMETER InterfaceIndex
-    Specifies the Windows network interface index.
-
-    .PARAMETER AddressFamily
-    Selects the IPv4 or IPv6 address family.
-
-    .EXAMPLE
-    Set-WUGoogleDns -InterfaceIndex 12
-
-    Sets Google Public DNS on a selected network interface.
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseSingularNouns', '', Justification = 'DNS is the service name.')]
     [CmdletBinding(SupportsShouldProcess = $true)]
     [OutputType([pscustomobject])]

@@ -1,19 +1,4 @@
 function Install-WUOpenSshServer {
-    <#
-    .SYNOPSIS
-    Installs the Windows OpenSSH Server optional feature.
-
-    .DESCRIPTION
-    Installs the Windows OpenSSH Server optional feature.
-
-    .PARAMETER StartService
-    Starts sshd and sets it to start automatically.
-
-    .EXAMPLE
-    Install-WUOpenSshServer
-
-    Installs the Windows OpenSSH Server optional feature.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [switch]$StartService

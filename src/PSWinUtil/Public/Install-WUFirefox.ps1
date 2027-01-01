@@ -1,22 +1,4 @@
 function Install-WUFirefox {
-    <#
-    .SYNOPSIS
-    Installs Firefox with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the Mozilla.Firefox package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUFirefox
-
-    Installs Firefox with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

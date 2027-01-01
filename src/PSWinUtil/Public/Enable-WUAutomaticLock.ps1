@@ -1,19 +1,4 @@
 function Enable-WUAutomaticLock {
-    <#
-    .SYNOPSIS
-    Enables automatic locking after a period of user inactivity.
-
-    .DESCRIPTION
-    Enables automatic locking after a period of user inactivity.
-
-    .PARAMETER Seconds
-    Specifies the idle time in seconds.
-
-    .EXAMPLE
-    Enable-WUAutomaticLock -Seconds 300
-
-    Enables automatic locking after a period of user inactivity.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Mandatory = $true)]

@@ -1,22 +1,4 @@
 function Find-WUChromeProfile {
-    <#
-    .SYNOPSIS
-    Finds Chrome profiles whose recorded email address matches.
-
-    .DESCRIPTION
-    Finds Chrome profiles whose recorded email address matches.
-
-    .PARAMETER Email
-    Specifies the email address.
-
-    .PARAMETER UserDataPath
-    Specifies the root Chrome user data directory.
-
-    .EXAMPLE
-    Find-WUChromeProfile -Email dev@example.com
-
-    Finds Chrome profiles whose recorded email address matches.
-    #>
     [CmdletBinding()]
     [OutputType([IO.DirectoryInfo])]
     param(

@@ -1,22 +1,4 @@
 function Install-WUFlaUInspect {
-    <#
-    .SYNOPSIS
-    Installs FlaUInspect with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the FlaUI.FlaUInspect package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUFlaUInspect
-
-    Installs FlaUInspect with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

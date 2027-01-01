@@ -1,22 +1,4 @@
 function Disable-WUWindowsMediaPlayerFirstUseDialogBoxes {
-    <#
-    .SYNOPSIS
-    Disables Windows Media Player first-use dialog boxes.
-
-    .DESCRIPTION
-    Applies the Disable option for Windows Media Player first-use dialog boxes. Registry changes are delegated to the registry property commands.
-
-    .EXAMPLE
-    Disable-WUWindowsMediaPlayerFirstUseDialogBoxes
-
-    Disables Windows Media Player first-use dialog boxes.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSUseSingularNouns',
         '',

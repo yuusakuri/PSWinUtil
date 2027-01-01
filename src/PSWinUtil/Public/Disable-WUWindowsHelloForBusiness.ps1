@@ -1,22 +1,4 @@
 function Disable-WUWindowsHelloForBusiness {
-    <#
-    .SYNOPSIS
-    Disables Windows Hello for Business.
-
-    .DESCRIPTION
-    Applies the Disable option for Windows Hello for Business. Registry changes are delegated to the registry property commands.
-
-    .EXAMPLE
-    Disable-WUWindowsHelloForBusiness
-
-    Disables Windows Hello for Business.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

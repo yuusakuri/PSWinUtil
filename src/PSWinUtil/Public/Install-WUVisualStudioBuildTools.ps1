@@ -1,22 +1,4 @@
 function Install-WUVisualStudioBuildTools {
-    <#
-    .SYNOPSIS
-    Installs Visual Studio Build Tools with selected workloads.
-
-    .DESCRIPTION
-    Installs Visual Studio Build Tools with selected workloads.
-
-    .PARAMETER Workload
-    Specifies Visual Studio workload identifiers.
-
-    .PARAMETER ConfigurationPath
-    Specifies an installer configuration file.
-
-    .EXAMPLE
-    Install-WUVisualStudioBuildTools -Workload 'Microsoft.VisualStudio.Workload.VCTools'
-
-    Installs Visual Studio Build Tools with selected workloads.
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseSingularNouns', '', Justification = 'Visual Studio Build Tools is the product name.')]
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(

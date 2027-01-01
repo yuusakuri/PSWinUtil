@@ -1,33 +1,4 @@
 function Unregister-WUStartupEntry {
-    <#
-    .SYNOPSIS
-    Unregisters a Windows startup entry.
-
-    .DESCRIPTION
-    Removes one startup entry from one or more selected Run registry keys. A missing entry produces no change. The command does not start an elevated process.
-
-    .PARAMETER Name
-    Specifies the startup entry name.
-
-    .PARAMETER Scope
-    Specifies one or more of User and Machine. The default value is User.
-
-    .EXAMPLE
-    Unregister-WUStartupEntry -Name 'ExampleApp' -Scope User
-
-    Removes ExampleApp from the current user startup entries.
-
-    .EXAMPLE
-    Unregister-WUStartupEntry -Name 'ExampleApp' -Scope User, Machine
-
-    Removes ExampleApp from the current user and local machine startup entries.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

@@ -1,22 +1,4 @@
 function Install-WUDiscord {
-    <#
-    .SYNOPSIS
-    Installs Discord with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the Discord.Discord package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUDiscord
-
-    Installs Discord with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

@@ -1,19 +1,4 @@
 function Remove-WUVisualStudioCodeUserData {
-    <#
-    .SYNOPSIS
-    Removes the current user data directory for Visual Studio Code.
-
-    .DESCRIPTION
-    Removes the current user data directory for Visual Studio Code.
-
-    .PARAMETER Insiders
-    Uses Visual Studio Code Insiders.
-
-    .EXAMPLE
-    Remove-WUVisualStudioCodeUserData
-
-    Removes the current user data directory for Visual Studio Code.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'High')]
     param(
         [switch]$Insiders

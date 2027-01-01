@@ -1,42 +1,4 @@
 function Invoke-WUDefaultBrowserDownload {
-    <#
-    .SYNOPSIS
-    Downloads a file with the default browser.
-
-    .DESCRIPTION
-    Opens an HTTP or HTTPS URI with the Windows default browser and waits for its partial download files to disappear and the exact target file to appear in an existing download directory. This command is intended for environments where direct PowerShell HTTP traffic is unavailable.
-
-    .PARAMETER Uri
-    Specifies the absolute HTTP or HTTPS download URI.
-
-    .PARAMETER FileName
-    Specifies the target leaf file name. When omitted, the last segment of the URI path is used.
-
-    .PARAMETER DownloadDirectory
-    Specifies an existing browser download directory. The default value is the current user Downloads directory.
-
-    .PARAMETER TimeoutSeconds
-    Specifies the maximum number of seconds without observed file-size progress before timing out. The counter resets when a partial or target file grows. The default value is 240.
-
-    .PARAMETER Force
-    Allows an existing target file to be removed before the browser starts.
-
-    .EXAMPLE
-    Invoke-WUDefaultBrowserDownload -Uri 'https://example.com/package.zip'
-
-    Opens the URI and waits for package.zip in the current user Downloads directory.
-
-    .EXAMPLE
-    Invoke-WUDefaultBrowserDownload -Uri 'https://example.com/current' -FileName 'package.zip' -DownloadDirectory 'C:\Downloads' -Force
-
-    Replaces C:\Downloads\package.zip with the completed browser download.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    System.String
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     [OutputType([string])]
     param(

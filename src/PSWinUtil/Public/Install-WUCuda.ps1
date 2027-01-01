@@ -1,22 +1,4 @@
 function Install-WUCuda {
-    <#
-    .SYNOPSIS
-    Installs NVIDIA CUDA Toolkit with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the Nvidia.CUDA package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUCuda
-
-    Installs NVIDIA CUDA Toolkit with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

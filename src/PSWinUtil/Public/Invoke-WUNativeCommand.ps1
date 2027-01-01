@@ -1,36 +1,4 @@
 function Invoke-WUNativeCommand {
-    <#
-    .SYNOPSIS
-    Runs a native executable or batch command and returns its exit status.
-
-    .DESCRIPTION
-    Runs an executable or Windows batch command with separate argument values. Batch commands run through cmd.exe and reject values that cmd.exe cannot reliably preserve. Output appears in the console by default; CaptureOutput instead returns standard output and standard error in the result. A failed exit writes an error according to the caller's ErrorAction setting and still returns the result unless error handling stops execution. ContinueExitCodes marks additional exit codes as successful.
-
-    .PARAMETER Command
-    Specifies the native command name or path.
-
-    .PARAMETER ArgumentList
-    Specifies the values passed as individual arguments.
-
-    .PARAMETER CaptureOutput
-    Returns standard output and standard error as result properties instead of displaying them.
-
-    .PARAMETER ContinueExitCodes
-    Specifies additional exit codes treated as successful.
-
-    .EXAMPLE
-    Invoke-WUNativeCommand -Command 'git' -ArgumentList @('status', '--short') -CaptureOutput
-
-    Returns Git output and its exit status.
-
-    .EXAMPLE
-    Invoke-WUNativeCommand -Command 'npm.cmd' -ArgumentList @('install')
-
-    Runs npm.cmd and returns its exit status.
-
-    .OUTPUTS
-    PSWinUtil.NativeCommandResult
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     [OutputType([PSWinUtil.NativeCommandResult])]
     param(

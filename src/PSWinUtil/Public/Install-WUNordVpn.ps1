@@ -1,22 +1,4 @@
 function Install-WUNordVpn {
-    <#
-    .SYNOPSIS
-    Installs Nord Vpn with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the NordSecurity.NordVPN package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUNordVpn
-
-    Installs Nord Vpn with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

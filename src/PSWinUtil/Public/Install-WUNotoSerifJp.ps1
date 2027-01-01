@@ -1,22 +1,4 @@
 function Install-WUNotoSerifJp {
-    <#
-    .SYNOPSIS
-    Installs the Noto Serif JP variable font for the current user.
-
-    .DESCRIPTION
-    Downloads the Noto Serif JP TrueType font, a Japanese serif (Mincho) typeface, from Google Fonts, checks its SHA-256 digest, and installs it for the current Windows user. The font is loaded into the current session, so most apps can use it without signing out. The font directory requires no elevation.
-
-    .EXAMPLE
-    Install-WUNotoSerifJp
-
-    Installs the Noto Serif JP font for the current user.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 

@@ -1,22 +1,4 @@
 function Set-WUCurlCertificate {
-    <#
-    .SYNOPSIS
-    Sets a PEM certificate bundle for curl using CURL_CA_BUNDLE.
-
-    .DESCRIPTION
-    Sets a PEM certificate bundle for curl using CURL_CA_BUNDLE.
-
-    .PARAMETER LiteralPath
-    Specifies a file system path without wildcard expansion.
-
-    .PARAMETER Scope
-    Specifies where the setting is written.
-
-    .EXAMPLE
-    Set-WUCurlCertificate -LiteralPath '.\example.txt'
-
-    Sets a PEM certificate bundle for curl using CURL_CA_BUNDLE.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Mandatory = $true)]

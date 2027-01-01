@@ -1,22 +1,4 @@
 function Install-WUCrystalDiskMark {
-    <#
-    .SYNOPSIS
-    Installs Crystal Disk Mark with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the CrystalDewWorld.CrystalDiskMark package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUCrystalDiskMark
-
-    Installs Crystal Disk Mark with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

@@ -1,19 +1,4 @@
 function Set-WUAndroidDefaultDevice {
-    <#
-    .SYNOPSIS
-    Sets the Android device used by ADB in the current process.
-
-    .DESCRIPTION
-    Sets the Android device used by ADB in the current process.
-
-    .PARAMETER Serial
-    Specifies the ADB device serial.
-
-    .EXAMPLE
-    Set-WUAndroidDefaultDevice -Serial emulator-5554
-
-    Sets the Android device used by ADB in the current process.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Mandatory = $true)]

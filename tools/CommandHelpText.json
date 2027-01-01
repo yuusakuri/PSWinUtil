@@ -1,0 +1,14 @@
+{
+  "en-US": {
+    "CommonParameters": "This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable,\n-InformationAction, -InformationVariable, -OutBuffer, -OutVariable, -PipelineVariable,\n-ProgressAction, -Verbose, -WarningAction, and -WarningVariable. For more information, see\n[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216).",
+    "Confirm": "Prompts you for confirmation before running the cmdlet.",
+    "WhatIf": "Shows what would happen if the cmdlet runs. The cmdlet is not run.",
+    "ExampleTitle": "Example {0}"
+  },
+  "ja-JP": {
+    "CommonParameters": "このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。",
+    "Confirm": "コマンドレットを実行する前に確認を求める。",
+    "WhatIf": "コマンドレットを実行した場合の動作を表示する。コマンドレットは実行しない。",
+    "ExampleTitle": "例 {0}"
+  }
+}

@@ -1,22 +1,4 @@
 function Install-WUFd {
-    <#
-    .SYNOPSIS
-    Installs Fd with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the sharkdp.fd package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUFd
-
-    Installs Fd with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

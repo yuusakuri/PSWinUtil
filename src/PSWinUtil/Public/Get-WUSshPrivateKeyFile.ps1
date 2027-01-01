@@ -1,19 +1,4 @@
 function Get-WUSshPrivateKeyFile {
-    <#
-    .SYNOPSIS
-    Lists files with a supported private SSH key header.
-
-    .DESCRIPTION
-    Lists files with a supported private SSH key header.
-
-    .PARAMETER LiteralPath
-    Specifies a file system path without wildcard expansion.
-
-    .EXAMPLE
-    Get-WUSshPrivateKeyFile
-
-    Lists files with a supported private SSH key header.
-    #>
     [CmdletBinding()]
     [OutputType([IO.FileInfo])]
     param(

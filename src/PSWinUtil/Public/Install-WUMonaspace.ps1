@@ -1,22 +1,4 @@
 function Install-WUMonaspace {
-    <#
-    .SYNOPSIS
-    Installs the Monaspace variable fonts for the current user.
-
-    .DESCRIPTION
-    Downloads the Monaspace 1.400 variable fonts from the GitHub Next release, checks the SHA-256 digest of the package, and installs the five families for the current Windows user: Neon, Argon, Xenon, Radon, and Krypton. Each variable font contains every weight and width. The fonts are loaded into the current session, so most apps can use them without signing out. The font directory requires no elevation.
-
-    .EXAMPLE
-    Install-WUMonaspace
-
-    Installs the Monaspace fonts for the current user.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 

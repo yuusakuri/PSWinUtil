@@ -1,28 +1,4 @@
 function Invoke-WUHttpFileDownload {
-    <#
-    .SYNOPSIS
-    Downloads a file over HTTP with automatic resume.
-
-    .DESCRIPTION
-    Downloads an HTTP or HTTPS response to a file. A new download starts with a normal GET request. If a request or stream transfer fails after writing data, the command requests the remaining bytes from the saved file length. A server that ignores a range request and returns 200 OK causes the file to be rewritten from the beginning. A failed attempt that writes no additional data ends the operation and preserves the partial file.
-
-    .PARAMETER Uri
-    Specifies an absolute HTTP or HTTPS URI.
-
-    .PARAMETER Path
-    Specifies the destination file path. An existing file is treated as partial content and used as the resume position.
-
-    .EXAMPLE
-    Invoke-WUHttpFileDownload -Uri 'https://example.com/package.zip' -Path 'C:\Downloads\package.zip'
-
-    Downloads package.zip and resumes from saved content when a transfer fails after making progress.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    System.String
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     [OutputType([string])]
     param(

@@ -1,22 +1,4 @@
 function Install-WUShfmt {
-    <#
-    .SYNOPSIS
-    Installs Shfmt with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the mvdan.shfmt package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUShfmt
-
-    Installs Shfmt with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

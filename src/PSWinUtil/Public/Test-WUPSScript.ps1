@@ -1,45 +1,4 @@
 function Test-WUPSScript {
-    <#
-    .SYNOPSIS
-    Tests PowerShell script syntax.
-
-    .DESCRIPTION
-    Uses the parser from the current PowerShell process to test a file or script text. Path permits wildcards, while LiteralPath uses an exact path. The default result is Boolean. Detailed results include the parser errors and their source locations.
-
-    .PARAMETER Path
-    Specifies one or more PowerShell script files to parse. Wildcards are supported.
-
-    .PARAMETER LiteralPath
-    Specifies one or more PowerShell script files to parse without wildcard interpretation.
-
-    .PARAMETER Script
-    Specifies PowerShell script text to parse.
-
-    .PARAMETER Detailed
-    Returns an object containing IsValid, Input, and Errors instead of a Boolean value.
-
-    .EXAMPLE
-    Test-WUPSScript -Script 'Get-Item -Path .'
-
-    Returns true because the script text has valid syntax.
-
-    .EXAMPLE
-    Test-WUPSScript -Script 'if (' -Detailed
-
-    Returns a detailed result containing parser errors.
-
-    .EXAMPLE
-    Test-WUPSScript -LiteralPath '.\build[local].ps1'
-
-    Tests the exact script file without interpreting brackets as a wildcard pattern.
-
-    .INPUTS
-    System.String
-
-    .OUTPUTS
-    System.Boolean
-    System.Management.Automation.PSCustomObject
-    #>
     [CmdletBinding(DefaultParameterSetName = 'Script')]
     param(
         [Parameter(

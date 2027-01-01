@@ -1,22 +1,4 @@
 function Enable-WUSaveZoneInformation {
-    <#
-    .SYNOPSIS
-    Enables download zone information.
-
-    .DESCRIPTION
-    Applies the Enable option for download zone information. Registry changes are delegated to the registry property commands.
-
-    .EXAMPLE
-    Enable-WUSaveZoneInformation
-
-    Enables download zone information.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

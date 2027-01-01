@@ -1,22 +1,4 @@
 function Add-WUSshKey {
-    <#
-    .SYNOPSIS
-    Adds an existing private key to the SSH agent.
-
-    .DESCRIPTION
-    Adds an existing private key to the SSH agent.
-
-    .PARAMETER LiteralPath
-    Specifies a file system path without wildcard expansion.
-
-    .PARAMETER LifetimeSeconds
-    Specifies the maximum key lifetime in the SSH agent.
-
-    .EXAMPLE
-    Add-WUSshKey -LiteralPath '.\example.txt'
-
-    Adds an existing private key to the SSH agent.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Mandatory = $true)]

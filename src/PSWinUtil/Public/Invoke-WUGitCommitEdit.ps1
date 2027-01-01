@@ -1,22 +1,4 @@
 function Invoke-WUGitCommitEdit {
-    <#
-    .SYNOPSIS
-    Starts an interactive rebase paused at one selected Git commit.
-
-    .DESCRIPTION
-    Starts an interactive rebase paused at one selected Git commit.
-
-    .PARAMETER Revision
-    Specifies the Git revision.
-
-    .PARAMETER Path
-    Specifies the working directory.
-
-    .EXAMPLE
-    Invoke-WUGitCommitEdit -Revision HEAD~1
-
-    Starts an interactive rebase paused at one selected Git commit.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Mandatory = $true)]

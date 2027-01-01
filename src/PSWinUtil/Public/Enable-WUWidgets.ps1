@@ -1,22 +1,4 @@
 function Enable-WUWidgets {
-    <#
-    .SYNOPSIS
-    Enables Windows widgets.
-
-    .DESCRIPTION
-    Applies the Enable option for Windows widgets. Registry changes are delegated to the registry property commands.
-
-    .EXAMPLE
-    Enable-WUWidgets
-
-    Enables Windows widgets.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSUseSingularNouns',
         '',

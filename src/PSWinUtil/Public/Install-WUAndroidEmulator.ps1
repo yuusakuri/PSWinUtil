@@ -1,30 +1,4 @@
 function Install-WUAndroidEmulator {
-    <#
-    .SYNOPSIS
-    Installs the Android Emulator package when it is missing or a version is requested.
-
-    .DESCRIPTION
-    Installs the Android Emulator package selected by the Android CLI in $env:ANDROID_HOME. An explicit version is installed even when another version is present.
-
-    .PARAMETER Version
-    Specifies the three-part Android Emulator package version to install. When omitted, the Android CLI selects the current package version and an existing emulator is kept.
-
-    .EXAMPLE
-    Install-WUAndroidEmulator
-
-    Installs the Android Emulator package when emulator.exe is missing.
-
-    .EXAMPLE
-    Install-WUAndroidEmulator -Version '37.1.11'
-
-    Installs Android Emulator version 37.1.11.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter()]

@@ -1,22 +1,4 @@
 function Install-WUGraphviz {
-    <#
-    .SYNOPSIS
-    Installs Graphviz with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the Graphviz.Graphviz package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUGraphviz
-
-    Installs Graphviz with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

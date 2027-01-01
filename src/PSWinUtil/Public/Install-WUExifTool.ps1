@@ -1,22 +1,4 @@
 function Install-WUExifTool {
-    <#
-    .SYNOPSIS
-    Installs Exif Tool with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the OliverBetz.ExifTool package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUExifTool
-
-    Installs Exif Tool with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

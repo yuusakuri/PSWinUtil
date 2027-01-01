@@ -1,28 +1,4 @@
 function ConvertTo-WUCommandLineArgument {
-    <#
-    .SYNOPSIS
-    Quotes an argument for a Windows executable command line.
-
-    .DESCRIPTION
-    Formats one argument for an executable that follows the standard Windows argument parsing rules. Backslashes before quotation marks and at the end of a quoted argument are escaped.
-
-    .PARAMETER Argument
-    Specifies the argument text.
-
-    .PARAMETER AlwaysQuote
-    Encloses the argument in quotation marks even when quoting is not otherwise required.
-
-    .EXAMPLE
-    ConvertTo-WUCommandLineArgument -Argument 'C:\Program Files\Example\app.exe' -AlwaysQuote
-
-    Returns a quoted executable path.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    System.String
-    #>
     [CmdletBinding()]
     [OutputType([string])]
     param(

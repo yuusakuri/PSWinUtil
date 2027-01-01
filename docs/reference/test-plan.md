@@ -101,7 +101,7 @@ The test basis is listed in [Table 7](#table-7).
 
 | Document | Version | Notes |
 | --- | --- | --- |
-| Comment-based help of public commands (synopsis, parameters, examples) | The revision that contains this plan | No requirement IDs are assigned. Test names and test file names show the link to the test basis. |
+| English help of public commands in `docs/reference/commands/` (synopsis, parameters, examples) | The revision that contains this plan | No requirement IDs are assigned. Test names and test file names show the link to the test basis. |
 | [CHANGELOG](../../CHANGELOG.md) | The revision that contains this plan | Added or changed behavior |
 | Primary sources from Microsoft and each distributor | The version at the time of reference | Specifications of external commands, the registry, and distributed files |
 

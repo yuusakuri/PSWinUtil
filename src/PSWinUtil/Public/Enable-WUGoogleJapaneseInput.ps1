@@ -1,19 +1,4 @@
 function Enable-WUGoogleJapaneseInput {
-    <#
-    .SYNOPSIS
-    Adds Google Japanese Input for the current user.
-
-    .DESCRIPTION
-    Adds Google Japanese Input for the current user.
-
-    .PARAMETER SetDefault
-    Makes Google Japanese Input the default input method.
-
-    .EXAMPLE
-    Enable-WUGoogleJapaneseInput
-
-    Adds Google Japanese Input for the current user.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [switch]$SetDefault

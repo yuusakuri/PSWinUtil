@@ -1,22 +1,4 @@
 function Enable-WUAppLaunchTracking {
-    <#
-    .SYNOPSIS
-    Enables application launch tracking.
-
-    .DESCRIPTION
-    Applies the Enable option for application launch tracking. Registry changes are delegated to the registry property commands.
-
-    .EXAMPLE
-    Enable-WUAppLaunchTracking
-
-    Enables application launch tracking.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

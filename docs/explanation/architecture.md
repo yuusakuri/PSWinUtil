@@ -6,11 +6,11 @@ PSWinUtil separates its PowerShell source, compiled native interoperability, and
 
 ## Source and distribution
 
-`src/PSWinUtil/Public/` contains public commands and their comment-based help. `src/PSWinUtil/Private/` contains internal functions that support those commands.
+`src/PSWinUtil/Public/` contains public commands. Their help is written in English and Japanese in `docs/reference/commands/`. `src/PSWinUtil/Private/` contains internal functions that support those commands.
 
 ModuleBuilder combines the source into the distribution under `output/PSWinUtil`. The distribution contains the module manifest, script module, compiled assembly, and runtime data. Module code is maintained in `src/`, and `dev.ps1 build` generates the distribution.
 
-The command reference is generated from the built module's exported commands and help. `dev.ps1 docs` writes that reference; `dev.ps1 verify` checks that the committed reference matches the current build.
+`dev.ps1 build` converts the help into one PowerShell help file per culture, `en-US/PSWinUtil-help.xml` and `ja-JP/PSWinUtil-help.xml`, so `Get-Help` selects the help for the PowerShell UI culture. `dev.ps1 docs` refreshes the syntax and parameters of the help from the built module and generates the command reference; `dev.ps1 verify` checks that the committed help and reference match the current build.
 
 ## Native interoperability
 

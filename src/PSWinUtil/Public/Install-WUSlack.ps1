@@ -1,22 +1,4 @@
 function Install-WUSlack {
-    <#
-    .SYNOPSIS
-    Installs Slack with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the SlackTechnologies.Slack package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUSlack
-
-    Installs Slack with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

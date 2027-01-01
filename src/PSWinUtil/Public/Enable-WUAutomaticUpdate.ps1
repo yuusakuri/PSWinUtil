@@ -1,16 +1,4 @@
 function Enable-WUAutomaticUpdate {
-    <#
-    .SYNOPSIS
-    Enables scheduled Windows Update installation.
-
-    .DESCRIPTION
-    Enables scheduled Windows Update installation.
-
-    .EXAMPLE
-    Enable-WUAutomaticUpdate
-
-    Enables scheduled Windows Update installation.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 

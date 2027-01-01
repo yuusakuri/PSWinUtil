@@ -1,43 +1,4 @@
 function Resolve-WUPath {
-    <#
-    .SYNOPSIS
-    Resolves PowerShell paths with optional single-result enforcement.
-
-    .DESCRIPTION
-    Wraps Resolve-Path and preserves its wildcard, literal path, pipeline, relative path, and credential behavior. DenyMultiplePaths requires the complete invocation to resolve to exactly one result.
-
-    .PARAMETER Path
-    Specifies one or more paths to resolve. Wildcards are supported.
-
-    .PARAMETER LiteralPath
-    Specifies one or more paths to resolve without wildcard interpretation.
-
-    .PARAMETER Relative
-    Returns each resolved path relative to the current location.
-
-    .PARAMETER Credential
-    Specifies credentials that a provider supports when resolving paths.
-
-    .PARAMETER DenyMultiplePaths
-    Requires the complete invocation to resolve to exactly one path. No result raises ItemNotFoundException, and more than one result raises ArgumentException.
-
-    .EXAMPLE
-    Resolve-WUPath -Path '.\certificates\*.pem'
-
-    Returns every matching certificate path.
-
-    .EXAMPLE
-    Resolve-WUPath -Path '.\certificates\*.pem' -DenyMultiplePaths
-
-    Returns the matching certificate path when exactly one file matches and reports an error otherwise.
-
-    .INPUTS
-    System.String
-
-    .OUTPUTS
-    System.Management.Automation.PathInfo
-    System.String
-    #>
     [CmdletBinding(DefaultParameterSetName = 'Path')]
     [OutputType([System.Management.Automation.PathInfo], [string])]
     param(

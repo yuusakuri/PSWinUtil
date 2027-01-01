@@ -1,22 +1,4 @@
 function Install-WUImageMagick {
-    <#
-    .SYNOPSIS
-    Installs ImageMagick with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the ImageMagick.ImageMagick package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUImageMagick
-
-    Installs ImageMagick with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

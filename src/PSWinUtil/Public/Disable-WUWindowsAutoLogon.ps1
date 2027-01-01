@@ -1,25 +1,4 @@
 function Disable-WUWindowsAutoLogon {
-    <#
-    .SYNOPSIS
-    Disables Windows auto logon.
-
-    .DESCRIPTION
-    Disables Windows auto logon before removing its LSA password, default user name, and default domain. The command does not start an elevated process.
-
-    .PARAMETER PassThru
-    Returns the resulting Windows auto logon configuration without a password.
-
-    .EXAMPLE
-    Disable-WUWindowsAutoLogon
-
-    Disables Windows auto logon and removes its stored account information.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    PSWinUtil.WindowsAutoLogon
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

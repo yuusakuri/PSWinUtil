@@ -1,22 +1,4 @@
 function Install-WUFlowLauncher {
-    <#
-    .SYNOPSIS
-    Installs Flow Launcher with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the latest available Flow Launcher package using its exact WinGet package ID.
-
-    .EXAMPLE
-    Install-WUFlowLauncher
-
-    Installs Flow Launcher with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

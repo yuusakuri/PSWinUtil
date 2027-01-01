@@ -1,16 +1,4 @@
 function Install-WUGitCredentialManager {
-    <#
-    .SYNOPSIS
-    Installs Git Credential Manager for the current user.
-
-    .DESCRIPTION
-    Installs Git Credential Manager for the current user.
-
-    .EXAMPLE
-    Install-WUGitCredentialManager
-
-    Installs Git Credential Manager for the current user.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 

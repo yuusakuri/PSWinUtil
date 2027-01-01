@@ -1,16 +1,4 @@
 function Get-WUMicrosoftAccount {
-    <#
-    .SYNOPSIS
-    Lists Microsoft account identities registered in Windows.
-
-    .DESCRIPTION
-    Lists Microsoft account identities registered in Windows.
-
-    .EXAMPLE
-    Get-WUMicrosoftAccount
-
-    Lists Microsoft account identities registered in Windows.
-    #>
     [CmdletBinding()]
     [OutputType([string])]
     param()

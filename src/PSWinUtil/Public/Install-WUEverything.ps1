@@ -1,22 +1,4 @@
 function Install-WUEverything {
-    <#
-    .SYNOPSIS
-    Installs Everything with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the voidtools.Everything package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUEverything
-
-    Installs Everything with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

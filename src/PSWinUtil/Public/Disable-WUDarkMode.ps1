@@ -1,22 +1,4 @@
 function Disable-WUDarkMode {
-    <#
-    .SYNOPSIS
-    Disables dark mode.
-
-    .DESCRIPTION
-    Applies the Disable option for dark mode. Registry changes are delegated to the registry property commands.
-
-    .EXAMPLE
-    Disable-WUDarkMode
-
-    Disables dark mode.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

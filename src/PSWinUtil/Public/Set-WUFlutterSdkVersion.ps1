@@ -1,22 +1,4 @@
 function Set-WUFlutterSdkVersion {
-    <#
-    .SYNOPSIS
-    Selects an installed Flutter SDK by its directory.
-
-    .DESCRIPTION
-    Selects an installed Flutter SDK by its directory.
-
-    .PARAMETER LiteralPath
-    Specifies a file system path without wildcard expansion.
-
-    .PARAMETER Scope
-    Specifies where the setting is written.
-
-    .EXAMPLE
-    Set-WUFlutterSdkVersion -LiteralPath 'C:\SDKs\flutter'
-
-    Selects an installed Flutter SDK by its directory.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Mandatory = $true)]

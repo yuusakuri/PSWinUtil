@@ -1,49 +1,4 @@
 function Test-WUPathProperty {
-    <#
-    .SYNOPSIS
-    Tests whether PowerShell paths exist and match optional item type requirements.
-
-    .DESCRIPTION
-    Expands wildcard Path values and returns a Boolean value for each resolved path. LiteralPath values are tested without wildcard interpretation. A missing path or an unmatched pattern returns false. An existing path can also be tested for its provider item type.
-
-    .PARAMETER Path
-    Specifies one or more PowerShell paths to test. Wildcards are supported.
-
-    .PARAMETER LiteralPath
-    Specifies one or more PowerShell paths to test without wildcard interpretation.
-
-    .PARAMETER Leaf
-    Tests whether the path identifies a provider leaf item.
-
-    .PARAMETER Container
-    Tests whether the path identifies a provider container item.
-
-    .EXAMPLE
-    Test-WUPathProperty -Path '.\settings.json' -Leaf
-
-    Returns true when settings.json exists as a leaf item.
-
-    .EXAMPLE
-    Test-WUPathProperty -Path '.\certificates\*.pem' -Leaf
-
-    Returns one Boolean value for each matching leaf item.
-
-    .EXAMPLE
-    Test-WUPathProperty -LiteralPath 'Env:\PATH' -Leaf
-
-    Returns true because PATH is a leaf item in the Environment provider.
-
-    .EXAMPLE
-    Test-WUPathProperty -Path '.\missing'
-
-    Returns false when the path does not exist.
-
-    .INPUTS
-    System.String
-
-    .OUTPUTS
-    System.Boolean
-    #>
     [CmdletBinding(DefaultParameterSetName = 'Path')]
     [OutputType([bool])]
     param(

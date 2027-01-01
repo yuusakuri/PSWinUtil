@@ -1,22 +1,4 @@
 function Disable-WUWidgets {
-    <#
-    .SYNOPSIS
-    Disables Windows widgets.
-
-    .DESCRIPTION
-    Applies the Disable option for Windows widgets. Registry changes are delegated to the registry property commands.
-
-    .EXAMPLE
-    Disable-WUWidgets
-
-    Disables Windows widgets.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSUseSingularNouns',
         '',

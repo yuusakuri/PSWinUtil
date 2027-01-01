@@ -6,11 +6,11 @@ PSWinUtil は、PowerShell のソース、コンパイルするネイティブ�
 
 ## ソースと配布物
 
-`src/PSWinUtil/Public/` には、公開コマンドとそのコメントベースのヘルプがあります。`src/PSWinUtil/Private/` には、公開コマンドを支える内部の関数があります。
+`src/PSWinUtil/Public/` には、公開コマンドがあります。そのヘルプは、`docs/reference/commands/` に英語と日本語で書きます。`src/PSWinUtil/Private/` には、公開コマンドを支える内部の関数があります。
 
 ModuleBuilder は、ソースを結合して `output/PSWinUtil` に配布物を作ります。配布物には、モジュールマニフェスト、スクリプトモジュール、コンパイルしたアセンブリ及び実行時のデータが含まれます。モジュールのコードは `src/` で管理し、配布物は `dev.ps1 build` で生成します。
 
-コマンドリファレンスは、ビルドしたモジュールの公開コマンドとヘルプから生成します。`dev.ps1 docs` がリファレンスを書き出し、`dev.ps1 verify` がコミットしたリファレンスと今のビルドとが一致することを確認します。
+`dev.ps1 build` は、ヘルプをカルチャーごとの PowerShell のヘルプファイル `en-US/PSWinUtil-help.xml` 及び `ja-JP/PSWinUtil-help.xml` に変換します。そのため、`Get-Help` は PowerShell の UI カルチャーに合うヘルプを選びます。`dev.ps1 docs` は、ビルドしたモジュールからヘルプの構文とパラメーターを更新し、コマンドリファレンスを生成します。`dev.ps1 verify` は、コミットしたヘルプ及びリファレンスと今のビルドとが一致することを確認します。
 
 ## ネイティブの相互運用
 

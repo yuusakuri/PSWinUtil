@@ -1,23 +1,22 @@
 BeforeDiscovery {
     $repositoryRoot = Split-Path -Path (Split-Path -Path $PSScriptRoot -Parent) -Parent
 
-    # The command reference is generated from the English command help, so it has no Japanese version.
-    $script:EnglishOnlyDocuments = @('docs/reference/commands.md')
-
     $markdownFiles = @(Get-ChildItem -LiteralPath $repositoryRoot -Filter 'README*.md' -File)
     $markdownFiles += @(Get-ChildItem -LiteralPath (Join-Path -Path $repositoryRoot -ChildPath 'docs') -Filter '*.md' -File -Recurse)
 
     $script:Documents = foreach ($file in $markdownFiles) {
+        $path = $file.FullName.Substring($repositoryRoot.Length + 1).Replace('\', '/')
         @{
-            Path = $file.FullName.Substring($repositoryRoot.Length + 1).Replace('\', '/')
+            Path = $path
             FullName = $file.FullName
+            # Command help uses the PlatyPS format, whose front matter and sections leave no place for a language line.
+            HasLanguageLine = $path -notlike 'docs/reference/commands/*'
         }
     }
-    $script:EnglishDocuments = @(
-        $script:Documents |
-            Where-Object { $_.Path -notlike '*.ja.md' -and $_.Path -notin $script:EnglishOnlyDocuments }
-    )
+    $script:EnglishDocuments = @($script:Documents | Where-Object { $_.Path -notlike '*.ja.md' })
     $script:JapaneseDocuments = @($script:Documents | Where-Object { $_.Path -like '*.ja.md' })
+    $script:EnglishDocumentsWithLanguageLine = @($script:EnglishDocuments | Where-Object { $_.HasLanguageLine })
+    $script:JapaneseDocumentsWithLanguageLine = @($script:JapaneseDocuments | Where-Object { $_.HasLanguageLine })
 }
 
 BeforeAll {
@@ -59,12 +58,6 @@ Describe 'English document <Path>' -ForEach $script:EnglishDocuments {
 
         Test-Path -LiteralPath $japanesePath -PathType Leaf | Should -BeTrue
     }
-
-    It 'links to the Japanese version in its language line' {
-        $japaneseName = [System.IO.Path]::GetFileNameWithoutExtension($FullName) + '.ja.md'
-
-        Get-LanguageLine -Path $FullName | Should -BeExactly "English | [$script:JapaneseLabel]($japaneseName)"
-    }
 }
 
 Describe 'Japanese document <Path>' -ForEach $script:JapaneseDocuments {
@@ -75,8 +68,18 @@ Describe 'Japanese document <Path>' -ForEach $script:JapaneseDocuments {
 
         Test-Path -LiteralPath $englishPath -PathType Leaf | Should -BeTrue
     }
+}
 
-    It 'links to the English version in its language line' {
+Describe 'Language line of English document <Path>' -ForEach $script:EnglishDocumentsWithLanguageLine {
+    It 'links to the Japanese version' {
+        $japaneseName = [System.IO.Path]::GetFileNameWithoutExtension($FullName) + '.ja.md'
+
+        Get-LanguageLine -Path $FullName | Should -BeExactly "English | [$script:JapaneseLabel]($japaneseName)"
+    }
+}
+
+Describe 'Language line of Japanese document <Path>' -ForEach $script:JapaneseDocumentsWithLanguageLine {
+    It 'links to the English version' {
         $fileName = Split-Path -Path $FullName -Leaf
         $englishName = $fileName.Substring(0, $fileName.Length - '.ja.md'.Length) + '.md'
 

@@ -1,22 +1,4 @@
 function Install-WUFoobar2000 {
-    <#
-    .SYNOPSIS
-    Installs foobar2000 with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the PeterPawlowski.foobar2000 package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUFoobar2000
-
-    Installs foobar2000 with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

@@ -51,6 +51,14 @@ $analyzerSettingsPath = Join-Path -Path $repositoryRoot -ChildPath 'PSScriptAnal
 $analyzerRulesPath = Join-Path -Path $repositoryRoot -ChildPath 'tools/PSScriptAnalyzerRules.psm1'
 $requirementsPath = Join-Path -Path $repositoryRoot -ChildPath 'build.requirements.psd1'
 $commandReferencePath = Join-Path -Path $repositoryRoot -ChildPath 'docs/reference/commands.md'
+$commandHelpDirectory = Join-Path -Path $repositoryRoot -ChildPath 'docs/reference/commands'
+# Fixed text of each help culture. It is UTF-8 JSON because Windows PowerShell 5.1 reads dev.ps1 as ANSI.
+$commandHelpTextPath = Join-Path -Path $repositoryRoot -ChildPath 'tools/CommandHelpText.json'
+# Help cultures and the suffix of their PlatyPS Markdown files, as the English and Japanese document pairs.
+$commandHelpCultures = [ordered]@{
+    'en-US' = '.md'
+    'ja-JP' = '.ja.md'
+}
 
 function Write-WUDevUsage {
     Write-Output -InputObject @'
@@ -523,6 +531,362 @@ function Publish-WUDevDotnetAssembly {
     Copy-Item -LiteralPath $builtAssemblyPath -Destination $DestinationDirectory -Force
 }
 
+function Get-WUDevRelativePath {
+    [CmdletBinding()]
+    [OutputType([string])]
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$Path
+    )
+
+    $rootWithSeparator = $repositoryRoot.TrimEnd('\', '/') + [System.IO.Path]::DirectorySeparatorChar
+    if ($Path.StartsWith($rootWithSeparator, [System.StringComparison]::OrdinalIgnoreCase)) {
+        return $Path.Substring($rootWithSeparator.Length).Replace('\', '/')
+    }
+
+    $Path
+}
+
+function Import-WUDevPlatyPS {
+    if (-not (Get-Module -Name 'Microsoft.PowerShell.PlatyPS')) {
+        Import-RequiredModule -Name 'Microsoft.PowerShell.PlatyPS'
+    }
+}
+
+function Get-WUDevCommandHelpFile {
+    [CmdletBinding()]
+    [OutputType([System.IO.FileInfo])]
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$Directory,
+
+        [Parameter(Mandatory = $true)]
+        [string]$Culture
+    )
+
+    if (-not $commandHelpCultures.Contains($Culture)) {
+        throw "Command help is not written for the culture: $Culture"
+    }
+
+    $suffix = [string]$commandHelpCultures[$Culture]
+    # A longer suffix of another culture, such as .ja.md for .md, marks a file of that culture.
+    $longerSuffixes = @(
+        $commandHelpCultures.Values |
+            Where-Object { $_ -ne $suffix -and $_.EndsWith($suffix, [System.StringComparison]::OrdinalIgnoreCase) }
+    )
+    [System.IO.FileInfo[]]$files = @(
+        Get-ChildItem -LiteralPath $Directory -File -Filter '*.md' |
+            Where-Object {
+                $fileName = $_.Name
+                $fileName.EndsWith($suffix, [System.StringComparison]::OrdinalIgnoreCase) -and
+                -not ($longerSuffixes | Where-Object { $fileName.EndsWith($_, [System.StringComparison]::OrdinalIgnoreCase) })
+            }
+    )
+    [string[]]$fileNames = @($files | ForEach-Object { $_.Name })
+    [System.Array]::Sort($fileNames, $files, [System.StringComparer]::Ordinal)
+    $files
+}
+
+function Get-WUDevCommandHelpText {
+    [CmdletBinding()]
+    [OutputType([System.Management.Automation.PSCustomObject])]
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$Culture
+    )
+
+    $helpText = [System.IO.File]::ReadAllText($commandHelpTextPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+    $cultureText = $helpText.PSObject.Properties[$Culture]
+    if ($null -eq $cultureText) {
+        throw "The fixed command help text is not defined for the culture: $Culture"
+    }
+
+    $cultureText.Value
+}
+
+function ConvertTo-WUDevCommandHelpMarkdown {
+    [CmdletBinding()]
+    [OutputType([string])]
+    param(
+        [Parameter(Mandatory = $true)]
+        [AllowEmptyString()]
+        [string]$Text,
+
+        [Parameter(Mandatory = $true)]
+        [string]$Culture
+    )
+
+    $helpText = Get-WUDevCommandHelpText -Culture $Culture
+    $markdown = $Text.TrimStart([char]0xFEFF).Replace("`r`n", "`n")
+    # PlatyPS 1.0.4 writes these placeholders even when a command has no aliases or related links.
+    $markdown = $markdown.Replace("## ALIASES`n`nThis cmdlet has the following aliases,`n  {{Insert list of aliases}}`n", '')
+    $markdown = $markdown.Replace("{{ Fill in the related links here }}`n", '')
+    # PlatyPS writes the common parameter paragraph in English for every locale.
+    $commonParameters = [string]$helpText.CommonParameters
+    $markdown = [regex]::Replace(
+        $markdown,
+        '(?s)(?<Head>### CommonParameters\n\n).*?(?<Tail>\n\n## INPUTS)',
+        { param($match) $match.Groups['Head'].Value + $commonParameters + $match.Groups['Tail'].Value }
+    )
+    $markdown = [regex]::Replace($markdown, '\n{3,}', "`n`n")
+    $markdown.TrimEnd("`n") + "`n"
+}
+
+function Get-WUDevCommandHelpMarkdown {
+    [CmdletBinding()]
+    [OutputType([string])]
+    param(
+        [Parameter(Mandatory = $true)]
+        [System.Management.Automation.CommandInfo]$Command,
+
+        [Parameter(Mandatory = $true)]
+        [string]$Path,
+
+        [Parameter(Mandatory = $true)]
+        [string]$Culture
+    )
+
+    $helpText = Get-WUDevCommandHelpText -Culture $Culture
+    $placeholder = '{{ Fill in the Description }}'
+    # The syntax and parameter metadata always come from the command. Only the text comes from the file.
+    # New-CommandHelp reads help objects with properties that strict mode rejects.
+    $newCommandHelp = {
+        Set-StrictMode -Off
+        New-CommandHelp -CommandInfo $Command
+    }
+    $commandHelp = & $newCommandHelp
+    $descriptions = @{}
+    if (Test-Path -LiteralPath $Path -PathType Leaf) {
+        $help = Import-MarkdownCommandHelp -Path $Path -ErrorAction Stop
+        foreach ($parameter in $help.Parameters) {
+            $descriptions[$parameter.Name] = $parameter.Description
+        }
+    } else {
+        $help = & $newCommandHelp
+        $help.Synopsis = '{{ Fill in the Synopsis }}'
+        $help.Description = $placeholder
+        $help.Notes = ''
+        $help.Examples.Clear()
+        $exampleText = "``````powershell`n{{ Add example code here }}`n```````n`n{{ Add example description here }}`n"
+        $help.Examples.Add([Microsoft.PowerShell.PlatyPS.Model.Example]::new(($helpText.ExampleTitle -f 1), $exampleText))
+        foreach ($typeHelp in @($help.Inputs) + @($help.Outputs)) {
+            $typeHelp.Description = ''
+        }
+        $help.RelatedLinks.Clear()
+    }
+
+    $help.Locale = [cultureinfo]$Culture
+    $help.Metadata['Locale'] = $Culture
+    $help.Metadata['HelpUri'] = $commandHelp.Metadata['HelpUri']
+    $help.Metadata['external help file'] = "$($Command.Module.Name)-help.xml"
+    $help.OnlineVersionUrl = $commandHelp.OnlineVersionUrl
+    $help.Syntax.Clear()
+    foreach ($syntax in $commandHelp.Syntax) {
+        $help.Syntax.Add($syntax)
+    }
+
+    $help.Parameters.Clear()
+    foreach ($parameter in $commandHelp.Parameters) {
+        if ($parameter.Name -in @('WhatIf', 'Confirm')) {
+            $parameter.Description = [string]$helpText.($parameter.Name)
+        } elseif ($descriptions.ContainsKey($parameter.Name)) {
+            $parameter.Description = $descriptions[$parameter.Name]
+        } else {
+            $parameter.Description = $placeholder
+        }
+        $help.Parameters.Add($parameter)
+    }
+
+    $temporaryDirectory = Join-Path -Path ([System.IO.Path]::GetTempPath()) -ChildPath ([guid]::NewGuid().ToString('N'))
+    try {
+        $file = Export-MarkdownCommandHelp -CommandHelp $help -OutputFolder $temporaryDirectory -Force -ErrorAction Stop
+        $markdown = [System.IO.File]::ReadAllText($file.FullName, [System.Text.Encoding]::UTF8)
+    } finally {
+        if (Test-Path -LiteralPath $temporaryDirectory) {
+            Remove-Item -LiteralPath $temporaryDirectory -Recurse -Force
+        }
+    }
+
+    ConvertTo-WUDevCommandHelpMarkdown -Text $markdown -Culture $Culture
+}
+
+function Update-WUDevCommandHelp {
+    [CmdletBinding(SupportsShouldProcess = $true)]
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$ManifestPath,
+
+        [Parameter(Mandatory = $true)]
+        [string]$Directory,
+
+        [Parameter()]
+        [switch]$Check
+    )
+
+    Import-WUDevPlatyPS
+    $moduleName = [System.IO.Path]::GetFileNameWithoutExtension($ManifestPath)
+    $commandNames = [string[]]@((Import-PowerShellDataFile -LiteralPath $ManifestPath).FunctionsToExport)
+    Get-Module -Name $moduleName -All | Remove-Module -Force
+    $null = Import-Module -Name $ManifestPath -Force -ErrorAction Stop
+
+    $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+    $expectedPaths = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
+    $outdatedPaths = [System.Collections.Generic.List[string]]::new()
+    foreach ($commandName in $commandNames) {
+        # The command overrides exist only in Windows PowerShell, outside the exported function table.
+        $command = Get-Command -Name $commandName -CommandType Function -ErrorAction Ignore |
+            Where-Object { $null -ne $_.Module -and $_.Module.Name -eq $moduleName } |
+            Select-Object -First 1
+        if ($null -eq $command) {
+            throw "The exported command is unavailable in this session: $commandName. Run this command in Windows PowerShell 5.1."
+        }
+
+        foreach ($culture in $commandHelpCultures.Keys) {
+            $path = Join-Path -Path $Directory -ChildPath ($commandName + $commandHelpCultures[$culture])
+            $null = $expectedPaths.Add($path)
+            $markdown = Get-WUDevCommandHelpMarkdown -Command $command -Path $path -Culture $culture
+            $currentMarkdown = $null
+            if (Test-Path -LiteralPath $path -PathType Leaf) {
+                $currentMarkdown = [System.IO.File]::ReadAllText($path, [System.Text.Encoding]::UTF8).Replace("`r`n", "`n")
+            }
+            if ($currentMarkdown -ceq $markdown) {
+                continue
+            }
+
+            if ($Check) {
+                $outdatedPaths.Add($path)
+            } elseif ($PSCmdlet.ShouldProcess($path, 'Write the command help')) {
+                [System.IO.File]::WriteAllText($path, $markdown, $utf8NoBom)
+            }
+        }
+    }
+
+    foreach ($file in @(Get-ChildItem -LiteralPath $Directory -File -Filter '*.md')) {
+        if ($expectedPaths.Contains($file.FullName)) {
+            continue
+        }
+
+        if ($Check) {
+            $outdatedPaths.Add($file.FullName)
+        } elseif ($PSCmdlet.ShouldProcess($file.FullName, 'Remove the help of a command that is not exported')) {
+            Remove-Item -LiteralPath $file.FullName -Force
+        }
+    }
+
+    if ($outdatedPaths.Count -gt 0) {
+        $relativePaths = @($outdatedPaths | ForEach-Object { Get-WUDevRelativePath -Path $_ })
+        throw "The command help is out of date. Run '.\dev.ps1 docs' and review the changes: $($relativePaths -join ', ')"
+    }
+}
+
+function Repair-WUDevMamlExample {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$Path
+    )
+
+    # PlatyPS 1.0.4 writes the whole example, fenced code included, to maml:introduction and separates
+    # paragraphs with U+0080. Get-Help shows dev:code as the example command and dev:remarks as its text.
+    $commandNamespace = 'http://schemas.microsoft.com/maml/dev/command/2004/10'
+    $mamlNamespace = 'http://schemas.microsoft.com/maml/2004/10'
+    $devNamespace = 'http://schemas.microsoft.com/maml/dev/2004/10'
+    $document = [System.Xml.XmlDocument]::new()
+    $document.Load($Path)
+    $namespaces = [System.Xml.XmlNamespaceManager]::new($document.NameTable)
+    $namespaces.AddNamespace('command', $commandNamespace)
+    $namespaces.AddNamespace('maml', $mamlNamespace)
+    $namespaces.AddNamespace('dev', $devNamespace)
+    $separator = [string][char]0x80
+    foreach ($example in @($document.SelectNodes('//command:example', $namespaces))) {
+        $title = $example.SelectSingleNode('maml:title', $namespaces).InnerText
+        $introduction = $example.SelectSingleNode('maml:introduction', $namespaces)
+        $codeBlocks = @()
+        $remarkParagraphs = @()
+        foreach ($paragraph in @($introduction.SelectNodes('maml:para', $namespaces))) {
+            $text = $paragraph.InnerText
+            $codeMatch = [regex]::Match($text, '\A```[^\n]*\n(?<Code>[\s\S]*?)\n```\z')
+            if ($codeMatch.Success) {
+                $codeBlocks += $codeMatch.Groups['Code'].Value
+            } elseif (-not [string]::IsNullOrWhiteSpace($text.Replace($separator, ''))) {
+                $remarkParagraphs += $text
+            }
+        }
+        if ($codeBlocks.Count -ne 1) {
+            throw "An example must contain exactly one code block: $title in $Path"
+        }
+
+        $introduction.RemoveAll()
+        $example.SelectSingleNode('dev:code', $namespaces).InnerText = $codeBlocks[0]
+        $remarks = $example.SelectSingleNode('dev:remarks', $namespaces)
+        $remarks.RemoveAll()
+        foreach ($remarkParagraph in $remarkParagraphs) {
+            $paragraphElement = $document.CreateElement('maml', 'para', $mamlNamespace)
+            $paragraphElement.InnerText = $remarkParagraph
+            $null = $remarks.AppendChild($paragraphElement)
+        }
+    }
+
+    $writerSettings = [System.Xml.XmlWriterSettings]::new()
+    $writerSettings.Indent = $true
+    $writerSettings.Encoding = [System.Text.UTF8Encoding]::new($false)
+    $writer = [System.Xml.XmlWriter]::Create($Path, $writerSettings)
+    try {
+        $document.Save($writer)
+    } finally {
+        $writer.Dispose()
+    }
+}
+
+function Export-WUDevCommandHelp {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)]
+        [string]$SourceDirectory,
+
+        [Parameter(Mandatory = $true)]
+        [string]$ModuleDirectory
+    )
+
+    Import-WUDevPlatyPS
+    $moduleName = Split-Path -Path $ModuleDirectory -Leaf
+    foreach ($culture in $commandHelpCultures.Keys) {
+        $files = @(Get-WUDevCommandHelpFile -Directory $SourceDirectory -Culture $culture)
+        if ($files.Count -eq 0) {
+            throw "No $culture command help was found: $SourceDirectory"
+        }
+
+        $commandHelp = @(Import-MarkdownCommandHelp -Path $files.FullName -ErrorAction Stop)
+        # PlatyPS 1.0.4 keeps the Locale of the front matter only in Metadata.
+        foreach ($help in $commandHelp) {
+            $locale = [string]$help.Metadata['Locale']
+            if ($locale -ne $culture) {
+                throw "The command help of $($help.Title) declares the locale '$locale' instead of $culture."
+            }
+        }
+
+        # PlatyPS writes <ModuleName>/<ModuleName>-Help.xml. PowerShell reads <ModuleName>-help.xml from the
+        # folder of the current UI culture and falls back to en-US.
+        $temporaryDirectory = Join-Path -Path ([System.IO.Path]::GetTempPath()) -ChildPath ([guid]::NewGuid().ToString('N'))
+        try {
+            $mamlFiles = @(Export-MamlCommandHelp -CommandHelp $commandHelp -OutputFolder $temporaryDirectory -Force -ErrorAction Stop)
+            if ($mamlFiles.Count -ne 1) {
+                throw "PlatyPS generated $($mamlFiles.Count) help files for $culture instead of one."
+            }
+
+            $cultureDirectory = Join-Path -Path $ModuleDirectory -ChildPath $culture
+            $null = New-Item -Path $cultureDirectory -ItemType Directory -Force
+            $destinationPath = Join-Path -Path $cultureDirectory -ChildPath "$moduleName-help.xml"
+            Move-Item -LiteralPath $mamlFiles[0].FullName -Destination $destinationPath -Force
+            Repair-WUDevMamlExample -Path $destinationPath
+        } finally {
+            if (Test-Path -LiteralPath $temporaryDirectory) {
+                Remove-Item -LiteralPath $temporaryDirectory -Recurse -Force
+            }
+        }
+    }
+}
+
 function Invoke-WUDevBuild {
     $staleDirectories = @(
         $outputModuleDirectory
@@ -545,6 +909,8 @@ function Invoke-WUDevBuild {
             throw "ModuleBuilder did not generate an expected file: $expectedPath"
         }
     }
+
+    Export-WUDevCommandHelp -SourceDirectory $commandHelpDirectory -ModuleDirectory $outputModuleDirectory
 
     $nativeAssemblyParameters = @{
         ProjectPath = $nativeProjectPath
@@ -719,107 +1085,121 @@ function Get-CommandReference {
     [CmdletBinding()]
     [OutputType([string])]
     param(
+        # The reference document. Only the rows of its command table are generated.
         [Parameter(Mandatory = $true)]
-        [string]$ManifestPath,
+        [string]$Path,
 
-        # Help objects already read for the commands, keyed by command name. Get-Help is slow in Windows PowerShell 5.1.
-        [Parameter()]
-        [System.Collections.IDictionary]$HelpCache = @{}
+        [Parameter(Mandatory = $true)]
+        [string]$HelpDirectory,
+
+        [Parameter(Mandatory = $true)]
+        [string]$Culture,
+
+        [Parameter(Mandatory = $true)]
+        [string[]]$CommandName
     )
 
-    $moduleName = [System.IO.Path]::GetFileNameWithoutExtension($ManifestPath)
-    Get-Module -Name $moduleName -All | Remove-Module -Force
-    $module = Import-Module -Name $ManifestPath -Force -PassThru -ErrorAction Stop
-    $commands = @(
-        Get-Command -Module $module.Name |
-            Where-Object {
-                $_.Module.Path -eq $module.Path -and
-                $module.ExportedCommands.ContainsKey($_.Name)
-            }
-    )
-    if ($commands.Count -eq 0) {
-        throw "The built module exports no commands: $ManifestPath"
+    if (-not $commandHelpCultures.Contains($Culture)) {
+        throw "Command help is not written for the culture: $Culture"
     }
 
-    $commandNames = [string[]]@($commands.Name)
-    [System.Array]::Sort($commandNames, [System.StringComparer]::Ordinal)
-    $lines = @(
-        '# Command reference'
-        ''
-        'The following table is generated from the exported commands and their comment-based help.'
-        ''
-        '| Command | Synopsis |'
-        '| --- | --- |'
-        foreach ($commandName in $commandNames) {
-            $help = if ($HelpCache.Contains($commandName)) {
-                $HelpCache[$commandName]
-            } else {
-                Get-Help -Name "$($module.Name)\$commandName" -ErrorAction Stop
+    $suffix = [string]$commandHelpCultures[$Culture]
+    $lines = @([System.IO.File]::ReadAllText($Path, [System.Text.Encoding]::UTF8).Replace("`r`n", "`n") -split "`n")
+    $separatorIndexes = @(
+        for ($index = 0; $index -lt $lines.Count; $index++) {
+            if ($lines[$index] -ceq '| --- | --- |') {
+                $index
             }
-            $synopsis = [string]$help.Synopsis
-            if (
-                [string]::IsNullOrWhiteSpace($synopsis) -or
-                $help.PSObject.TypeNames -notcontains 'MamlCommandHelpInfo'
-            ) {
-                throw "Comment-based Synopsis is required for $commandName."
+        }
+    )
+    if ($separatorIndexes.Count -ne 1) {
+        throw "The command reference must contain exactly one two-column table: $Path"
+    }
+
+    $firstRowIndex = $separatorIndexes[0] + 1
+    $nextIndex = $firstRowIndex
+    while ($nextIndex -lt $lines.Count -and $lines[$nextIndex].StartsWith('|')) {
+        $nextIndex++
+    }
+
+    $sortedNames = [string[]]@($CommandName)
+    [System.Array]::Sort($sortedNames, [System.StringComparer]::Ordinal)
+    $linkDirectory = Split-Path -Path $HelpDirectory -Leaf
+    $rows = @(
+        foreach ($name in $sortedNames) {
+            $helpPath = Join-Path -Path $HelpDirectory -ChildPath ($name + $suffix)
+            if (-not (Test-Path -LiteralPath $helpPath -PathType Leaf)) {
+                throw "The $Culture help of $name was not found: $helpPath"
             }
 
-            $cell = [System.Net.WebUtility]::HtmlEncode($synopsis.Trim())
+            $markdown = [System.IO.File]::ReadAllText($helpPath, [System.Text.Encoding]::UTF8).Replace("`r`n", "`n")
+            $synopsisMatch = [regex]::Match($markdown, '(?s)\n## SYNOPSIS\n\n(?<Synopsis>.*?)\n\n## ')
+            if (-not $synopsisMatch.Success -or [string]::IsNullOrWhiteSpace($synopsisMatch.Groups['Synopsis'].Value)) {
+                throw "The $Culture help of $name has no synopsis: $helpPath"
+            }
+
+            $cell = [System.Net.WebUtility]::HtmlEncode($synopsisMatch.Groups['Synopsis'].Value.Trim())
             $cell = $cell.Replace('\', '\\').Replace('`', '\`').Replace('|', '&#124;')
-            $cell = $cell -replace '\r\n|\r|\n', '<br>'
-            '| `{0}` | {1} |' -f $commandName, $cell
+            $cell = $cell -replace '\n', '<br>'
+            '| [`{0}`]({1}/{0}{2}) | {3} |' -f $name, $linkDirectory, $suffix, $cell
         }
-        ''
-        'Read the complete help for a command with:'
-        ''
-        '```powershell'
-        "Get-Help -Name '<CommandName>' -Full"
-        '```'
-        ''
-        'Find commands by name with:'
-        ''
-        '```powershell'
-        "Get-Command -Module 'PSWinUtil' -Name '*Android*'"
-        '```'
-        ''
     )
 
-    $lines -join "`n"
+    $before = @($lines[0..($firstRowIndex - 1)])
+    $after = @()
+    if ($nextIndex -lt $lines.Count) {
+        $after = @($lines[$nextIndex..($lines.Count - 1)])
+    }
+    (@($before) + $rows + $after) -join "`n"
 }
 
 function Update-CommandReference {
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Mandatory = $true)]
-        [string]$ManifestPath,
-
-        [Parameter(Mandatory = $true)]
         [string]$Path,
 
-        [Parameter()]
-        [switch]$Check,
+        [Parameter(Mandatory = $true)]
+        [string]$HelpDirectory,
+
+        [Parameter(Mandatory = $true)]
+        [string]$Culture,
+
+        [Parameter(Mandatory = $true)]
+        [string[]]$CommandName,
 
         [Parameter()]
-        [System.Collections.IDictionary]$HelpCache = @{}
+        [switch]$Check
     )
 
-    $reference = Get-CommandReference -ManifestPath $ManifestPath -HelpCache $HelpCache
+    $reference = Get-CommandReference -Path $Path -HelpDirectory $HelpDirectory -Culture $Culture -CommandName $CommandName
     $expectedBytes = [System.Text.UTF8Encoding]::new($false).GetBytes($reference)
+    $relativePath = Get-WUDevRelativePath -Path $Path
     if ($Check) {
-        if (-not [System.IO.File]::Exists($Path)) {
-            throw "docs/reference/commands.md is out of date. Run '.\dev.ps1 docs' and commit the generated file."
-        }
-
         $actualBytes = [System.IO.File]::ReadAllBytes($Path)
         if (-not [System.Linq.Enumerable]::SequenceEqual($expectedBytes, $actualBytes)) {
-            throw "docs/reference/commands.md is out of date. Run '.\dev.ps1 docs' and commit the generated file."
+            throw "$relativePath is out of date. Run '.\dev.ps1 docs' and commit the generated file."
         }
         return
     }
 
-    if ($PSCmdlet.ShouldProcess($Path, 'Write the generated command reference')) {
-        [System.IO.Directory]::CreateDirectory([System.IO.Path]::GetDirectoryName($Path)) | Out-Null
+    if ($PSCmdlet.ShouldProcess($Path, 'Write the generated command table')) {
         [System.IO.File]::WriteAllBytes($Path, $expectedBytes)
+    }
+}
+
+function Update-WUDevDocumentation {
+    [CmdletBinding(SupportsShouldProcess = $true)]
+    param(
+        [Parameter()]
+        [switch]$Check
+    )
+
+    Update-WUDevCommandHelp -ManifestPath $outputManifestPath -Directory $commandHelpDirectory -Check:$Check
+    $commandNames = [string[]]@((Import-PowerShellDataFile -LiteralPath $outputManifestPath).FunctionsToExport)
+    foreach ($culture in $commandHelpCultures.Keys) {
+        $referencePath = [System.IO.Path]::ChangeExtension($commandReferencePath, $null).TrimEnd('.') + $commandHelpCultures[$culture]
+        Update-CommandReference -Path $referencePath -HelpDirectory $commandHelpDirectory -Culture $culture -CommandName $commandNames -Check:$Check
     }
 }
 
@@ -1639,7 +2019,7 @@ switch ($Command) {
         Assert-WUDevSource
         Import-RequiredModule -Name 'ModuleBuilder'
         Invoke-WUDevBuild
-        Update-CommandReference -ManifestPath $outputManifestPath -Path $commandReferencePath -Check:($Argument -eq 'check')
+        Update-WUDevDocumentation -Check:($Argument -eq 'check')
     }
     'test' {
         $selectedTestType = 'all'

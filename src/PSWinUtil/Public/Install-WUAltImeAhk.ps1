@@ -1,22 +1,4 @@
 function Install-WUAltImeAhk {
-    <#
-    .SYNOPSIS
-    Installs alt-ime-ahk and configures it to start after signing in.
-
-    .DESCRIPTION
-    Installs alt-ime-ahk and configures it to start after signing in.
-
-    .PARAMETER Destination
-    Specifies the destination path.
-
-    .PARAMETER SkipStartup
-    Keeps alt-ime-ahk out of the current user startup entries.
-
-    .EXAMPLE
-    Install-WUAltImeAhk
-
-    Installs alt-ime-ahk and configures it to start after signing in.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [ValidateNotNullOrEmpty()]

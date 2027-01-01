@@ -1,22 +1,4 @@
 function Install-WUQBittorrent {
-    <#
-    .SYNOPSIS
-    Installs qBittorrent with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the qBittorrent.qBittorrent package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUQBittorrent
-
-    Installs qBittorrent with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

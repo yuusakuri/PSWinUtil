@@ -1,19 +1,4 @@
 function Get-WUChromeProfileEmail {
-    <#
-    .SYNOPSIS
-    Gets the recorded email address from a Chrome profile.
-
-    .DESCRIPTION
-    Gets the recorded email address from a Chrome profile.
-
-    .PARAMETER ProfilePath
-    Specifies the Chrome profile directory.
-
-    .EXAMPLE
-    Get-WUChromeProfileEmail -ProfilePath 'C:\Chrome\Default'
-
-    Gets the recorded email address from a Chrome profile.
-    #>
     [CmdletBinding()]
     [OutputType([string])]
     param(

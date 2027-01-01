@@ -1,22 +1,4 @@
 function Disable-WUDeviceSetupSuggestions {
-    <#
-    .SYNOPSIS
-    Disables device setup suggestions.
-
-    .DESCRIPTION
-    Disables the current user setting that suggests ways to finish setting up the device. The registry mapping is applied without restarting Windows. The visible Windows 11 setting behavior still requires verification on supported Home and Pro builds.
-
-    .EXAMPLE
-    Disable-WUDeviceSetupSuggestions
-
-    Disables device setup suggestions for the current user.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSUseSingularNouns',
         '',

@@ -1,22 +1,4 @@
 function Enable-WUAppSuggestions {
-    <#
-    .SYNOPSIS
-    Enables application suggestions.
-
-    .DESCRIPTION
-    Applies the Enable option for application suggestions. Registry changes are delegated to the registry property commands.
-
-    .EXAMPLE
-    Enable-WUAppSuggestions
-
-    Enables application suggestions.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSUseSingularNouns',
         '',

@@ -1,16 +1,4 @@
 function Disable-WUAutomaticUpdate {
-    <#
-    .SYNOPSIS
-    Configures Windows Update to notify before downloading.
-
-    .DESCRIPTION
-    Configures Windows Update to notify before downloading.
-
-    .EXAMPLE
-    Disable-WUAutomaticUpdate
-
-    Configures Windows Update to notify before downloading.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 

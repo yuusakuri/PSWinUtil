@@ -1,22 +1,4 @@
 function Install-WUKLiteCodecPack {
-    <#
-    .SYNOPSIS
-    Installs KLite Codec Pack with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the CodecGuide.K-LiteCodecPack.Mega package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUKLiteCodecPack
-
-    Installs KLite Codec Pack with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

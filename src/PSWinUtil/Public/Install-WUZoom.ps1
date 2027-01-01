@@ -1,22 +1,4 @@
 function Install-WUZoom {
-    <#
-    .SYNOPSIS
-    Installs Zoom with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the Zoom.Zoom package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUZoom
-
-    Installs Zoom with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

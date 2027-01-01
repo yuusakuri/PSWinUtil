@@ -1,22 +1,4 @@
 function Enable-WUWebsiteAccessToLanguageList {
-    <#
-    .SYNOPSIS
-    Enables website access to the language list.
-
-    .DESCRIPTION
-    Applies the Enable option for website access to the language list. Registry changes are delegated to the registry property commands.
-
-    .EXAMPLE
-    Enable-WUWebsiteAccessToLanguageList
-
-    Enables website access to the language list.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

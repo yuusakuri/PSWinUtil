@@ -1,22 +1,4 @@
 function Set-WUJdkVersion {
-    <#
-    .SYNOPSIS
-    Selects an installed JDK by its directory.
-
-    .DESCRIPTION
-    Selects an installed JDK by its directory.
-
-    .PARAMETER LiteralPath
-    Specifies a file system path without wildcard expansion.
-
-    .PARAMETER Scope
-    Specifies where the setting is written.
-
-    .EXAMPLE
-    Set-WUJdkVersion -LiteralPath 'C:\SDKs\jdk-25'
-
-    Selects an installed JDK by its directory.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Mandatory = $true)]

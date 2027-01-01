@@ -1,22 +1,4 @@
 function Install-WUHwInfo {
-    <#
-    .SYNOPSIS
-    Installs HWiNFO with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the REALiX.HWiNFO package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUHwInfo
-
-    Installs HWiNFO with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

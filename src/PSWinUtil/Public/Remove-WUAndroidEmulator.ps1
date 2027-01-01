@@ -1,19 +1,4 @@
 function Remove-WUAndroidEmulator {
-    <#
-    .SYNOPSIS
-    Deletes a virtual device from the Android SDK.
-
-    .DESCRIPTION
-    Deletes a virtual device from the Android SDK.
-
-    .PARAMETER Name
-    Specifies the item name.
-
-    .EXAMPLE
-    Remove-WUAndroidEmulator -Name example
-
-    Deletes a virtual device from the Android SDK.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'High')]
     param(
         [Parameter(Mandatory = $true)]

@@ -1,16 +1,4 @@
 function Install-WUQmkCli {
-    <#
-    .SYNOPSIS
-    Installs the Windows QMK MSYS environment and QMK CLI.
-
-    .DESCRIPTION
-    Installs the Windows QMK MSYS environment and QMK CLI.
-
-    .EXAMPLE
-    Install-WUQmkCli
-
-    Installs the Windows QMK MSYS environment and QMK CLI.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 

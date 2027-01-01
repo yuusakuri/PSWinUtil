@@ -1,22 +1,4 @@
 function Install-WUPnpm {
-    <#
-    .SYNOPSIS
-    Installs pnpm with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the pnpm.pnpm package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUPnpm
-
-    Installs pnpm with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

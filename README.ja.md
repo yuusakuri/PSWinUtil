@@ -96,7 +96,7 @@ Get-WUEnvironmentVariable -Name 'JAVA_HOME' -Scope User
 Set-WUEnvironmentVariable -Name 'MY_TOOL_HOME' -Value 'C:\Tools' -Scope User -WhatIf
 ```
 
-コマンドの全てのパラメーター、動作及び例は、`Get-Help` で表示します。
+コマンドの全てのパラメーター、動作及び例は、`Get-Help` で表示します。ヘルプは、PowerShell の UI カルチャーに応じて日本語又は英語で表示します。
 
 ```powershell
 Get-Help -Name 'Set-WUEnvironmentVariable' -Full
@@ -104,7 +104,7 @@ Get-Help -Name 'Set-WUEnvironmentVariable' -Full
 
 ## ドキュメント
 
-- [コマンドリファレンス](docs/reference/commands.md)（英語のみ）は、公開コマンドと、PowerShell のヘルプから生成した概要の一覧です。
+- [コマンドリファレンス](docs/reference/commands.ja.md)は、公開コマンドの一覧で、各コマンドのヘルプにリンクしています。
 - [Android SDK のツールでバージョンに注意が必要な理由](docs/explanation/android-sdk.ja.md)は、Android CLI、Command-Line Tools 及び Flutter のバージョンについて説明します。
 - [PSWinUtil がソース、配布物及びテストを分ける仕組み](docs/explanation/architecture.ja.md)は、ソース、ビルド、配布物及びテストの境界を説明します。
 - [テスト計画書](docs/reference/test-plan.ja.md)と[テストモデル仕様書](docs/reference/test-model.ja.md)は、テストの範囲とその理由を定めます。

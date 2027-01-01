@@ -1,33 +1,4 @@
 function Remove-WUEnvironmentVariable {
-    <#
-    .SYNOPSIS
-    Removes environment variables from selected Process, User, or Machine scopes.
-
-    .DESCRIPTION
-    Removes one or more environment variables from Process, User, or Machine scopes. Missing variables are ignored. When persistent User or Machine values change, one Windows environment-change notification is sent after all names have been processed. Supports WhatIf and Confirm for each selected name and scope.
-
-    .PARAMETER Name
-    Specifies one or more environment variable names.
-
-    .PARAMETER Scope
-    Specifies one or more of Process, User, and Machine. The default value is Process.
-
-    .EXAMPLE
-    Remove-WUEnvironmentVariable -Name 'MY_TOOL_HOME' -Scope User
-
-    Removes MY_TOOL_HOME from the current user environment.
-
-    .EXAMPLE
-    Remove-WUEnvironmentVariable -Name 'MY_TOOL_HOME' -Scope Process, User
-
-    Removes MY_TOOL_HOME from the current process and current user environments.
-
-    .INPUTS
-    System.String
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

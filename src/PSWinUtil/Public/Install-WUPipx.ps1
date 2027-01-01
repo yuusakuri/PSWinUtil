@@ -1,22 +1,4 @@
 function Install-WUPipx {
-    <#
-    .SYNOPSIS
-    Installs pipx for an existing Python installation.
-
-    .DESCRIPTION
-    Installs pipx for an existing Python installation.
-
-    .PARAMETER Python
-    Specifies the Python launcher or executable.
-
-    .PARAMETER SkipPathUpdate
-    Skips adding the pipx binary directory to the user PATH.
-
-    .EXAMPLE
-    Install-WUPipx
-
-    Installs pipx for an existing Python installation.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [ValidateNotNullOrEmpty()]

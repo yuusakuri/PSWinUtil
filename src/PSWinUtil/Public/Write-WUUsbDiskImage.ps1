@@ -1,25 +1,4 @@
 function Write-WUUsbDiskImage {
-    <#
-    .SYNOPSIS
-    Writes a raw disk image to a specifically identified USB disk.
-
-    .DESCRIPTION
-    Writes a raw disk image to a specifically identified USB disk.
-
-    .PARAMETER LiteralPath
-    Specifies a file system path without wildcard expansion.
-
-    .PARAMETER DiskNumber
-    Specifies the USB disk number reported by Get-Disk.
-
-    .PARAMETER SerialNumber
-    Confirms the disk serial number reported by Get-Disk.
-
-    .EXAMPLE
-    Write-WUUsbDiskImage -LiteralPath '.\system.img' -DiskNumber 3 -SerialNumber '123456' -WhatIf
-
-    Writes a raw disk image to a specifically identified USB disk.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'High')]
     param(
         [Parameter(Mandatory = $true)]

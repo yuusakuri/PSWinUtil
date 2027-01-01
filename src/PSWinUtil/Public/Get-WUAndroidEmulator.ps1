@@ -1,22 +1,4 @@
 function Get-WUAndroidEmulator {
-    <#
-    .SYNOPSIS
-    Lists Android virtual device names that the emulator can start.
-
-    .DESCRIPTION
-    The Get-WUAndroidEmulator cmdlet gets the names of AVDs configured in the current Android environment. The list includes running and stopped devices.
-
-    .EXAMPLE
-    Get-WUAndroidEmulator
-
-    Lists the names of created Android virtual devices.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    System.String
-    #>
     [CmdletBinding()]
     [OutputType([string])]
     param()

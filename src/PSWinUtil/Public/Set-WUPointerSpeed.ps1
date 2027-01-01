@@ -1,22 +1,4 @@
 function Set-WUPointerSpeed {
-    <#
-    .SYNOPSIS
-    Sets the Windows pointer speed for a mouse or Precision Touchpad.
-
-    .DESCRIPTION
-    Sets the Windows pointer speed for a mouse or Precision Touchpad.
-
-    .PARAMETER Speed
-    Specifies the speed setting.
-
-    .PARAMETER Device
-    Selects the type of pointing device.
-
-    .EXAMPLE
-    Set-WUPointerSpeed -Speed 10
-
-    Sets the Windows pointer speed for a mouse or Precision Touchpad.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Mandatory = $true)]

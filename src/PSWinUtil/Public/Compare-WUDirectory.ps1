@@ -1,22 +1,4 @@
 function Compare-WUDirectory {
-    <#
-    .SYNOPSIS
-    Compares relative file paths and content in two directories.
-
-    .DESCRIPTION
-    Compares relative file paths and content in two directories.
-
-    .PARAMETER Source
-    Specifies the source directory.
-
-    .PARAMETER Destination
-    Specifies the destination path.
-
-    .EXAMPLE
-    Compare-WUDirectory -Source '.\before' -Destination '.\after'
-
-    Compares relative file paths and content in two directories.
-    #>
     [CmdletBinding()]
     [OutputType([pscustomobject])]
     param(

@@ -1,19 +1,4 @@
 function Get-WUUnusedPort {
-    <#
-    .SYNOPSIS
-    Gets a locally available TCP port.
-
-    .DESCRIPTION
-    Gets a locally available TCP port.
-
-    .PARAMETER AddressFamily
-    Selects the IPv4 or IPv6 address family.
-
-    .EXAMPLE
-    Get-WUUnusedPort
-
-    Gets a locally available TCP port.
-    #>
     [CmdletBinding()]
     [OutputType([int])]
     param(

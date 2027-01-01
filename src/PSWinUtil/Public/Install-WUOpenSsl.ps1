@@ -1,22 +1,4 @@
 function Install-WUOpenSsl {
-    <#
-    .SYNOPSIS
-    Installs OpenSSL with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the ShiningLight.OpenSSL.Light package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUOpenSsl
-
-    Installs OpenSSL with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

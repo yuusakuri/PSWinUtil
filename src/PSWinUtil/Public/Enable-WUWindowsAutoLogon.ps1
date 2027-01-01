@@ -1,34 +1,4 @@
 function Enable-WUWindowsAutoLogon {
-    <#
-    .SYNOPSIS
-    Enables Windows auto logon.
-
-    .DESCRIPTION
-    Stores the user name and optional domain in the Winlogon registry key, stores the password as LSA private data, and enables auto logon last. The password is never stored in the registry or returned, and a plain-text DefaultPassword registry value is removed. The command does not start an elevated process.
-
-    .PARAMETER UserName
-    Specifies the Windows account user name.
-
-    .PARAMETER Password
-    Specifies the account password as a secure string.
-
-    .PARAMETER Domain
-    Specifies the account domain. When omitted, the existing default domain is removed.
-
-    .PARAMETER PassThru
-    Returns the resulting Windows auto logon configuration without a password.
-
-    .EXAMPLE
-    Enable-WUWindowsAutoLogon -UserName 'ExampleUser' -Password $securePassword -Domain 'EXAMPLE'
-
-    Enables auto logon for the EXAMPLE domain account.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    PSWinUtil.WindowsAutoLogon
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

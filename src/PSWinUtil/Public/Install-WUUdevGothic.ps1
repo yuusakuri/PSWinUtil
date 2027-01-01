@@ -1,14 +1,4 @@
 function Install-WUUdevGothic {
-    <#
-    .SYNOPSIS
-    Installs UDEV Gothic for the current Windows user.
-
-    .EXAMPLE
-    Install-WUUdevGothic
-
-    .DESCRIPTION
-    Installs UDEV Gothic for the current Windows user.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 

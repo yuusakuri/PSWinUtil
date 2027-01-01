@@ -1,22 +1,4 @@
 function Install-WUSourceTree {
-    <#
-    .SYNOPSIS
-    Installs Source Tree with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the Atlassian.Sourcetree package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUSourceTree
-
-    Installs Source Tree with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

@@ -1,17 +1,4 @@
 function Disable-WUSleep {
-    <#
-    .SYNOPSIS
-    Disables automatic sleep for the selected power sources.
-
-    .EXAMPLE
-    Disable-WUSleep -PowerSource AC
-
-    .DESCRIPTION
-    Disables automatic sleep for the selected power sources.
-
-    .PARAMETER PowerSource
-    Selects AC power, battery power, or both.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [ValidateSet('AC', 'Battery', 'Both')]

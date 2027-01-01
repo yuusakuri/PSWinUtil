@@ -1,22 +1,4 @@
 function Install-WUAdobeAcrobatReader {
-    <#
-    .SYNOPSIS
-    Installs Adobe Acrobat Reader with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the Adobe.Acrobat.Reader.64-bit package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUAdobeAcrobatReader
-
-    Installs Adobe Acrobat Reader with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

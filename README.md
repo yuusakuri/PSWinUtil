@@ -96,7 +96,7 @@ Preview a persistent environment variable update:
 Set-WUEnvironmentVariable -Name 'MY_TOOL_HOME' -Value 'C:\Tools' -Scope User -WhatIf
 ```
 
-Use `Get-Help` for a command's complete parameters, behavior, and examples:
+Use `Get-Help` for a command's complete parameters, behavior, and examples. The help is in English or Japanese, according to the PowerShell UI culture:
 
 ```powershell
 Get-Help -Name 'Set-WUEnvironmentVariable' -Full
@@ -104,7 +104,7 @@ Get-Help -Name 'Set-WUEnvironmentVariable' -Full
 
 ## Documentation
 
-- [Command reference](docs/reference/commands.md) (English only) lists the exported commands and their summaries generated from PowerShell help.
+- [Command reference](docs/reference/commands.md) lists the exported commands and links to the help of each command.
 - [Why Android SDK tools need version care](docs/explanation/android-sdk.md) explains Android CLI, Command-Line Tools, and Flutter version considerations.
 - [How PSWinUtil separates source, distribution, and tests](docs/explanation/architecture.md) explains the source, build, distribution, and test boundaries.
 - [Test plan](docs/reference/test-plan.md) and [test model specification](docs/reference/test-model.md) define what the tests cover and why.

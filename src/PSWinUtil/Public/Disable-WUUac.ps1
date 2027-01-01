@@ -1,22 +1,4 @@
 function Disable-WUUac {
-    <#
-    .SYNOPSIS
-    Disables User Account Control.
-
-    .DESCRIPTION
-    Applies the Disable option for User Account Control. Registry changes are delegated to the registry property commands.
-
-    .EXAMPLE
-    Disable-WUUac
-
-    Disables User Account Control.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

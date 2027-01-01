@@ -1,22 +1,4 @@
 function Install-WUMegaSync {
-    <#
-    .SYNOPSIS
-    Installs Mega Sync with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the Mega.MEGASync package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUMegaSync
-
-    Installs Mega Sync with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

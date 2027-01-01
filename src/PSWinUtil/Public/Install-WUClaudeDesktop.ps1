@@ -1,22 +1,4 @@
 function Install-WUClaudeDesktop {
-    <#
-    .SYNOPSIS
-    Installs Claude Desktop with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the Anthropic.Claude package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUClaudeDesktop
-
-    Installs Claude Desktop with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

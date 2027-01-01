@@ -1,27 +1,4 @@
 function Update-WUProcessEnvironment {
-    <#
-    .SYNOPSIS
-    Reloads Machine and User environment variables into the current PowerShell process.
-
-    .DESCRIPTION
-    Updates the current PowerShell process from Machine and User environment variables. User values override Machine values with the same name. Expandable values use their respective Windows environment blocks. Machine and User PATH values are combined in that order. Variables that exist only in the current process are preserved.
-
-    .EXAMPLE
-    Update-WUProcessEnvironment
-
-    Updates the current process environment from the persistent environment variables.
-
-    .EXAMPLE
-    Update-WUProcessEnvironment -WhatIf
-
-    Shows whether the current process environment would be updated.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 

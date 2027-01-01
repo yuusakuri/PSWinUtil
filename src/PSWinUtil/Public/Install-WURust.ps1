@@ -1,22 +1,4 @@
 function Install-WURust {
-    <#
-    .SYNOPSIS
-    Installs Rust with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the Rustlang.Rustup package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WURust
-
-    Installs Rust with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

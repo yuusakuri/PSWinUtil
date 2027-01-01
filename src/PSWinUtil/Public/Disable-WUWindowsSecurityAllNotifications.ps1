@@ -1,22 +1,4 @@
 function Disable-WUWindowsSecurityAllNotifications {
-    <#
-    .SYNOPSIS
-    Disables all Windows Security notifications.
-
-    .DESCRIPTION
-    Applies the Disable option for all Windows Security notifications. Registry changes are delegated to the registry property commands.
-
-    .EXAMPLE
-    Disable-WUWindowsSecurityAllNotifications
-
-    Disables all Windows Security notifications.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSUseSingularNouns',
         '',

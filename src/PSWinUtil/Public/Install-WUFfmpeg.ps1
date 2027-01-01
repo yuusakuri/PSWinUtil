@@ -1,22 +1,4 @@
 function Install-WUFfmpeg {
-    <#
-    .SYNOPSIS
-    Installs FFmpeg with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the Gyan.FFmpeg package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUFfmpeg
-
-    Installs FFmpeg with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',
