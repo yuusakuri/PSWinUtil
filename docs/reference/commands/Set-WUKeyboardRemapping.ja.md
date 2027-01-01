@@ -13,7 +13,7 @@ title: Set-WUKeyboardRemapping
 
 ## SYNOPSIS
 
-Windows のキーボードのスキャンコードの割り当てを設定する。
+Windowsのキーボードのスキャンコードの割り当てを設定する。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Set-WUKeyboardRemapping [-SourceScanCode] <ushort> [-DestinationScanCode] <ushor
 
 ## DESCRIPTION
 
-その他の有効な割り当てを残したまま、一つの変換元のスキャンコードの割り当てを追加又は更新する。変換先のスキャンコードに 0 を指定すると、変換元のキーを無効にする。変更がキーボードの入力に反映されるには、Windows を再起動する必要がある。このコマンドは、管理者権限のプロセスを開始しない。
+その他の有効な割り当てを残したまま、一つの変換元のスキャンコードの割り当てを追加又は更新する。変換先のスキャンコードに0を指定すると、変換元のキーを無効にする。変更がキーボードの入力に反映されるには、Windowsを再起動する必要がある。このコマンドは、管理者権限のプロセスを開始しない。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Set-WUKeyboardRemapping -SourceScanCode 58 -DestinationScanCode 29
 ```
 
-Caps Lock を Control に割り当て、再起動が必要であることを報告する。
+Caps LockをControlに割り当て、再起動が必要であることを報告する。
 
 ## PARAMETERS
 
@@ -64,7 +64,7 @@ HelpMessage: ''
 
 ### -DestinationScanCode
 
-変換先のスキャンコードを指定する。0 を指定すると、変換元のキーを無効にする。
+変換先のスキャンコードを指定する。0を指定すると、変換元のキーを無効にする。
 
 ```yaml
 Type: System.UInt16
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### -SourceScanCode
 
-0 以外の変換元のスキャンコードを指定する。
+0以外の変換元のスキャンコードを指定する。
 
 ```yaml
 Type: System.UInt16
@@ -149,7 +149,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

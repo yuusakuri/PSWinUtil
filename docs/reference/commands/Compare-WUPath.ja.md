@@ -13,7 +13,7 @@ title: Compare-WUPath
 
 ## SYNOPSIS
 
-PATH 環境変数の二つの項目を比較する。
+PATH環境変数の二つの項目を比較する。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Compare-WUPath [-ReferencePath] <string> [-DifferencePath] <string> [[-Scope] <s
 
 ## DESCRIPTION
 
-環境変数を展開し、Windows のパスの構文を正規化した後で、二つの PATH の項目を比較する。保存されている文字列は変更しない。
+環境変数を展開し、Windowsのパスの構文を正規化した後で、二つのPATHの項目を比較する。保存されている文字列は変更しない。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Compare-WUPath -ReferencePath 'C:\Tools' -DifferencePath 'c:\tools\'
 ```
 
-正規化した値が同じなので、true を返す。
+正規化した値が同じなので、trueを返す。
 
 ## PARAMETERS
 
@@ -105,7 +105,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

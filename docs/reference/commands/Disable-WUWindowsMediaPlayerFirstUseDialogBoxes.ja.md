@@ -13,7 +13,7 @@ title: Disable-WUWindowsMediaPlayerFirstUseDialogBoxes
 
 ## SYNOPSIS
 
-Windows Media Player の初回使用時のダイアログボックスを無効にする。
+Windows Media Playerの初回使用時のダイアログボックスを無効にする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Disable-WUWindowsMediaPlayerFirstUseDialogBoxes [-WhatIf] [-Confirm] [<CommonPar
 
 ## DESCRIPTION
 
-Windows Media Player の初回使用時のダイアログボックスに Disable オプションを適用する。レジストリの変更は、レジストリのプロパティを扱うコマンドが行う。
+Windows Media Playerの初回使用時のダイアログボックスにDisableオプションを適用する。レジストリの変更は、レジストリのプロパティを扱うコマンドが行う。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Disable-WUWindowsMediaPlayerFirstUseDialogBoxes
 ```
 
-Windows Media Player の初回使用時のダイアログボックスを無効にする。
+Windows Media Playerの初回使用時のダイアログボックスを無効にする。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

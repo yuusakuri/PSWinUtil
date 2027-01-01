@@ -13,7 +13,7 @@ title: Find-WUChromeProfile
 
 ## SYNOPSIS
 
-記録されているメールアドレスが一致する Chrome のプロファイルを探す。
+記録されているメールアドレスが一致するChromeのプロファイルを探す。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Find-WUChromeProfile [-Email] <string> [[-UserDataPath] <string>] [<CommonParame
 
 ## DESCRIPTION
 
-記録されているメールアドレスが一致する Chrome のプロファイルを探す。
+記録されているメールアドレスが一致するChromeのプロファイルを探す。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Find-WUChromeProfile -Email dev@example.com
 ```
 
-記録されているメールアドレスが一致する Chrome のプロファイルを探す。
+記録されているメールアドレスが一致するChromeのプロファイルを探す。
 
 ## PARAMETERS
 
@@ -62,7 +62,7 @@ HelpMessage: ''
 
 ### -UserDataPath
 
-Chrome のユーザーデータのルートディレクトリを指定する。
+Chromeのユーザーデータのルートディレクトリを指定する。
 
 ```yaml
 Type: System.String
@@ -83,7 +83,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

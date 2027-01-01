@@ -13,7 +13,7 @@ title: Add-Content
 
 ## SYNOPSIS
 
-既定で BOM なしの UTF-8 及び LF を使ってコンテンツを追加する。
+既定でBOMなしのUTF-8及びLFを使ってコンテンツを追加する。
 
 ## SYNTAX
 
@@ -37,19 +37,19 @@ Add-Content [-Value] <Object[]> -LiteralPath <string[]> [-PassThru] [-Filter <st
 
 ## DESCRIPTION
 
-Windows PowerShell 5.1 のパラメーターを持つ、Microsoft.PowerShell.Management の Add-Content のプロキシである。Encoding を省略した場合又は UTF8 を指定した場合、ファイルシステムのテキストには UTF-8 を使い、書き込みが終わったファイルを BOM なしの UTF-8 及び LF に正規化する。その他のエンコーディング、代替データストリーム及びファイルシステム以外のプロバイダーでは、元のコマンドレットの動作を変えない。元のコマンドレットは、Microsoft.PowerShell.Management\Add-Content として引き続き使える。PSWinUtil は、この関数を Windows PowerShell Desktop のセッションにだけ配置する。
+Windows PowerShell 5.1のパラメーターを持つ、Microsoft.PowerShell.ManagementのAdd-Contentのプロキシである。Encodingを省略した場合又はUTF8を指定した場合、ファイルシステムのテキストにはUTF-8を使い、書き込みが終わったファイルをBOMなしのUTF-8及びLFに正規化する。その他のエンコーディング、代替データストリーム及びファイルシステム以外のプロバイダーでは、元のコマンドレットの動作を変えない。元のコマンドレットは、Microsoft.PowerShell.Management\Add-Contentとして引き続き使える。PSWinUtilは、この関数をWindows PowerShell Desktopのセッションにだけ配置する。
 
-Disable-WUCommandOverride は、元のコマンドレットが解決されるように、この関数をセッションから削除する。Enable-WUCommandOverride は、この関数を元に戻す。
+Disable-WUCommandOverrideは、元のコマンドレットが解決されるように、この関数をセッションから削除する。Enable-WUCommandOverrideは、この関数を元に戻す。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Add-Content -Path 'C:\Data\message.txt' -Value 'next message'
 ```
 
-BOM なしの UTF-8 で追加し、改行に LF を使う。
+BOMなしのUTF-8で追加し、改行にLFを使う。
 
 ## PARAMETERS
 
@@ -98,7 +98,7 @@ HelpMessage: ''
 
 ### -Encoding
 
-出力のエンコーディングを明示的に指定する。UTF8 を指定しても BOM は付けない。
+出力のエンコーディングを明示的に指定する。UTF8を指定してもBOMは付けない。
 
 ```yaml
 Type: Microsoft.PowerShell.Commands.FileSystemCmdletProviderEncoding
@@ -289,7 +289,7 @@ HelpMessage: ''
 
 ### -Stream
 
-NTFS の代替データストリームを指定する。この場合は元の動作を変えない。
+NTFSの代替データストリームを指定する。この場合は元の動作を変えない。
 
 ```yaml
 Type: System.String
@@ -375,7 +375,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

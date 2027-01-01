@@ -13,7 +13,7 @@ title: Get-WUUsbDevice
 
 ## SYNOPSIS
 
-USB のストレージディスクを一覧表示する。
+USBのストレージディスクを一覧表示する。
 
 ## SYNTAX
 
@@ -25,23 +25,23 @@ Get-WUUsbDevice [<CommonParameters>]
 
 ## DESCRIPTION
 
-USB のストレージディスクを一覧表示する。
+USBのストレージディスクを一覧表示する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Get-WUUsbDevice
 ```
 
-USB のストレージディスクを一覧表示する。
+USBのストレージディスクを一覧表示する。
 
 ## PARAMETERS
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

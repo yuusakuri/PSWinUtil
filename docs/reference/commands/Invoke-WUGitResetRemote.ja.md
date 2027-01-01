@@ -13,7 +13,7 @@ title: Invoke-WUGitResetRemote
 
 ## SYNOPSIS
 
-現在の Git のブランチを、リモートの同じブランチにリセットする。
+現在のGitのブランチを、リモートの同じブランチにリセットする。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Invoke-WUGitResetRemote [[-Remote] <string>] [[-Path] <string>] [-WhatIf] [-Conf
 
 ## DESCRIPTION
 
-現在の Git のブランチを、リモートの同じブランチにリセットする。
+現在のGitのブランチを、リモートの同じブランチにリセットする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUGitResetRemote
 ```
 
-現在の Git のブランチを、リモートの同じブランチにリセットする。
+現在のGitのブランチを、リモートの同じブランチにリセットする。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### -Remote
 
-Git のリモート名を指定する。
+Gitのリモート名を指定する。
 
 ```yaml
 Type: System.String
@@ -128,7 +128,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

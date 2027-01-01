@@ -13,7 +13,7 @@ title: Set-WUCurlCertificate
 
 ## SYNOPSIS
 
-CURL_CA_BUNDLE を使って、curl 用の PEM の証明書バンドルを設定する。
+CURL_CA_BUNDLEを使って、curl用のPEMの証明書バンドルを設定する。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Set-WUCurlCertificate [-LiteralPath] <string> [[-Scope] <string[]>] [-WhatIf] [-
 
 ## DESCRIPTION
 
-CURL_CA_BUNDLE を使って、curl 用の PEM の証明書バンドルを設定する。
+CURL_CA_BUNDLEを使って、curl用のPEMの証明書バンドルを設定する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Set-WUCurlCertificate -LiteralPath '.\example.txt'
 ```
 
-CURL_CA_BUNDLE を使って、curl 用の PEM の証明書バンドルを設定する。
+CURL_CA_BUNDLEを使って、curl用のPEMの証明書バンドルを設定する。
 
 ## PARAMETERS
 
@@ -128,7 +128,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

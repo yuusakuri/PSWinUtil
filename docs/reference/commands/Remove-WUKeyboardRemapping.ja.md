@@ -13,7 +13,7 @@ title: Remove-WUKeyboardRemapping
 
 ## SYNOPSIS
 
-Windows のキーボードのスキャンコードの割り当てを削除する。
+Windowsのキーボードのスキャンコードの割り当てを削除する。
 
 ## SYNTAX
 
@@ -31,19 +31,19 @@ Remove-WUKeyboardRemapping -All [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-一つの変換元のスキャンコードの割り当て又は Scancode Map のレジストリ値全体を削除する。その他の有効な割り当ては残す。変更がキーボードの入力に反映されるには、Windows を再起動する必要がある。このコマンドは、管理者権限のプロセスを開始しない。
+一つの変換元のスキャンコードの割り当て又はScancode Mapのレジストリ値全体を削除する。その他の有効な割り当ては残す。変更がキーボードの入力に反映されるには、Windowsを再起動する必要がある。このコマンドは、管理者権限のプロセスを開始しない。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Remove-WUKeyboardRemapping -SourceScanCode 58
 ```
 
-Caps Lock のスキャンコードの割り当てを削除する。
+Caps Lockのスキャンコードの割り当てを削除する。
 
-### 例 2
+### 例2
 
 ```powershell
 Remove-WUKeyboardRemapping -All
@@ -55,7 +55,7 @@ Remove-WUKeyboardRemapping -All
 
 ### -All
 
-Scancode Map のレジストリ値全体を削除する。
+Scancode Mapのレジストリ値全体を削除する。
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
@@ -141,7 +141,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

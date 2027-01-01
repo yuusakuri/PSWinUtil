@@ -13,7 +13,7 @@ title: Invoke-WUGitCommitRevert
 
 ## SYNOPSIS
 
-Git のコミットを打ち消す。
+Gitのコミットを打ち消す。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Invoke-WUGitCommitRevert [-Revision] <string> [[-Path] <string>] [-WhatIf] [-Con
 
 ## DESCRIPTION
 
-Git のコミットを打ち消す。
+Gitのコミットを打ち消す。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUGitCommitRevert -Revision HEAD~1
 ```
 
-Git のコミットを打ち消す。
+Gitのコミットを打ち消す。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### -Revision
 
-Git のリビジョンを指定する。
+Gitのリビジョンを指定する。
 
 ```yaml
 Type: System.String
@@ -128,7 +128,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

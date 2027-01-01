@@ -13,7 +13,7 @@ title: Disable-WUSmartScreenInShell
 
 ## SYNOPSIS
 
-Windows シェルの SmartScreen を無効にする。
+WindowsシェルのSmartScreenを無効にする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Disable-WUSmartScreenInShell [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-Windows シェルの SmartScreen に Disable オプションを適用する。レジストリの変更は、レジストリのプロパティを扱うコマンドが行う。
+WindowsシェルのSmartScreenにDisableオプションを適用する。レジストリの変更は、レジストリのプロパティを扱うコマンドが行う。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Disable-WUSmartScreenInShell
 ```
 
-Windows シェルの SmartScreen を無効にする。
+WindowsシェルのSmartScreenを無効にする。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

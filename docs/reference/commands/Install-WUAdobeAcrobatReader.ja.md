@@ -13,7 +13,7 @@ title: Install-WUAdobeAcrobatReader
 
 ## SYNOPSIS
 
-Windows パッケージマネージャーで Adobe Acrobat Reader をインストールする。
+WindowsパッケージマネージャーでAdobe Acrobat Readerをインストールする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Install-WUAdobeAcrobatReader [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-WinGet のパッケージ ID が完全に一致する Adobe.Acrobat.Reader.64-bit パッケージをインストールする。
+WinGetのパッケージIDが完全に一致するAdobe.Acrobat.Reader.64-bitパッケージをインストールする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUAdobeAcrobatReader
 ```
 
-Windows パッケージマネージャーで Adobe Acrobat Reader をインストールする。
+WindowsパッケージマネージャーでAdobe Acrobat Readerをインストールする。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

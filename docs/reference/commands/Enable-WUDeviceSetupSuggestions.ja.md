@@ -25,11 +25,11 @@ Enable-WUDeviceSetupSuggestions [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-デバイスのセットアップを完了する方法を提案する、現在のユーザーの設定を有効にする。レジストリの対応付けは、Windows を再起動せずに適用する。Windows 11 の設定画面での表示上の動作は、サポートしている Home 及び Pro のビルドで引き続き検証が必要である。
+デバイスのセットアップを完了する方法を提案する、現在のユーザーの設定を有効にする。レジストリの対応付けは、Windowsを再起動せずに適用する。Windows 11の設定画面での表示上の動作は、サポートしているHome及びProのビルドで引き続き検証が必要である。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Enable-WUDeviceSetupSuggestions
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

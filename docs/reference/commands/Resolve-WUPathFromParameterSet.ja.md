@@ -27,19 +27,19 @@ Resolve-WUPathFromParameterSet [-ParameterSetName] <string> [[-Path] <string[]>]
 
 ## DESCRIPTION
 
-アクティブなパラメーターセットの名前から Path 又は LiteralPath を選択し、選択した値を Resolve-WUPath で解決する。各パスのパラメーターは、複数の独自のパラメーターセットの名前で選択できる。
+アクティブなパラメーターセットの名前からPath又はLiteralPathを選択し、選択した値をResolve-WUPathで解決する。各パスのパラメーターは、複数の独自のパラメーターセットの名前で選択できる。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Resolve-WUPathFromParameterSet -ParameterSetName 'Path' -Path '.\scripts\*.ps1'
 ```
 
-Path で選択したスクリプトを解決する。
+Pathで選択したスクリプトを解決する。
 
-### 例 2
+### 例2
 
 ```powershell
 $parameters = @{
@@ -100,7 +100,7 @@ HelpMessage: ''
 
 ### -LiteralPath
 
-アクティブなセットが LiteralPathSetName と一致する場合に、解決する一つ以上のパスを、ワイルドカードとして解釈せずに指定する。
+アクティブなセットがLiteralPathSetNameと一致する場合に、解決する一つ以上のパスを、ワイルドカードとして解釈せずに指定する。
 
 ```yaml
 Type: System.String[]
@@ -123,7 +123,7 @@ HelpMessage: ''
 
 ### -LiteralPathSetName
 
-LiteralPath を選択する一つ以上のパラメーターセットの名前を指定する。既定値は LiteralPath である。
+LiteralPathを選択する一つ以上のパラメーターセットの名前を指定する。既定値はLiteralPathである。
 
 ```yaml
 Type: System.String[]
@@ -165,7 +165,7 @@ HelpMessage: ''
 
 ### -Path
 
-アクティブなセットが PathSetName と一致する場合に、解決する一つ以上のパスを指定する。ワイルドカードを使える。
+アクティブなセットがPathSetNameと一致する場合に、解決する一つ以上のパスを指定する。ワイルドカードを使える。
 
 ```yaml
 Type: System.String[]
@@ -186,7 +186,7 @@ HelpMessage: ''
 
 ### -PathSetName
 
-Path を選択する一つ以上のパラメーターセットの名前を指定する。既定値は Path である。
+Pathを選択する一つ以上のパラメーターセットの名前を指定する。既定値はPathである。
 
 ```yaml
 Type: System.String[]
@@ -228,7 +228,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

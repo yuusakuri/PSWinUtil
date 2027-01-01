@@ -13,7 +13,7 @@ title: Get-WUAndroidEmulator
 
 ## SYNOPSIS
 
-エミュレーターで起動できる Android 仮想デバイスの名前を一覧表示する。
+エミュレーターで起動できるAndroid仮想デバイスの名前を一覧表示する。
 
 ## SYNTAX
 
@@ -25,23 +25,23 @@ Get-WUAndroidEmulator [<CommonParameters>]
 
 ## DESCRIPTION
 
-Get-WUAndroidEmulator コマンドレットは、現在の Android 環境に構成されている AVD の名前を取得する。一覧には、実行中のデバイス及び停止しているデバイスを含む。
+Get-WUAndroidEmulatorコマンドレットは、現在のAndroid環境に構成されているAVDの名前を取得する。一覧には、実行中のデバイス及び停止しているデバイスを含む。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Get-WUAndroidEmulator
 ```
 
-作成済みの Android 仮想デバイスの名前を一覧表示する。
+作成済みのAndroid仮想デバイスの名前を一覧表示する。
 
 ## PARAMETERS
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

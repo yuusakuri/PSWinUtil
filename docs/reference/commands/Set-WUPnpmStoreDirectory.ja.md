@@ -13,7 +13,7 @@ title: Set-WUPnpmStoreDirectory
 
 ## SYNOPSIS
 
-ユーザー又はプロジェクトの pnpm のストアの場所を設定する。
+ユーザー又はプロジェクトのpnpmのストアの場所を設定する。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Set-WUPnpmStoreDirectory [-LiteralPath] <string> [[-Location] <string>] [-WhatIf
 
 ## DESCRIPTION
 
-ユーザー又はプロジェクトの pnpm のストアの場所を設定する。
+ユーザー又はプロジェクトのpnpmのストアの場所を設定する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Set-WUPnpmStoreDirectory -LiteralPath '.\example.txt'
 ```
 
-ユーザー又はプロジェクトの pnpm のストアの場所を設定する。
+ユーザー又はプロジェクトのpnpmのストアの場所を設定する。
 
 ## PARAMETERS
 
@@ -128,7 +128,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

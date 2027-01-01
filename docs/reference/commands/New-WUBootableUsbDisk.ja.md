@@ -13,7 +13,7 @@ title: New-WUBootableUsbDisk
 
 ## SYNOPSIS
 
-ISO イメージを USB ディスクに書き込み、UEFI のブートメディアを作成する。
+ISOイメージをUSBディスクに書き込み、UEFIのブートメディアを作成する。
 
 ## SYNTAX
 
@@ -26,25 +26,25 @@ New-WUBootableUsbDisk [-ImagePath] <string> [[-DiskNumber] <int>] [-PassThru] [-
 
 ## DESCRIPTION
 
-ISO イメージをマウントし、USB ディスクを消去し、MBR のディスクに一つの FAT32 パーティションを作成して、ISO の内容をコピーする。ディスク上の全てのデータは失われる。-Confirm:$false を指定しない限り、このコマンドは確認を求める。ディスクを消去する前に ISO イメージを確認する。ISO イメージは、EFI\BOOT に UEFI のブートローダーを含み、パーティションに収まる必要がある。4 GB より大きい sources\install.wim ファイルは install.swm ファイルに分割する。その他の 4 GB より大きいファイルは拒否する。ボリュームのラベルには、ISO のラベルの先頭 11 文字を使う。このメディアは UEFI のファームウェアでだけ起動する。レガシー BIOS での起動及びセクター単位のイメージの書き込みはサポートしない。USB で接続されていないディスク及び実行中の Windows を含むディスクは拒否する。このコマンドは管理者権限のセッションで実行する。
+ISOイメージをマウントし、USBディスクを消去し、MBRのディスクに一つのFAT32パーティションを作成して、ISOの内容をコピーする。ディスク上の全てのデータは失われる。-Confirm:$falseを指定しない限り、このコマンドは確認を求める。ディスクを消去する前にISOイメージを確認する。ISOイメージは、EFI\BOOTにUEFIのブートローダーを含み、パーティションに収まる必要がある。4 GBより大きいsources\install.wimファイルはinstall.swmファイルに分割する。その他の4 GBより大きいファイルは拒否する。ボリュームのラベルには、ISOのラベルの先頭11文字を使う。このメディアはUEFIのファームウェアでだけ起動する。レガシーBIOSでの起動及びセクター単位のイメージの書き込みはサポートしない。USBで接続されていないディスク及び実行中のWindowsを含むディスクは拒否する。このコマンドは管理者権限のセッションで実行する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 New-WUBootableUsbDisk -ImagePath '.\ubuntu-24.04-live-server-amd64.iso'
 ```
 
-確認の後、接続されている唯一の USB ディスクを消去し、ISO イメージを書き込む。
+確認の後、接続されている唯一のUSBディスクを消去し、ISOイメージを書き込む。
 
-### 例 2
+### 例2
 
 ```powershell
 New-WUBootableUsbDisk -ImagePath '.\ubuntu-24.04-live-server-amd64.iso' -DiskNumber 1 -Confirm:$false
 ```
 
-確認を求めずに、USB ディスク 1 を消去し、ISO イメージを書き込む。
+確認を求めずに、USBディスク1を消去し、ISOイメージを書き込む。
 
 ## PARAMETERS
 
@@ -72,7 +72,7 @@ HelpMessage: ''
 
 ### -DiskNumber
 
-書き込む USB ディスクの番号を、Get-Disk が表示する番号で指定する。省略した場合は、接続されている唯一の USB ディスクに書き込む。USB ディスクが一つも接続されていない場合又は二つ以上接続されている場合、このコマンドは失敗する。
+書き込むUSBディスクの番号を、Get-Diskが表示する番号で指定する。省略した場合は、接続されている唯一のUSBディスクに書き込む。USBディスクが一つも接続されていない場合又は二つ以上接続されている場合、このコマンドは失敗する。
 
 ```yaml
 Type: System.Int32
@@ -93,7 +93,7 @@ HelpMessage: ''
 
 ### -ImagePath
 
-ISO イメージのパスを指定する。ワイルドカード文字は解釈しない。
+ISOイメージのパスを指定する。ワイルドカード文字は解釈しない。
 
 ```yaml
 Type: System.String
@@ -114,7 +114,7 @@ HelpMessage: ''
 
 ### -PassThru
 
-コピーした ISO の内容を含むボリュームを返す。
+コピーしたISOの内容を含むボリュームを返す。
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
@@ -157,7 +157,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

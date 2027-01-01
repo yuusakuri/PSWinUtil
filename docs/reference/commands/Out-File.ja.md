@@ -13,7 +13,7 @@ title: Out-File
 
 ## SYNOPSIS
 
-既定で BOM なしの UTF-8 及び LF を使って、書式設定した出力を送る。
+既定でBOMなしのUTF-8及びLFを使って、書式設定した出力を送る。
 
 ## SYNTAX
 
@@ -33,21 +33,21 @@ Out-File [[-Encoding] <string>] -LiteralPath <string> [-Append] [-Force] [-NoClo
 
 ## DESCRIPTION
 
-Windows PowerShell 5.1 のパラメーターを持つ、Microsoft.PowerShell.Utility の Out-File のプロキシである。Encoding を省略した場合又は UTF8 を指定した場合、出力には BOM なしの UTF-8 及び LF を使う。その他のエンコーディングを明示的に指定した場合は、元のコマンドレットの動作を変えない。元のコマンドレットは、Microsoft.PowerShell.Utility\Out-File として引き続き使える。PSWinUtil は、この関数を Windows PowerShell Desktop のセッションにだけ配置する。
+Windows PowerShell 5.1のパラメーターを持つ、Microsoft.PowerShell.UtilityのOut-Fileのプロキシである。Encodingを省略した場合又はUTF8を指定した場合、出力にはBOMなしのUTF-8及びLFを使う。その他のエンコーディングを明示的に指定した場合は、元のコマンドレットの動作を変えない。元のコマンドレットは、Microsoft.PowerShell.Utility\Out-Fileとして引き続き使える。PSWinUtilは、この関数をWindows PowerShell Desktopのセッションにだけ配置する。
 
-Windows PowerShell 5.1 の言語のリダイレクトはこの関数に解決されるが、関数の終了後も独自の対象ファイルのハンドルを保持する。同じスクリプトでファイルにすぐアクセスする必要がある場合は、Out-File への明示的なパイプラインを使う。リダイレクト演算子は、この関数の保証の対象外である。
+Windows PowerShell 5.1の言語のリダイレクトはこの関数に解決されるが、関数の終了後も独自の対象ファイルのハンドルを保持する。同じスクリプトでファイルにすぐアクセスする必要がある場合は、Out-Fileへの明示的なパイプラインを使う。リダイレクト演算子は、この関数の保証の対象外である。
 
-Disable-WUCommandOverride は、元のコマンドレットが解決されるように、この関数をセッションから削除する。Enable-WUCommandOverride は、この関数を元に戻す。
+Disable-WUCommandOverrideは、元のコマンドレットが解決されるように、この関数をセッションから削除する。Enable-WUCommandOverrideは、この関数を元に戻す。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Get-Process | Out-File -FilePath 'C:\Logs\process.txt'
 ```
 
-書式設定した出力を、BOM なしの UTF-8 及び LF で書き込む。
+書式設定した出力を、BOMなしのUTF-8及びLFで書き込む。
 
 ## PARAMETERS
 
@@ -96,7 +96,7 @@ HelpMessage: ''
 
 ### -Encoding
 
-出力のエンコーディングを明示的に指定する。UTF8 を指定しても BOM は付けない。
+出力のエンコーディングを明示的に指定する。UTF8を指定してもBOMは付けない。
 
 ```yaml
 Type: System.String
@@ -290,7 +290,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

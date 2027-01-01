@@ -13,7 +13,7 @@ title: Watch-WUAndroidLog
 
 ## SYNOPSIS
 
-Android デバイスのログを追跡する。
+Androidデバイスのログを追跡する。
 
 ## SYNTAX
 
@@ -25,23 +25,23 @@ Watch-WUAndroidLog [[-Serial] <string>] [<CommonParameters>]
 
 ## DESCRIPTION
 
-Android デバイスのログを追跡する。
+Androidデバイスのログを追跡する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Watch-WUAndroidLog
 ```
 
-Android デバイスのログを追跡する。
+Androidデバイスのログを追跡する。
 
 ## PARAMETERS
 
 ### -Serial
 
-ADB デバイスのシリアル番号を指定する。
+ADBデバイスのシリアル番号を指定する。
 
 ```yaml
 Type: System.String
@@ -62,7 +62,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

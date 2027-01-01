@@ -25,7 +25,7 @@ Get-WUStartupEntry [[-Name] <string>] [[-Scope] <string[]>] [<CommonParameters>]
 
 ## DESCRIPTION
 
-Gets startup command lines from one or more current user and local machine Run registry keys. Command lines are returned exactly as stored and are not parsed.
+Gets startup command lines from one or more current user and local machine Run registry keys. Command lines are returned exactly as stored.
 
 ## EXAMPLES
 

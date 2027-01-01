@@ -13,7 +13,7 @@ title: ConvertTo-WUPSStringLiteral
 
 ## SYNOPSIS
 
-文字列を PowerShell の文字列リテラルに変換する。
+文字列をPowerShellの文字列リテラルに変換する。
 
 ## SYNTAX
 
@@ -25,27 +25,27 @@ ConvertTo-WUPSStringLiteral [-InputObject] <string[]> [-QuoteType <string>] [<Co
 
 ## DESCRIPTION
 
-指定した引用符の種類を使って、文字列を PowerShell の文字列リテラルに変換する。既定の引用符の種類は Single である。
+指定した引用符の種類を使って、文字列をPowerShellの文字列リテラルに変換する。既定の引用符の種類はSingleである。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 ConvertTo-WUPSStringLiteral -InputObject "don't"
 ```
 
-単一引用符で囲んだ PowerShell の文字列リテラルを返す。
+単一引用符で囲んだPowerShellの文字列リテラルを返す。
 
-### 例 2
+### 例2
 
 ```powershell
 ConvertTo-WUPSStringLiteral -InputObject '$HOME' -QuoteType Double
 ```
 
-元の文字列の値を保ったまま、二重引用符で囲んだ PowerShell の文字列リテラルを返す。
+元の文字列の値を保ったまま、二重引用符で囲んだPowerShellの文字列リテラルを返す。
 
-### 例 3
+### 例3
 
 ```powershell
 'first', '', 'third' | ConvertTo-WUPSStringLiteral
@@ -78,7 +78,7 @@ HelpMessage: ''
 
 ### -QuoteType
 
-文字列リテラルに使う引用符の種類を指定する。有効な値は Single 及び Double である。
+文字列リテラルに使う引用符の種類を指定する。有効な値はSingle及びDoubleである。
 
 ```yaml
 Type: System.String
@@ -99,7 +99,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

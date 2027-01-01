@@ -13,7 +13,7 @@ title: Install-WUUeli
 
 ## SYNOPSIS
 
-Windows パッケージマネージャーで ueli をインストールする。
+Windowsパッケージマネージャーでueliをインストールする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Install-WUUeli [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-WinGet のパッケージ ID が完全に一致する OliverSchwendener.ueli パッケージをインストールする。
+WinGetのパッケージIDが完全に一致するOliverSchwendener.ueliパッケージをインストールする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUUeli
 ```
 
-Windows パッケージマネージャーで ueli をインストールする。
+Windowsパッケージマネージャーでueliをインストールする。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

@@ -13,7 +13,7 @@ title: Install-WUChatGpt
 
 ## SYNOPSIS
 
-Windows パッケージマネージャーで ChatGPT をインストールする。
+WindowsパッケージマネージャーでChatGPTをインストールする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Install-WUChatGpt [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-WinGet のパッケージ ID が完全に一致する 9NT1R1C2HH7J パッケージをインストールする。Microsoft Store のソースを使う。
+WinGetのパッケージIDが完全に一致する9NT1R1C2HH7Jパッケージをインストールする。Microsoft Storeのソースを使う。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUChatGpt
 ```
 
-Windows パッケージマネージャーで ChatGPT をインストールする。
+WindowsパッケージマネージャーでChatGPTをインストールする。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

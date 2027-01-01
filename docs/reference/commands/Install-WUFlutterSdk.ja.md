@@ -13,7 +13,7 @@ title: Install-WUFlutterSdk
 
 ## SYNOPSIS
 
-Windows に Flutter SDK をインストールする。
+WindowsにFlutter SDKをインストールする。
 
 ## SYNTAX
 
@@ -26,31 +26,31 @@ Install-WUFlutterSdk [[-Version] <string>] [-Channel <string>] [-Architecture <s
 
 ## DESCRIPTION
 
-Windows 用の Flutter SDK の公式のアーカイブをダウンロードしてインストール先のディレクトリの下にインストールし、flutter\bin を現在のユーザーの PATH に追加してから、現在のプロセスの環境を更新する。このコマンドは、インストールした Flutter 及び Dart のコマンドを確認し、その後 Flutter doctor のレポートを表示する。このレポートは成功の条件には使わない。インストールに失敗した場合は、既存の Flutter のインストールを元に戻す。一時ファイルは、操作の後に削除する。
+Windows用のFlutter SDKの公式のアーカイブをダウンロードしてインストール先のディレクトリの下にインストールし、flutter\binを現在のユーザーのPATHに追加してから、現在のプロセスの環境を更新する。このコマンドは、インストールしたFlutter及びDartのコマンドを確認し、その後Flutter doctorのレポートを表示する。このレポートは成功の条件には使わない。インストールに失敗した場合は、既存のFlutterのインストールを元に戻す。一時ファイルは、操作の後に削除する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUFlutterSdk
 ```
 
-現在の stable の Flutter SDK を USERPROFILE\flutter の下にインストールする。
+現在のstableのFlutter SDKをUSERPROFILE\flutterの下にインストールする。
 
-### 例 2
+### 例2
 
 ```powershell
 Install-WUFlutterSdk -Version '3.47.1' -DestinationPath 'C:\Development'
 ```
 
-Flutter SDK 3.47.1 を C:\Development\flutter の下にインストールし、そのディレクトリを返す。
+Flutter SDK 3.47.1をC:\Development\flutterの下にインストールし、そのディレクトリを返す。
 
 ## PARAMETERS
 
 ### -Architecture
 
-SDK のアーキテクチャとして x64 又は arm64 を指定する。既定値は、現在の Windows の環境から検出する。
+SDKのアーキテクチャとしてx64又はarm64を指定する。既定値は、現在のWindowsの環境から検出する。
 
 ```yaml
 Type: System.String
@@ -71,7 +71,7 @@ HelpMessage: ''
 
 ### -Channel
 
-リリースチャネルとして stable 又は beta を指定する。既定値は stable である。
+リリースチャネルとしてstable又はbetaを指定する。既定値はstableである。
 
 ```yaml
 Type: System.String
@@ -114,7 +114,7 @@ HelpMessage: ''
 
 ### -DestinationPath
 
-インストールした flutter ディレクトリを格納するディレクトリを指定する。既定値は USERPROFILE で、Flutter は USERPROFILE\flutter の下にインストールする。
+インストールしたflutterディレクトリを格納するディレクトリを指定する。既定値はUSERPROFILEで、FlutterはUSERPROFILE\flutterの下にインストールする。
 
 ```yaml
 Type: System.String
@@ -135,7 +135,7 @@ HelpMessage: ''
 
 ### -Version
 
-Flutter SDK のバージョンを指定する。省略した場合又は空の値を指定した場合は、要求したチャネルの現在のリリースを選択する。
+Flutter SDKのバージョンを指定する。省略した場合又は空の値を指定した場合は、要求したチャネルの現在のリリースを選択する。
 
 ```yaml
 Type: System.String
@@ -178,7 +178,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

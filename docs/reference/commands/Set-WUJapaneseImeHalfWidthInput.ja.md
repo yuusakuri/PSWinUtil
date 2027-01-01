@@ -13,7 +13,7 @@ title: Set-WUJapaneseImeHalfWidthInput
 
 ## SYNOPSIS
 
-Microsoft IME のスペース、数字及び英字の入力を半角にする。
+Microsoft IMEのスペース、数字及び英字の入力を半角にする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Set-WUJapaneseImeHalfWidthInput [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-現在のユーザーの Microsoft IME のスペース、数字及び英字の入力モードのレジストリ値を 0 に設定する。IME のプロセスは再起動しない。入力の動作、再読み込みの必要性及び永続性は、サポートしている Windows 11 Home 及び Pro のビルドで引き続き検証が必要である。
+現在のユーザーのMicrosoft IMEのスペース、数字及び英字の入力モードのレジストリ値を0に設定する。IMEのプロセスは再起動しない。入力の動作、再読み込みの必要性及び永続性は、サポートしているWindows 11 Home及びProのビルドで引き続き検証が必要である。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Set-WUJapaneseImeHalfWidthInput
 ```
 
-Microsoft IME の三つの入力モードを半角入力に構成する。
+Microsoft IMEの三つの入力モードを半角入力に構成する。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

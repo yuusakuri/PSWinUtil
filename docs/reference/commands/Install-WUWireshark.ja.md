@@ -13,7 +13,7 @@ title: Install-WUWireshark
 
 ## SYNOPSIS
 
-Windows パッケージマネージャーで Wireshark をインストールする。
+WindowsパッケージマネージャーでWiresharkをインストールする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Install-WUWireshark [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-WinGet のパッケージ ID が完全に一致する WiresharkFoundation.Wireshark パッケージをインストールする。
+WinGetのパッケージIDが完全に一致するWiresharkFoundation.Wiresharkパッケージをインストールする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUWireshark
 ```
 
-Windows パッケージマネージャーで Wireshark をインストールする。
+WindowsパッケージマネージャーでWiresharkをインストールする。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

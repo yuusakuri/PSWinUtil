@@ -13,7 +13,7 @@ title: Invoke-WUGitCommitAmend
 
 ## SYNOPSIS
 
-最新の Git のコミットを、メッセージを変えずに修正する。
+最新のGitのコミットを、メッセージを変えずに修正する。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Invoke-WUGitCommitAmend [[-Path] <string>] [-WhatIf] [-Confirm] [<CommonParamete
 
 ## DESCRIPTION
 
-最新の Git のコミットを、メッセージを変えずに修正する。
+最新のGitのコミットを、メッセージを変えずに修正する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUGitCommitAmend
 ```
 
-最新の Git のコミットを、メッセージを変えずに修正する。
+最新のGitのコミットを、メッセージを変えずに修正する。
 
 ## PARAMETERS
 
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

@@ -13,7 +13,7 @@ title: Resolve-WUPath
 
 ## SYNOPSIS
 
-PowerShell のパスを解決し、必要に応じて結果が一つであることを強制する。
+PowerShellのパスを解決し、必要に応じて結果が一つであることを強制する。
 
 ## SYNTAX
 
@@ -33,11 +33,11 @@ Resolve-WUPath -LiteralPath <string[]> [-Relative] [-Credential <pscredential>] 
 
 ## DESCRIPTION
 
-Resolve-Path をラップし、ワイルドカード、リテラルパス、パイプライン、相対パス及び資格情報の動作をそのまま保つ。DenyMultiplePaths では、呼び出し全体がちょうど一つの結果に解決されることを要求する。
+Resolve-Pathをラップし、ワイルドカード、リテラルパス、パイプライン、相対パス及び資格情報の動作をそのまま保つ。DenyMultiplePathsでは、呼び出し全体がちょうど一つの結果に解決されることを要求する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Resolve-WUPath -Path '.\certificates\*.pem'
@@ -45,7 +45,7 @@ Resolve-WUPath -Path '.\certificates\*.pem'
 
 一致する全ての証明書のパスを返す。
 
-### 例 2
+### 例2
 
 ```powershell
 Resolve-WUPath -Path '.\certificates\*.pem' -DenyMultiplePaths
@@ -78,7 +78,7 @@ HelpMessage: ''
 
 ### -DenyMultiplePaths
 
-呼び出し全体がちょうど一つのパスに解決されることを要求する。結果がない場合は ItemNotFoundException を、二つ以上の結果がある場合は ArgumentException を発生させる。
+呼び出し全体がちょうど一つのパスに解決されることを要求する。結果がない場合はItemNotFoundExceptionを、二つ以上の結果がある場合はArgumentExceptionを発生させる。
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
@@ -164,7 +164,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

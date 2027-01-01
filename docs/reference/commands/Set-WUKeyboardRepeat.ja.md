@@ -13,7 +13,7 @@ title: Set-WUKeyboardRepeat
 
 ## SYNOPSIS
 
-Windows のキーボードのリピート開始までの時間及びリピートの速度を設定する。
+Windowsのキーボードのリピート開始までの時間及びリピートの速度を設定する。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Set-WUKeyboardRepeat [-Delay] <uint> [-Speed] <uint> [-WhatIf] [-Confirm] [<Comm
 
 ## DESCRIPTION
 
-Windows のキーボードのリピート開始までの時間及びリピートの速度を設定する。
+Windowsのキーボードのリピート開始までの時間及びリピートの速度を設定する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Set-WUKeyboardRepeat -Delay 1 -Speed 10
 ```
 
-Windows のキーボードのリピート開始までの時間及びリピートの速度を設定する。
+Windowsのキーボードのリピート開始までの時間及びリピートの速度を設定する。
 
 ## PARAMETERS
 
@@ -63,7 +63,7 @@ HelpMessage: ''
 
 ### -Delay
 
-キーボードのリピート開始までの時間を 0 から 3 までの範囲で指定する。
+キーボードのリピート開始までの時間を0から3までの範囲で指定する。
 
 ```yaml
 Type: System.UInt32
@@ -127,7 +127,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

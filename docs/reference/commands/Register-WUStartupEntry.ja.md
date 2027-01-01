@@ -13,7 +13,7 @@ title: Register-WUStartupEntry
 
 ## SYNOPSIS
 
-Windows のスタートアップの項目を登録する。
+Windowsのスタートアップの項目を登録する。
 
 ## SYNTAX
 
@@ -26,25 +26,25 @@ Register-WUStartupEntry [-Name] <string> [-FilePath] <string> [[-ArgumentList] <
 
 ## DESCRIPTION
 
-完全修飾のファイルシステムのパス及び省略可能な引数から Windows のコマンドラインを作成し、選択した一つ以上の Run レジストリキーに保存する。このコマンドは、管理者権限のプロセスを開始しない。
+完全修飾のファイルシステムのパス及び省略可能な引数からWindowsのコマンドラインを作成し、選択した一つ以上のRunレジストリキーに保存する。このコマンドは、管理者権限のプロセスを開始しない。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Register-WUStartupEntry -Name 'ExampleApp' -FilePath 'C:\Program Files\Example\app.exe' -ArgumentList '--minimized' -Scope User
 ```
 
-現在のユーザーに ExampleApp を登録する。
+現在のユーザーにExampleAppを登録する。
 
-### 例 2
+### 例2
 
 ```powershell
 Register-WUStartupEntry -Name 'ExampleApp' -FilePath 'C:\Program Files\Example\app.exe' -Scope User, Machine
 ```
 
-現在のユーザー及びローカルマシンに ExampleApp を登録する。
+現在のユーザー及びローカルマシンにExampleAppを登録する。
 
 ## PARAMETERS
 
@@ -156,7 +156,7 @@ HelpMessage: ''
 
 ### -Scope
 
-User 及び Machine のうち一つ以上を指定する。既定値は User である。
+User及びMachineのうち一つ以上を指定する。既定値はUserである。
 
 ```yaml
 Type: System.String[]
@@ -199,7 +199,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

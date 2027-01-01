@@ -13,7 +13,7 @@ title: Set-WUGoogleJapaneseInputKeymap
 
 ## SYNOPSIS
 
-Google 日本語入力が使うキー設定を選択する。
+Google日本語入力が使うキー設定を選択する。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Set-WUGoogleJapaneseInputKeymap [[-Keymap] <string>] [[-LiteralPath] <string>] [
 
 ## DESCRIPTION
 
-Google 日本語入力が使うキー設定を選択する。
+Google日本語入力が使うキー設定を選択する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Set-WUGoogleJapaneseInputKeymap
 ```
 
-Google 日本語入力が使うキー設定を選択する。
+Google日本語入力が使うキー設定を選択する。
 
 ## PARAMETERS
 
@@ -149,7 +149,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

@@ -13,7 +13,7 @@ title: Set-WUWheelScrollLines
 
 ## SYNOPSIS
 
-マウスホイールの 1 段階あたりの行数を設定する。
+マウスホイールの1段階あたりの行数を設定する。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Set-WUWheelScrollLines [-Lines] <uint> [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-マウスホイールの 1 段階あたりの行数を設定する。
+マウスホイールの1段階あたりの行数を設定する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Set-WUWheelScrollLines -Lines 3
 ```
 
-マウスホイールの 1 段階あたりの行数を設定する。
+マウスホイールの1段階あたりの行数を設定する。
 
 ## PARAMETERS
 
@@ -63,7 +63,7 @@ HelpMessage: ''
 
 ### -Lines
 
-ホイールの 1 段階あたりの行数を指定する。
+ホイールの1段階あたりの行数を指定する。
 
 ```yaml
 Type: System.UInt32
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

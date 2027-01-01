@@ -30,13 +30,13 @@ Set-WURegistryProperty [-Path] <string> [-Name] <string> [-Value] <Object> [-Typ
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Set-WURegistryProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Example' -Name 'Enabled' -Value 1 -Type DWord
 ```
 
-Enabled というレジストリのプロパティを作成又は更新する。
+Enabledというレジストリのプロパティを作成又は更新する。
 
 ## PARAMETERS
 
@@ -127,7 +127,7 @@ HelpMessage: ''
 
 ### -Type
 
-String、ExpandString、Binary、DWord、MultiString 又は QWord を指定する。
+String、ExpandString、Binary、DWord、MultiString又はQWordを指定する。
 
 ```yaml
 Type: System.String
@@ -191,7 +191,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

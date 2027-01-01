@@ -13,7 +13,7 @@ title: Invoke-WUGitConfigSetHttpBuffer
 
 ## SYNOPSIS
 
-Git の HTTP 要求のバッファーサイズをバイト単位で設定する。
+GitのHTTP要求のバッファーサイズをバイト単位で設定する。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Invoke-WUGitConfigSetHttpBuffer [-Bytes] <int> [[-Path] <string>] [-Local] [-Wha
 
 ## DESCRIPTION
 
-Git の HTTP 要求のバッファーサイズをバイト単位で設定する。
+GitのHTTP要求のバッファーサイズをバイト単位で設定する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUGitConfigSetHttpBuffer -Bytes 524288
 ```
 
-Git の HTTP 要求のバッファーサイズをバイト単位で設定する。
+GitのHTTP要求のバッファーサイズをバイト単位で設定する。
 
 ## PARAMETERS
 
@@ -149,7 +149,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

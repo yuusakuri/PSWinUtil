@@ -25,11 +25,11 @@ ConvertTo-WUNativeCommandArgument [-Argument] <string[]> [<CommonParameters>]
 
 ## DESCRIPTION
 
-Windows PowerShell では、空のネイティブコマンドの引数を保持するために、明示的な一対の引用符を返す。その他の値及びその他の PowerShell のエディションでは、値を変更せずに返す。
+Windows PowerShellでは、空のネイティブコマンドの引数を保持するために、明示的な一対の引用符を返す。その他の値及びその他のPowerShellのエディションでは、値を変更せずに返す。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 ConvertTo-WUNativeCommandArgument -Argument ''
@@ -37,7 +37,7 @@ ConvertTo-WUNativeCommandArgument -Argument ''
 
 空の値を保持する引数の表現を返す。
 
-### 例 2
+### 例2
 
 ```powershell
 'first', '', 'third' | ConvertTo-WUNativeCommandArgument
@@ -70,7 +70,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

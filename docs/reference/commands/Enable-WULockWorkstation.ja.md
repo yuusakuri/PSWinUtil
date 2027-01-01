@@ -25,11 +25,11 @@ Enable-WULockWorkstation [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-ワークステーションのロックに Enable オプションを適用する。レジストリの変更は、レジストリのプロパティを扱うコマンドが行う。
+ワークステーションのロックにEnableオプションを適用する。レジストリの変更は、レジストリのプロパティを扱うコマンドが行う。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Enable-WULockWorkstation
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

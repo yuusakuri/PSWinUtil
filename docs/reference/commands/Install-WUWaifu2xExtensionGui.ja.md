@@ -13,7 +13,7 @@ title: Install-WUWaifu2xExtensionGui
 
 ## SYNOPSIS
 
-Waifu2x-Extension-GUI のポータブル版の最新の安定版リリースをインストールする。
+Waifu2x-Extension-GUIのポータブル版の最新の安定版リリースをインストールする。
 
 ## SYNTAX
 
@@ -25,11 +25,11 @@ Install-WUWaifu2xExtensionGui [[-Destination] <string>] [-WhatIf] [-Confirm] [<C
 
 ## DESCRIPTION
 
-GitHub 上の発行元から Windows x64 用の完全版のリリースをダウンロードし、SHA-256 ダイジェストを検証して、バージョンごとのフォルダーに展開する。そのリリースの既存のインストールがある場合は、それを再利用する。その他のリリース及びその設定は、それぞれのフォルダーに残る。
+GitHub上の発行元からWindows x64用の完全版のリリースをダウンロードし、SHA-256ダイジェストを検証して、バージョンごとのフォルダーに展開する。そのリリースの既存のインストールがある場合は、それを再利用する。その他のリリース及びその設定は、それぞれのフォルダーに残る。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUWaifu2xExtensionGui
@@ -63,7 +63,7 @@ HelpMessage: ''
 
 ### -Destination
 
-バージョンごとのインストールを格納する親ディレクトリを指定する。既定値は、現在のユーザーのローカルの Programs ディレクトリの下にある Waifu2x-Extension-GUI フォルダーである。
+バージョンごとのインストールを格納する親ディレクトリを指定する。既定値は、現在のユーザーのローカルのProgramsディレクトリの下にあるWaifu2x-Extension-GUIフォルダーである。
 
 ```yaml
 Type: System.String
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

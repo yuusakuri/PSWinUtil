@@ -13,7 +13,7 @@ title: Repair-WUUsbDisk
 
 ## SYNOPSIS
 
-オフライン又は読み取り専用の USB ディスクを、再びアクセスできるようにする。
+オフライン又は読み取り専用のUSBディスクを、再びアクセスできるようにする。
 
 ## SYNTAX
 
@@ -25,25 +25,25 @@ Repair-WUUsbDisk [[-DiskNumber] <int[]>] [-WhatIf] [-Confirm] [<CommonParameters
 
 ## DESCRIPTION
 
-各 USB ディスク及びそのパーティションをオンラインにし、ディスクの読み取り専用属性を解除し、ドライブ文字のない各データパーティションにドライブ文字を割り当てる。既存のデータは残す。DiskNumber を省略した場合は、接続されている全ての USB ディスクを修復する。USB で接続されていないディスクは拒否する。このコマンドは管理者権限のセッションで実行する。パーティションテーブル又はファイルシステムが壊れている場合は、Format-WUUsbDisk を使う。
+各USBディスク及びそのパーティションをオンラインにし、ディスクの読み取り専用属性を解除し、ドライブ文字のない各データパーティションにドライブ文字を割り当てる。既存のデータは残す。DiskNumberを省略した場合は、接続されている全てのUSBディスクを修復する。USBで接続されていないディスクは拒否する。このコマンドは管理者権限のセッションで実行する。パーティションテーブル又はファイルシステムが壊れている場合は、Format-WUUsbDiskを使う。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Repair-WUUsbDisk
 ```
 
-接続されている全ての USB ディスクを修復する。
+接続されている全てのUSBディスクを修復する。
 
-### 例 2
+### 例2
 
 ```powershell
 Repair-WUUsbDisk -DiskNumber 1
 ```
 
-USB ディスク 1 をオンラインにし、読み取り専用属性を解除し、足りないドライブ文字を割り当てる。
+USBディスク1をオンラインにし、読み取り専用属性を解除し、足りないドライブ文字を割り当てる。
 
 ## PARAMETERS
 
@@ -71,7 +71,7 @@ HelpMessage: ''
 
 ### -DiskNumber
 
-修復する USB ディスクの番号を、Get-Disk が表示する番号で指定する。
+修復するUSBディスクの番号を、Get-Diskが表示する番号で指定する。
 
 ```yaml
 Type: System.Int32[]
@@ -115,7 +115,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

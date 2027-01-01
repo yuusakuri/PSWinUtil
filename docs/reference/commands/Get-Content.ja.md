@@ -13,7 +13,7 @@ title: Get-Content
 
 ## SYNOPSIS
 
-既定のファイルエンコーディングを UTF-8 としてコンテンツを取得する。
+既定のファイルエンコーディングをUTF-8としてコンテンツを取得する。
 
 ## SYNTAX
 
@@ -37,19 +37,19 @@ Get-Content -LiteralPath <string[]> [-ReadCount <long>] [-TotalCount <long>] [-T
 
 ## DESCRIPTION
 
-Windows PowerShell 5.1 のパラメーターを持つ、Microsoft.PowerShell.Management の Get-Content のプロキシである。Encoding を省略した場合、ファイルシステムのテキストを UTF-8 としてデコードする。Encoding を明示的に指定した場合及びファイルシステム以外のプロバイダーでは、元のコマンドレットの動作を変えない。元のコマンドレットは、Microsoft.PowerShell.Management\Get-Content として引き続き使える。PSWinUtil は、この関数を Windows PowerShell Desktop のセッションにだけ配置する。
+Windows PowerShell 5.1のパラメーターを持つ、Microsoft.PowerShell.ManagementのGet-Contentのプロキシである。Encodingを省略した場合、ファイルシステムのテキストをUTF-8としてデコードする。Encodingを明示的に指定した場合及びファイルシステム以外のプロバイダーでは、元のコマンドレットの動作を変えない。元のコマンドレットは、Microsoft.PowerShell.Management\Get-Contentとして引き続き使える。PSWinUtilは、この関数をWindows PowerShell Desktopのセッションにだけ配置する。
 
-Disable-WUCommandOverride は、元のコマンドレットが解決されるように、この関数をセッションから削除する。Enable-WUCommandOverride は、この関数を元に戻す。
+Disable-WUCommandOverrideは、元のコマンドレットが解決されるように、この関数をセッションから削除する。Enable-WUCommandOverrideは、この関数を元に戻す。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Get-Content -Path 'C:\Data\message.txt'
 ```
 
-Encoding を省略した場合、ファイルを UTF-8 として読み取る。
+Encodingを省略した場合、ファイルをUTF-8として読み取る。
 
 ## PARAMETERS
 
@@ -97,7 +97,7 @@ HelpMessage: ''
 
 ### -Encoding
 
-既定の UTF-8 の代わりに、入力のエンコーディングを明示的に指定する。
+既定のUTF-8の代わりに、入力のエンコーディングを明示的に指定する。
 
 ```yaml
 Type: Microsoft.PowerShell.Commands.FileSystemCmdletProviderEncoding
@@ -288,7 +288,7 @@ HelpMessage: ''
 
 ### -Stream
 
-NTFS の代替データストリームを指定する。
+NTFSの代替データストリームを指定する。
 
 ```yaml
 Type: System.String
@@ -397,7 +397,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

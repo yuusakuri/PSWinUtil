@@ -13,7 +13,7 @@ title: Unregister-WUStartupEntry
 
 ## SYNOPSIS
 
-Windows のスタートアップの項目の登録を解除する。
+Windowsのスタートアップの項目の登録を解除する。
 
 ## SYNTAX
 
@@ -26,25 +26,25 @@ Unregister-WUStartupEntry [-Name] <string> [[-Scope] <string[]>] [-WhatIf] [-Con
 
 ## DESCRIPTION
 
-選択した一つ以上の Run レジストリキーから、一つのスタートアップの項目を削除する。項目が存在しない場合は何も変更しない。このコマンドは、管理者権限のプロセスを開始しない。
+選択した一つ以上のRunレジストリキーから、一つのスタートアップの項目を削除する。項目が存在しない場合は何も変更しない。このコマンドは、管理者権限のプロセスを開始しない。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Unregister-WUStartupEntry -Name 'ExampleApp' -Scope User
 ```
 
-現在のユーザーのスタートアップの項目から ExampleApp を削除する。
+現在のユーザーのスタートアップの項目からExampleAppを削除する。
 
-### 例 2
+### 例2
 
 ```powershell
 Unregister-WUStartupEntry -Name 'ExampleApp' -Scope User, Machine
 ```
 
-現在のユーザー及びローカルマシンのスタートアップの項目から ExampleApp を削除する。
+現在のユーザー及びローカルマシンのスタートアップの項目からExampleAppを削除する。
 
 ## PARAMETERS
 
@@ -93,7 +93,7 @@ HelpMessage: ''
 
 ### -Scope
 
-User 及び Machine のうち一つ以上を指定する。既定値は User である。
+User及びMachineのうち一つ以上を指定する。既定値はUserである。
 
 ```yaml
 Type: System.String[]
@@ -136,7 +136,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

@@ -13,7 +13,7 @@ title: Get-WUKeyboardRemapping
 
 ## SYNOPSIS
 
-構成されている Windows のキーボードのスキャンコードの割り当てを読み取る。
+構成されているWindowsのキーボードのスキャンコードの割り当てを読み取る。
 
 ## SYNTAX
 
@@ -25,11 +25,11 @@ Get-WUKeyboardRemapping [<CommonParameters>]
 
 ## DESCRIPTION
 
-マシンの Scancode Map のレジストリ値を読み取って検証し、各割り当てを返す。レジストリの変更がキーボードの入力に反映されるには、Windows を再起動する必要がある。
+マシンのScancode Mapのレジストリ値を読み取って検証し、各割り当てを返す。レジストリの変更がキーボードの入力に反映されるには、Windowsを再起動する必要がある。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Get-WUKeyboardRemapping
@@ -41,7 +41,7 @@ Get-WUKeyboardRemapping
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

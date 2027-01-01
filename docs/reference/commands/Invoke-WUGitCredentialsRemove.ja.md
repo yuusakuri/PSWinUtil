@@ -13,7 +13,7 @@ title: Invoke-WUGitCredentialsRemove
 
 ## SYNOPSIS
 
-保存されている HTTPS の Git の資格情報を、構成されている資格情報ヘルパーから削除する。
+保存されているHTTPSのGitの資格情報を、構成されている資格情報ヘルパーから削除する。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Invoke-WUGitCredentialsRemove [-RepositoryUri] <uri> [[-Path] <string>] [-Remove
 
 ## DESCRIPTION
 
-保存されている HTTPS の Git の資格情報を、構成されている資格情報ヘルパーから削除する。
+保存されているHTTPSのGitの資格情報を、構成されている資格情報ヘルパーから削除する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUGitCredentialsRemove -RepositoryUri 'https://example.com/team/project.git' -WhatIf
 ```
 
-保存されている HTTPS の Git の資格情報を、構成されている資格情報ヘルパーから削除する。
+保存されているHTTPSのGitの資格情報を、構成されている資格情報ヘルパーから削除する。
 
 ## PARAMETERS
 
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### -RepositoryUri
 
-HTTPS のリポジトリの URL を指定する。資格情報ヘルパーは、構成されたホスト及びパスの照合規則を使う。
+HTTPSのリポジトリのURLを指定する。資格情報ヘルパーは、構成されたホスト及びパスの照合規則を使う。
 
 ```yaml
 Type: System.Uri
@@ -149,7 +149,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

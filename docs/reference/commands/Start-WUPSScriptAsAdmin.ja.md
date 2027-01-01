@@ -13,7 +13,7 @@ title: Start-WUPSScriptAsAdmin
 
 ## SYNOPSIS
 
-PowerShell スクリプトを管理者として開始する。
+PowerShellスクリプトを管理者として開始する。
 
 ## SYNTAX
 
@@ -33,41 +33,41 @@ Start-WUPSScriptAsAdmin -LiteralPath <string> [-ArgumentList <string[]>] [-WhatI
 
 ## DESCRIPTION
 
-.ps1 ファイルを検証し、RunAs 動詞を指定した Start-Process を使って、別の Windows PowerShell のプロセスで開始する。スクリプトの引数はコマンドにエンコードするので、各文字列の値はそのまま保たれる。
+.ps1ファイルを検証し、RunAs動詞を指定したStart-Processを使って、別のWindows PowerShellのプロセスで開始する。スクリプトの引数はコマンドにエンコードするので、各文字列の値はそのまま保たれる。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Start-WUPSScriptAsAdmin -Path '.\setup.ps1' -ArgumentList 'install', 'C:\Program Files\My App'
 ```
 
-管理者権限の Windows PowerShell のプロセスで setup.ps1 を開始する。
+管理者権限のWindows PowerShellのプロセスでsetup.ps1を開始する。
 
-### 例 2
+### 例2
 
 ```powershell
 Start-WUPSScriptAsAdmin -Path '.\setup.ps1' -WhatIf
 ```
 
-プロセスを開始せずに、setup.ps1 を検証し、管理者権限での開始の操作を表示する。
+プロセスを開始せずに、setup.ps1を検証し、管理者権限での開始の操作を表示する。
 
-### 例 3
+### 例3
 
 ```powershell
 Start-WUPSScriptAsAdmin -Path '.\setup.txt'
 ```
 
-入力ファイルの拡張子が .ps1 でないので、エラーを報告する。
+入力ファイルの拡張子が.ps1でないので、エラーを報告する。
 
-### 例 4
+### 例4
 
 ```powershell
 Start-WUPSScriptAsAdmin -LiteralPath '.\setup[local].ps1'
 ```
 
-管理者権限の Windows PowerShell のプロセスで、正確に指定したスクリプトファイルを開始する。
+管理者権限のWindows PowerShellのプロセスで、正確に指定したスクリプトファイルを開始する。
 
 ## PARAMETERS
 
@@ -116,7 +116,7 @@ HelpMessage: ''
 
 ### -LiteralPath
 
-開始する .ps1 ファイルを、ワイルドカードとして解釈せずに指定する。
+開始する.ps1ファイルを、ワイルドカードとして解釈せずに指定する。
 
 ```yaml
 Type: System.String
@@ -139,7 +139,7 @@ HelpMessage: ''
 
 ### -Path
 
-開始する .ps1 ファイルを指定する。ワイルドカードは、ちょうど一つのファイルに解決される場合に使える。
+開始する.ps1ファイルを指定する。ワイルドカードは、ちょうど一つのファイルに解決される場合に使える。
 
 ```yaml
 Type: System.String
@@ -183,7 +183,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

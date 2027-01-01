@@ -13,7 +13,7 @@ title: Invoke-WUGitSubmoduleUpdate
 
 ## SYNOPSIS
 
-選択した Git のサブモジュールを初期化して更新する。
+選択したGitのサブモジュールを初期化して更新する。
 
 ## SYNTAX
 
@@ -33,17 +33,17 @@ Invoke-WUGitSubmoduleUpdate -All [-Recurse] [-Path <string>] [-WhatIf] [-Confirm
 
 ## DESCRIPTION
 
-選択した Git のサブモジュールを初期化して更新する。
+選択したGitのサブモジュールを初期化して更新する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUGitSubmoduleUpdate -SubmodulePath modules/example
 ```
 
-選択した Git のサブモジュールを初期化して更新する。
+選択したGitのサブモジュールを初期化して更新する。
 
 ## PARAMETERS
 
@@ -177,7 +177,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

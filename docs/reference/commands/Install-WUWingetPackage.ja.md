@@ -13,7 +13,7 @@ title: Install-WUWingetPackage
 
 ## SYNOPSIS
 
-Windows パッケージマネージャーで、正確に指定したパッケージをインストールする。
+Windowsパッケージマネージャーで、正確に指定したパッケージをインストールする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Install-WUWingetPackage [-Id] <string> [-Version <string>] [-WhatIf] [-Confirm] 
 
 ## DESCRIPTION
 
-指定したパッケージ ID について winget install を実行する。このコマンドは、常にパッケージ ID の完全な一致を要求し、ソース及びパッケージの契約に同意する。Windows パッケージマネージャーは自動ではインストールしない。
+指定したパッケージIDについてwinget installを実行する。このコマンドは、常にパッケージIDの完全な一致を要求し、ソース及びパッケージの契約に同意する。Windowsパッケージマネージャーは自動ではインストールしない。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUWingetPackage -Id 'Microsoft.PowerShell'
 ```
 
-ID が完全に Microsoft.PowerShell と一致するパッケージをインストールし、必要な契約に同意する。
+IDが完全にMicrosoft.PowerShellと一致するパッケージをインストールし、必要な契約に同意する。
 
 ## PARAMETERS
 
@@ -63,7 +63,7 @@ HelpMessage: ''
 
 ### -Id
 
-インストールする、Windows パッケージマネージャーの正確なパッケージ ID を指定する。
+インストールする、Windowsパッケージマネージャーの正確なパッケージIDを指定する。
 
 ```yaml
 Type: System.String
@@ -84,7 +84,7 @@ HelpMessage: ''
 
 ### -Version
 
-パッケージの正確なバージョンを指定する。既定値は、WinGet が提供する最新のバージョンである。
+パッケージの正確なバージョンを指定する。既定値は、WinGetが提供する最新のバージョンである。
 
 ```yaml
 Type: System.String
@@ -127,7 +127,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

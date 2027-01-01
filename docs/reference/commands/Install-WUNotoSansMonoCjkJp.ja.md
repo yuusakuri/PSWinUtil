@@ -13,7 +13,7 @@ title: Install-WUNotoSansMonoCjkJp
 
 ## SYNOPSIS
 
-現在の Windows ユーザーに Noto Sans Mono CJK JP をインストールする。
+現在のWindowsユーザーにNoto Sans Mono CJK JPをインストールする。
 
 ## SYNTAX
 
@@ -25,11 +25,11 @@ Install-WUNotoSansMonoCjkJp [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-現在の Windows ユーザーに Noto Sans Mono CJK JP をインストールする。
+現在のWindowsユーザーにNoto Sans Mono CJK JPをインストールする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUNotoSansMonoCjkJp
@@ -83,7 +83,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

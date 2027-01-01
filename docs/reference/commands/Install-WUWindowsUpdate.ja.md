@@ -13,7 +13,7 @@ title: Install-WUWindowsUpdate
 
 ## SYNOPSIS
 
-選択した分類の Windows の更新プログラムを、再起動せずにインストールする。
+選択した分類のWindowsの更新プログラムを、再起動せずにインストールする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Install-WUWindowsUpdate [[-UpdateType] <string>] [-WhatIf] [-Confirm] [<CommonPa
 
 ## DESCRIPTION
 
-選択した分類の Windows の更新プログラムを、再起動せずにインストールする。排他的な更新プログラムは個別にインストールする。まとめてインストールした更新プログラムで再起動が必要になった場合は、インストールした更新プログラム及び保留中の更新プログラムのタイトルを返す。
+選択した分類のWindowsの更新プログラムを、再起動せずにインストールする。排他的な更新プログラムは個別にインストールする。まとめてインストールした更新プログラムで再起動が必要になった場合は、インストールした更新プログラム及び保留中の更新プログラムのタイトルを返す。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUWindowsUpdate
 ```
 
-選択した分類の Windows の更新プログラムを、再起動せずにインストールする。
+選択した分類のWindowsの更新プログラムを、再起動せずにインストールする。
 
 ## PARAMETERS
 
@@ -63,7 +63,7 @@ HelpMessage: ''
 
 ### -UpdateType
 
-品質更新プログラム又は Windows 11 の機能更新プログラムを選択する。
+品質更新プログラム又はWindows 11の機能更新プログラムを選択する。
 
 ```yaml
 Type: System.String
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

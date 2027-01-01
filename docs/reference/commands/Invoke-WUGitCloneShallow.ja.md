@@ -13,7 +13,7 @@ title: Invoke-WUGitCloneShallow
 
 ## SYNOPSIS
 
-履歴を制限して Git リポジトリをクローンする。
+履歴を制限してGitリポジトリをクローンする。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Invoke-WUGitCloneShallow [-Repository] <string> [-Destination] <string> [[-Depth
 
 ## DESCRIPTION
 
-履歴を制限して Git リポジトリをクローンする。
+履歴を制限してGitリポジトリをクローンする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUGitCloneShallow -Repository https://example.com/project.git -Destination '.\project'
 ```
 
-履歴を制限して Git リポジトリをクローンする。
+履歴を制限してGitリポジトリをクローンする。
 
 ## PARAMETERS
 
@@ -127,7 +127,7 @@ HelpMessage: ''
 
 ### -Repository
 
-リポジトリの URL 又はローカルのリポジトリのパスを指定する。
+リポジトリのURL又はローカルのリポジトリのパスを指定する。
 
 ```yaml
 Type: System.String
@@ -170,7 +170,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

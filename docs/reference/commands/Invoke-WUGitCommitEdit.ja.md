@@ -13,7 +13,7 @@ title: Invoke-WUGitCommitEdit
 
 ## SYNOPSIS
 
-選択した一つの Git のコミットで一時停止する対話型のリベースを開始する。
+選択した一つのGitのコミットで一時停止する対話型のリベースを開始する。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Invoke-WUGitCommitEdit [-Revision] <string> [[-Path] <string>] [-WhatIf] [-Confi
 
 ## DESCRIPTION
 
-選択した一つの Git のコミットで一時停止する対話型のリベースを開始する。
+選択した一つのGitのコミットで一時停止する対話型のリベースを開始する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUGitCommitEdit -Revision HEAD~1
 ```
 
-選択した一つの Git のコミットで一時停止する対話型のリベースを開始する。
+選択した一つのGitのコミットで一時停止する対話型のリベースを開始する。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### -Revision
 
-Git のリビジョンを指定する。
+Gitのリビジョンを指定する。
 
 ```yaml
 Type: System.String
@@ -128,7 +128,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

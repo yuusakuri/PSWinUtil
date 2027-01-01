@@ -13,7 +13,7 @@ title: Install-WUGo
 
 ## SYNOPSIS
 
-Windows パッケージマネージャーで Go をインストールする。
+WindowsパッケージマネージャーでGoをインストールする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Install-WUGo [[-Version] <string>] [[-PackageId] <string>] [-WhatIf] [-Confirm] 
 
 ## DESCRIPTION
 
-WinGet のパッケージ ID が完全に一致する GoLang.Go パッケージをインストールする。Version は正確なリリースを選択する。PackageId では、別のリリース系列の WinGet パッケージを選択できる。
+WinGetのパッケージIDが完全に一致するGoLang.Goパッケージをインストールする。Versionは正確なリリースを選択する。PackageIdでは、別のリリース系列のWinGetパッケージを選択できる。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUGo
 ```
 
-Windows パッケージマネージャーで Go をインストールする。
+WindowsパッケージマネージャーでGoをインストールする。
 
 ## PARAMETERS
 
@@ -63,7 +63,7 @@ HelpMessage: ''
 
 ### -PackageId
 
-別のリリース系列の、WinGet の正確なパッケージ ID を指定する。
+別のリリース系列の、WinGetの正確なパッケージIDを指定する。
 
 ```yaml
 Type: System.String
@@ -84,7 +84,7 @@ HelpMessage: ''
 
 ### -Version
 
-パッケージの正確なバージョンを指定する。既定値は、WinGet が提供する最新のバージョンである。
+パッケージの正確なバージョンを指定する。既定値は、WinGetが提供する最新のバージョンである。
 
 ```yaml
 Type: System.String
@@ -127,7 +127,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

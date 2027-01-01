@@ -13,7 +13,7 @@ title: Set-WUTaskbarSearchMode
 
 ## SYNOPSIS
 
-Windows 11 のタスクバーの検索の表示方法を設定する。
+Windows 11のタスクバーの検索の表示方法を設定する。
 
 ## SYNTAX
 
@@ -25,11 +25,11 @@ Set-WUTaskbarSearchMode [-Mode] <string> [-WhatIf] [-Confirm] [<CommonParameters
 
 ## DESCRIPTION
 
-現在のユーザーのタスクバーの検索のレジストリ値を Hidden、Icon 又は SearchBox に設定する。エクスプローラーは再起動しない。表示上の結果及び現在のビルドでのレジストリの対応付けは、サポートしている Windows 11 Home 及び Pro のビルドで引き続き検証が必要である。
+現在のユーザーのタスクバーの検索のレジストリ値をHidden、Icon又はSearchBoxに設定する。エクスプローラーは再起動しない。表示上の結果及び現在のビルドでのレジストリの対応付けは、サポートしているWindows 11 Home及びProのビルドで引き続き検証が必要である。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Set-WUTaskbarSearchMode -Mode Icon
@@ -63,7 +63,7 @@ HelpMessage: ''
 
 ### -Mode
 
-Hidden、Icon 又は SearchBox を指定する。
+Hidden、Icon又はSearchBoxを指定する。
 
 ```yaml
 Type: System.String
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

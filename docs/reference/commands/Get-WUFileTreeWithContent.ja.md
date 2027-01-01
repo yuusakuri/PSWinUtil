@@ -13,7 +13,7 @@ title: Get-WUFileTreeWithContent
 
 ## SYNOPSIS
 
-ファイルツリーを一覧表示し、各ファイルの UTF-8 のテキストの内容を読み取る。
+ファイルツリーを一覧表示し、各ファイルのUTF-8のテキストの内容を読み取る。
 
 ## SYNTAX
 
@@ -33,13 +33,13 @@ Get-WUFileTreeWithContent [-LiteralPath] <string[]> [-MinDepth <int>] [-MaxDepth
 
 ## DESCRIPTION
 
-一つ以上のパスからファイル及びディレクトリを取得する。Path ではワイルドカードを使えるが、LiteralPath では正確なパスを使う。ディレクトリの子は再帰的に読み取る。既定では、各項目を PSWinUtil.FileTreeContent オブジェクトとして返す。テキストファイルは厳密な UTF-8 のデコードで読み取る。有効な UTF-8 でないファイル又は null 文字を含むファイルは、Content の値を null として返す。
+一つ以上のパスからファイル及びディレクトリを取得する。Pathではワイルドカードを使えるが、LiteralPathでは正確なパスを使う。ディレクトリの子は再帰的に読み取る。既定では、各項目をPSWinUtil.FileTreeContentオブジェクトとして返す。テキストファイルは厳密なUTF-8のデコードで読み取る。有効なUTF-8でないファイル又はnull文字を含むファイルは、Contentの値をnullとして返す。
 
-AsXml を指定した場合、このコマンドは documents の開始要素、各項目についてエスケープした一つの document 要素、及び documents の終了要素を書き出す。各 XML の断片は、それぞれ別のパイプラインの値になる。ディレクトリのシンボリックリンク又はジャンクションは返すが、その中はたどらない。
+AsXmlを指定した場合、このコマンドはdocumentsの開始要素、各項目についてエスケープした一つのdocument要素、及びdocumentsの終了要素を書き出す。各XMLの断片は、それぞれ別のパイプラインの値になる。ディレクトリのシンボリックリンク又はジャンクションは返すが、その中はたどらない。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Get-WUFileTreeWithContent
@@ -47,35 +47,35 @@ Get-WUFileTreeWithContent
 
 現在の場所の下にある項目を取得する。
 
-### 例 2
+### 例2
 
 ```powershell
 Get-WUFileTreeWithContent -LiteralPath 'C:\MyProject\src' -MaxDepth 3
 ```
 
-深さ 1 から深さ 3 までの項目のオブジェクトを取得する。
+深さ1から深さ3までの項目のオブジェクトを取得する。
 
-### 例 3
+### 例3
 
 ```powershell
 Get-WUFileTreeWithContent -LiteralPath 'C:\MyProject\src' -MinDepth 0 -MaxDepth 3 -AsXml
 ```
 
-入力したディレクトリ及びその子孫を XML の断片として取得する。
+入力したディレクトリ及びその子孫をXMLの断片として取得する。
 
-### 例 4
+### 例4
 
 ```powershell
 Get-WUFileTreeWithContent -Path 'C:\MyProject\src\*.ps1'
 ```
 
-ワイルドカードを含むパスで選択した各 PowerShell スクリプトを取得する。
+ワイルドカードを含むパスで選択した各PowerShellスクリプトを取得する。
 
 ## PARAMETERS
 
 ### -AsXml
 
-PSWinUtil.FileTreeContent オブジェクトの代わりに、エスケープした XML の断片を書き出す。
+PSWinUtil.FileTreeContentオブジェクトの代わりに、エスケープしたXMLの断片を書き出す。
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
@@ -96,7 +96,7 @@ HelpMessage: ''
 
 ### -LiteralPath
 
-一つ以上のファイルシステムのパスをそのまま指定する。ワイルドカードは使えない。
+一つ以上のファイルシステムのパスをそのまま指定する。
 
 ```yaml
 Type: System.String[]
@@ -119,7 +119,7 @@ HelpMessage: ''
 
 ### -MaxDepth
 
-返すディレクトリの最大の深さを指定する。0 を指定すると最大の深さを制限しない。既定値は 2147483647 で、実質的に無制限である。このパラメーターは、直接指定したファイルを除外しない。
+返すディレクトリの最大の深さを指定する。0を指定すると最大の深さを制限しない。既定値は2147483647で、実質的に無制限である。このパラメーターは、直接指定したファイルを除外しない。
 
 ```yaml
 Type: System.Int32
@@ -140,7 +140,7 @@ HelpMessage: ''
 
 ### -MinDepth
 
-返すディレクトリの最小の深さを指定する。入力したディレクトリの深さは 0、その直下の子の深さは 1 である。既定値は 1 である。このパラメーターは、直接指定したファイルを除外しない。
+返すディレクトリの最小の深さを指定する。入力したディレクトリの深さは0、その直下の子の深さは1である。既定値は1である。このパラメーターは、直接指定したファイルを除外しない。
 
 ```yaml
 Type: System.Int32
@@ -182,7 +182,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

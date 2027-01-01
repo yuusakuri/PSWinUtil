@@ -13,7 +13,7 @@ title: Get-WUStartupEntry
 
 ## SYNOPSIS
 
-Windows のスタートアップの項目を取得する。
+Windowsのスタートアップの項目を取得する。
 
 ## SYNTAX
 
@@ -25,25 +25,25 @@ Get-WUStartupEntry [[-Name] <string>] [[-Scope] <string[]>] [<CommonParameters>]
 
 ## DESCRIPTION
 
-現在のユーザー及びローカルマシンの一つ以上の Run レジストリキーから、スタートアップのコマンドラインを取得する。コマンドラインは、保存されているとおりに返し、解析しない。
+現在のユーザー及びローカルマシンの一つ以上のRunレジストリキーから、スタートアップのコマンドラインを取得する。コマンドラインは、保存されているとおりに返す。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Get-WUStartupEntry -Name 'ExampleApp' -Scope User
 ```
 
-ExampleApp という名前の、現在のユーザーのスタートアップの項目を取得する。
+ExampleAppという名前の、現在のユーザーのスタートアップの項目を取得する。
 
-### 例 2
+### 例2
 
 ```powershell
 Get-WUStartupEntry -Name 'ExampleApp' -Scope User, Machine
 ```
 
-現在のユーザー及びローカルマシンのスタートアップの項目から ExampleApp を取得する。
+現在のユーザー及びローカルマシンのスタートアップの項目からExampleAppを取得する。
 
 ## PARAMETERS
 
@@ -70,7 +70,7 @@ HelpMessage: ''
 
 ### -Scope
 
-All、User 及び Machine のうち一つ以上を指定する。All は User 及び Machine を選択する。既定値は All である。
+All、User及びMachineのうち一つ以上を指定する。AllはUser及びMachineを選択する。既定値はAllである。
 
 ```yaml
 Type: System.String[]
@@ -91,7 +91,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

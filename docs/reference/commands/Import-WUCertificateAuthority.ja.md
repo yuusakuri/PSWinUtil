@@ -13,7 +13,7 @@ title: Import-WUCertificateAuthority
 
 ## SYNOPSIS
 
-公開 CA 証明書を Windows の信頼されたルートストアにインポートする。
+公開CA証明書をWindowsの信頼されたルートストアにインポートする。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Import-WUCertificateAuthority [-LiteralPath] <string> [[-Location] <string>]
 
 ## DESCRIPTION
 
-公開 CA 証明書を Windows の信頼されたルートストアにインポートする。
+公開CA証明書をWindowsの信頼されたルートストアにインポートする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Import-WUCertificateAuthority -LiteralPath '.\organization-root.cer' -WhatIf
 ```
 
-公開 CA 証明書を Windows の信頼されたルートストアにインポートする。
+公開CA証明書をWindowsの信頼されたルートストアにインポートする。
 
 ## PARAMETERS
 
@@ -149,7 +149,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

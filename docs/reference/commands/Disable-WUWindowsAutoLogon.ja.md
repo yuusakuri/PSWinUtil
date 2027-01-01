@@ -13,7 +13,7 @@ title: Disable-WUWindowsAutoLogon
 
 ## SYNOPSIS
 
-Windows の自動ログオンを無効にする。
+Windowsの自動ログオンを無効にする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Disable-WUWindowsAutoLogon [-PassThru] [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-Windows の自動ログオンを無効にしてから、その LSA パスワード、既定のユーザー名及び既定のドメインを削除する。このコマンドは、管理者権限のプロセスを開始しない。
+Windowsの自動ログオンを無効にしてから、そのLSAパスワード、既定のユーザー名及び既定のドメインを削除する。このコマンドは、管理者権限のプロセスを開始しない。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Disable-WUWindowsAutoLogon
 ```
 
-Windows の自動ログオンを無効にし、保存されているアカウント情報を削除する。
+Windowsの自動ログオンを無効にし、保存されているアカウント情報を削除する。
 
 ## PARAMETERS
 
@@ -63,7 +63,7 @@ HelpMessage: ''
 
 ### -PassThru
 
-変更後の Windows の自動ログオンの構成を、パスワードを含めずに返す。
+変更後のWindowsの自動ログオンの構成を、パスワードを含めずに返す。
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

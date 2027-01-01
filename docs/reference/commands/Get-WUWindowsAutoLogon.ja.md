@@ -13,7 +13,7 @@ title: Get-WUWindowsAutoLogon
 
 ## SYNOPSIS
 
-Windows の自動ログオンの構成を読み取る。
+Windowsの自動ログオンの構成を読み取る。
 
 ## SYNTAX
 
@@ -25,23 +25,23 @@ Get-WUWindowsAutoLogon [<CommonParameters>]
 
 ## DESCRIPTION
 
-Winlogon のレジストリキーから、有効かどうか、ユーザー名及び省略可能なドメインを取得する。パスワード及び LSA のプライベートデータは、読み取ることも返すこともない。
+Winlogonのレジストリキーから、有効かどうか、ユーザー名及び省略可能なドメインを取得する。パスワード及びLSAのプライベートデータは、読み取ることも返すこともない。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Get-WUWindowsAutoLogon
 ```
 
-現在の Windows の自動ログオンの構成を取得する。
+現在のWindowsの自動ログオンの構成を取得する。
 
 ## PARAMETERS
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

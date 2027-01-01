@@ -13,7 +13,7 @@ title: Install-WUMicrosoftOffice
 
 ## SYNOPSIS
 
-指定した Office 展開ツールの構成で Office をインストールする。
+指定したOffice展開ツールの構成でOfficeをインストールする。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Install-WUMicrosoftOffice [-ConfigurationPath] <string> [[-SetupPath] <string>] 
 
 ## DESCRIPTION
 
-指定した Office 展開ツールの構成で Office をインストールする。
+指定したOffice展開ツールの構成でOfficeをインストールする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUMicrosoftOffice -ConfigurationPath '.\office.xml'
 ```
 
-指定した Office 展開ツールの構成で Office をインストールする。
+指定したOffice展開ツールの構成でOfficeをインストールする。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### -SetupPath
 
-既存の Office 展開ツールの setup.exe を指定する。
+既存のOffice展開ツールのsetup.exeを指定する。
 
 ```yaml
 Type: System.String
@@ -128,7 +128,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

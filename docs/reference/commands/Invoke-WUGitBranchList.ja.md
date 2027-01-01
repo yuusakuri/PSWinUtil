@@ -13,7 +13,7 @@ title: Invoke-WUGitBranchList
 
 ## SYNOPSIS
 
-ローカル及びリモート追跡の Git ブランチを一覧表示する。
+ローカル及びリモート追跡のGitブランチを一覧表示する。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Invoke-WUGitBranchList [[-Path] <string>] [<CommonParameters>]
 
 ## DESCRIPTION
 
-ローカル及びリモート追跡の Git ブランチを一覧表示する。
+ローカル及びリモート追跡のGitブランチを一覧表示する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUGitBranchList
 ```
 
-ローカル及びリモート追跡の Git ブランチを一覧表示する。
+ローカル及びリモート追跡のGitブランチを一覧表示する。
 
 ## PARAMETERS
 
@@ -62,7 +62,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

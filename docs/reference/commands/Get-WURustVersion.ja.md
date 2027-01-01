@@ -13,7 +13,7 @@ title: Get-WURustVersion
 
 ## SYNOPSIS
 
-Rust コンパイラーの安定版のバージョンを一覧表示する。
+Rustコンパイラーの安定版のバージョンを一覧表示する。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Get-WURustVersion [-Latest] [<CommonParameters>]
 
 ## DESCRIPTION
 
-Rust コンパイラーの安定版のバージョンを一覧表示する。
+Rustコンパイラーの安定版のバージョンを一覧表示する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Get-WURustVersion
 ```
 
-Rust コンパイラーの安定版のバージョンを一覧表示する。
+Rustコンパイラーの安定版のバージョンを一覧表示する。
 
 ## PARAMETERS
 
@@ -62,7 +62,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

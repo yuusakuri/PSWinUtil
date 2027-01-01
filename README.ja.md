@@ -2,14 +2,14 @@
 
 [English](README.md) | 日本語
 
-PSWinUtil は、Windows の設定と開発ツールをスクリプトから構成するための、Windows PowerShell 5.1 のコマンド群です。
+PSWinUtilは、Windowsの設定と開発ツールをスクリプトから構成するための、Windows PowerShell 5.1のコマンド群です。
 
 次のことを行うコマンドがあります。
 
-- Windows のインターフェース、セキュリティ、サインイン及び通知の設定を変更する。
-- 環境変数、`PATH` の項目、レジストリのプロパティ、スタートアップの項目、キーの割り当て及び自動サインインを管理する。
-- UTF-8 のテキストファイル、パス、URI、SSH キー、ダウンロード及び開発ツールを扱う。
-- USB ディスクを修復及びフォーマットし、ISO イメージを書き込んで UEFI のブートメディアを作る。
+- Windowsのインターフェース、セキュリティ、サインイン及び通知の設定を変更する。
+- 環境変数、`PATH`の項目、レジストリのプロパティ、スタートアップの項目、キーの割り当て及び自動サインインを管理する。
+- UTF-8のテキストファイル、パス、URI、SSHキー、ダウンロード及び開発ツールを扱う。
+- USBディスクを修復及びフォーマットし、ISOイメージを書き込んでUEFIのブートメディアを作る。
 
 ## インストール
 
@@ -19,23 +19,23 @@ PSWinUtil は、Windows の設定と開発ツールをスクリプトから構�
 
 ### 実行ポリシー
 
-PSWinUtil には署名がありません。PowerShell が PSWinUtil を読み込むには、署名のないローカルのスクリプトを実行ポリシーで許可する必要があります。これは、以降の全てのインストール方法に当てはまります。最初に、Windows PowerShell で次のコマンドを実行してください。
+PSWinUtilには署名がありません。PowerShellがPSWinUtilを読み込むには、署名のないローカルのスクリプトを実行ポリシーで許可する必要があります。これは、以降の全てのインストール方法に当てはまります。最初に、Windows PowerShellで次のコマンドを実行してください。
 
 ```powershell
 Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
 ```
 
-このコマンドは、今のユーザーの実行ポリシーを `RemoteSigned` にして保存します。ただし、グループポリシーが実行ポリシーを設定している場合は、このコマンドでその設定を変えられません。
+このコマンドは、今のユーザーの実行ポリシーを`RemoteSigned`にして保存します。ただし、グループポリシーが実行ポリシーを設定している場合は、このコマンドでその設定を変えられません。
 
 ### インストーラー
 
-Windows PowerShell で次のコマンドを実行すると、最新の安定版を今のユーザーにインストールします。
+Windows PowerShellで次のコマンドを実行すると、最新の安定版を今のユーザーにインストールします。
 
 ```powershell
 irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1 | iex
 ```
 
-PSWinUtil を更新するときも、同じコマンドを実行します。インストール先は `Documents\WindowsPowerShell\Modules` です。
+PSWinUtilを更新するときも、同じコマンドを実行します。インストール先は`Documents\WindowsPowerShell\Modules`です。
 
 最新のプレビュー版をインストールします。
 
@@ -43,7 +43,7 @@ PSWinUtil を更新するときも、同じコマンドを実行します。イ�
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1))) -Prerelease
 ```
 
-`2.0.0` のような特定のバージョンをインストールします。
+`2.0.0`のような特定のバージョンをインストールします。
 
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1))) -Version 2.0.0
@@ -51,7 +51,7 @@ PSWinUtil を更新するときも、同じコマンドを実行します。イ�
 
 ### PowerShell Gallery
 
-PSWinUtil を今のユーザーにインストールします。
+PSWinUtilを今のユーザーにインストールします。
 
 ```powershell
 Install-Module -Name 'Microsoft.PowerShell.PSResourceGet' -Scope CurrentUser
@@ -65,41 +65,35 @@ Install-PSResource -Name 'PSWinUtil' -Scope CurrentUser -Repository PSGallery
 Install-PSResource -Name 'PSWinUtil' -Scope CurrentUser -Repository PSGallery -Prerelease
 ```
 
-### リリースの ZIP
+### リリースのZIP
 
-[リリース](https://github.com/yuusakuri/PSWinUtil/releases)から ZIP をダウンロードし、`Unblock-File` でブロックを解除してから展開し、同梱の `PSWinUtil.psd1` をフルパスで読み込みます。
+[リリース](https://github.com/yuusakuri/PSWinUtil/releases)からZIPをダウンロードし、`Unblock-File`でブロックを解除してから展開し、同梱の`PSWinUtil.psd1`をフルパスで読み込みます。
 
 ## 使い方
 
-PSWinUtil のコマンドの一覧を表示します。モジュールは、使うときに PowerShell が自動で読み込みます。
+PSWinUtilのコマンドの一覧を表示します。モジュールは、使うときにPowerShellが自動で読み込みます。
 
 ```powershell
 Get-Command -Module 'PSWinUtil'
 ```
 
-今のユーザーのプロファイルから環境変数を読み取ります。
+例えば、次のコマンドは、今のユーザーのPATHの末尾に`C:\Tools`を追加します。
 
 ```powershell
-Get-WUEnvironmentVariable -Name 'JAVA_HOME' -Scope User
+Add-WUPathEnvironmentVariable -Path 'C:\Tools' -Scope User
 ```
 
-保存する環境変数の変更を、実行せずに確認します。
+コマンドの全てのパラメーター、動作及び例は、`Get-Help`で表示します。ヘルプは、PowerShellのUIカルチャーに応じて日本語又は英語で表示します。
 
 ```powershell
-Set-WUEnvironmentVariable -Name 'MY_TOOL_HOME' -Value 'C:\Tools' -Scope User -WhatIf
-```
-
-コマンドの全てのパラメーター、動作及び例は、`Get-Help` で表示します。ヘルプは、PowerShell の UI カルチャーに応じて日本語又は英語で表示します。
-
-```powershell
-Get-Help -Name 'Set-WUEnvironmentVariable' -Full
+Get-Help -Name 'Add-WUPathEnvironmentVariable' -Full
 ```
 
 ## ドキュメント
 
 - [コマンドリファレンス](docs/reference/commands.ja.md)
-- [Android SDK のツールでバージョンに注意が必要な理由](docs/explanation/android-sdk.ja.md)
-- [PSWinUtil がソース、配布物及びテストを分ける仕組み](docs/explanation/architecture.ja.md)
+- [Android SDKのツールでバージョンに注意が必要な理由](docs/explanation/android-sdk.ja.md)
+- [PSWinUtilがソース、配布物及びテストを分ける仕組み](docs/explanation/architecture.ja.md)
 - [テスト計画書](docs/reference/test-plan.ja.md)と[テストモデル仕様書](docs/reference/test-model.ja.md)
 - [リリース手順](RELEASING.md)（英語のみ）
 - [変更履歴](CHANGELOG.md)（英語のみ）
@@ -110,4 +104,4 @@ Get-Help -Name 'Set-WUEnvironmentVariable' -Full
 
 ## ライセンス
 
-PSWinUtil のライセンスは [Apache License 2.0](LICENSE) です。
+PSWinUtilのライセンスは[Apache License 2.0](LICENSE)です。

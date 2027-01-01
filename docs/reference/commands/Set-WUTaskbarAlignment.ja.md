@@ -13,7 +13,7 @@ title: Set-WUTaskbarAlignment
 
 ## SYNOPSIS
 
-Windows 11 のタスクバーの配置を設定する。
+Windows 11のタスクバーの配置を設定する。
 
 ## SYNTAX
 
@@ -25,11 +25,11 @@ Set-WUTaskbarAlignment [-Alignment] <string> [-WhatIf] [-Confirm] [<CommonParame
 
 ## DESCRIPTION
 
-現在のユーザーのタスクバーの配置のレジストリ値を Left 又は Center に設定する。エクスプローラーは再起動しない。表示上の結果及び現在のビルドでのレジストリの対応付けは、サポートしている Windows 11 Home 及び Pro のビルドで引き続き検証が必要である。
+現在のユーザーのタスクバーの配置のレジストリ値をLeft又はCenterに設定する。エクスプローラーは再起動しない。表示上の結果及び現在のビルドでのレジストリの対応付けは、サポートしているWindows 11 Home及びProのビルドで引き続き検証が必要である。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Set-WUTaskbarAlignment -Alignment Left
@@ -41,7 +41,7 @@ Set-WUTaskbarAlignment -Alignment Left
 
 ### -Alignment
 
-Left 又は Center を指定する。
+Left又はCenterを指定する。
 
 ```yaml
 Type: System.String
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

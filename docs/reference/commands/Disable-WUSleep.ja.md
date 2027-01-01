@@ -29,7 +29,7 @@ Disable-WUSleep [[-PowerSource] <string>] [-WhatIf] [-Confirm] [<CommonParameter
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Disable-WUSleep -PowerSource AC
@@ -61,7 +61,7 @@ HelpMessage: ''
 
 ### -PowerSource
 
-AC 電源、バッテリー又はその両方を選択する。
+AC電源、バッテリー又はその両方を選択する。
 
 ```yaml
 Type: System.String
@@ -104,7 +104,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

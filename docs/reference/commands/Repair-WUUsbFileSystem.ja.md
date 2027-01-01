@@ -13,7 +13,7 @@ title: Repair-WUUsbFileSystem
 
 ## SYNOPSIS
 
-USB ボリュームのファイルシステムをスキャン又は修復する。
+USBボリュームのファイルシステムをスキャン又は修復する。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Repair-WUUsbFileSystem [-DriveLetter] <string> [-ScanOnly] [-WhatIf] [-Confirm] 
 
 ## DESCRIPTION
 
-USB ボリュームのファイルシステムをスキャン又は修復する。
+USBボリュームのファイルシステムをスキャン又は修復する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Repair-WUUsbFileSystem -DriveLetter E -ScanOnly
 ```
 
-USB ボリュームのファイルシステムをスキャン又は修復する。
+USBボリュームのファイルシステムをスキャン又は修復する。
 
 ## PARAMETERS
 
@@ -63,7 +63,7 @@ HelpMessage: ''
 
 ### -DriveLetter
 
-USB ボリュームのドライブ文字を、コロンを付けずに指定する。
+USBボリュームのドライブ文字を、コロンを付けずに指定する。
 
 ```yaml
 Type: System.String
@@ -127,7 +127,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

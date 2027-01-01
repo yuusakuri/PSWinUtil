@@ -13,7 +13,7 @@ title: Install-WUPSWindowsUpdate
 
 ## SYNOPSIS
 
-PowerShell ギャラリーから PSWindowsUpdate をインストールする。
+PowerShellギャラリーからPSWindowsUpdateをインストールする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Install-WUPSWindowsUpdate [[-RequiredVersion] <string>] [-WhatIf] [-Confirm] [<C
 
 ## DESCRIPTION
 
-PSGallery から PSWindowsUpdate モジュールを現在のユーザーにインストールする。
+PSGalleryからPSWindowsUpdateモジュールを現在のユーザーにインストールする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUPSWindowsUpdate
 ```
 
-PowerShell ギャラリーから PSWindowsUpdate をインストールする。
+PowerShellギャラリーからPSWindowsUpdateをインストールする。
 
 ## PARAMETERS
 
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

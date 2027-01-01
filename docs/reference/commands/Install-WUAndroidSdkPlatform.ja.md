@@ -13,7 +13,7 @@ title: Install-WUAndroidSdkPlatform
 
 ## SYNOPSIS
 
-API レベルの Android SDK Platform のパッケージをインストールする。
+APIレベルのAndroid SDK Platformのパッケージをインストールする。
 
 ## SYNTAX
 
@@ -26,31 +26,31 @@ Install-WUAndroidSdkPlatform [-ApiVersion] <string> [[-PackageVersion] <string>]
 
 ## DESCRIPTION
 
-Android CLI が選択した Android SDK Platform のパッケージを $env:ANDROID_HOME にインストールする。パッケージのバージョンを明示的に指定した場合は、別のバージョンがあってもインストールする。
+Android CLIが選択したAndroid SDK Platformのパッケージを$env:ANDROID_HOMEにインストールする。パッケージのバージョンを明示的に指定した場合は、別のバージョンがあってもインストールする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUAndroidSdkPlatform -ApiVersion 36
 ```
 
-API レベル 36 の SDK Platform のパッケージがない場合にインストールする。
+APIレベル36のSDK Platformのパッケージがない場合にインストールする。
 
-### 例 2
+### 例2
 
 ```powershell
 Install-WUAndroidSdkPlatform -ApiVersion 36 -PackageVersion '2.0.0'
 ```
 
-API レベル 36 の SDK Platform のパッケージのバージョン 2.0.0 をインストールする。
+APIレベル36のSDK Platformのパッケージのバージョン2.0.0をインストールする。
 
 ## PARAMETERS
 
 ### -ApiVersion
 
-SDK Platform のパッケージの Android の API レベルを指定する。
+SDK PlatformのパッケージのAndroidのAPIレベルを指定する。
 
 ```yaml
 Type: System.String
@@ -93,7 +93,7 @@ HelpMessage: ''
 
 ### -PackageVersion
 
-インストールする SDK Platform のパッケージのバージョンを、三つの部分から成る形式で指定する。省略した場合は、既存の android.jar をそのまま残す。
+インストールするSDK Platformのパッケージのバージョンを、三つの部分から成る形式で指定する。省略した場合は、既存のandroid.jarをそのまま残す。
 
 ```yaml
 Type: System.String
@@ -137,7 +137,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

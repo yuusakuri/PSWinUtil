@@ -13,7 +13,7 @@ title: Disable-WULongPaths
 
 ## SYNOPSIS
 
-Windows の長いパスを無効にする。
+Windowsの長いパスを無効にする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Disable-WULongPaths [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-Windows の長いパスに Disable オプションを適用する。レジストリの変更は、レジストリのプロパティを扱うコマンドが行う。
+Windowsの長いパスにDisableオプションを適用する。レジストリの変更は、レジストリのプロパティを扱うコマンドが行う。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Disable-WULongPaths
 ```
 
-Windows の長いパスを無効にする。
+Windowsの長いパスを無効にする。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

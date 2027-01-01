@@ -13,7 +13,7 @@ title: Invoke-WUGitConfigUseCredentialManager
 
 ## SYNOPSIS
 
-Git Credential Manager を Git のグローバルな資格情報ヘルパーとして選択する。
+Git Credential ManagerをGitのグローバルな資格情報ヘルパーとして選択する。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Invoke-WUGitConfigUseCredentialManager [[-Path] <string>] [-Local] [-WhatIf] [-C
 
 ## DESCRIPTION
 
-Git Credential Manager を Git のグローバルな資格情報ヘルパーとして選択する。
+Git Credential ManagerをGitのグローバルな資格情報ヘルパーとして選択する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUGitConfigUseCredentialManager
 ```
 
-Git Credential Manager を Git のグローバルな資格情報ヘルパーとして選択する。
+Git Credential ManagerをGitのグローバルな資格情報ヘルパーとして選択する。
 
 ## PARAMETERS
 
@@ -128,7 +128,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

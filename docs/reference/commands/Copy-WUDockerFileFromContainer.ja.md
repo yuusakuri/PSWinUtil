@@ -13,7 +13,7 @@ title: Copy-WUDockerFileFromContainer
 
 ## SYNOPSIS
 
-Docker コンテナーからファイルをコピーする。
+Dockerコンテナーからファイルをコピーする。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Copy-WUDockerFileFromContainer [-Container] <string> [-ContainerPath] <string>
 
 ## DESCRIPTION
 
-Docker コンテナーからファイルをコピーする。
+Dockerコンテナーからファイルをコピーする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Copy-WUDockerFileFromContainer -Container example -ContainerPath /tmp/example.txt -LiteralPath '.\example.txt'
 ```
 
-Docker コンテナーからファイルをコピーする。
+Dockerコンテナーからファイルをコピーする。
 
 ## PARAMETERS
 
@@ -64,7 +64,7 @@ HelpMessage: ''
 
 ### -Container
 
-コンテナーの名前又は ID を指定する。
+コンテナーの名前又はIDを指定する。
 
 ```yaml
 Type: System.String
@@ -149,7 +149,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

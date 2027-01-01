@@ -13,7 +13,7 @@ title: Assert-WUPSScript
 
 ## SYNOPSIS
 
-PowerShell スクリプトに構文エラーがある場合に例外をスローする。
+PowerShellスクリプトに構文エラーがある場合に例外をスローする。
 
 ## SYNTAX
 
@@ -37,19 +37,19 @@ Assert-WUPSScript -LiteralPath <string[]> [<CommonParameters>]
 
 ## DESCRIPTION
 
-現在の PowerShell プロセスのパーサーを使う Test-WUPSScript で検査する。パーサーのエラーはエラーとして報告する。検査に成功した場合は何も出力しない。
+現在のPowerShellプロセスのパーサーを使うTest-WUPSScriptで検査する。パーサーのエラーはエラーとして報告する。検査に成功した場合は何も出力しない。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Assert-WUPSScript -Path '.\install.ps1'
 ```
 
-install.ps1 の構文が正しい場合、何も出力せずに完了する。
+install.ps1の構文が正しい場合、何も出力せずに完了する。
 
-### 例 2
+### 例2
 
 ```powershell
 Assert-WUPSScript -Script 'if ('
@@ -57,7 +57,7 @@ Assert-WUPSScript -Script 'if ('
 
 不完全なステートメントについて、パーサーのエラーを報告する。
 
-### 例 3
+### 例3
 
 ```powershell
 Assert-WUPSScript -LiteralPath '.\install[local].ps1'
@@ -69,7 +69,7 @@ Assert-WUPSScript -LiteralPath '.\install[local].ps1'
 
 ### -LiteralPath
 
-ワイルドカードとして解釈せずに解析する、一つ以上の PowerShell スクリプトファイルを指定する。
+ワイルドカードとして解釈せずに解析する、一つ以上のPowerShellスクリプトファイルを指定する。
 
 ```yaml
 Type: System.String[]
@@ -92,7 +92,7 @@ HelpMessage: ''
 
 ### -Path
 
-解析する一つ以上の PowerShell スクリプトファイルを指定する。ワイルドカードを使える。
+解析する一つ以上のPowerShellスクリプトファイルを指定する。ワイルドカードを使える。
 
 ```yaml
 Type: System.String[]
@@ -114,7 +114,7 @@ HelpMessage: ''
 
 ### -Script
 
-解析する PowerShell スクリプトのテキストを指定する。
+解析するPowerShellスクリプトのテキストを指定する。
 
 ```yaml
 Type: System.String[]
@@ -136,7 +136,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

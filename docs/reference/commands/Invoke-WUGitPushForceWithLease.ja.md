@@ -13,7 +13,7 @@ title: Invoke-WUGitPushForceWithLease
 
 ## SYNOPSIS
 
-記録されているリモートの状態を確認するリースを付けて、Git のブランチをプッシュする。
+記録されているリモートの状態を確認するリースを付けて、Gitのブランチをプッシュする。
 
 ## SYNTAX
 
@@ -26,23 +26,23 @@ Invoke-WUGitPushForceWithLease [[-Remote] <string>] [[-Branch] <string>] [[-Path
 
 ## DESCRIPTION
 
-記録されているリモートの状態を確認するリースを付けて、Git のブランチをプッシュする。
+記録されているリモートの状態を確認するリースを付けて、Gitのブランチをプッシュする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUGitPushForceWithLease
 ```
 
-記録されているリモートの状態を確認するリースを付けて、Git のブランチをプッシュする。
+記録されているリモートの状態を確認するリースを付けて、Gitのブランチをプッシュする。
 
 ## PARAMETERS
 
 ### -Branch
 
-Git のブランチ名を指定する。
+Gitのブランチ名を指定する。
 
 ```yaml
 Type: System.String
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### -Remote
 
-Git のリモート名を指定する。
+Gitのリモート名を指定する。
 
 ```yaml
 Type: System.String
@@ -149,7 +149,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

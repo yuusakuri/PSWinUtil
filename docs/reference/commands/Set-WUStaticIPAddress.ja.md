@@ -13,7 +13,7 @@ title: Set-WUStaticIPAddress
 
 ## SYNOPSIS
 
-Windows のネットワークインターフェイスに静的な IPv4 アドレスを割り当てる。
+Windowsのネットワークインターフェイスに静的なIPv4アドレスを割り当てる。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Set-WUStaticIPAddress [-InterfaceIndex] <uint> [-IPAddress] <ipaddress> [-Prefix
 
 ## DESCRIPTION
 
-Windows のネットワークインターフェイスに静的な IPv4 アドレスを割り当てる。
+Windowsのネットワークインターフェイスに静的なIPv4アドレスを割り当てる。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Set-WUStaticIPAddress -InterfaceIndex 12 -IPAddress 192.0.2.10 -PrefixLength 24 -WhatIf
 ```
 
-Windows のネットワークインターフェイスに静的な IPv4 アドレスを割り当てる。
+Windowsのネットワークインターフェイスに静的なIPv4アドレスを割り当てる。
 
 ## PARAMETERS
 
@@ -64,7 +64,7 @@ HelpMessage: ''
 
 ### -DefaultGateway
 
-省略可能な IPv4 のデフォルトゲートウェイを指定する。
+省略可能なIPv4のデフォルトゲートウェイを指定する。
 
 ```yaml
 Type: System.Net.IPAddress
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### -InterfaceIndex
 
-Windows のネットワークインターフェイスのインデックスを指定する。
+Windowsのネットワークインターフェイスのインデックスを指定する。
 
 ```yaml
 Type: System.UInt32
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### -IPAddress
 
-IP アドレスを指定する。
+IPアドレスを指定する。
 
 ```yaml
 Type: System.Net.IPAddress
@@ -127,7 +127,7 @@ HelpMessage: ''
 
 ### -PrefixLength
 
-IPv4 のサブネットのプレフィックス長を指定する。
+IPv4のサブネットのプレフィックス長を指定する。
 
 ```yaml
 Type: System.Byte
@@ -170,7 +170,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

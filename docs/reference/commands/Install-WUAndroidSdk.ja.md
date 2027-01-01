@@ -13,7 +13,7 @@ title: Install-WUAndroidSdk
 
 ## SYNOPSIS
 
-Android CLI、SDK Platform、Build Tools、Platform Tools、Emulator 及び Command-Line Tools をインストールする。
+Android CLI、SDK Platform、Build Tools、Platform Tools、Emulator及びCommand-Line Toolsをインストールする。
 
 ## SYNTAX
 
@@ -28,39 +28,39 @@ Install-WUAndroidSdk [[-PlatformVersion] <int>] [[-BuildToolsVersion] <string>]
 
 ## DESCRIPTION
 
-SDK を $env:ANDROID_HOME の下にインストールする。$env:ANDROID_HOME が設定されていない場合は $env:LOCALAPPDATA\Android\Sdk を使う。API レベル及び SDK のコンポーネントのバージョンは、パラメーターで選択できる。User 及び現在の Process のスコープに $env:ANDROID_HOME 及び $env:PATH を設定する。
+SDKを$env:ANDROID_HOMEの下にインストールする。$env:ANDROID_HOMEが設定されていない場合は$env:LOCALAPPDATA\Android\Sdkを使う。APIレベル及びSDKのコンポーネントのバージョンは、パラメーターで選択できる。User及び現在のProcessのスコープに$env:ANDROID_HOME及び$env:PATHを設定する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUAndroidSdk
 ```
 
-$env:ANDROID_HOME 又は Windows の標準の SDK の場所を使い、最新の安定版の SDK Platform 及び Build Tools をインストールする。
+$env:ANDROID_HOME又はWindowsの標準のSDKの場所を使い、最新の安定版のSDK Platform及びBuild Toolsをインストールする。
 
-### 例 2
+### 例2
 
 ```powershell
 Install-WUAndroidSdk -PlatformVersion 36 -BuildToolsVersion '36.0.0'
 ```
 
-選択した SDK の場所に、Android の API レベル 36 及び Build Tools 36.0.0 をインストールする。
+選択したSDKの場所に、AndroidのAPIレベル36及びBuild Tools 36.0.0をインストールする。
 
-### 例 3
+### 例3
 
 ```powershell
 Install-WUAndroidSdk -PlatformVersion 36 -BuildToolsVersion '36.0.0' -CommandLineToolsVersion '22.0' -PlatformPackageVersion '2.0.0' -PlatformToolsVersion '37.0.1' -EmulatorVersion '37.1.11'
 ```
 
-要求した SDK のコンポーネントについて、指定したバージョンが利用可能な場合にインストールする。
+要求したSDKのコンポーネントについて、指定したバージョンが利用可能な場合にインストールする。
 
 ## PARAMETERS
 
 ### -BuildToolsVersion
 
-Android SDK Build Tools のバージョンを、三つの部分から成る形式で指定する。省略した場合は、利用可能な安定版の最も大きいバージョンを使う。
+Android SDK Build Toolsのバージョンを、三つの部分から成る形式で指定する。省略した場合は、利用可能な安定版の最も大きいバージョンを使う。
 
 ```yaml
 Type: System.String
@@ -81,7 +81,7 @@ HelpMessage: ''
 
 ### -CommandLineToolsVersion
 
-cmdline-tools/VERSION にある安定版の Command-Line Tools のパッケージの識別子を、22.0 などの形式で指定する。既定値は latest である。
+cmdline-tools/VERSIONにある安定版のCommand-Line Toolsのパッケージの識別子を、22.0などの形式で指定する。既定値はlatestである。
 
 ```yaml
 Type: System.String
@@ -124,7 +124,7 @@ HelpMessage: ''
 
 ### -EmulatorVersion
 
-android sdk list が報告する、三つの部分から成るエミュレーターのパッケージのバージョンを指定する。省略した場合は、エミュレーターがない場合にだけ、最新の安定版をインストールする。
+android sdk listが報告する、三つの部分から成るエミュレーターのパッケージのバージョンを指定する。省略した場合は、エミュレーターがない場合にだけ、最新の安定版をインストールする。
 
 ```yaml
 Type: System.String
@@ -145,7 +145,7 @@ HelpMessage: ''
 
 ### -PlatformPackageVersion
 
-android sdk list が報告する、三つの部分から成る SDK Platform のパッケージのバージョンを、PlatformVersion の API レベルとは別に指定する。省略した場合は、その API の SDK Platform がない場合にだけ、最新の安定版のパッケージをインストールする。
+android sdk listが報告する、三つの部分から成るSDK Platformのパッケージのバージョンを、PlatformVersionのAPIレベルとは別に指定する。省略した場合は、そのAPIのSDK Platformがない場合にだけ、最新の安定版のパッケージをインストールする。
 
 ```yaml
 Type: System.String
@@ -166,7 +166,7 @@ HelpMessage: ''
 
 ### -PlatformToolsVersion
 
-android sdk list が報告する、三つの部分から成る platform-tools のパッケージのバージョンを指定する。省略した場合は、Platform Tools がない場合にだけ、最新の安定版をインストールする。
+android sdk listが報告する、三つの部分から成るplatform-toolsのパッケージのバージョンを指定する。省略した場合は、Platform Toolsがない場合にだけ、最新の安定版をインストールする。
 
 ```yaml
 Type: System.String
@@ -187,7 +187,7 @@ HelpMessage: ''
 
 ### -PlatformVersion
 
-Android SDK Platform の API レベルを指定する。省略した場合は、利用可能な安定版の最も大きい API レベルを使う。
+Android SDK PlatformのAPIレベルを指定する。省略した場合は、利用可能な安定版の最も大きいAPIレベルを使う。
 
 ```yaml
 Type: System.Int32
@@ -230,7 +230,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

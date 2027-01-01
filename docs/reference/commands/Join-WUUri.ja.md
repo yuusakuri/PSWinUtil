@@ -13,7 +13,7 @@ title: Join-WUUri
 
 ## SYNOPSIS
 
-基準の URI に対して相対 URI を解決する。
+基準のURIに対して相対URIを解決する。
 
 ## SYNTAX
 
@@ -25,31 +25,31 @@ Join-WUUri [-BaseUri] <uri[]> [-RelativeUri] <string> [<CommonParameters>]
 
 ## DESCRIPTION
 
-System.Uri の解決を使って、絶対 URI である基準の URI と相対 URI を結合する。スラッシュの扱い及び親のセグメントは、System.Uri の動作に従う。
+System.Uriの解決を使って、絶対URIである基準のURIと相対URIを結合する。スラッシュの扱い及び親のセグメントは、System.Uriの動作に従う。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Join-WUUri -BaseUri 'https://example.test/api/' -RelativeUri '../status'
 ```
 
-https://example.test/status の System.Uri を返す。
+https://example.test/statusのSystem.Uriを返す。
 
-### 例 2
+### 例2
 
 ```powershell
 Join-WUUri -BaseUri '/api/' -RelativeUri 'status'
 ```
 
-BaseUri が絶対 URI でないので、エラーを報告する。
+BaseUriが絶対URIでないので、エラーを報告する。
 
 ## PARAMETERS
 
 ### -BaseUri
 
-一つ以上の絶対 URI を基準の URI として指定する。
+一つ以上の絶対URIを基準のURIとして指定する。
 
 ```yaml
 Type: System.Uri[]
@@ -70,7 +70,7 @@ HelpMessage: ''
 
 ### -RelativeUri
 
-各基準の URI に対して解決する相対 URI を指定する。
+各基準のURIに対して解決する相対URIを指定する。
 
 ```yaml
 Type: System.String
@@ -91,7 +91,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

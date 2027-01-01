@@ -13,7 +13,7 @@ title: Install-WUEverything
 
 ## SYNOPSIS
 
-Windows パッケージマネージャーで Everything をインストールする。
+WindowsパッケージマネージャーでEverythingをインストールする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Install-WUEverything [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-WinGet のパッケージ ID が完全に一致する voidtools.Everything パッケージをインストールする。
+WinGetのパッケージIDが完全に一致するvoidtools.Everythingパッケージをインストールする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUEverything
 ```
 
-Windows パッケージマネージャーで Everything をインストールする。
+WindowsパッケージマネージャーでEverythingをインストールする。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

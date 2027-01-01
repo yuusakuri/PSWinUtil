@@ -13,7 +13,7 @@ title: Watch-WUDockerContainerLog
 
 ## SYNOPSIS
 
-Docker コンテナーのログを追跡する。
+Dockerコンテナーのログを追跡する。
 
 ## SYNTAX
 
@@ -25,23 +25,23 @@ Watch-WUDockerContainerLog [-Container] <string> [[-Tail] <int>] [<CommonParamet
 
 ## DESCRIPTION
 
-Docker コンテナーのログを追跡する。
+Dockerコンテナーのログを追跡する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Watch-WUDockerContainerLog -Container example
 ```
 
-Docker コンテナーのログを追跡する。
+Dockerコンテナーのログを追跡する。
 
 ## PARAMETERS
 
 ### -Container
 
-コンテナーの名前又は ID を指定する。
+コンテナーの名前又はIDを指定する。
 
 ```yaml
 Type: System.String
@@ -83,7 +83,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

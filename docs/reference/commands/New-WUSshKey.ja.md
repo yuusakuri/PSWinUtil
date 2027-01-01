@@ -13,7 +13,7 @@ title: New-WUSshKey
 
 ## SYNOPSIS
 
-Windows の OpenSSH で SSH キーを作成する。
+WindowsのOpenSSHでSSHキーを作成する。
 
 ## SYNTAX
 
@@ -26,19 +26,19 @@ New-WUSshKey [-Path] <string> [-Type <string>] [-Bits <int>] [-Comment <string>]
 
 ## DESCRIPTION
 
-ssh-keygen.exe を実行して秘密鍵及び公開鍵を作成する。OpenSSH クライアントは自動ではインストールしない。既存の鍵ファイルがある場合は Force が必要で、ShouldProcess が操作を承認した後にだけ削除する。
+ssh-keygen.exeを実行して秘密鍵及び公開鍵を作成する。OpenSSHクライアントは自動ではインストールしない。既存の鍵ファイルがある場合はForceが必要で、ShouldProcessが操作を承認した後にだけ削除する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 New-WUSshKey -Path "$env:USERPROFILE\.ssh\id_rsa" -Type rsa -Bits 4096
 ```
 
-RSA キーを作成し、秘密鍵のファイルを返す。
+RSAキーを作成し、秘密鍵のファイルを返す。
 
-### 例 2
+### 例2
 
 ```powershell
 New-WUSshKey -Path '.\id_ed25519' -Type ed25519 -WhatIf
@@ -46,19 +46,19 @@ New-WUSshKey -Path '.\id_ed25519' -Type ed25519 -WhatIf
 
 ファイルを作成せずに、鍵の生成の操作を表示する。
 
-### 例 3
+### 例3
 
 ```powershell
 New-WUSshKey -Path '.\existing-key'
 ```
 
-existing-key 又は existing-key.pub が既に存在し、Force を指定していない場合に、エラーを報告する。
+existing-key又はexisting-key.pubが既に存在し、Forceを指定していない場合に、エラーを報告する。
 
 ## PARAMETERS
 
 ### -Bits
 
-ssh-keygen.exe に渡す鍵のサイズを指定する。
+ssh-keygen.exeに渡す鍵のサイズを指定する。
 
 ```yaml
 Type: System.Int32
@@ -186,7 +186,7 @@ HelpMessage: ''
 
 ### -Type
 
-SSH キーの種類を指定する。既定値は rsa である。
+SSHキーの種類を指定する。既定値はrsaである。
 
 ```yaml
 Type: System.String
@@ -229,7 +229,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

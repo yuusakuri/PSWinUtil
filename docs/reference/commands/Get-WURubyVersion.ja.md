@@ -13,7 +13,7 @@ title: Get-WURubyVersion
 
 ## SYNOPSIS
 
-インストールできる RubyInstaller with Devkit のバージョンを一覧表示する。
+インストールできるRubyInstaller with Devkitのバージョンを一覧表示する。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Get-WURubyVersion [[-PackageId] <string>] [-Latest] [<CommonParameters>]
 
 ## DESCRIPTION
 
-インストールできる RubyInstaller with Devkit のバージョンを一覧表示する。
+インストールできるRubyInstaller with Devkitのバージョンを一覧表示する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Get-WURubyVersion
 ```
 
-インストールできる RubyInstaller with Devkit のバージョンを一覧表示する。
+インストールできるRubyInstaller with Devkitのバージョンを一覧表示する。
 
 ## PARAMETERS
 
@@ -62,7 +62,7 @@ HelpMessage: ''
 
 ### -PackageId
 
-目的のリリース系列の、WinGet の公式のパッケージ ID を指定する。
+目的のリリース系列の、WinGetの公式のパッケージIDを指定する。
 
 ```yaml
 Type: System.String
@@ -83,7 +83,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

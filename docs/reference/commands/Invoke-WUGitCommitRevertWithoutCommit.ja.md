@@ -13,7 +13,7 @@ title: Invoke-WUGitCommitRevertWithoutCommit
 
 ## SYNOPSIS
 
-Git のコミットを打ち消し、結果をステージした状態で残す。
+Gitのコミットを打ち消し、結果をステージした状態で残す。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Invoke-WUGitCommitRevertWithoutCommit [-Revision] <string> [[-Path] <string>] [-
 
 ## DESCRIPTION
 
-Git のコミットを打ち消し、結果をステージした状態で残す。
+Gitのコミットを打ち消し、結果をステージした状態で残す。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUGitCommitRevertWithoutCommit -Revision HEAD~1
 ```
 
-Git のコミットを打ち消し、結果をステージした状態で残す。
+Gitのコミットを打ち消し、結果をステージした状態で残す。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### -Revision
 
-Git のリビジョンを指定する。
+Gitのリビジョンを指定する。
 
 ```yaml
 Type: System.String
@@ -128,7 +128,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

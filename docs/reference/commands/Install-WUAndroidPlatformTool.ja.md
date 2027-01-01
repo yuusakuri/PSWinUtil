@@ -13,7 +13,7 @@ title: Install-WUAndroidPlatformTool
 
 ## SYNOPSIS
 
-Android Platform Tools のパッケージがない場合又はバージョンを要求した場合に、そのパッケージをインストールする。
+Android Platform Toolsのパッケージがない場合又はバージョンを要求した場合に、そのパッケージをインストールする。
 
 ## SYNTAX
 
@@ -25,25 +25,25 @@ Install-WUAndroidPlatformTool [[-Version] <string>] [-WhatIf] [-Confirm] [<Commo
 
 ## DESCRIPTION
 
-Android CLI が選択した Platform Tools のパッケージを $env:ANDROID_HOME にインストールする。バージョンを明示的に指定した場合は、別のバージョンがあってもインストールする。
+Android CLIが選択したPlatform Toolsのパッケージを$env:ANDROID_HOMEにインストールする。バージョンを明示的に指定した場合は、別のバージョンがあってもインストールする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUAndroidPlatformTool
 ```
 
-adb.exe がない場合に Platform Tools をインストールする。
+adb.exeがない場合にPlatform Toolsをインストールする。
 
-### 例 2
+### 例2
 
 ```powershell
 Install-WUAndroidPlatformTool -Version '37.0.1'
 ```
 
-Platform Tools のバージョン 37.0.1 をインストールする。
+Platform Toolsのバージョン37.0.1をインストールする。
 
 ## PARAMETERS
 
@@ -71,7 +71,7 @@ HelpMessage: ''
 
 ### -Version
 
-インストールする Platform Tools のパッケージのバージョンを、三つの部分から成る形式で指定する。省略した場合は、Android CLI が現在のパッケージのバージョンを選択し、既存の platform-tools ディレクトリはそのまま残す。
+インストールするPlatform Toolsのパッケージのバージョンを、三つの部分から成る形式で指定する。省略した場合は、Android CLIが現在のパッケージのバージョンを選択し、既存のplatform-toolsディレクトリはそのまま残す。
 
 ```yaml
 Type: System.String
@@ -115,7 +115,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

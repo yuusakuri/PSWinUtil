@@ -13,7 +13,7 @@ title: Assert-WUCommand
 
 ## SYNOPSIS
 
-指定した名前のコマンドが PATH にない場合に例外をスローする。
+指定した名前のコマンドがPATHにない場合に例外をスローする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Assert-WUCommand [-Name] <string[]> [<CommonParameters>]
 
 ## DESCRIPTION
 
-指定したコマンド名をどれも PowerShell が解決できない場合に、エラーをスローする。
+指定したコマンド名をどれもPowerShellが解決できない場合に、エラーをスローする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Assert-WUCommand -Name 'git'
 ```
 
-git が PATH にない場合に例外をスローする。
+gitがPATHにない場合に例外をスローする。
 
 ## PARAMETERS
 
@@ -62,7 +62,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

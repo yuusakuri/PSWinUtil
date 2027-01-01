@@ -26,25 +26,25 @@ Invoke-WUNativeCommand [-Command] <string> [[-ArgumentList] <string[]>] [-Captur
 
 ## DESCRIPTION
 
-実行可能ファイル又は Windows のバッチコマンドを、個別の引数の値で実行する。バッチコマンドは cmd.exe を通して実行し、cmd.exe が確実に保持できない値は拒否する。既定では、出力はコンソールに表示する。CaptureOutput を指定した場合は、代わりに標準出力及び標準エラー出力を結果に含めて返す。失敗した終了コードでは、呼び出し元の ErrorAction の設定に従ってエラーを書き出し、エラー処理で実行が止まらない限り結果も返す。ContinueExitCodes では、成功として扱う終了コードを追加する。
+実行可能ファイル又はWindowsのバッチコマンドを、個別の引数の値で実行する。バッチコマンドはcmd.exeを通して実行し、cmd.exeが確実に保持できない値は拒否する。既定では、出力はコンソールに表示する。CaptureOutputを指定した場合は、代わりに標準出力及び標準エラー出力を結果に含めて返す。失敗した終了コードでは、呼び出し元のErrorActionの設定に従ってエラーを書き出し、エラー処理で実行が止まらない限り結果も返す。ContinueExitCodesでは、成功として扱う終了コードを追加する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUNativeCommand -Command 'git' -ArgumentList @('status', '--short') -CaptureOutput
 ```
 
-Git の出力及びその終了状態を返す。
+Gitの出力及びその終了状態を返す。
 
-### 例 2
+### 例2
 
 ```powershell
 Invoke-WUNativeCommand -Command 'npm.cmd' -ArgumentList @('install')
 ```
 
-npm.cmd を実行し、その終了状態を返す。
+npm.cmdを実行し、その終了状態を返す。
 
 ## PARAMETERS
 
@@ -178,7 +178,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

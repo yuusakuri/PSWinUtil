@@ -13,7 +13,7 @@ title: Remove-WUDockerContainer
 
 ## SYNOPSIS
 
-選択した Docker のコンテナーを削除する。
+選択したDockerのコンテナーを削除する。
 
 ## SYNTAX
 
@@ -31,17 +31,17 @@ Remove-WUDockerContainer -All [-Force] [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-選択した Docker のコンテナーを削除する。
+選択したDockerのコンテナーを削除する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Remove-WUDockerContainer -Container example
 ```
 
-選択した Docker のコンテナーを削除する。
+選択したDockerのコンテナーを削除する。
 
 ## PARAMETERS
 
@@ -90,7 +90,7 @@ HelpMessage: ''
 
 ### -Container
 
-コンテナーの名前又は ID を指定する。
+コンテナーの名前又はIDを指定する。
 
 ```yaml
 Type: System.String[]
@@ -154,7 +154,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

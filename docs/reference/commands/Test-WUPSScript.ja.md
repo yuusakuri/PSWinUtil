@@ -13,7 +13,7 @@ title: Test-WUPSScript
 
 ## SYNOPSIS
 
-PowerShell スクリプトの構文をテストする。
+PowerShellスクリプトの構文をテストする。
 
 ## SYNTAX
 
@@ -37,19 +37,19 @@ Test-WUPSScript -LiteralPath <string[]> [-Detailed] [<CommonParameters>]
 
 ## DESCRIPTION
 
-現在の PowerShell のプロセスのパーサーを使って、ファイル又はスクリプトのテキストをテストする。Path ではワイルドカードを使えるが、LiteralPath では正確なパスを使う。既定の結果は Boolean である。詳細な結果には、パーサーのエラー及びそのソース上の位置を含む。
+現在のPowerShellのプロセスのパーサーを使って、ファイル又はスクリプトのテキストをテストする。Pathではワイルドカードを使えるが、LiteralPathでは正確なパスを使う。既定の結果はBooleanである。詳細な結果には、パーサーのエラー及びそのソース上の位置を含む。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Test-WUPSScript -Script 'Get-Item -Path .'
 ```
 
-スクリプトのテキストの構文が有効なので、true を返す。
+スクリプトのテキストの構文が有効なので、trueを返す。
 
-### 例 2
+### 例2
 
 ```powershell
 Test-WUPSScript -Script 'if (' -Detailed
@@ -57,7 +57,7 @@ Test-WUPSScript -Script 'if (' -Detailed
 
 パーサーのエラーを含む詳細な結果を返す。
 
-### 例 3
+### 例3
 
 ```powershell
 Test-WUPSScript -LiteralPath '.\build[local].ps1'
@@ -69,7 +69,7 @@ Test-WUPSScript -LiteralPath '.\build[local].ps1'
 
 ### -Detailed
 
-Boolean 値の代わりに、IsValid、Input 及び Errors を含むオブジェクトを返す。
+Boolean値の代わりに、IsValid、Input及びErrorsを含むオブジェクトを返す。
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
@@ -90,7 +90,7 @@ HelpMessage: ''
 
 ### -LiteralPath
 
-ワイルドカードとして解釈せずに解析する、一つ以上の PowerShell スクリプトファイルを指定する。
+ワイルドカードとして解釈せずに解析する、一つ以上のPowerShellスクリプトファイルを指定する。
 
 ```yaml
 Type: System.String[]
@@ -113,7 +113,7 @@ HelpMessage: ''
 
 ### -Path
 
-解析する一つ以上の PowerShell スクリプトファイルを指定する。ワイルドカードを使える。
+解析する一つ以上のPowerShellスクリプトファイルを指定する。ワイルドカードを使える。
 
 ```yaml
 Type: System.String[]
@@ -135,7 +135,7 @@ HelpMessage: ''
 
 ### -Script
 
-解析する PowerShell スクリプトのテキストを指定する。
+解析するPowerShellスクリプトのテキストを指定する。
 
 ```yaml
 Type: System.String[]
@@ -157,7 +157,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

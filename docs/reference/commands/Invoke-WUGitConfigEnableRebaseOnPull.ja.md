@@ -13,7 +13,7 @@ title: Invoke-WUGitConfigEnableRebaseOnPull
 
 ## SYNOPSIS
 
-Git が上流の変更をプルするときのリベースを有効にする。
+Gitが上流の変更をプルするときのリベースを有効にする。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Invoke-WUGitConfigEnableRebaseOnPull [[-Path] <string>] [-Local] [-WhatIf] [-Con
 
 ## DESCRIPTION
 
-Git が上流の変更をプルするときのリベースを有効にする。
+Gitが上流の変更をプルするときのリベースを有効にする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUGitConfigEnableRebaseOnPull
 ```
 
-Git が上流の変更をプルするときのリベースを有効にする。
+Gitが上流の変更をプルするときのリベースを有効にする。
 
 ## PARAMETERS
 
@@ -128,7 +128,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

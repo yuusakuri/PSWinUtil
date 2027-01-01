@@ -13,7 +13,7 @@ title: Get-WUPublicIPAddress
 
 ## SYNOPSIS
 
-選択したインターネット上のエンドポイントから見たパブリック IP アドレスを取得する。
+選択したインターネット上のエンドポイントから見たパブリックIPアドレスを取得する。
 
 ## SYNTAX
 
@@ -25,23 +25,23 @@ Get-WUPublicIPAddress [[-AddressFamily] <string>] [<CommonParameters>]
 
 ## DESCRIPTION
 
-選択したインターネット上のエンドポイントから見たパブリック IP アドレスを取得する。
+選択したインターネット上のエンドポイントから見たパブリックIPアドレスを取得する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Get-WUPublicIPAddress
 ```
 
-選択したインターネット上のエンドポイントから見たパブリック IP アドレスを取得する。
+選択したインターネット上のエンドポイントから見たパブリックIPアドレスを取得する。
 
 ## PARAMETERS
 
 ### -AddressFamily
 
-アドレスファミリーとして IPv4 又は IPv6 を選択する。
+アドレスファミリーとしてIPv4又はIPv6を選択する。
 
 ```yaml
 Type: System.String
@@ -62,7 +62,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

@@ -13,7 +13,7 @@ title: Install-WU7Zip
 
 ## SYNOPSIS
 
-Windows パッケージマネージャーで 7-Zip をインストールする。
+Windowsパッケージマネージャーで7-Zipをインストールする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Install-WU7Zip [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-WinGet のパッケージ ID が完全に一致する 7zip.7zip パッケージをインストールする。
+WinGetのパッケージIDが完全に一致する7zip.7zipパッケージをインストールする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WU7Zip
 ```
 
-Windows パッケージマネージャーで 7-Zip をインストールする。
+Windowsパッケージマネージャーで7-Zipをインストールする。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

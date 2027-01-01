@@ -13,7 +13,7 @@ title: Enable-WUWindowsMediaPlayerFirstUseDialogBoxes
 
 ## SYNOPSIS
 
-Windows Media Player の初回使用時のダイアログボックスを有効にする。
+Windows Media Playerの初回使用時のダイアログボックスを有効にする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Enable-WUWindowsMediaPlayerFirstUseDialogBoxes [-WhatIf] [-Confirm] [<CommonPara
 
 ## DESCRIPTION
 
-Windows Media Player の初回使用時のダイアログボックスに Enable オプションを適用する。レジストリの変更は、レジストリのプロパティを扱うコマンドが行う。
+Windows Media Playerの初回使用時のダイアログボックスにEnableオプションを適用する。レジストリの変更は、レジストリのプロパティを扱うコマンドが行う。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Enable-WUWindowsMediaPlayerFirstUseDialogBoxes
 ```
 
-Windows Media Player の初回使用時のダイアログボックスを有効にする。
+Windows Media Playerの初回使用時のダイアログボックスを有効にする。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

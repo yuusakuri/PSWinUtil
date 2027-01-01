@@ -13,7 +13,7 @@ title: Set-WUJavaExtraCaCertificate
 
 ## SYNOPSIS
 
-追加の CA 証明書を JAVA_HOME のトラストストアにインポートし、JAVA_TOOL_OPTIONS を構成する。
+追加のCA証明書をJAVA_HOMEのトラストストアにインポートし、JAVA_TOOL_OPTIONSを構成する。
 
 ## SYNTAX
 
@@ -26,19 +26,19 @@ Set-WUJavaExtraCaCertificate [-LiteralPath] <string> [-Scope <string[]>] [-WhatI
 
 ## DESCRIPTION
 
-指定した CRT の証明書を JAVA_HOME の下の cacerts ファイルにインポートし、選択したスコープで、そのトラストストアを使うように JAVA_TOOL_OPTIONS を設定する。JAVA_HOME は、Java のアプリケーションが使う Java のインストールを指している必要がある。
+指定したCRTの証明書をJAVA_HOMEの下のcacertsファイルにインポートし、選択したスコープで、そのトラストストアを使うようにJAVA_TOOL_OPTIONSを設定する。JAVA_HOMEは、Javaのアプリケーションが使うJavaのインストールを指している必要がある。
 
-Android Studio は JAVA_HOME ではなく同梱の Java ランタイムを使うことがあるので、Android Studio には Windows のルート証明書ストアを推奨しない。
+Android StudioはJAVA_HOMEではなく同梱のJavaランタイムを使うことがあるので、Android StudioにはWindowsのルート証明書ストアを推奨しない。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Set-WUJavaExtraCaCertificate -LiteralPath "$env:USERPROFILE\.certs\extra-ca-certs.crt"
 ```
 
-現在のユーザーについて、証明書を JAVA_HOME の cacerts にインポートし、JAVA_TOOL_OPTIONS を構成する。
+現在のユーザーについて、証明書をJAVA_HOMEのcacertsにインポートし、JAVA_TOOL_OPTIONSを構成する。
 
 ## PARAMETERS
 
@@ -66,7 +66,7 @@ HelpMessage: ''
 
 ### -LiteralPath
 
-CRT 形式の追加の CA 証明書のファイルを指定する。
+CRT形式の追加のCA証明書のファイルを指定する。
 
 ```yaml
 Type: System.String
@@ -90,7 +90,7 @@ HelpMessage: ''
 
 ### -Scope
 
-Process、User 及び Machine のうち一つ以上を指定する。既定値は User である。
+Process、User及びMachineのうち一つ以上を指定する。既定値はUserである。
 
 ```yaml
 Type: System.String[]
@@ -133,7 +133,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

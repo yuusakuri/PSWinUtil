@@ -25,17 +25,17 @@ Test-WUCommand [-Name] <string[]> [<CommonParameters>]
 
 ## DESCRIPTION
 
-指定した各コマンドの名前を PowerShell が解決できるかを返す。
+指定した各コマンドの名前をPowerShellが解決できるかを返す。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Test-WUCommand -Name 'git'
 ```
 
-PATH で git が利用できる場合に True を返す。
+PATHでgitが利用できる場合にTrueを返す。
 
 ## PARAMETERS
 
@@ -62,7 +62,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

@@ -13,7 +13,7 @@ title: Edit-WUSshKey
 
 ## SYNOPSIS
 
-SSH キーのパスフレーズ又はコメントを変更する。
+SSHキーのパスフレーズ又はコメントを変更する。
 
 ## SYNTAX
 
@@ -47,11 +47,11 @@ Edit-WUSshKey -LiteralPath <string> -NewPassphrase <string> -CurrentPassphrase <
 
 ## DESCRIPTION
 
-既存の秘密鍵に対して ssh-keygen.exe を実行する。パスフレーズの変更とコメントの変更では、別々のパラメーターセットを使う。OpenSSH クライアントは自動ではインストールしない。
+既存の秘密鍵に対してssh-keygen.exeを実行する。パスフレーズの変更とコメントの変更では、別々のパラメーターセットを使う。OpenSSHクライアントは自動ではインストールしない。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Edit-WUSshKey -Path '.\id_rsa' -CurrentPassphrase 'old value' -NewPassphrase 'new value'
@@ -59,15 +59,15 @@ Edit-WUSshKey -Path '.\id_rsa' -CurrentPassphrase 'old value' -NewPassphrase 'ne
 
 秘密鍵のパスフレーズを変更し、鍵ファイルを返す。
 
-### 例 2
+### 例2
 
 ```powershell
 Edit-WUSshKey -Path '.\id_rsa' -CurrentPassphrase '' -Comment 'new comment' -WhatIf
 ```
 
-ssh-keygen.exe を実行せずに、コメントの変更内容を表示する。
+ssh-keygen.exeを実行せずに、コメントの変更内容を表示する。
 
-### 例 3
+### 例3
 
 ```powershell
 Edit-WUSshKey -LiteralPath '.\missing-key' -CurrentPassphrase '' -Comment 'new comment'
@@ -255,7 +255,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

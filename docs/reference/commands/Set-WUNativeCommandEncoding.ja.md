@@ -13,7 +13,7 @@ title: Set-WUNativeCommandEncoding
 
 ## SYNOPSIS
 
-ネイティブコマンドの入出力のエンコーディングを UTF-8 に設定する。
+ネイティブコマンドの入出力のエンコーディングをUTF-8に設定する。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Set-WUNativeCommandEncoding [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-現在の PowerShell のプロセスのコンソールの入力エンコーディング、コンソールの出力エンコーディング及びネイティブのパイプラインの出力エンコーディングを、バイトオーダーマークなしの UTF-8 に設定する。ファイルを扱うコマンドのエンコーディングの既定値は変更しない。
+現在のPowerShellのプロセスのコンソールの入力エンコーディング、コンソールの出力エンコーディング及びネイティブのパイプラインの出力エンコーディングを、バイトオーダーマークなしのUTF-8に設定する。ファイルを扱うコマンドのエンコーディングの既定値は変更しない。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Set-WUNativeCommandEncoding
 ```
 
-現在の PowerShell のプロセスで、ネイティブコマンドとやり取りする標準入力及び標準出力に UTF-8 を使う。
+現在のPowerShellのプロセスで、ネイティブコマンドとやり取りする標準入力及び標準出力にUTF-8を使う。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

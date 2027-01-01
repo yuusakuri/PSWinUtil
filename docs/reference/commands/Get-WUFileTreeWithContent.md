@@ -96,7 +96,7 @@ HelpMessage: ''
 
 ### -LiteralPath
 
-Specifies one or more literal file system paths. Wildcards are not supported.
+Specifies one or more literal file system paths.
 
 ```yaml
 Type: System.String[]
