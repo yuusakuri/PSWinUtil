@@ -1,17 +1,29 @@
-## Description
+<!-- PRのタイトルは、`<type>(<scope>): <summary>`の形式で、50文字以内で記載する。 -->
 
-<!-- Why this change is needed and what it changes. -->
+## 変更の概要
 
-## Related issue
+<!-- 何をどのように変更したかを、技術的な内容を含めて記載する。 -->
 
-<!-- Closes #123, or None. -->
+## 変更の理由
 
-## Verification
+<!-- 変更によって解決する問題と、その背景を記載する。関連するIssueがある場合は、`Closes #10`のようにリンクを記載する。前提となる変更がある場合は、そのPRへのリンクを記載する。 -->
 
-<!-- Describe the behavior actually verified by tests: target, condition, and observable result. Include only behavior relevant to the change; omit incidental state preservation and guarantees provided by dependencies. -->
+## テスト
 
-| Target | Condition | Verified result |
+<!-- テストで実際に確認した動作を、対象、条件及び観察可能な結果で記載する。変更に関係する動作だけを記載し、依存関係が保証する動作は省く。 -->
+
+| 対象 | 条件 | 確認した結果 |
 | --- | --- | --- |
 | | | |
 
-<!-- List commands, results, and verification limits. If tests are unnecessary for the change, explain why and remove the empty table. -->
+<!-- 実行したコマンドとその結果、及び確認の限界を記載する。テストが不要な変更では、その理由を記載し、空の表を削除する。 -->
+
+<!-- 次の見出しは、該当しない場合に削除する。 -->
+
+## 変更による影響
+
+<!-- 利用者又は他の開発者への影響と、移行などの必要な対応を記載する。 -->
+
+## 未解決の課題
+
+<!-- 残っている課題又は制約を記載する。 -->

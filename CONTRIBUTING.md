@@ -96,4 +96,4 @@ The command help files in `docs/reference/commands/` follow the same pairing wit
 
 ## Pull requests
 
-Push the branch and open a pull request into `master`, then complete every section of the [pull request template](.github/PULL_REQUEST_TEMPLATE.md).
+Push the branch and open a pull request into `master`, then complete the [pull request template](.github/PULL_REQUEST_TEMPLATE.md). Remove the optional sections that do not apply.
