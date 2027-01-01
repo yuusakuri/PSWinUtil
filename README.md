@@ -15,8 +15,7 @@ It provides commands to:
 
 ### Requirements
 
-- Windows.
-- Windows PowerShell 5.1 with the `Desktop` edition.
+- Windows PowerShell 5.1.
 
 ### Execution policy
 
@@ -26,7 +25,7 @@ PSWinUtil is not signed, so the execution policy must allow unsigned local scrip
 Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
 ```
 
-The command applies `RemoteSigned` to the current user and saves it, so it takes effect in the current window and in new windows. `RemoteSigned` runs unsigned scripts on the computer, but blocks unsigned files that are marked as downloaded from the internet. If Group Policy sets the execution policy, the command cannot override it.
+The command applies `RemoteSigned` to the current user and saves it, so it takes effect in the current window and in new windows. If Group Policy sets the execution policy, the command cannot override it.
 
 ### One-line installer
 
@@ -36,7 +35,7 @@ Run this command in Windows PowerShell to install the latest stable release for 
 irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1 | iex
 ```
 
-Run the same command again to update PSWinUtil. The installer downloads the module package attached to a [GitHub release](https://github.com/yuusakuri/PSWinUtil/releases), checks its SHA-256 digest and module manifest, and installs it in `Documents\WindowsPowerShell\Modules`.
+Run the same command again to update PSWinUtil. PSWinUtil is installed in `Documents\WindowsPowerShell\Modules`.
 
 To install the latest preview, or a specific version such as `2.0.0`, pass parameters to the installer:
 
@@ -48,15 +47,12 @@ To install the latest preview, or a specific version such as `2.0.0`, pass param
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1))) -Version 2.0.0
 ```
 
-The installer runs under any execution policy, because `irm` passes it to PowerShell as text rather than as a script file. Loading the module afterwards runs its script files, which `Restricted` and `AllSigned` block. If Group Policy sets the execution policy, the installer shows a warning when the policy prevents loading PSWinUtil.
-
 ### PowerShell Gallery
 
 Install PSWinUtil for the current user:
 
 ```powershell
 Install-Module -Name 'Microsoft.PowerShell.PSResourceGet' -Scope CurrentUser
-Import-Module -Name 'Microsoft.PowerShell.PSResourceGet'
 Set-PSResourceRepository -Name 'PSGallery' -Trusted
 Install-PSResource -Name 'PSWinUtil' -Scope CurrentUser -Repository PSGallery
 ```
@@ -100,12 +96,12 @@ Get-Help -Name 'Set-WUEnvironmentVariable' -Full
 
 ## Documentation
 
-- [Command reference](docs/reference/commands.md) lists the exported commands and links to the help of each command.
-- [Why Android SDK tools need version care](docs/explanation/android-sdk.md) explains Android CLI, Command-Line Tools, and Flutter version considerations.
-- [How PSWinUtil separates source, distribution, and tests](docs/explanation/architecture.md) explains the source, build, distribution, and test boundaries.
-- [Test plan](docs/reference/test-plan.md) and [test model specification](docs/reference/test-model.md) define what the tests cover and why.
-- [Releasing](RELEASING.md) describes version preparation and publication.
-- [Changelog](CHANGELOG.md) records released and unreleased changes.
+- [Command reference](docs/reference/commands.md)
+- [Why Android SDK tools need version care](docs/explanation/android-sdk.md)
+- [How PSWinUtil separates source, distribution, and tests](docs/explanation/architecture.md)
+- [Test plan](docs/reference/test-plan.md) and [test model specification](docs/reference/test-model.md)
+- [Releasing](RELEASING.md)
+- [Changelog](CHANGELOG.md)
 
 ## Contributing
 

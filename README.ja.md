@@ -15,8 +15,7 @@ PSWinUtil は、Windows の設定と開発ツールをスクリプトから構�
 
 ### 動作環境
 
-- Windows。
-- `Desktop` エディションの Windows PowerShell 5.1。
+- Windows PowerShell 5.1。
 
 ### 実行ポリシー
 
@@ -26,7 +25,7 @@ PSWinUtil には署名がありません。PowerShell が PSWinUtil を読み込
 Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
 ```
 
-このコマンドは、今のユーザーに `RemoteSigned` を適用し、保存します。そのため、今のウィンドウでも新しいウィンドウでも効きます。`RemoteSigned` では、コンピューター上の署名のないスクリプトは実行できますが、インターネットからダウンロードした印の付いた署名のないファイルは実行できません。グループポリシーが実行ポリシーを設定している場合は、このコマンドでその設定を変えられません。
+このコマンドは、今のユーザーに `RemoteSigned` を適用し、保存します。そのため、今のウィンドウでも新しいウィンドウでも効きます。グループポリシーが実行ポリシーを設定している場合は、このコマンドでその設定を変えられません。
 
 ### 1 行のインストーラー
 
@@ -36,7 +35,7 @@ Windows PowerShell で次のコマンドを実行すると、最新の安定版�
 irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1 | iex
 ```
 
-PSWinUtil を更新するときも、同じコマンドを実行します。インストーラーは、[GitHub のリリース](https://github.com/yuusakuri/PSWinUtil/releases)に添付したモジュールのパッケージをダウンロードし、SHA-256 のダイジェストとモジュールマニフェストを確認してから、`Documents\WindowsPowerShell\Modules` にインストールします。
+PSWinUtil を更新するときも、同じコマンドを実行します。インストール先は `Documents\WindowsPowerShell\Modules` です。
 
 最新のプレビュー版、又は `2.0.0` のような特定のバージョンをインストールするには、インストーラーにパラメーターを渡します。
 
@@ -48,15 +47,12 @@ PSWinUtil を更新するときも、同じコマンドを実行します。イ�
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1))) -Version 2.0.0
 ```
 
-インストーラーは、どの実行ポリシーでも動作します。`irm` はインストーラーをスクリプトファイルではなく文字列として PowerShell に渡すためです。インストール後にモジュールを読み込むときはスクリプトファイルを実行するため、`Restricted` と `AllSigned` では読み込めません。グループポリシーが実行ポリシーを設定している場合、その設定で PSWinUtil を読み込めないときは、インストーラーが警告を表示します。
-
 ### PowerShell Gallery
 
 PSWinUtil を今のユーザーにインストールします。
 
 ```powershell
 Install-Module -Name 'Microsoft.PowerShell.PSResourceGet' -Scope CurrentUser
-Import-Module -Name 'Microsoft.PowerShell.PSResourceGet'
 Set-PSResourceRepository -Name 'PSGallery' -Trusted
 Install-PSResource -Name 'PSWinUtil' -Scope CurrentUser -Repository PSGallery
 ```
@@ -100,12 +96,12 @@ Get-Help -Name 'Set-WUEnvironmentVariable' -Full
 
 ## ドキュメント
 
-- [コマンドリファレンス](docs/reference/commands.ja.md)は、公開コマンドの一覧で、各コマンドのヘルプにリンクしています。
-- [Android SDK のツールでバージョンに注意が必要な理由](docs/explanation/android-sdk.ja.md)は、Android CLI、Command-Line Tools 及び Flutter のバージョンについて説明します。
-- [PSWinUtil がソース、配布物及びテストを分ける仕組み](docs/explanation/architecture.ja.md)は、ソース、ビルド、配布物及びテストの境界を説明します。
-- [テスト計画書](docs/reference/test-plan.ja.md)と[テストモデル仕様書](docs/reference/test-model.ja.md)は、テストの範囲とその理由を定めます。
-- [リリース手順](RELEASING.md)（英語のみ）は、バージョンの準備と公開の手順を説明します。
-- [変更履歴](CHANGELOG.md)（英語のみ）は、リリース済み及び未リリースの変更を記録します。
+- [コマンドリファレンス](docs/reference/commands.ja.md)
+- [Android SDK のツールでバージョンに注意が必要な理由](docs/explanation/android-sdk.ja.md)
+- [PSWinUtil がソース、配布物及びテストを分ける仕組み](docs/explanation/architecture.ja.md)
+- [テスト計画書](docs/reference/test-plan.ja.md)と[テストモデル仕様書](docs/reference/test-model.ja.md)
+- [リリース手順](RELEASING.md)（英語のみ）
+- [変更履歴](CHANGELOG.md)（英語のみ）
 
 ## 貢献方法
 

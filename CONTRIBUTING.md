@@ -1,12 +1,12 @@
 # Contributing to PSWinUtil
 
-Test PSWinUtil before submitting a pull request. After cloning the repository, you can build and test it by running development commands from its root in Windows PowerShell 5.1.
+After cloning the repository, you can build and test it by running development commands from its root in Windows PowerShell 5.1.
 
 ## Development environment
 
 Development and verification require:
 
-- Windows PowerShell 5.1 with the `Desktop` edition.
+- Windows PowerShell 5.1.
 - Git.
 - .NET SDK 8.0 or later.
 
@@ -14,7 +14,7 @@ Integration tests exercise machine-level Windows configuration. Use a disposable
 
 ## Setup
 
-Clone the repository and install the pinned development modules for the current user. `dev.ps1 setup` installs the versions declared in `build.requirements.psd1` from PowerShell Gallery:
+Clone the repository and install the pinned development modules for the current user:
 
 ```powershell
 git clone https://github.com/yuusakuri/PSWinUtil.git
@@ -36,7 +36,7 @@ git switch -c 'fix/describe-the-change'
 
 ## Source files
 
-Implement exported commands in `src/PSWinUtil/Public/` and internal functions in `src/PSWinUtil/Private/`, with one function per file. Put behavior tests in `tests/unit/` or `tests/integration/`. Put checks for the distribution, manifest, public help, and generated documentation in `tests/tidy/`, and tests of `dev.ps1` and `tools/` in `tests/tools/`. The [architecture explanation](docs/explanation/architecture.md) describes the build output and each test suite. Name each test `It` after the behavior it checks: the tests are the test-case specification. The [test plan](docs/reference/test-plan.md) and the [test model](docs/reference/test-model.md) describe the risks, techniques, and coverage criteria they follow.
+Implement exported commands in `src/PSWinUtil/Public/` and internal functions in `src/PSWinUtil/Private/`, with one function per file. Put each test in the directory of its test suite, which the [architecture explanation](docs/explanation/architecture.md) describes. Name each test `It` after the behavior it checks: the tests are the test-case specification. The [test plan](docs/reference/test-plan.md) and the [test model](docs/reference/test-model.md) describe the risks, techniques, and coverage criteria they follow.
 
 Commands that change the system declare `SupportsShouldProcess`, so users get `-WhatIf` and `-Confirm`. Use one of these two forms:
 
@@ -67,19 +67,10 @@ To ask the user a yes-or-no question outside `-Confirm`, use `Confirm-WUAction`,
 | `.\dev.ps1 test unit -Coverage` | Also measures which commands of the built module the tests run, and writes a JaCoCo report to `TestResults/coverage.xml`. Use it to find untested branches of the code you change. |
 | `.\dev.ps1 test-network-integration` | Builds the module and runs opt-in integration tests against network services. |
 | `.\dev.ps1 verify` | Checks source, formatting, analysis, build output, import, the command reference, and tests that do not require network services. |
-| `.\dev.ps1 ci` | Runs the same verification as `verify`. |
 
 The analyzer also reports warnings for backtick line continuations and control-flow nesting deeper than three levels per function. All analyzer findings, including these style warnings, fail verification.
 
 Version preparation and publication commands are described in [Releasing](RELEASING.md).
-
-Build the current source and import the generated module:
-
-```powershell
-.\dev.ps1 build
-.\dev.ps1 import
-Get-Command -Module 'PSWinUtil'
-```
 
 ## Code and documentation conventions
 
