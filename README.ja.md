@@ -69,10 +69,9 @@ Install-PSResource -Name 'PSWinUtil' -Scope CurrentUser -Repository PSGallery -P
 
 ## 使い方
 
-インストールしたモジュールを読み込み、コマンドの一覧を表示します。
+PSWinUtil のコマンドの一覧を表示します。モジュールは、使うときに PowerShell が自動で読み込みます。
 
 ```powershell
-Import-Module -Name 'PSWinUtil'
 Get-Command -Module 'PSWinUtil'
 ```
 

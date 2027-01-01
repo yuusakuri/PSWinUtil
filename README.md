@@ -69,10 +69,9 @@ Download a ZIP from [Releases](https://github.com/yuusakuri/PSWinUtil/releases),
 
 ## Usage
 
-Import the installed module and list its commands:
+List the commands of PSWinUtil. PowerShell imports the module automatically when you use it:
 
 ```powershell
-Import-Module -Name 'PSWinUtil'
 Get-Command -Module 'PSWinUtil'
 ```
 
