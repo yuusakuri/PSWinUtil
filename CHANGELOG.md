@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- `Install-WUWingetPackage` accepts `-Source`, `-Scope`, and `-Override`.
 - `install.ps1` installs or updates PSWinUtil for the current user from GitHub Releases with one command.
 - `Repair-WUUsbDisk` brings offline or read-only USB disks online and assigns missing drive letters.
 - `Format-WUUsbDisk` erases a USB disk and formats it as one volume.
@@ -33,6 +34,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - `Install-WUMicrosoftOffice` installs Microsoft 365 Apps from WinGet when no configuration file is given.
 - `Install-WUGitCredentialManager` installs the WinGet package instead of downloading the installer from GitHub.
+- `Install-WUChatGpt`, `Install-WULine`, `Install-WUVisualStudioBuildTools`, and `Install-WUVisualStudioCommunity` install through `Install-WUWingetPackage`, so a missing Windows Package Manager is reported by name.
 - `Install-WUNotoSansJp` uses the shared user font installer, so it also loads the font into the current Windows session and notifies running apps. User font installers unload a loaded font before replacing its file.
 - `dev.ps1 setup` installs the pinned development modules, which `install.ps1` installed before.
 - Direct HTTP SDK downloads use progress-based resume without retry-count or timeout parameters.

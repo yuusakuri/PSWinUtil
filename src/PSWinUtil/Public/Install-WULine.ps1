@@ -6,6 +6,5 @@ function Install-WULine {
         return
     }
 
-    $arguments = @('install', '--id', 'XPFCC4CD725961', '--exact', '--source', 'msstore', '--accept-source-agreements', '--accept-package-agreements')
-    [void](Invoke-WUNativeCommand -Command 'winget.exe' -ArgumentList $arguments -WhatIf:$false -Confirm:$false -ErrorAction Stop)
+    Install-WUWingetPackage -Id 'XPFCC4CD725961' -Source 'msstore' -WhatIf:$false -Confirm:$false -ErrorAction Stop
 }

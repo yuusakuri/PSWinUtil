@@ -201,7 +201,8 @@ Describe 'Install-WUGitCredentialManager' {
         $script:GcmVersionExitCode = 1
         $script:GitExists = $true
         $script:Ran = [Collections.Generic.List[string]]::new()
-        Mock Test-WUCommand -ModuleName PSWinUtil { $script:GitExists }
+        Mock Test-WUCommand -ModuleName PSWinUtil { $true }
+        Mock Test-WUCommand -ModuleName PSWinUtil -ParameterFilter { $Name -eq 'git.exe' } { $script:GitExists }
         Mock Install-WUGit -ModuleName PSWinUtil { $script:Ran.Add('git') }
         Mock Update-WUProcessEnvironment -ModuleName PSWinUtil {}
         Mock Invoke-WUNativeCommand -ModuleName PSWinUtil -ParameterFilter { $Command -eq 'git.exe' } {

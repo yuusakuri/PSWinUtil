@@ -6,7 +6,16 @@ function Install-WUWingetPackage {
         [string]$Id,
 
         [ValidateNotNullOrEmpty()]
-        [string]$Version
+        [string]$Version,
+
+        [ValidateSet('winget', 'msstore')]
+        [string]$Source,
+
+        [ValidateSet('user', 'machine')]
+        [string]$Scope,
+
+        [ValidateNotNullOrEmpty()]
+        [string]$Override
     )
 
     if (-not $PSCmdlet.ShouldProcess($Id, 'Install exact package with Windows Package Manager')) {
@@ -25,6 +34,15 @@ function Install-WUWingetPackage {
 
     if ($PSBoundParameters.ContainsKey('Version')) {
         $arguments += @('--version', $Version)
+    }
+    if ($PSBoundParameters.ContainsKey('Source')) {
+        $arguments += @('--source', $Source)
+    }
+    if ($PSBoundParameters.ContainsKey('Scope')) {
+        $arguments += @('--scope', $Scope)
+    }
+    if ($PSBoundParameters.ContainsKey('Override')) {
+        $arguments += @('--override', $Override)
     }
 
     Invoke-WUNativeCommand -Command 'winget.exe' -ArgumentList $arguments -ErrorAction Stop | Out-Null

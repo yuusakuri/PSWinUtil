@@ -25,6 +25,5 @@ function Install-WUVisualStudioBuildTools {
         $override += @('--config', $file.FullName)
     }
     $commandLine = ($override | ForEach-Object { ConvertTo-WUCommandLineArgument -Argument $_ }) -join ' '
-    $arguments = @('install', '--id', 'Microsoft.VisualStudio.2022.BuildTools', '--exact', '--source', 'winget', '--accept-source-agreements', '--accept-package-agreements', '--override', $commandLine)
-    [void](Invoke-WUNativeCommand -Command 'winget.exe' -ArgumentList $arguments -WhatIf:$false -Confirm:$false -ErrorAction Stop)
+    Install-WUWingetPackage -Id 'Microsoft.VisualStudio.2022.BuildTools' -Source 'winget' -Override $commandLine -WhatIf:$false -Confirm:$false -ErrorAction Stop
 }

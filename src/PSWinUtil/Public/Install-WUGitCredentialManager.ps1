@@ -13,7 +13,6 @@ function Install-WUGitCredentialManager {
     if ($installed.ExitCode -eq 0) {
         return
     }
-    $arguments = @('install', '--id', 'Git.GCM', '--exact', '--source', 'winget', '--scope', 'user', '--accept-source-agreements', '--accept-package-agreements')
-    [void](Invoke-WUNativeCommand -Command 'winget.exe' -ArgumentList $arguments -WhatIf:$false -Confirm:$false -ErrorAction Stop)
+    Install-WUWingetPackage -Id 'Git.GCM' -Source 'winget' -Scope 'user' -WhatIf:$false -Confirm:$false -ErrorAction Stop
     Update-WUProcessEnvironment
 }
