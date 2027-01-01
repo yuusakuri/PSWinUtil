@@ -77,22 +77,16 @@ List the commands of PSWinUtil. PowerShell imports the module automatically when
 Get-Command -Module 'PSWinUtil'
 ```
 
-Read an environment variable from the current user profile:
+For example, this command adds `C:\Tools` to the end of the current user's PATH:
 
 ```powershell
-Get-WUEnvironmentVariable -Name 'JAVA_HOME' -Scope User
-```
-
-Preview a persistent environment variable update:
-
-```powershell
-Set-WUEnvironmentVariable -Name 'MY_TOOL_HOME' -Value 'C:\Tools' -Scope User -WhatIf
+Add-WUPathEnvironmentVariable -Path 'C:\Tools' -Scope User
 ```
 
 Use `Get-Help` for a command's complete parameters, behavior, and examples. The help is in English or Japanese, according to the PowerShell UI culture:
 
 ```powershell
-Get-Help -Name 'Set-WUEnvironmentVariable' -Full
+Get-Help -Name 'Add-WUPathEnvironmentVariable' -Full
 ```
 
 ## Documentation
