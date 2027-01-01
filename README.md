@@ -48,7 +48,7 @@ To install the latest preview, or a specific version such as `2.0.0`, pass param
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1))) -Version 2.0.0
 ```
 
-The installer runs under any execution policy, because `irm` passes it to PowerShell as text rather than as a script file. Loading the module afterwards runs its script files, which `Restricted` and `AllSigned` block. The installer downloads the package with `Invoke-WebRequest`, which does not mark files as downloaded from the internet, so `RemoteSigned` loads them. The installer also unblocks the installed files in case they carry the mark. If Group Policy sets the execution policy, the installer shows a warning when the policy prevents loading PSWinUtil.
+The installer runs under any execution policy, because `irm` passes it to PowerShell as text rather than as a script file. Loading the module afterwards runs its script files, which `Restricted` and `AllSigned` block. If Group Policy sets the execution policy, the installer shows a warning when the policy prevents loading PSWinUtil.
 
 ### PowerShell Gallery
 
