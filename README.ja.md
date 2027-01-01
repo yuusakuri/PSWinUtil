@@ -27,7 +27,7 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
 
 このコマンドは、今のユーザーに `RemoteSigned` を適用し、保存します。そのため、今のウィンドウでも新しいウィンドウでも効きます。グループポリシーが実行ポリシーを設定している場合は、このコマンドでその設定を変えられません。
 
-### 1 行のインストーラー
+### インストーラー
 
 Windows PowerShell で次のコマンドを実行すると、最新の安定版を今のユーザーにインストールします。
 

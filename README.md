@@ -27,7 +27,7 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
 
 The command applies `RemoteSigned` to the current user and saves it, so it takes effect in the current window and in new windows. If Group Policy sets the execution policy, the command cannot override it.
 
-### One-line installer
+### Installer
 
 Run this command in Windows PowerShell to install the latest stable release for the current user:
 

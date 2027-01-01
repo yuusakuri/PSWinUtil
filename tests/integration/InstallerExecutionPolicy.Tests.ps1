@@ -188,8 +188,8 @@ Describe 'README installation command under machine and user execution policies'
             throw 'README.md has no execution policy commands.'
         }
         $policyCommand = $Matches['Code']
-        if ($readme -notmatch '(?s)### One-line installer.*?```powershell\r?\n(?<Code>.*?)```') {
-            throw 'README.md has no one-line installer command.'
+        if ($readme -notmatch '(?s)### Installer\r?\n.*?```powershell\r?\n(?<Code>.*?)```') {
+            throw 'README.md has no installer command.'
         }
         # The commands are run as they are written in README.md, in the order that README.md gives them.
         $script:ReadmeCommand = $policyCommand + $Matches['Code']
