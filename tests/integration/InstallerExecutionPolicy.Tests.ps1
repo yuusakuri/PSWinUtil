@@ -55,8 +55,8 @@ BeforeAll {
         }
     )
 
-    # Only GitHub is replaced. The downloaded package and the extracted files carry the mark of the web,
-    # as a browser and File Explorer add it, so the test also shows that the installer removes the mark.
+    # Only GitHub is replaced. Invoke-WebRequest does not add the mark of the web, so the stub does not add it either.
+    # The real Expand-Archive extracts the package, so the test also shows that the installed files carry no mark.
     $script:NetworkStub = @'
 function Invoke-RestMethod {
     param([Parameter(Position = 0)][uri]$Uri, [hashtable]$Headers, [switch]$UseBasicParsing)
@@ -68,14 +68,6 @@ function Invoke-RestMethod {
 function Invoke-WebRequest {
     param([uri]$Uri, [string]$OutFile, [hashtable]$Headers, [switch]$UseBasicParsing)
     Copy-Item -LiteralPath 'PACKAGE_PATH' -Destination $OutFile
-    Set-Content -LiteralPath $OutFile -Stream Zone.Identifier -Value "[ZoneTransfer]`r`nZoneId=3"
-}
-function Expand-Archive {
-    param([string]$LiteralPath, [string]$DestinationPath)
-    Microsoft.PowerShell.Archive\Expand-Archive -LiteralPath $LiteralPath -DestinationPath $DestinationPath
-    Get-ChildItem -LiteralPath $DestinationPath -Recurse -File | ForEach-Object {
-        Set-Content -LiteralPath $_.FullName -Stream Zone.Identifier -Value "[ZoneTransfer]`r`nZoneId=3"
-    }
 }
 '@.Replace('INSTALLER_PATH', $script:InstallerPath).Replace('RELEASES_PATH', $script:ReleasesPath).Replace('PACKAGE_PATH', $script:PackagePath)
 
