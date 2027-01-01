@@ -46,6 +46,10 @@ $packageIds = foreach ($file in Get-ChildItem -LiteralPath $publicCommands -Filt
         }, $true)
     foreach ($call in $calls) {
         $elements = $call.CommandElements
+        # MicrosoftStorePackages.NetworkIntegration.Tests.ps1 checks the Microsoft Store products.
+        if ($elements.Value -contains 'msstore') {
+            continue
+        }
         for ($index = 1; $index -lt $elements.Count - 1; $index++) {
             $element = $elements[$index]
             if ($element -isnot [CommandParameterAst] -or $element.ParameterName -ne 'Id') {
