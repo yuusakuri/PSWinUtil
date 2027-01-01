@@ -31,6 +31,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- `Install-WUMicrosoftOffice` installs Microsoft 365 Apps from WinGet when no configuration file is given.
+- `Install-WUGitCredentialManager` installs the WinGet package instead of downloading the installer from GitHub.
 - `Install-WUNotoSansJp` uses the shared user font installer, so it also loads the font into the current Windows session and notifies running apps. User font installers unload a loaded font before replacing its file.
 - `dev.ps1 setup` installs the pinned development modules, which `install.ps1` installed before.
 - Direct HTTP SDK downloads use progress-based resume without retry-count or timeout parameters.

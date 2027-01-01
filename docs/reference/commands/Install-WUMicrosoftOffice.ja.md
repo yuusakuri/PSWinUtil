@@ -13,11 +13,17 @@ title: Install-WUMicrosoftOffice
 
 ## SYNOPSIS
 
-指定した Office 展開ツールの構成で Office をインストールする。
+Microsoft 365 Apps、又は Office 展開ツールの構成を指定した Office をインストールする。
 
 ## SYNTAX
 
-### __AllParameterSets
+### Default (Default)
+
+```
+Install-WUMicrosoftOffice [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### Configuration
 
 ```
 Install-WUMicrosoftOffice [-ConfigurationPath] <string> [[-SetupPath] <string>] [-WhatIf] [-Confirm]
@@ -26,17 +32,27 @@ Install-WUMicrosoftOffice [-ConfigurationPath] <string> [[-SetupPath] <string>] 
 
 ## DESCRIPTION
 
-指定した Office 展開ツールの構成で Office をインストールする。
+パラメーターを指定しない場合は、WinGet から Microsoft 365 Apps for enterprise（`O365ProPlusRetail`）を Windows の表示言語でインストールする。WinGet パッケージの標準の構成は、Windows インストーラー（MSI）でインストールした Office も削除する。
+
+ほかの Office 製品をインストールする場合や構成を変える場合は、`-ConfigurationPath` で Office 展開ツールの構成ファイルを指定する。
 
 ## EXAMPLES
 
 ### 例 1
 
 ```powershell
+Install-WUMicrosoftOffice
+```
+
+WinGet から Microsoft 365 Apps をインストールする。
+
+### 例 2
+
+```powershell
 Install-WUMicrosoftOffice -ConfigurationPath '.\office.xml'
 ```
 
-指定した Office 展開ツールの構成で Office をインストールする。
+`office.xml` の構成で Office をインストールする。
 
 ## PARAMETERS
 
@@ -50,7 +66,7 @@ DefaultValue: ''
 SupportsWildcards: false
 Aliases: []
 ParameterSets:
-- Name: (All)
+- Name: Configuration
   Position: 0
   IsRequired: true
   ValueFromPipeline: false
@@ -93,7 +109,7 @@ DefaultValue: ''
 SupportsWildcards: false
 Aliases: []
 ParameterSets:
-- Name: (All)
+- Name: Configuration
   Position: 1
   IsRequired: false
   ValueFromPipeline: false

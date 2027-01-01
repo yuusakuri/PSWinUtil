@@ -192,7 +192,7 @@ The following table lists the exported commands. Each command name links to its 
 | [`Install-WULine`](commands/Install-WULine.md) | Installs LINE Desktop from the Microsoft Store. |
 | [`Install-WUMediaCreationTool`](commands/Install-WUMediaCreationTool.md) | Installs Media Creation Tool with Windows Package Manager. |
 | [`Install-WUMegaSync`](commands/Install-WUMegaSync.md) | Installs Mega Sync with Windows Package Manager. |
-| [`Install-WUMicrosoftOffice`](commands/Install-WUMicrosoftOffice.md) | Installs Office with a supplied Office Deployment Tool configuration. |
+| [`Install-WUMicrosoftOffice`](commands/Install-WUMicrosoftOffice.md) | Installs Microsoft 365 Apps, or Office with an Office Deployment Tool configuration. |
 | [`Install-WUMicrosoftTeams`](commands/Install-WUMicrosoftTeams.md) | Installs Microsoft Teams with Windows Package Manager. |
 | [`Install-WUMonaspace`](commands/Install-WUMonaspace.md) | Installs the Monaspace variable fonts for the current user. |
 | [`Install-WUMpvNet`](commands/Install-WUMpvNet.md) | Installs mpv.net with Windows Package Manager. |

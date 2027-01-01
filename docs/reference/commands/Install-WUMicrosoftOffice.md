@@ -13,11 +13,17 @@ title: Install-WUMicrosoftOffice
 
 ## SYNOPSIS
 
-Installs Office with a supplied Office Deployment Tool configuration.
+Installs Microsoft 365 Apps, or Office with an Office Deployment Tool configuration.
 
 ## SYNTAX
 
-### __AllParameterSets
+### Default (Default)
+
+```
+Install-WUMicrosoftOffice [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+### Configuration
 
 ```
 Install-WUMicrosoftOffice [-ConfigurationPath] <string> [[-SetupPath] <string>] [-WhatIf] [-Confirm]
@@ -26,17 +32,27 @@ Install-WUMicrosoftOffice [-ConfigurationPath] <string> [[-SetupPath] <string>] 
 
 ## DESCRIPTION
 
-Installs Office with a supplied Office Deployment Tool configuration.
+Without parameters, installs Microsoft 365 Apps for enterprise (`O365ProPlusRetail`) from WinGet in the Windows display language. The default configuration of the WinGet package also removes Office versions that were installed with Windows Installer (MSI).
+
+To install another Office product or change the configuration, specify an Office Deployment Tool configuration file with `-ConfigurationPath`.
 
 ## EXAMPLES
 
 ### Example 1
 
 ```powershell
+Install-WUMicrosoftOffice
+```
+
+Installs Microsoft 365 Apps from WinGet.
+
+### Example 2
+
+```powershell
 Install-WUMicrosoftOffice -ConfigurationPath '.\office.xml'
 ```
 
-Installs Office with a supplied Office Deployment Tool configuration.
+Installs Office with the configuration in `office.xml`.
 
 ## PARAMETERS
 
@@ -50,7 +66,7 @@ DefaultValue: ''
 SupportsWildcards: false
 Aliases: []
 ParameterSets:
-- Name: (All)
+- Name: Configuration
   Position: 0
   IsRequired: true
   ValueFromPipeline: false
@@ -93,7 +109,7 @@ DefaultValue: ''
 SupportsWildcards: false
 Aliases: []
 ParameterSets:
-- Name: (All)
+- Name: Configuration
   Position: 1
   IsRequired: false
   ValueFromPipeline: false
