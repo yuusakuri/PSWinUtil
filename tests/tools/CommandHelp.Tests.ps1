@@ -167,7 +167,7 @@ Describe 'Command help files' {
         { Get-WUDevCommandHelpText -Culture 'fr-FR' } | Should -Throw '*not defined for the culture*'
     }
 
-    It 'moves the example code and remarks that PlatyPS writes to the introduction' {
+    It 'moves the example code and remarks to their elements and removes links without a URI' {
         $path = Join-Path -Path $script:FixtureDirectory -ChildPath 'help.xml'
         $separator = [char]0x80
         Write-Utf8File -Path $path -Text @"
@@ -190,11 +190,41 @@ Get-Alpha -Name 'b'
         <dev:remarks />
       </command:example>
     </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+    </command:relatedLinks>
+  </command:command>
+  <command:command>
+    <command:examples>
+      <command:example>
+        <maml:title>Example 1</maml:title>
+        <maml:introduction>
+          <maml:para>``````powershell
+Get-Beta
+``````</maml:para>
+        </maml:introduction>
+        <dev:code />
+        <dev:remarks />
+      </command:example>
+    </command:examples>
+    <command:relatedLinks>
+      <maml:navigationLink>
+        <maml:linkText>Online Version</maml:linkText>
+        <maml:uri />
+      </maml:navigationLink>
+      <maml:navigationLink>
+        <maml:linkText>Project</maml:linkText>
+        <maml:uri>https://example.com/beta</maml:uri>
+      </maml:navigationLink>
+    </command:relatedLinks>
   </command:command>
 </helpItems>
 "@
 
-        Repair-WUDevMamlExample -Path $path
+        Repair-WUDevMaml -Path $path
 
         $document = [xml][System.IO.File]::ReadAllText($path, [System.Text.Encoding]::UTF8)
         # The helpItems element also has an xmlns:command attribute, so read the example by its qualified name.
@@ -203,6 +233,11 @@ Get-Alpha -Name 'b'
         @($example.remarks.para) | Should -Be @('Gets two items.', 'Second paragraph.')
         $example.SelectSingleNode("*[local-name()='introduction']").HasChildNodes | Should -BeFalse
         [System.IO.File]::ReadAllBytes($path)[0] | Should -Not -Be 0xEF
+
+        $commands = $document.GetElementsByTagName('command:command')
+        $commands[0].SelectSingleNode("*[local-name()='relatedLinks']") | Should -BeNullOrEmpty
+        $links = $commands[1].SelectNodes("*[local-name()='relatedLinks']/*[local-name()='navigationLink']")
+        @($links | ForEach-Object { $_.linkText }) | Should -Be @('Project')
     }
 
     It 'rejects an example without exactly one code block' {
@@ -225,7 +260,7 @@ Get-Alpha -Name 'b'
 </helpItems>
 '@
 
-        { Repair-WUDevMamlExample -Path $path } | Should -Throw '*exactly one code block*'
+        { Repair-WUDevMaml -Path $path } | Should -Throw '*exactly one code block*'
     }
 }
 

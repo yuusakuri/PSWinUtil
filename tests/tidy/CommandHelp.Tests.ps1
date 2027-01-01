@@ -108,6 +108,12 @@ Describe 'Built command help in <Culture>' -ForEach $script:Cultures {
             foreach ($example in @($help.Examples.Example)) {
                 [string]$example.Code | Should -Not -BeNullOrEmpty -Because "$functionName examples must have code"
             }
+            # Get-Help leaves out the relatedLinks property when the help has no related links.
+            $relatedLinks = $help.PSObject.Properties['relatedLinks']
+            $links = if ($null -eq $relatedLinks) { @() } else { @($relatedLinks.Value.navigationLink) }
+            foreach ($link in $links) {
+                [string]$link.Uri | Should -Not -BeNullOrEmpty -Because "$functionName must not list a related link without a URI"
+            }
 
             $command = Get-Command -Name $functionName -Module 'PSWinUtil'
             foreach ($parameterName in $command.Parameters.Keys) {

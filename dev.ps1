@@ -779,7 +779,7 @@ function Update-WUDevCommandHelp {
     }
 }
 
-function Repair-WUDevMamlExample {
+function Repair-WUDevMaml {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory = $true)]
@@ -788,6 +788,8 @@ function Repair-WUDevMamlExample {
 
     # PlatyPS 1.0.4 writes the whole example, fenced code included, to maml:introduction and separates
     # paragraphs with U+0080. Get-Help shows dev:code as the example command and dev:remarks as its text.
+    # PlatyPS also writes an Online Version link without a URI. Get-Help would list it under related links
+    # and suggest the -Online parameter, which fails without a URI.
     $commandNamespace = 'http://schemas.microsoft.com/maml/dev/command/2004/10'
     $mamlNamespace = 'http://schemas.microsoft.com/maml/2004/10'
     $devNamespace = 'http://schemas.microsoft.com/maml/dev/2004/10'
@@ -824,6 +826,18 @@ function Repair-WUDevMamlExample {
             $paragraphElement = $document.CreateElement('maml', 'para', $mamlNamespace)
             $paragraphElement.InnerText = $remarkParagraph
             $null = $remarks.AppendChild($paragraphElement)
+        }
+    }
+
+    foreach ($link in @($document.SelectNodes('//command:relatedLinks/maml:navigationLink', $namespaces))) {
+        $uri = $link.SelectSingleNode('maml:uri', $namespaces)
+        if ($null -eq $uri -or [string]::IsNullOrWhiteSpace($uri.InnerText)) {
+            $null = $link.ParentNode.RemoveChild($link)
+        }
+    }
+    foreach ($relatedLinks in @($document.SelectNodes('//command:relatedLinks', $namespaces))) {
+        if ($null -eq $relatedLinks.SelectSingleNode('*')) {
+            $null = $relatedLinks.ParentNode.RemoveChild($relatedLinks)
         }
     }
 
@@ -878,7 +892,7 @@ function Export-WUDevCommandHelp {
             $null = New-Item -Path $cultureDirectory -ItemType Directory -Force
             $destinationPath = Join-Path -Path $cultureDirectory -ChildPath "$moduleName-help.xml"
             Move-Item -LiteralPath $mamlFiles[0].FullName -Destination $destinationPath -Force
-            Repair-WUDevMamlExample -Path $destinationPath
+            Repair-WUDevMaml -Path $destinationPath
         } finally {
             if (Test-Path -LiteralPath $temporaryDirectory) {
                 Remove-Item -LiteralPath $temporaryDirectory -Recurse -Force
