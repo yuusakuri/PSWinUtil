@@ -47,7 +47,7 @@ $packageIds = foreach ($file in Get-ChildItem -LiteralPath $publicCommands -Filt
     foreach ($call in $calls) {
         $elements = $call.CommandElements
         # MicrosoftStorePackages.NetworkIntegration.Tests.ps1 checks the Microsoft Store products.
-        if ($elements.Value -contains 'msstore') {
+        if ($call.Extent.Text -like "*-Source 'msstore'*") {
             continue
         }
         for ($index = 1; $index -lt $elements.Count - 1; $index++) {
