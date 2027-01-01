@@ -6,7 +6,6 @@ PSWinUtil provides Windows PowerShell 5.1 commands for configuring Windows setti
 
 It provides commands to:
 
-- Configure Windows interface settings.
 - Configure Windows security settings.
 - Configure sign-in settings.
 - Configure notification settings.
