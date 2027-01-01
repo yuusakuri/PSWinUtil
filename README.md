@@ -25,7 +25,7 @@ PSWinUtil is not signed, so the execution policy must allow unsigned local scrip
 Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
 ```
 
-The command applies `RemoteSigned` to the current user and saves it, so it takes effect in the current window and in new windows. If Group Policy sets the execution policy, the command cannot override it.
+The command sets the execution policy of the current user to `RemoteSigned` and saves it. The change takes effect immediately and also applies to new windows. However, if Group Policy sets the execution policy, the command cannot override it.
 
 ### Installer
 
