@@ -13,7 +13,7 @@ title: Invoke-WUGitBranchCreate
 
 ## SYNOPSIS
 
-指定したリビジョンにローカルの Git ブランチを作成する。
+指定したリビジョンにローカルのGitブランチを作成する。
 
 ## SYNTAX
 
@@ -26,23 +26,23 @@ Invoke-WUGitBranchCreate [-Branch] <string> [[-Revision] <string>] [[-Path] <str
 
 ## DESCRIPTION
 
-指定したリビジョンにローカルの Git ブランチを作成する。
+指定したリビジョンにローカルのGitブランチを作成する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUGitBranchCreate -Branch main
 ```
 
-指定したリビジョンにローカルの Git ブランチを作成する。
+指定したリビジョンにローカルのGitブランチを作成する。
 
 ## PARAMETERS
 
 ### -Branch
 
-Git のブランチ名を指定する。
+Gitのブランチ名を指定する。
 
 ```yaml
 Type: System.String
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### -Revision
 
-Git のリビジョンを指定する。
+Gitのリビジョンを指定する。
 
 ```yaml
 Type: System.String
@@ -149,7 +149,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

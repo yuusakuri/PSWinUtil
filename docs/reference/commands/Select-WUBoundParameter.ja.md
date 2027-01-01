@@ -25,17 +25,17 @@ Select-WUBoundParameter [-BoundParameters] <IDictionary> [-Name] <string[]> [<Co
 
 ## DESCRIPTION
 
-指定した辞書に存在する、要求した名前だけを含むハッシュテーブルを作成する。値は、false 又は null の場合でもそのまま保つ。
+指定した辞書に存在する、要求した名前だけを含むハッシュテーブルを作成する。値は、false又はnullの場合でもそのまま保つ。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 $parameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
 ```
 
-バインドされた WhatIf 及び Confirm のパラメーターを含むハッシュテーブルを作成する。
+バインドされたWhatIf及びConfirmのパラメーターを含むハッシュテーブルを作成する。
 
 ## PARAMETERS
 
@@ -83,7 +83,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

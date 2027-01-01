@@ -13,7 +13,7 @@ title: Invoke-WUGitGlobalIgnoreAdd
 
 ## SYNOPSIS
 
-全てのリポジトリで共有する Git の無視ファイルにパターンを追加する。
+全てのリポジトリで共有するGitの無視ファイルにパターンを追加する。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Invoke-WUGitGlobalIgnoreAdd [-Pattern] <string[]> [[-Path] <string>] [-WhatIf] [
 
 ## DESCRIPTION
 
-全てのリポジトリで共有する Git の無視ファイルにパターンを追加する。
+全てのリポジトリで共有するGitの無視ファイルにパターンを追加する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUGitGlobalIgnoreAdd -Pattern '*.local'
 ```
 
-全てのリポジトリで共有する Git の無視ファイルにパターンを追加する。
+全てのリポジトリで共有するGitの無視ファイルにパターンを追加する。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### -Pattern
 
-一つ以上の Git の無視パターンを指定する。
+一つ以上のGitの無視パターンを指定する。
 
 ```yaml
 Type: System.String[]
@@ -128,7 +128,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

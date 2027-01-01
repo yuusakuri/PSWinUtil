@@ -13,7 +13,7 @@ title: Convert-WUUri
 
 ## SYNOPSIS
 
-選択した構成要素を取り除いて URI を変換する。
+選択した構成要素を取り除いてURIを変換する。
 
 ## SYNTAX
 
@@ -25,19 +25,19 @@ Convert-WUUri [-Uri] <uri[]> [-WithoutQuery] [-WithoutFragment] [<CommonParamete
 
 ## DESCRIPTION
 
-System.UriBuilder を使って、選択したクエリ又はフラグメントを含まない新しい URI を作成する。入力した URI は変更しない。
+System.UriBuilderを使って、選択したクエリ又はフラグメントを含まない新しいURIを作成する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Convert-WUUri -Uri 'https://example.test/items?q=one#top' -WithoutQuery
 ```
 
-クエリを取り除き、フラグメントを残した URI を返す。
+クエリを取り除き、フラグメントを残したURIを返す。
 
-### 例 2
+### 例2
 
 ```powershell
 Convert-WUUri -Uri 'https://example.test/items'
@@ -49,7 +49,7 @@ Convert-WUUri -Uri 'https://example.test/items'
 
 ### -Uri
 
-変換する一つ以上の絶対 URI を指定する。
+変換する一つ以上の絶対URIを指定する。
 
 ```yaml
 Type: System.Uri[]
@@ -112,7 +112,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

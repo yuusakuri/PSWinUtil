@@ -13,7 +13,7 @@ title: Wait-WUAndroidDevice
 
 ## SYNOPSIS
 
-Android デバイスが ADB のコマンドを受け付ける準備ができるまで待つ。
+AndroidデバイスがADBのコマンドを受け付ける準備ができるまで待つ。
 
 ## SYNTAX
 
@@ -25,23 +25,23 @@ Wait-WUAndroidDevice [[-Serial] <string>] [[-TimeoutSeconds] <int>] [<CommonPara
 
 ## DESCRIPTION
 
-Android デバイスが ADB のコマンドを受け付ける準備ができるまで待つ。
+AndroidデバイスがADBのコマンドを受け付ける準備ができるまで待つ。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Wait-WUAndroidDevice
 ```
 
-Android デバイスが ADB のコマンドを受け付ける準備ができるまで待つ。
+AndroidデバイスがADBのコマンドを受け付ける準備ができるまで待つ。
 
 ## PARAMETERS
 
 ### -Serial
 
-ADB デバイスのシリアル番号を指定する。
+ADBデバイスのシリアル番号を指定する。
 
 ```yaml
 Type: System.String
@@ -83,7 +83,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

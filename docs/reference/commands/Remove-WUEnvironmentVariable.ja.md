@@ -13,7 +13,7 @@ title: Remove-WUEnvironmentVariable
 
 ## SYNOPSIS
 
-選択した Process、User 又は Machine のスコープから環境変数を削除する。
+選択したProcess、User又はMachineのスコープから環境変数を削除する。
 
 ## SYNTAX
 
@@ -26,25 +26,25 @@ Remove-WUEnvironmentVariable [-Name] <string[]> [-Scope <string[]>] [-WhatIf] [-
 
 ## DESCRIPTION
 
-Process、User 又は Machine のスコープから一つ以上の環境変数を削除する。存在しない変数は無視する。永続的な User 又は Machine の値が変わった場合は、全ての名前を処理した後に、Windows の環境の変更の通知を一度送る。選択した名前及びスコープごとに、WhatIf 及び Confirm をサポートする。
+Process、User又はMachineのスコープから一つ以上の環境変数を削除する。存在しない変数は無視する。永続的なUser又はMachineの値が変わった場合は、全ての名前を処理した後に、Windowsの環境の変更の通知を一度送る。選択した名前及びスコープごとに、WhatIf及びConfirmをサポートする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Remove-WUEnvironmentVariable -Name 'MY_TOOL_HOME' -Scope User
 ```
 
-現在のユーザーの環境から MY_TOOL_HOME を削除する。
+現在のユーザーの環境からMY_TOOL_HOMEを削除する。
 
-### 例 2
+### 例2
 
 ```powershell
 Remove-WUEnvironmentVariable -Name 'MY_TOOL_HOME' -Scope Process, User
 ```
 
-現在のプロセス及び現在のユーザーの環境から MY_TOOL_HOME を削除する。
+現在のプロセス及び現在のユーザーの環境からMY_TOOL_HOMEを削除する。
 
 ## PARAMETERS
 
@@ -93,7 +93,7 @@ HelpMessage: ''
 
 ### -Scope
 
-Process、User 及び Machine のうち一つ以上を指定する。既定値は Process である。
+Process、User及びMachineのうち一つ以上を指定する。既定値はProcessである。
 
 ```yaml
 Type: System.String[]
@@ -136,7 +136,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

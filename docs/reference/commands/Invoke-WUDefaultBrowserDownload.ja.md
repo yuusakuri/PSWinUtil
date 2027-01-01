@@ -26,25 +26,25 @@ Invoke-WUDefaultBrowserDownload [-Uri] <uri> [-FileName <string>] [-DownloadDire
 
 ## DESCRIPTION
 
-HTTP 又は HTTPS の URI を Windows の既定のブラウザーで開き、既存のダウンロードディレクトリで、ダウンロード途中のファイルがなくなり、正確に対象のファイルが現れるまで待つ。このコマンドは、PowerShell から直接 HTTP 通信ができない環境での使用を想定している。
+HTTP又はHTTPSのURIをWindowsの既定のブラウザーで開き、既存のダウンロードディレクトリで、ダウンロード途中のファイルがなくなり、正確に対象のファイルが現れるまで待つ。このコマンドは、PowerShellから直接HTTP通信ができない環境での使用を想定している。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUDefaultBrowserDownload -Uri 'https://example.com/package.zip'
 ```
 
-URI を開き、現在のユーザーの Downloads ディレクトリに package.zip が現れるまで待つ。
+URIを開き、現在のユーザーのDownloadsディレクトリにpackage.zipが現れるまで待つ。
 
-### 例 2
+### 例2
 
 ```powershell
 Invoke-WUDefaultBrowserDownload -Uri 'https://example.com/current' -FileName 'package.zip' -DownloadDirectory 'C:\Downloads' -Force
 ```
 
-C:\Downloads\package.zip を、ブラウザーでのダウンロードが完了したファイルで置き換える。
+C:\Downloads\package.zipを、ブラウザーでのダウンロードが完了したファイルで置き換える。
 
 ## PARAMETERS
 
@@ -72,7 +72,7 @@ HelpMessage: ''
 
 ### -DownloadDirectory
 
-既存のブラウザーのダウンロードディレクトリを指定する。既定値は、現在のユーザーの Downloads ディレクトリである。
+既存のブラウザーのダウンロードディレクトリを指定する。既定値は、現在のユーザーのDownloadsディレクトリである。
 
 ```yaml
 Type: System.String
@@ -93,7 +93,7 @@ HelpMessage: ''
 
 ### -FileName
 
-対象のファイルの名前を、パスの末尾の要素として指定する。省略した場合は、URI のパスの最後のセグメントを使う。
+対象のファイルの名前を、パスの末尾の要素として指定する。省略した場合は、URIのパスの最後のセグメントを使う。
 
 ```yaml
 Type: System.String
@@ -135,7 +135,7 @@ HelpMessage: ''
 
 ### -TimeoutSeconds
 
-ファイルサイズの増加が観測されない状態で、タイムアウトするまでの最大の秒数を指定する。ダウンロード途中のファイル又は対象のファイルが大きくなると、カウンターは元に戻る。既定値は 240 である。
+ファイルサイズの増加が観測されない状態で、タイムアウトするまでの最大の秒数を指定する。ダウンロード途中のファイル又は対象のファイルが大きくなると、カウンターは元に戻る。既定値は240である。
 
 ```yaml
 Type: System.Int32
@@ -156,7 +156,7 @@ HelpMessage: ''
 
 ### -Uri
 
-HTTP 又は HTTPS のダウンロード用の絶対 URI を指定する。
+HTTP又はHTTPSのダウンロード用の絶対URIを指定する。
 
 ```yaml
 Type: System.Uri
@@ -199,7 +199,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

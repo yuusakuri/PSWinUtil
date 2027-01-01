@@ -13,7 +13,7 @@ title: Enable-WUAutomaticUpdate
 
 ## SYNOPSIS
 
-Windows Update の定期的なインストールを有効にする。
+Windows Updateの定期的なインストールを有効にする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Enable-WUAutomaticUpdate [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-Windows Update の定期的なインストールを有効にする。
+Windows Updateの定期的なインストールを有効にする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Enable-WUAutomaticUpdate
 ```
 
-Windows Update の定期的なインストールを有効にする。
+Windows Updateの定期的なインストールを有効にする。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

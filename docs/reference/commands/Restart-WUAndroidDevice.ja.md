@@ -13,7 +13,7 @@ title: Restart-WUAndroidDevice
 
 ## SYNOPSIS
 
-Android デバイスを再起動する。
+Androidデバイスを再起動する。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Restart-WUAndroidDevice [[-Serial] <string>] [-WhatIf] [-Confirm] [<CommonParame
 
 ## DESCRIPTION
 
-Android デバイスを再起動する。
+Androidデバイスを再起動する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Restart-WUAndroidDevice
 ```
 
-Android デバイスを再起動する。
+Androidデバイスを再起動する。
 
 ## PARAMETERS
 
@@ -63,7 +63,7 @@ HelpMessage: ''
 
 ### -Serial
 
-ADB デバイスのシリアル番号を指定する。
+ADBデバイスのシリアル番号を指定する。
 
 ```yaml
 Type: System.String
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

@@ -13,7 +13,7 @@ title: Get-WUEnvironmentVariable
 
 ## SYNOPSIS
 
-Process、User 又は Machine のスコープから環境変数の値を読み取る。
+Process、User又はMachineのスコープから環境変数の値を読み取る。
 
 ## SYNTAX
 
@@ -25,25 +25,25 @@ Get-WUEnvironmentVariable [-Name] <string[]> [-Scope <string[]>] [-NoExpand] [<C
 
 ## DESCRIPTION
 
-Process、User 又は Machine の一つ以上のスコープから環境変数の値を取得する。永続的な展開可能な値は、選択したスコープの Windows の環境ブロックを使って展開する。存在しない変数については何も出力しない。
+Process、User又はMachineの一つ以上のスコープから環境変数の値を取得する。永続的な展開可能な値は、選択したスコープのWindowsの環境ブロックを使って展開する。存在しない変数については何も出力しない。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Get-WUEnvironmentVariable -Name 'JAVA_HOME' -Scope User
 ```
 
-現在のユーザーの環境から JAVA_HOME を取得する。
+現在のユーザーの環境からJAVA_HOMEを取得する。
 
-### 例 2
+### 例2
 
 ```powershell
 Get-WUEnvironmentVariable -Name 'JAVA_HOME' -Scope Process, User
 ```
 
-現在のプロセス及び現在のユーザーの環境から、指定した順序で JAVA_HOME を取得する。
+現在のプロセス及び現在のユーザーの環境から、指定した順序でJAVA_HOMEを取得する。
 
 ## PARAMETERS
 
@@ -70,7 +70,7 @@ HelpMessage: ''
 
 ### -NoExpand
 
-永続的な User 又は Machine の値を、環境変数の参照を展開せずに返す。Process の値は変わらない。
+永続的なUser又はMachineの値を、環境変数の参照を展開せずに返す。Processの値は変わらない。
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
@@ -91,7 +91,7 @@ HelpMessage: ''
 
 ### -Scope
 
-Process、User 及び Machine のうち一つ以上を指定する。既定値は Process である。
+Process、User及びMachineのうち一つ以上を指定する。既定値はProcessである。
 
 ```yaml
 Type: System.String[]
@@ -112,7 +112,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

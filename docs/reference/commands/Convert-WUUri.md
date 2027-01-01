@@ -25,7 +25,7 @@ Convert-WUUri [-Uri] <uri[]> [-WithoutQuery] [-WithoutFragment] [<CommonParamete
 
 ## DESCRIPTION
 
-Uses System.UriBuilder to create a new URI without the selected query or fragment. The input URI is not changed.
+Uses System.UriBuilder to create a new URI without the selected query or fragment.
 
 ## EXAMPLES
 

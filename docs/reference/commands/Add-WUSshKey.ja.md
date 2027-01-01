@@ -13,7 +13,7 @@ title: Add-WUSshKey
 
 ## SYNOPSIS
 
-既存の秘密鍵を SSH エージェントに追加する。
+既存の秘密鍵をSSHエージェントに追加する。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Add-WUSshKey [-LiteralPath] <string> [[-LifetimeSeconds] <int>] [-WhatIf] [-Conf
 
 ## DESCRIPTION
 
-既存の秘密鍵を SSH エージェントに追加する。
+既存の秘密鍵をSSHエージェントに追加する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Add-WUSshKey -LiteralPath '.\example.txt'
 ```
 
-既存の秘密鍵を SSH エージェントに追加する。
+既存の秘密鍵をSSHエージェントに追加する。
 
 ## PARAMETERS
 
@@ -64,7 +64,7 @@ HelpMessage: ''
 
 ### -LifetimeSeconds
 
-SSH エージェントでの鍵の最大有効期間を指定する。
+SSHエージェントでの鍵の最大有効期間を指定する。
 
 ```yaml
 Type: System.Int32
@@ -128,7 +128,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

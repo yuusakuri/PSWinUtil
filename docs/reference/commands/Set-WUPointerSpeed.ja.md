@@ -13,7 +13,7 @@ title: Set-WUPointerSpeed
 
 ## SYNOPSIS
 
-マウス又は高精度タッチパッドの Windows のポインターの速度を設定する。
+マウス又は高精度タッチパッドのWindowsのポインターの速度を設定する。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Set-WUPointerSpeed [-Speed] <uint> [[-Device] <string>] [-WhatIf] [-Confirm] [<C
 
 ## DESCRIPTION
 
-マウス又は高精度タッチパッドの Windows のポインターの速度を設定する。
+マウス又は高精度タッチパッドのWindowsのポインターの速度を設定する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Set-WUPointerSpeed -Speed 10
 ```
 
-マウス又は高精度タッチパッドの Windows のポインターの速度を設定する。
+マウス又は高精度タッチパッドのWindowsのポインターの速度を設定する。
 
 ## PARAMETERS
 
@@ -127,7 +127,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

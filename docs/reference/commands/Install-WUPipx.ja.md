@@ -13,7 +13,7 @@ title: Install-WUPipx
 
 ## SYNOPSIS
 
-既存の Python のインストールに pipx をインストールする。
+既存のPythonのインストールにpipxをインストールする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Install-WUPipx [[-Python] <string>] [-SkipPathUpdate] [-WhatIf] [-Confirm] [<Com
 
 ## DESCRIPTION
 
-既存の Python のインストールに pipx をインストールする。
+既存のPythonのインストールにpipxをインストールする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUPipx
 ```
 
-既存の Python のインストールに pipx をインストールする。
+既存のPythonのインストールにpipxをインストールする。
 
 ## PARAMETERS
 
@@ -63,7 +63,7 @@ HelpMessage: ''
 
 ### -Python
 
-Python ランチャー又は Python の実行可能ファイルを指定する。
+Pythonランチャー又はPythonの実行可能ファイルを指定する。
 
 ```yaml
 Type: System.String
@@ -84,7 +84,7 @@ HelpMessage: ''
 
 ### -SkipPathUpdate
 
-pipx のバイナリディレクトリをユーザーの PATH に追加しない。
+pipxのバイナリディレクトリをユーザーのPATHに追加しない。
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
@@ -127,7 +127,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

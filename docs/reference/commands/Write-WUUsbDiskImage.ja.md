@@ -13,7 +13,7 @@ title: Write-WUUsbDiskImage
 
 ## SYNOPSIS
 
-明確に特定した USB ディスクに、ディスクの生イメージを書き込む。
+明確に特定したUSBディスクに、ディスクの生イメージを書き込む。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Write-WUUsbDiskImage [-LiteralPath] <string> [-DiskNumber] <int> [-SerialNumber]
 
 ## DESCRIPTION
 
-明確に特定した USB ディスクに、ディスクの生イメージを書き込む。
+明確に特定したUSBディスクに、ディスクの生イメージを書き込む。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Write-WUUsbDiskImage -LiteralPath '.\system.img' -DiskNumber 3 -SerialNumber '123456' -WhatIf
 ```
 
-明確に特定した USB ディスクに、ディスクの生イメージを書き込む。
+明確に特定したUSBディスクに、ディスクの生イメージを書き込む。
 
 ## PARAMETERS
 
@@ -64,7 +64,7 @@ HelpMessage: ''
 
 ### -DiskNumber
 
-Get-Disk が報告する USB ディスクの番号を指定する。
+Get-Diskが報告するUSBディスクの番号を指定する。
 
 ```yaml
 Type: System.Int32
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### -SerialNumber
 
-Get-Disk が報告するディスクのシリアル番号を確認する。
+Get-Diskが報告するディスクのシリアル番号を確認する。
 
 ```yaml
 Type: System.String
@@ -149,7 +149,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

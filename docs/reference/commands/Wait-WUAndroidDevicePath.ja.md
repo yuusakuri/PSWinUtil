@@ -13,7 +13,7 @@ title: Wait-WUAndroidDevicePath
 
 ## SYNOPSIS
 
-Android デバイス上にパスが存在するようになるまで待つ。
+Androidデバイス上にパスが存在するようになるまで待つ。
 
 ## SYNTAX
 
@@ -26,23 +26,23 @@ Wait-WUAndroidDevicePath [-DevicePath] <string> [[-Serial] <string>] [[-TimeoutS
 
 ## DESCRIPTION
 
-Android デバイス上にパスが存在するようになるまで待つ。
+Androidデバイス上にパスが存在するようになるまで待つ。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Wait-WUAndroidDevicePath -DevicePath /sdcard/example.txt
 ```
 
-Android デバイス上にパスが存在するようになるまで待つ。
+Androidデバイス上にパスが存在するようになるまで待つ。
 
 ## PARAMETERS
 
 ### -DevicePath
 
-Android デバイス上の絶対パスを指定する。
+Androidデバイス上の絶対パスを指定する。
 
 ```yaml
 Type: System.String
@@ -63,7 +63,7 @@ HelpMessage: ''
 
 ### -Serial
 
-ADB デバイスのシリアル番号を指定する。
+ADBデバイスのシリアル番号を指定する。
 
 ```yaml
 Type: System.String
@@ -105,7 +105,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

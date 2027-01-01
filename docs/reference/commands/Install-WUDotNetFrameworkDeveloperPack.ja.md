@@ -13,7 +13,7 @@ title: Install-WUDotNetFrameworkDeveloperPack
 
 ## SYNOPSIS
 
-Windows パッケージマネージャーで .NET Framework Developer Pack をインストールする。
+Windowsパッケージマネージャーで.NET Framework Developer Packをインストールする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Install-WUDotNetFrameworkDeveloperPack [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-WinGet のパッケージ ID が完全に一致する Microsoft.DotNet.Framework.DeveloperPack_4 パッケージをインストールする。
+WinGetのパッケージIDが完全に一致するMicrosoft.DotNet.Framework.DeveloperPack_4パッケージをインストールする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUDotNetFrameworkDeveloperPack
 ```
 
-Windows パッケージマネージャーで .NET Framework Developer Pack をインストールする。
+Windowsパッケージマネージャーで.NET Framework Developer Packをインストールする。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

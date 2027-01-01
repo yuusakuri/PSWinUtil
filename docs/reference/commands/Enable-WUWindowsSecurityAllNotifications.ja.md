@@ -13,7 +13,7 @@ title: Enable-WUWindowsSecurityAllNotifications
 
 ## SYNOPSIS
 
-Windows セキュリティの全ての通知を有効にする。
+Windowsセキュリティの全ての通知を有効にする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Enable-WUWindowsSecurityAllNotifications [-WhatIf] [-Confirm] [<CommonParameters
 
 ## DESCRIPTION
 
-Windows セキュリティの全ての通知に Enable オプションを適用する。レジストリの変更は、レジストリのプロパティを扱うコマンドが行う。
+Windowsセキュリティの全ての通知にEnableオプションを適用する。レジストリの変更は、レジストリのプロパティを扱うコマンドが行う。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Enable-WUWindowsSecurityAllNotifications
 ```
 
-Windows セキュリティの全ての通知を有効にする。
+Windowsセキュリティの全ての通知を有効にする。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

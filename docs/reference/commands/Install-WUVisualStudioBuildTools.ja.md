@@ -13,7 +13,7 @@ title: Install-WUVisualStudioBuildTools
 
 ## SYNOPSIS
 
-選択したワークロードで Visual Studio Build Tools をインストールする。
+選択したワークロードでVisual Studio Build Toolsをインストールする。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Install-WUVisualStudioBuildTools [[-Workload] <string[]>] [[-ConfigurationPath] 
 
 ## DESCRIPTION
 
-選択したワークロードで Visual Studio Build Tools をインストールする。
+選択したワークロードでVisual Studio Build Toolsをインストールする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUVisualStudioBuildTools -Workload 'Microsoft.VisualStudio.Workload.VCTools'
 ```
 
-選択したワークロードで Visual Studio Build Tools をインストールする。
+選択したワークロードでVisual Studio Build Toolsをインストールする。
 
 ## PARAMETERS
 
@@ -107,7 +107,7 @@ HelpMessage: ''
 
 ### -Workload
 
-Visual Studio のワークロードの識別子を指定する。
+Visual Studioのワークロードの識別子を指定する。
 
 ```yaml
 Type: System.String[]
@@ -128,7 +128,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

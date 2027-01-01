@@ -13,7 +13,7 @@ title: Install-WUAndroidEmulator
 
 ## SYNOPSIS
 
-Android Emulator のパッケージがない場合又はバージョンを要求した場合に、そのパッケージをインストールする。
+Android Emulatorのパッケージがない場合又はバージョンを要求した場合に、そのパッケージをインストールする。
 
 ## SYNTAX
 
@@ -25,25 +25,25 @@ Install-WUAndroidEmulator [[-Version] <string>] [-WhatIf] [-Confirm] [<CommonPar
 
 ## DESCRIPTION
 
-Android CLI が選択した Android Emulator のパッケージを $env:ANDROID_HOME にインストールする。バージョンを明示的に指定した場合は、別のバージョンがあってもインストールする。
+Android CLIが選択したAndroid Emulatorのパッケージを$env:ANDROID_HOMEにインストールする。バージョンを明示的に指定した場合は、別のバージョンがあってもインストールする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUAndroidEmulator
 ```
 
-emulator.exe がない場合に、Android Emulator のパッケージをインストールする。
+emulator.exeがない場合に、Android Emulatorのパッケージをインストールする。
 
-### 例 2
+### 例2
 
 ```powershell
 Install-WUAndroidEmulator -Version '37.1.11'
 ```
 
-Android Emulator のバージョン 37.1.11 をインストールする。
+Android Emulatorのバージョン37.1.11をインストールする。
 
 ## PARAMETERS
 
@@ -71,7 +71,7 @@ HelpMessage: ''
 
 ### -Version
 
-インストールする Android Emulator のパッケージのバージョンを、三つの部分から成る形式で指定する。省略した場合は、Android CLI が現在のパッケージのバージョンを選択し、既存のエミュレーターはそのまま残す。
+インストールするAndroid Emulatorのパッケージのバージョンを、三つの部分から成る形式で指定する。省略した場合は、Android CLIが現在のパッケージのバージョンを選択し、既存のエミュレーターはそのまま残す。
 
 ```yaml
 Type: System.String
@@ -115,7 +115,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

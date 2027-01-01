@@ -13,7 +13,7 @@ title: Remove-WUDockerVolume
 
 ## SYNOPSIS
 
-選択した Docker のボリュームを削除する。
+選択したDockerのボリュームを削除する。
 
 ## SYNTAX
 
@@ -31,17 +31,17 @@ Remove-WUDockerVolume -All [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-選択した Docker のボリュームを削除する。
+選択したDockerのボリュームを削除する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Remove-WUDockerVolume -Name example
 ```
 
-選択した Docker のボリュームを削除する。
+選択したDockerのボリュームを削除する。
 
 ## PARAMETERS
 
@@ -133,7 +133,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

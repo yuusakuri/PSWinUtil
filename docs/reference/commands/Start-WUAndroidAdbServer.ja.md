@@ -13,7 +13,7 @@ title: Start-WUAndroidAdbServer
 
 ## SYNOPSIS
 
-Android Debug Bridge のサーバーを開始する。
+Android Debug Bridgeのサーバーを開始する。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Start-WUAndroidAdbServer [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-Android Debug Bridge のサーバーを開始する。
+Android Debug Bridgeのサーバーを開始する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Start-WUAndroidAdbServer
 ```
 
-Android Debug Bridge のサーバーを開始する。
+Android Debug Bridgeのサーバーを開始する。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

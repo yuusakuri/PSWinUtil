@@ -13,7 +13,7 @@ title: New-WUCmdArgument
 
 ## SYNOPSIS
 
-Windows のバッチコマンド用の cmd.exe の引数文字列を作成する。
+Windowsのバッチコマンド用のcmd.exeの引数文字列を作成する。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ New-WUCmdArgument [-CommandPath] <string> [[-ArgumentList] <string[]>] [<CommonP
 
 ## DESCRIPTION
 
-サポートしている引数の値で .cmd 又は .bat ファイルを実行するための、完全な cmd.exe の引数文字列を作成する。結果は ProcessStartInfo.Arguments に使う。
+サポートしている引数の値で.cmd又は.batファイルを実行するための、完全なcmd.exeの引数文字列を作成する。結果はProcessStartInfo.Argumentsに使う。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 New-WUCmdArgument -CommandPath 'C:\Program Files\Tool\tool.cmd' -ArgumentList @('install', 'C:\Program Files\App')
 ```
 
-ツール及びその二つの値のための cmd.exe の引数を作成する。
+ツール及びその二つの値のためのcmd.exeの引数を作成する。
 
 ## PARAMETERS
 
@@ -83,7 +83,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

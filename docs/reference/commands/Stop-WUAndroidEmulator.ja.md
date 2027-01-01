@@ -13,7 +13,7 @@ title: Stop-WUAndroidEmulator
 
 ## SYNOPSIS
 
-ADB のシリアル番号を指定して、実行中の Android エミュレーターを停止する。
+ADBのシリアル番号を指定して、実行中のAndroidエミュレーターを停止する。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Stop-WUAndroidEmulator [-Serial] <string> [-WhatIf] [-Confirm] [<CommonParameter
 
 ## DESCRIPTION
 
-ADB のシリアル番号を指定して、実行中の Android エミュレーターを停止する。
+ADBのシリアル番号を指定して、実行中のAndroidエミュレーターを停止する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Stop-WUAndroidEmulator -Serial emulator-5554
 ```
 
-ADB のシリアル番号を指定して、実行中の Android エミュレーターを停止する。
+ADBのシリアル番号を指定して、実行中のAndroidエミュレーターを停止する。
 
 ## PARAMETERS
 
@@ -63,7 +63,7 @@ HelpMessage: ''
 
 ### -Serial
 
-ADB デバイスのシリアル番号を指定する。
+ADBデバイスのシリアル番号を指定する。
 
 ```yaml
 Type: System.String
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

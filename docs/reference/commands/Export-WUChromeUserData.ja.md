@@ -13,7 +13,7 @@ title: Export-WUChromeUserData
 
 ## SYNOPSIS
 
-一致する Chrome のプロファイルのブックマーク及び設定をエクスポートする。
+一致するChromeのプロファイルのブックマーク及び設定をエクスポートする。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Export-WUChromeUserData [-Email] <string> [[-UserDataPath] <string>] [[-Destinat
 
 ## DESCRIPTION
 
-一致する Chrome のプロファイルのブックマーク及び設定をエクスポートする。
+一致するChromeのプロファイルのブックマーク及び設定をエクスポートする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Export-WUChromeUserData -Email dev@example.com
 ```
 
-一致する Chrome のプロファイルのブックマーク及び設定をエクスポートする。
+一致するChromeのプロファイルのブックマーク及び設定をエクスポートする。
 
 ## PARAMETERS
 
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### -UserDataPath
 
-Chrome のユーザーデータのルートディレクトリを指定する。
+Chromeのユーザーデータのルートディレクトリを指定する。
 
 ```yaml
 Type: System.String
@@ -149,7 +149,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

@@ -13,7 +13,7 @@ title: Clear-WUAndroidLog
 
 ## SYNOPSIS
 
-Android デバイスのログバッファーを消去する。
+Androidデバイスのログバッファーを消去する。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Clear-WUAndroidLog [[-Serial] <string>] [-WhatIf] [-Confirm] [<CommonParameters>
 
 ## DESCRIPTION
 
-Android デバイスのログバッファーを消去する。
+Androidデバイスのログバッファーを消去する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Clear-WUAndroidLog
 ```
 
-Android デバイスのログバッファーを消去する。
+Androidデバイスのログバッファーを消去する。
 
 ## PARAMETERS
 
@@ -63,7 +63,7 @@ HelpMessage: ''
 
 ### -Serial
 
-ADB デバイスのシリアル番号を指定する。
+ADBデバイスのシリアル番号を指定する。
 
 ```yaml
 Type: System.String
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

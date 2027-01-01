@@ -13,7 +13,7 @@ title: Install-WUFoobar2000EncoderPack
 
 ## SYNOPSIS
 
-Windows パッケージマネージャーで foobar2000 Encoder Pack をインストールする。
+Windowsパッケージマネージャーでfoobar2000 Encoder Packをインストールする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Install-WUFoobar2000EncoderPack [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-WinGet のパッケージ ID が完全に一致する PeterPawlowski.foobar2000.EncoderPack パッケージをインストールする。
+WinGetのパッケージIDが完全に一致するPeterPawlowski.foobar2000.EncoderPackパッケージをインストールする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUFoobar2000EncoderPack
 ```
 
-Windows パッケージマネージャーで foobar2000 Encoder Pack をインストールする。
+Windowsパッケージマネージャーでfoobar2000 Encoder Packをインストールする。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

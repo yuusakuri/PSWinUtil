@@ -13,7 +13,7 @@ title: Set-WUAdvertisingIdMode
 
 ## SYNOPSIS
 
-Windows の広告 ID のポリシーを、既定又は無効のモードに設定する。
+Windowsの広告IDのポリシーを、既定又は無効のモードに設定する。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Set-WUAdvertisingIdMode [-Mode] <string> [-WhatIf] [-Confirm] [<CommonParameters
 
 ## DESCRIPTION
 
-Windows の広告 ID のポリシーに Default 又は Disabled オプションを適用する。レジストリの変更は、レジストリのプロパティを扱うコマンドが行う。
+Windowsの広告IDのポリシーにDefault又はDisabledオプションを適用する。レジストリの変更は、レジストリのプロパティを扱うコマンドが行う。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Set-WUAdvertisingIdMode -Mode Disabled
 ```
 
-Windows のポリシーで広告 ID を無効にする。
+Windowsのポリシーで広告IDを無効にする。
 
 ## PARAMETERS
 
@@ -63,7 +63,7 @@ HelpMessage: ''
 
 ### -Mode
 
-Default 又は Disabled を指定する。
+Default又はDisabledを指定する。
 
 ```yaml
 Type: System.String
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

@@ -13,7 +13,7 @@ title: Set-WUEnvironmentVariable
 
 ## SYNOPSIS
 
-選択した Process、User 又は Machine のスコープに環境変数を設定する。
+選択したProcess、User又はMachineのスコープに環境変数を設定する。
 
 ## SYNTAX
 
@@ -40,41 +40,41 @@ Set-WUEnvironmentVariable -LiteralPath <string[]> [-Scope <string[]>] [-PassThru
 
 ## DESCRIPTION
 
-名前及び値から環境変数を設定するか、又は PowerShell のデータファイルから変数を読み取る。null 又は空の値を指定すると、名前を指定した変数を削除する。データファイルのルートは Hashtable である必要がある。各キーは環境変数の名前で、各値は文字列である必要がある。Process の変更は、現在の PowerShell のプロセスにだけ影響する。User 及び Machine の変更は永続的である。Machine の変更では、管理者権限のプロセスを開始しない。
+名前及び値から環境変数を設定するか、又はPowerShellのデータファイルから変数を読み取る。null又は空の値を指定すると、名前を指定した変数を削除する。データファイルのルートはHashtableである必要がある。各キーは環境変数の名前で、各値は文字列である必要がある。Processの変更は、現在のPowerShellのプロセスにだけ影響する。User及びMachineの変更は永続的である。Machineの変更では、管理者権限のプロセスを開始しない。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Set-WUEnvironmentVariable -Name 'MY_TOOL_HOME' -Value 'C:\Tools' -Scope User
 ```
 
-現在のユーザーに MY_TOOL_HOME を設定する。
+現在のユーザーにMY_TOOL_HOMEを設定する。
 
-### 例 2
+### 例2
 
 ```powershell
 Set-WUEnvironmentVariable -Name 'MY_TOOL_HOME' -Value $null -Scope User
 ```
 
-現在のユーザーの環境から MY_TOOL_HOME を削除する。
+現在のユーザーの環境からMY_TOOL_HOMEを削除する。
 
-### 例 3
+### 例3
 
 ```powershell
 Set-WUEnvironmentVariable -Path '.\environment.psd1' -Scope User -WhatIf
 ```
 
-environment.psd1 から読み取って現在のユーザーに設定する変数を表示する。
+environment.psd1から読み取って現在のユーザーに設定する変数を表示する。
 
-### 例 4
+### 例4
 
 ```powershell
 Set-WUEnvironmentVariable -Name 'MY_TOOL_HOME' -Value 'C:\Tools' -Scope Process, User
 ```
 
-現在のプロセス及び現在のユーザーの環境に MY_TOOL_HOME を設定する。
+現在のプロセス及び現在のユーザーの環境にMY_TOOL_HOMEを設定する。
 
 ## PARAMETERS
 
@@ -102,7 +102,7 @@ HelpMessage: ''
 
 ### -LiteralPath
 
-一つ以上の .psd1 ファイルを、ワイルドカードとして解釈せずに指定する。各ファイルは、環境変数の名前をキー、文字列を値とする Hashtable を含む必要がある。
+一つ以上の.psd1ファイルを、ワイルドカードとして解釈せずに指定する。各ファイルは、環境変数の名前をキー、文字列を値とするHashtableを含む必要がある。
 
 ```yaml
 Type: System.String[]
@@ -167,7 +167,7 @@ HelpMessage: ''
 
 ### -Path
 
-一つ以上の .psd1 ファイルを指定する。各ファイルは、環境変数の名前をキー、文字列を値とする Hashtable を含む必要がある。ワイルドカードを使える。
+一つ以上の.psd1ファイルを指定する。各ファイルは、環境変数の名前をキー、文字列を値とするHashtableを含む必要がある。ワイルドカードを使える。
 
 ```yaml
 Type: System.String[]
@@ -188,7 +188,7 @@ HelpMessage: ''
 
 ### -Scope
 
-Process、User 及び Machine のうち一つ以上を指定する。既定値は Process である。
+Process、User及びMachineのうち一つ以上を指定する。既定値はProcessである。
 
 ```yaml
 Type: System.String[]
@@ -209,7 +209,7 @@ HelpMessage: ''
 
 ### -Value
 
-環境変数の値を指定する。%NAME% の参照を含む User 及び Machine の値は展開可能な文字列として保存し、その他の値は通常の文字列として保存する。null 又は空の値を指定すると、変数を削除する。
+環境変数の値を指定する。%NAME%の参照を含むUser及びMachineの値は展開可能な文字列として保存し、その他の値は通常の文字列として保存する。null又は空の値を指定すると、変数を削除する。
 
 ```yaml
 Type: System.Object
@@ -252,7 +252,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

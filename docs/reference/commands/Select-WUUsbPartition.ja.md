@@ -13,7 +13,7 @@ title: Select-WUUsbPartition
 
 ## SYNOPSIS
 
-USB ディスク上のパーティションを選択する。
+USBディスク上のパーティションを選択する。
 
 ## SYNTAX
 
@@ -31,23 +31,23 @@ Select-WUUsbPartition -DiskNumber <int> -PartitionNumber <int> [<CommonParameter
 
 ## DESCRIPTION
 
-USB ディスク上のパーティションを選択する。
+USBディスク上のパーティションを選択する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Select-WUUsbPartition -DriveLetter E
 ```
 
-USB ディスク上のパーティションを選択する。
+USBディスク上のパーティションを選択する。
 
 ## PARAMETERS
 
 ### -DiskNumber
 
-Get-Disk が報告するディスク番号を指定する。
+Get-Diskが報告するディスク番号を指定する。
 
 ```yaml
 Type: System.Int32
@@ -68,7 +68,7 @@ HelpMessage: ''
 
 ### -DriveLetter
 
-USB ボリュームのドライブ文字を、コロンを付けずに指定する。
+USBボリュームのドライブ文字を、コロンを付けずに指定する。
 
 ```yaml
 Type: System.String
@@ -89,7 +89,7 @@ HelpMessage: ''
 
 ### -PartitionNumber
 
-Get-Partition が報告するパーティション番号を指定する。
+Get-Partitionが報告するパーティション番号を指定する。
 
 ```yaml
 Type: System.Int32
@@ -110,7 +110,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

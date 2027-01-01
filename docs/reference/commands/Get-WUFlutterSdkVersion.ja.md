@@ -13,7 +13,7 @@ title: Get-WUFlutterSdkVersion
 
 ## SYNOPSIS
 
-Windows 用の Flutter SDK のバージョンを一覧表示する。
+Windows用のFlutter SDKのバージョンを一覧表示する。
 
 ## SYNTAX
 
@@ -26,23 +26,23 @@ Get-WUFlutterSdkVersion [[-Channel] <string>] [[-Architecture] <string>] [-Lates
 
 ## DESCRIPTION
 
-Windows 用の Flutter SDK のバージョンを一覧表示する。
+Windows用のFlutter SDKのバージョンを一覧表示する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Get-WUFlutterSdkVersion
 ```
 
-Windows 用の Flutter SDK のバージョンを一覧表示する。
+Windows用のFlutter SDKのバージョンを一覧表示する。
 
 ## PARAMETERS
 
 ### -Architecture
 
-SDK のアーキテクチャを選択する。
+SDKのアーキテクチャを選択する。
 
 ```yaml
 Type: System.String
@@ -63,7 +63,7 @@ HelpMessage: ''
 
 ### -Channel
 
-Flutter の stable 又は beta のチャネルを選択する。
+Flutterのstable又はbetaのチャネルを選択する。
 
 ```yaml
 Type: System.String
@@ -105,7 +105,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

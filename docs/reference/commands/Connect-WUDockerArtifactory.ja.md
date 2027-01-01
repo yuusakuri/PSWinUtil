@@ -13,7 +13,7 @@ title: Connect-WUDockerArtifactory
 
 ## SYNOPSIS
 
-アクセストークンを使って Artifactory の Docker レジストリにサインインする。
+アクセストークンを使ってArtifactoryのDockerレジストリにサインインする。
 
 ## SYNTAX
 
@@ -26,11 +26,11 @@ Connect-WUDockerArtifactory [-Registry] <string> [-Username] <string> [-AccessTo
 
 ## DESCRIPTION
 
-アクセストークンを使って Artifactory の Docker レジストリにサインインする。
+アクセストークンを使ってArtifactoryのDockerレジストリにサインインする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Connect-WUDockerArtifactory -Registry 'registry.example.com' -Username 'developer' -AccessToken (Read-Host -AsSecureString)
@@ -40,7 +40,7 @@ Connect-WUDockerArtifactory -Registry 'registry.example.com' -Username 'develope
 
 ### -AccessToken
 
-Artifactory のアクセストークンを SecureString で指定する。
+ArtifactoryのアクセストークンをSecureStringで指定する。
 
 ```yaml
 Type: System.Security.SecureString
@@ -83,7 +83,7 @@ HelpMessage: ''
 
 ### -Registry
 
-Docker レジストリのホスト及び省略可能なポートを指定する。
+Dockerレジストリのホスト及び省略可能なポートを指定する。
 
 ```yaml
 Type: System.String
@@ -147,7 +147,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

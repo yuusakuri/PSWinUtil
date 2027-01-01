@@ -13,7 +13,7 @@ title: ConvertTo-WUCommandLineArgument
 
 ## SYNOPSIS
 
-Windows の実行可能ファイルのコマンドラインに渡す引数を引用符で囲む。
+Windowsの実行可能ファイルのコマンドラインに渡す引数を引用符で囲む。
 
 ## SYNTAX
 
@@ -25,11 +25,11 @@ ConvertTo-WUCommandLineArgument [-Argument] <string> [-AlwaysQuote] [<CommonPara
 
 ## DESCRIPTION
 
-Windows の標準の引数解析規則に従う実行可能ファイルのために、一つの引数を整形する。引用符の前及び引用符で囲んだ引数の末尾にある円記号はエスケープする。
+Windowsの標準の引数解析規則に従う実行可能ファイルのために、一つの引数を整形する。引用符の前及び引用符で囲んだ引数の末尾にある円記号はエスケープする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 ConvertTo-WUCommandLineArgument -Argument 'C:\Program Files\Example\app.exe' -AlwaysQuote
@@ -83,7 +83,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

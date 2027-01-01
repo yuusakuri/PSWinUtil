@@ -13,7 +13,7 @@ title: Install-WUCudnn
 
 ## SYNOPSIS
 
-選択した CUDA 用の Windows の cuDNN パッケージをインストールする。
+選択したCUDA用のWindowsのcuDNNパッケージをインストールする。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Install-WUCudnn [-Version] <string> [-CudaMajorVersion] <int> [[-Destination] <s
 
 ## DESCRIPTION
 
-選択した CUDA 用の Windows の cuDNN パッケージをインストールする。
+選択したCUDA用のWindowsのcuDNNパッケージをインストールする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUCudnn -Version 9.29.0 -CudaMajorVersion 13
 ```
 
-選択した CUDA 用の Windows の cuDNN パッケージをインストールする。
+選択したCUDA用のWindowsのcuDNNパッケージをインストールする。
 
 ## PARAMETERS
 
@@ -64,7 +64,7 @@ HelpMessage: ''
 
 ### -CudaMajorVersion
 
-インストール済みの CUDA のメジャーバージョンを選択する。
+インストール済みのCUDAのメジャーバージョンを選択する。
 
 ```yaml
 Type: System.Int32
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### -SkipPathUpdate
 
-cuDNN の bin ディレクトリを PATH に追加しない。
+cuDNNのbinディレクトリをPATHに追加しない。
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
@@ -127,7 +127,7 @@ HelpMessage: ''
 
 ### -Version
 
-NVIDIA の再頒布可能パッケージのマニフェストで使うバージョンのラベルを指定する。
+NVIDIAの再頒布可能パッケージのマニフェストで使うバージョンのラベルを指定する。
 
 ```yaml
 Type: System.String
@@ -170,7 +170,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

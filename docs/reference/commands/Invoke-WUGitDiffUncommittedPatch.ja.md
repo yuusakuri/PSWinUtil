@@ -13,7 +13,7 @@ title: Invoke-WUGitDiffUncommittedPatch
 
 ## SYNOPSIS
 
-コミットしていない追跡対象の変更の Git のパッチを表示する。
+コミットしていない追跡対象の変更のGitのパッチを表示する。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Invoke-WUGitDiffUncommittedPatch [[-Path] <string>] [<CommonParameters>]
 
 ## DESCRIPTION
 
-コミットしていない追跡対象の変更の Git のパッチを表示する。
+コミットしていない追跡対象の変更のGitのパッチを表示する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUGitDiffUncommittedPatch
 ```
 
-コミットしていない追跡対象の変更の Git のパッチを表示する。
+コミットしていない追跡対象の変更のGitのパッチを表示する。
 
 ## PARAMETERS
 
@@ -62,7 +62,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

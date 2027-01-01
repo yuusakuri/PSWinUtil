@@ -13,7 +13,7 @@ title: Get-WUAndroidSystemImage
 
 ## SYNOPSIS
 
-利用可能な Android のシステムイメージのパッケージを取得する。
+利用可能なAndroidのシステムイメージのパッケージを取得する。
 
 ## SYNTAX
 
@@ -26,31 +26,31 @@ Get-WUAndroidSystemImage [[-PlatformVersion] <int>] [[-SystemImageTag] <string>]
 
 ## DESCRIPTION
 
-選択したイメージのタグ、ABI 及び省略可能な API レベルについて、Android SDK が報告する安定版のシステムイメージのパッケージを取得する。
+選択したイメージのタグ、ABI及び省略可能なAPIレベルについて、Android SDKが報告する安定版のシステムイメージのパッケージを取得する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Get-WUAndroidSystemImage
 ```
 
-Android SDK で利用可能な安定版のシステムイメージのパッケージを一覧表示する。
+Android SDKで利用可能な安定版のシステムイメージのパッケージを一覧表示する。
 
-### 例 2
+### 例2
 
 ```powershell
 Get-WUAndroidSystemImage -PlatformVersion 35 -SystemImageTag google_apis -Abi x86_64
 ```
 
-Android API 35 用の x86_64 の Google APIs の安定版のイメージを一覧表示する。
+Android API 35用のx86_64のGoogle APIsの安定版のイメージを一覧表示する。
 
 ## PARAMETERS
 
 ### -Abi
 
-システムイメージの CPU ABI を指定する。
+システムイメージのCPU ABIを指定する。
 
 ```yaml
 Type: System.String
@@ -71,7 +71,7 @@ HelpMessage: ''
 
 ### -PlatformVersion
 
-含める Android の API レベルを指定する。
+含めるAndroidのAPIレベルを指定する。
 
 ```yaml
 Type: System.Int32
@@ -92,7 +92,7 @@ HelpMessage: ''
 
 ### -SystemImageTag
 
-google_apis、google_apis_playstore、default などのイメージの種類を指定する。
+google_apis、google_apis_playstore、defaultなどのイメージの種類を指定する。
 
 ```yaml
 Type: System.String
@@ -113,7 +113,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

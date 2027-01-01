@@ -13,7 +13,7 @@ title: Import-WUDotEnv
 
 ## SYNOPSIS
 
-dotenv の代入を現在の PowerShell プロセスに読み込む。
+dotenvの代入を現在のPowerShellプロセスに読み込む。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Import-WUDotEnv [[-LiteralPath] <string>] [-WhatIf] [-Confirm] [<CommonParameter
 
 ## DESCRIPTION
 
-dotenv の代入を現在の PowerShell プロセスに読み込む。
+dotenvの代入を現在のPowerShellプロセスに読み込む。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Import-WUDotEnv
 ```
 
-dotenv の代入を現在の PowerShell プロセスに読み込む。
+dotenvの代入を現在のPowerShellプロセスに読み込む。
 
 ## PARAMETERS
 
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

@@ -13,7 +13,7 @@ title: Update-WUProcessEnvironment
 
 ## SYNOPSIS
 
-Machine 及び User の環境変数を、現在の PowerShell のプロセスに読み込み直す。
+Machine及びUserの環境変数を、現在のPowerShellのプロセスに読み込み直す。
 
 ## SYNTAX
 
@@ -25,11 +25,11 @@ Update-WUProcessEnvironment [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-Machine 及び User の環境変数から、現在の PowerShell のプロセスを更新する。同じ名前の場合は、User の値が Machine の値より優先される。展開可能な値は、それぞれの Windows の環境ブロックを使う。Machine 及び User の PATH の値は、この順序で結合する。現在のプロセスにだけ存在する変数は残す。
+Machine及びUserの環境変数から、現在のPowerShellのプロセスを更新する。同じ名前の場合は、Userの値がMachineの値より優先される。展開可能な値は、それぞれのWindowsの環境ブロックを使う。Machine及びUserのPATHの値は、この順序で結合する。現在のプロセスにだけ存在する変数は残す。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Update-WUProcessEnvironment
@@ -37,7 +37,7 @@ Update-WUProcessEnvironment
 
 永続的な環境変数から、現在のプロセスの環境を更新する。
 
-### 例 2
+### 例2
 
 ```powershell
 Update-WUProcessEnvironment -WhatIf
@@ -93,7 +93,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

@@ -13,7 +13,7 @@ title: Invoke-WUGitStashPush
 
 ## SYNOPSIS
 
-追跡対象の変更及び追跡対象外の変更を Git のスタッシュに保存する。
+追跡対象の変更及び追跡対象外の変更をGitのスタッシュに保存する。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Invoke-WUGitStashPush [[-Message] <string>] [[-Path] <string>] [-WhatIf] [-Confi
 
 ## DESCRIPTION
 
-追跡対象の変更及び追跡対象外の変更を Git のスタッシュに保存する。
+追跡対象の変更及び追跡対象外の変更をGitのスタッシュに保存する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUGitStashPush
 ```
 
-追跡対象の変更及び追跡対象外の変更を Git のスタッシュに保存する。
+追跡対象の変更及び追跡対象外の変更をGitのスタッシュに保存する。
 
 ## PARAMETERS
 
@@ -128,7 +128,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

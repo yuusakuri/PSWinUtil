@@ -13,7 +13,7 @@ title: Install-WUAndroidCli
 
 ## SYNOPSIS
 
-Windows に Android CLI をインストールする。
+WindowsにAndroid CLIをインストールする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Install-WUAndroidCli [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-android.exe が利用できない場合に Android CLI をインストールし、現在のプロセスの環境を更新して、コマンドが利用できることを確認する。Android SDK のコンポーネントは別にインストールする。
+android.exeが利用できない場合にAndroid CLIをインストールし、現在のプロセスの環境を更新して、コマンドが利用できることを確認する。Android SDKのコンポーネントは別にインストールする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUAndroidCli
 ```
 
-Android CLI がない場合にインストールする。
+Android CLIがない場合にインストールする。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

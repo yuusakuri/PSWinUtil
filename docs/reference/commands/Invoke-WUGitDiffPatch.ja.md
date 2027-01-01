@@ -13,7 +13,7 @@ title: Invoke-WUGitDiffPatch
 
 ## SYNOPSIS
 
-リビジョンの範囲又は最新のコミットの Git のパッチを表示する。
+リビジョンの範囲又は最新のコミットのGitのパッチを表示する。
 
 ## SYNTAX
 
@@ -32,17 +32,17 @@ Invoke-WUGitDiffPatch -Latest [-Path <string>] [<CommonParameters>]
 
 ## DESCRIPTION
 
-リビジョンの範囲又は最新のコミットの Git のパッチを表示する。
+リビジョンの範囲又は最新のコミットのGitのパッチを表示する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUGitDiffPatch -BaseRevision HEAD~1
 ```
 
-リビジョンの範囲又は最新のコミットの Git のパッチを表示する。
+リビジョンの範囲又は最新のコミットのGitのパッチを表示する。
 
 ## PARAMETERS
 
@@ -132,7 +132,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

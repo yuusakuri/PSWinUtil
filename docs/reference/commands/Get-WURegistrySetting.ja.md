@@ -13,7 +13,7 @@ title: Get-WURegistrySetting
 
 ## SYNOPSIS
 
-Windows のレジストリ設定の状態を取得する。
+Windowsのレジストリ設定の状態を取得する。
 
 ## SYNTAX
 
@@ -25,25 +25,25 @@ Get-WURegistrySetting [-Name] <string[]> [-Scope <string[]>] [<CommonParameters>
 
 ## DESCRIPTION
 
-一つ以上のスコープで、名前付きのレジストリ設定の状態を取得する。Auto では、Machine の対象より先に User の対象を選択する。結果は、オプション名、NotConfigured 又は Mixed である。
+一つ以上のスコープで、名前付きのレジストリ設定の状態を取得する。Autoでは、Machineの対象より先にUserの対象を選択する。結果は、オプション名、NotConfigured又はMixedである。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Get-WURegistrySetting -Name 'DarkMode' -Scope User
 ```
 
-現在のユーザーの DarkMode の設定の現在の状態を取得する。
+現在のユーザーのDarkModeの設定の現在の状態を取得する。
 
-### 例 2
+### 例2
 
 ```powershell
 Get-WURegistrySetting -Name 'DarkMode' -Scope User, Machine
 ```
 
-User 及び Machine のスコープで、DarkMode の設定の現在の状態を取得する。
+User及びMachineのスコープで、DarkModeの設定の現在の状態を取得する。
 
 ## PARAMETERS
 
@@ -70,7 +70,7 @@ HelpMessage: ''
 
 ### -Scope
 
-Auto、User 及び Machine のうち一つ以上を指定する。Auto は、ほかのスコープと組み合わせられない。既定値は Auto である。
+Auto、User及びMachineのうち一つ以上を指定する。Autoは、ほかのスコープと組み合わせられない。既定値はAutoである。
 
 ```yaml
 Type: System.String[]
@@ -91,7 +91,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

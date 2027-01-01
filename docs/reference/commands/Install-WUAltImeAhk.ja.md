@@ -13,7 +13,7 @@ title: Install-WUAltImeAhk
 
 ## SYNOPSIS
 
-alt-ime-ahk をインストールし、サインイン後に起動するように構成する。
+alt-ime-ahkをインストールし、サインイン後に起動するように構成する。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Install-WUAltImeAhk [[-Destination] <string>] [-SkipStartup] [-WhatIf] [-Confirm
 
 ## DESCRIPTION
 
-alt-ime-ahk をインストールし、サインイン後に起動するように構成する。
+alt-ime-ahkをインストールし、サインイン後に起動するように構成する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUAltImeAhk
 ```
 
-alt-ime-ahk をインストールし、サインイン後に起動するように構成する。
+alt-ime-ahkをインストールし、サインイン後に起動するように構成する。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### -SkipStartup
 
-alt-ime-ahk を現在のユーザーのスタートアップの項目に含めない。
+alt-ime-ahkを現在のユーザーのスタートアップの項目に含めない。
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
@@ -128,7 +128,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

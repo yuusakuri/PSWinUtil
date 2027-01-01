@@ -25,19 +25,19 @@ Disable-WUCommandOverride [-Name] <string[]> [-WhatIf] [-Confirm] [<CommonParame
 
 ## DESCRIPTION
 
-要求した各コマンドの PSWinUtil のプロキシ関数を PowerShell のセッションから削除し、PowerShell がそのコマンドを元のコマンドレット及び元の既定値で解決するようにする。Get-Content、Set-Content、Add-Content 及び Out-File を、単独で又はまとめて要求できる。既に無効になっているコマンドはそのままにし、要求していないコマンドは変更しない。
+要求した各コマンドのPSWinUtilのプロキシ関数をPowerShellのセッションから削除し、PowerShellがそのコマンドを元のコマンドレット及び元の既定値で解決するようにする。Get-Content、Set-Content、Add-Content及びOut-Fileを、単独で又はまとめて要求できる。既に無効になっているコマンドはそのままにし、要求していないコマンドは変更しない。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Disable-WUCommandOverride -Name Get-Content
 ```
 
-Get-Content を元のコマンドレットで解決する。
+Get-Contentを元のコマンドレットで解決する。
 
-### 例 2
+### 例2
 
 ```powershell
 Disable-WUCommandOverride -Name Get-Content, Set-Content, Add-Content, Out-File
@@ -71,7 +71,7 @@ HelpMessage: ''
 
 ### -Name
 
-Get-Content、Set-Content、Add-Content 及び Out-File のうち一つ以上を指定する。
+Get-Content、Set-Content、Add-Content及びOut-Fileのうち一つ以上を指定する。
 
 ```yaml
 Type: System.String[]
@@ -114,7 +114,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

@@ -13,7 +13,7 @@ title: Start-WUHostPacketCapture
 
 ## SYNOPSIS
 
-選択したホストについて、ローカルの Windows のネットワークトラフィックをキャプチャする。
+選択したホストについて、ローカルのWindowsのネットワークトラフィックをキャプチャする。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Start-WUHostPacketCapture [-IPAddress] <ipaddress> [-LiteralPath] <string>
 
 ## DESCRIPTION
 
-選択したホストについて、ローカルの Windows のネットワークトラフィックをキャプチャする。
+選択したホストについて、ローカルのWindowsのネットワークトラフィックをキャプチャする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Start-WUHostPacketCapture -IPAddress 192.0.2.10 -LiteralPath '.\traffic.etl'
 ```
 
-選択したホストについて、ローカルの Windows のネットワークトラフィックをキャプチャする。
+選択したホストについて、ローカルのWindowsのネットワークトラフィックをキャプチャする。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### -IPAddress
 
-IP アドレスを指定する。
+IPアドレスを指定する。
 
 ```yaml
 Type: System.Net.IPAddress
@@ -170,7 +170,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

@@ -25,25 +25,25 @@ Enable-WUCommandOverride [-Name] <string[]> [-WhatIf] [-Confirm] [<CommonParamet
 
 ## DESCRIPTION
 
-要求した各コマンドの PSWinUtil のプロキシ関数を PowerShell のセッションに配置し、そのコマンドが再び PSWinUtil の既定値である UTF-8 及び LF を使うようにする。Get-Content、Set-Content、Add-Content 及び Out-File を、単独で又はまとめて要求できる。既に有効になっているコマンドはそのままにし、要求していないコマンドは変更しない。
+要求した各コマンドのPSWinUtilのプロキシ関数をPowerShellのセッションに配置し、そのコマンドが再びPSWinUtilの既定値であるUTF-8及びLFを使うようにする。Get-Content、Set-Content、Add-Content及びOut-Fileを、単独で又はまとめて要求できる。既に有効になっているコマンドはそのままにし、要求していないコマンドは変更しない。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Enable-WUCommandOverride -Name Get-Content
 ```
 
-再び PSWinUtil の Get-Content の動作を使う。
+再びPSWinUtilのGet-Contentの動作を使う。
 
-### 例 2
+### 例2
 
 ```powershell
 Enable-WUCommandOverride -Name Get-Content, Set-Content, Add-Content, Out-File
 ```
 
-上書きした全てのコマンドで、再び PSWinUtil の動作を使う。
+上書きした全てのコマンドで、再びPSWinUtilの動作を使う。
 
 ## PARAMETERS
 
@@ -71,7 +71,7 @@ HelpMessage: ''
 
 ### -Name
 
-Get-Content、Set-Content、Add-Content 及び Out-File のうち一つ以上を指定する。
+Get-Content、Set-Content、Add-Content及びOut-Fileのうち一つ以上を指定する。
 
 ```yaml
 Type: System.String[]
@@ -114,7 +114,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

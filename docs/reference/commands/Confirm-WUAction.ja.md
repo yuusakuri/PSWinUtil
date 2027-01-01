@@ -26,27 +26,27 @@ Confirm-WUAction [[-Message] <string>] [[-Caption] <string>] [[-Default] <string
 
 ## DESCRIPTION
 
-ホストの選択プロンプトを表示する。これは -Confirm と同じプロンプトである。コンソールには "[Y] Yes  [N] No  [?] Help (default is "N")" を表示し、大文字又は小文字の Y 又は N を受け付け、それ以外の回答ではもう一度尋ね、Enter キーを押すと既定の回答を選択する。既定はいいえなので、誤って Enter キーを押しても操作は承認されない。
+ホストの選択プロンプトを表示する。これは-Confirmと同じプロンプトである。コンソールには"[Y] Yes  [N] No  [?] Help (default is "N")"を表示し、大文字又は小文字のY又はNを受け付け、それ以外の回答ではもう一度尋ね、Enterキーを押すと既定の回答を選択する。既定はいいえなので、誤ってEnterキーを押しても操作は承認されない。
 
--NonInteractive で開始したセッションなど、ユーザーに尋ねられないセッションでは、プロンプトは失敗する。システムを変更するコマンドでは、ユーザーに -Confirm 及び -WhatIf を提供する SupportsShouldProcess を優先する。
+-NonInteractiveで開始したセッションなど、ユーザーに尋ねられないセッションでは、プロンプトは失敗する。システムを変更するコマンドでは、ユーザーに-Confirm及び-WhatIfを提供するSupportsShouldProcessを優先する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 if (Confirm-WUAction -Message 'Remove the cache?') { Remove-Item -LiteralPath $cache -Recurse }
 ```
 
-ユーザーが Y と回答した場合にだけ、キャッシュを削除する。
+ユーザーがYと回答した場合にだけ、キャッシュを削除する。
 
-### 例 2
+### 例2
 
 ```powershell
 Confirm-WUAction -Message 'Open the log?' -Default Yes
 ```
 
-ユーザーが Y と回答するか、又は Enter キーを押した場合に $true を返す。
+ユーザーがYと回答するか、又はEnterキーを押した場合に$trueを返す。
 
 ## PARAMETERS
 
@@ -73,7 +73,7 @@ HelpMessage: ''
 
 ### -Default
 
-Enter キーを押したときに選択する回答として、Yes 又は No を指定する。既定値は No である。
+Enterキーを押したときに選択する回答として、Yes又はNoを指定する。既定値はNoである。
 
 ```yaml
 Type: System.String
@@ -115,7 +115,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

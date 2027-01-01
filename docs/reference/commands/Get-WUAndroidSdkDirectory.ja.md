@@ -13,7 +13,7 @@ title: Get-WUAndroidSdkDirectory
 
 ## SYNOPSIS
 
-Android SDK が使うディレクトリを取得する。
+Android SDKが使うディレクトリを取得する。
 
 ## SYNTAX
 
@@ -25,23 +25,23 @@ Get-WUAndroidSdkDirectory [<CommonParameters>]
 
 ## DESCRIPTION
 
-Android SDK が使うディレクトリを取得する。
+Android SDKが使うディレクトリを取得する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Get-WUAndroidSdkDirectory
 ```
 
-Android SDK が使うディレクトリを取得する。
+Android SDKが使うディレクトリを取得する。
 
 ## PARAMETERS
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

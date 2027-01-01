@@ -13,7 +13,7 @@ title: Enable-WUWindowsAutoLogon
 
 ## SYNOPSIS
 
-Windows の自動ログオンを有効にする。
+Windowsの自動ログオンを有効にする。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Enable-WUWindowsAutoLogon [-UserName] <string> [-Password] <securestring> [[-Dom
 
 ## DESCRIPTION
 
-ユーザー名及び省略可能なドメインを Winlogon のレジストリキーに保存し、パスワードを LSA のプライベートデータとして保存し、最後に自動ログオンを有効にする。パスワードは、レジストリに保存することも返すこともない。平文の DefaultPassword のレジストリ値は削除する。このコマンドは、管理者権限のプロセスを開始しない。
+ユーザー名及び省略可能なドメインをWinlogonのレジストリキーに保存し、パスワードをLSAのプライベートデータとして保存し、最後に自動ログオンを有効にする。パスワードは、レジストリに保存することも返すこともない。平文のDefaultPasswordのレジストリ値は削除する。このコマンドは、管理者権限のプロセスを開始しない。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Enable-WUWindowsAutoLogon -UserName 'ExampleUser' -Password $securePassword -Domain 'EXAMPLE'
 ```
 
-EXAMPLE ドメインのアカウントで自動ログオンを有効にする。
+EXAMPLEドメインのアカウントで自動ログオンを有効にする。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### -PassThru
 
-変更後の Windows の自動ログオンの構成を、パスワードを含めずに返す。
+変更後のWindowsの自動ログオンの構成を、パスワードを含めずに返す。
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### -Password
 
-アカウントのパスワードを SecureString で指定する。
+アカウントのパスワードをSecureStringで指定する。
 
 ```yaml
 Type: System.Security.SecureString
@@ -127,7 +127,7 @@ HelpMessage: ''
 
 ### -UserName
 
-Windows アカウントのユーザー名を指定する。
+Windowsアカウントのユーザー名を指定する。
 
 ```yaml
 Type: System.String
@@ -170,7 +170,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

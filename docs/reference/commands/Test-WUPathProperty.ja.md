@@ -13,7 +13,7 @@ title: Test-WUPathProperty
 
 ## SYNOPSIS
 
-PowerShell のパスが存在し、省略可能な項目の種類の要件に一致するかをテストする。
+PowerShellのパスが存在し、省略可能な項目の種類の要件に一致するかをテストする。
 
 ## SYNTAX
 
@@ -31,41 +31,41 @@ Test-WUPathProperty -LiteralPath <string[]> [-Leaf] [-Container] [<CommonParamet
 
 ## DESCRIPTION
 
-ワイルドカードを含む Path の値を展開し、解決した各パスについて Boolean 値を返す。LiteralPath の値は、ワイルドカードとして解釈せずにテストする。存在しないパス又は一致しないパターンでは false を返す。既存のパスについては、プロバイダーの項目の種類もテストできる。
+ワイルドカードを含むPathの値を展開し、解決した各パスについてBoolean値を返す。LiteralPathの値は、ワイルドカードとして解釈せずにテストする。存在しないパス又は一致しないパターンではfalseを返す。既存のパスについては、プロバイダーの項目の種類もテストできる。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Test-WUPathProperty -Path '.\settings.json' -Leaf
 ```
 
-settings.json がリーフ項目として存在する場合に true を返す。
+settings.jsonがリーフ項目として存在する場合にtrueを返す。
 
-### 例 2
+### 例2
 
 ```powershell
 Test-WUPathProperty -Path '.\certificates\*.pem' -Leaf
 ```
 
-一致する各リーフ項目について、一つの Boolean 値を返す。
+一致する各リーフ項目について、一つのBoolean値を返す。
 
-### 例 3
+### 例3
 
 ```powershell
 Test-WUPathProperty -LiteralPath 'Env:\PATH' -Leaf
 ```
 
-PATH は Environment プロバイダーのリーフ項目なので、true を返す。
+PATHはEnvironmentプロバイダーのリーフ項目なので、trueを返す。
 
-### 例 4
+### 例4
 
 ```powershell
 Test-WUPathProperty -Path '.\missing'
 ```
 
-パスが存在しない場合に false を返す。
+パスが存在しない場合にfalseを返す。
 
 ## PARAMETERS
 
@@ -113,7 +113,7 @@ HelpMessage: ''
 
 ### -LiteralPath
 
-テストする一つ以上の PowerShell のパスを、ワイルドカードとして解釈せずに指定する。
+テストする一つ以上のPowerShellのパスを、ワイルドカードとして解釈せずに指定する。
 
 ```yaml
 Type: System.String[]
@@ -136,7 +136,7 @@ HelpMessage: ''
 
 ### -Path
 
-テストする一つ以上の PowerShell のパスを指定する。ワイルドカードを使える。
+テストする一つ以上のPowerShellのパスを指定する。ワイルドカードを使える。
 
 ```yaml
 Type: System.String[]
@@ -158,7 +158,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

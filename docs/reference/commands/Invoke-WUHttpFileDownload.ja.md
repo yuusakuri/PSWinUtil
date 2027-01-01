@@ -13,7 +13,7 @@ title: Invoke-WUHttpFileDownload
 
 ## SYNOPSIS
 
-自動的に再開しながら、HTTP でファイルをダウンロードする。
+自動的に再開しながら、HTTPでファイルをダウンロードする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Invoke-WUHttpFileDownload [-Uri] <uri> [-Path] <string> [-WhatIf] [-Confirm] [<C
 
 ## DESCRIPTION
 
-HTTP 又は HTTPS の応答をファイルにダウンロードする。新しいダウンロードは、通常の GET 要求で開始する。データを書き込んだ後に要求又はストリームの転送が失敗した場合は、保存済みのファイルの長さから残りのバイトを要求する。サーバーが範囲要求を無視して 200 OK を返した場合は、ファイルを先頭から書き直す。追加のデータを書き込まずに失敗した場合は、操作を終了し、途中までのファイルを残す。
+HTTP又はHTTPSの応答をファイルにダウンロードする。新しいダウンロードは、通常のGET要求で開始する。データを書き込んだ後に要求又はストリームの転送が失敗した場合は、保存済みのファイルの長さから残りのバイトを要求する。サーバーが範囲要求を無視して200 OKを返した場合は、ファイルを先頭から書き直す。追加のデータを書き込まずに失敗した場合は、操作を終了し、途中までのファイルを残す。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUHttpFileDownload -Uri 'https://example.com/package.zip' -Path 'C:\Downloads\package.zip'
 ```
 
-package.zip をダウンロードし、進んだ後に転送が失敗した場合は、保存済みの内容から再開する。
+package.zipをダウンロードし、進んだ後に転送が失敗した場合は、保存済みの内容から再開する。
 
 ## PARAMETERS
 
@@ -84,7 +84,7 @@ HelpMessage: ''
 
 ### -Uri
 
-HTTP 又は HTTPS の絶対 URI を指定する。
+HTTP又はHTTPSの絶対URIを指定する。
 
 ```yaml
 Type: System.Uri
@@ -127,7 +127,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

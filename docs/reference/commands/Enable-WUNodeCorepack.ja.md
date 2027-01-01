@@ -13,7 +13,7 @@ title: Enable-WUNodeCorepack
 
 ## SYNOPSIS
 
-Node.js の Corepack によるパッケージマネージャーの shim を有効にする。
+Node.jsのCorepackによるパッケージマネージャーのshimを有効にする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Enable-WUNodeCorepack [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-Node.js の Corepack によるパッケージマネージャーの shim を有効にする。
+Node.jsのCorepackによるパッケージマネージャーのshimを有効にする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Enable-WUNodeCorepack
 ```
 
-Node.js の Corepack によるパッケージマネージャーの shim を有効にする。
+Node.jsのCorepackによるパッケージマネージャーのshimを有効にする。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

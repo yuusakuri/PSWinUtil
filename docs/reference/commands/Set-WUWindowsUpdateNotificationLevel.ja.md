@@ -13,7 +13,7 @@ title: Set-WUWindowsUpdateNotificationLevel
 
 ## SYNOPSIS
 
-Windows Update の通知レベルを設定する。
+Windows Updateの通知レベルを設定する。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Set-WUWindowsUpdateNotificationLevel [-Level] <string> [-WhatIf] [-Confirm] [<Co
 
 ## DESCRIPTION
 
-Windows Update の通知に Default、RestartWarningsOnly 又は None オプションを適用する。レジストリの変更は、レジストリのプロパティを扱うコマンドが行う。
+Windows Updateの通知にDefault、RestartWarningsOnly又はNoneオプションを適用する。レジストリの変更は、レジストリのプロパティを扱うコマンドが行う。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Set-WUWindowsUpdateNotificationLevel -Level RestartWarningsOnly
 ```
 
-Windows Update の再起動の警告だけを表示する。
+Windows Updateの再起動の警告だけを表示する。
 
 ## PARAMETERS
 
@@ -63,7 +63,7 @@ HelpMessage: ''
 
 ### -Level
 
-Default、RestartWarningsOnly 又は None を指定する。
+Default、RestartWarningsOnly又はNoneを指定する。
 
 ```yaml
 Type: System.String
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

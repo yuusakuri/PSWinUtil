@@ -13,7 +13,7 @@ title: Install-WUMonaspace
 
 ## SYNOPSIS
 
-現在のユーザーに Monaspace の可変フォントをインストールする。
+現在のユーザーにMonaspaceの可変フォントをインストールする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Install-WUMonaspace [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-GitHub Next のリリースから Monaspace 1.400 の可変フォントをダウンロードし、パッケージの SHA-256 ダイジェストを確認して、Neon、Argon、Xenon、Radon 及び Krypton の五つのファミリーを現在の Windows ユーザーにインストールする。各可変フォントは、全ての太さ及び幅を含む。フォントは現在のセッションに読み込むので、ほとんどのアプリはサインアウトせずにフォントを使える。フォントのディレクトリには管理者権限が不要である。
+GitHub NextのリリースからMonaspace 1.400の可変フォントをダウンロードし、パッケージのSHA-256ダイジェストを確認して、Neon、Argon、Xenon、Radon及びKryptonの五つのファミリーを現在のWindowsユーザーにインストールする。各可変フォントは、全ての太さ及び幅を含む。フォントは現在のセッションに読み込むので、ほとんどのアプリはサインアウトせずにフォントを使える。フォントのディレクトリには管理者権限が不要である。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUMonaspace
 ```
 
-現在のユーザーに Monaspace のフォントをインストールする。
+現在のユーザーにMonaspaceのフォントをインストールする。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

@@ -13,7 +13,7 @@ title: Restart-WUAndroidAdbServer
 
 ## SYNOPSIS
 
-Android Debug Bridge のサーバーを再起動する。
+Android Debug Bridgeのサーバーを再起動する。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Restart-WUAndroidAdbServer [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-Android Debug Bridge のサーバーを再起動する。
+Android Debug Bridgeのサーバーを再起動する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Restart-WUAndroidAdbServer
 ```
 
-Android Debug Bridge のサーバーを再起動する。
+Android Debug Bridgeのサーバーを再起動する。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

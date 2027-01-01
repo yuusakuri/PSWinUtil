@@ -13,7 +13,7 @@ title: Remove-WUPathEnvironmentVariable
 
 ## SYNOPSIS
 
-Process、User 又は Machine の PATH の値から、選択した項目を削除する。
+Process、User又はMachineのPATHの値から、選択した項目を削除する。
 
 ## SYNTAX
 
@@ -26,25 +26,25 @@ Remove-WUPathEnvironmentVariable [-Path] <string[]> [-Scope <string[]>] [-WhatIf
 
 ## DESCRIPTION
 
-一つ以上の Process、User 又は Machine の PATH の値から、一致するパスを削除する。照合には Compare-WUPath を使い、選択したスコープで参照を展開し、空白を取り除き、区切り文字及び完全に解決した絶対パスを正規化し、ルートは保持し、大文字と小文字の違い及びルート以外の末尾の区切り文字を無視する。一致しない既存の項目の文字列及び順序は変えない。
+一つ以上のProcess、User又はMachineのPATHの値から、一致するパスを削除する。照合にはCompare-WUPathを使い、選択したスコープで参照を展開し、空白を取り除き、区切り文字及び完全に解決した絶対パスを正規化し、ルートは保持し、大文字と小文字の違い及びルート以外の末尾の区切り文字を無視する。一致しない既存の項目の文字列及び順序は変えない。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Remove-WUPathEnvironmentVariable -Path 'C:\Tools\' -Scope User
 ```
 
-保存されているパスの末尾にバックスラッシュがない場合でも、現在のユーザーの PATH から C:\Tools を削除する。
+保存されているパスの末尾にバックスラッシュがない場合でも、現在のユーザーのPATHからC:\Toolsを削除する。
 
-### 例 2
+### 例2
 
 ```powershell
 Remove-WUPathEnvironmentVariable -Path 'C:\Tools' -Scope Process, User
 ```
 
-現在のプロセス及び現在のユーザーの PATH の値から C:\Tools を削除する。
+現在のプロセス及び現在のユーザーのPATHの値からC:\Toolsを削除する。
 
 ## PARAMETERS
 
@@ -93,7 +93,7 @@ HelpMessage: ''
 
 ### -Scope
 
-Process、User 及び Machine のうち一つ以上を指定する。既定値は Process である。
+Process、User及びMachineのうち一つ以上を指定する。既定値はProcessである。
 
 ```yaml
 Type: System.String[]
@@ -136,7 +136,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

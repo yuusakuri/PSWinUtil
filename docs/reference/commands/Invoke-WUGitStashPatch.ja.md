@@ -13,7 +13,7 @@ title: Invoke-WUGitStashPatch
 
 ## SYNOPSIS
 
-Git のスタッシュに保存されているパッチを表示する。
+Gitのスタッシュに保存されているパッチを表示する。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Invoke-WUGitStashPatch [[-Stash] <string>] [[-Path] <string>] [<CommonParameters
 
 ## DESCRIPTION
 
-Git のスタッシュに保存されているパッチを表示する。
+Gitのスタッシュに保存されているパッチを表示する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUGitStashPatch
 ```
 
-Git のスタッシュに保存されているパッチを表示する。
+Gitのスタッシュに保存されているパッチを表示する。
 
 ## PARAMETERS
 
@@ -62,7 +62,7 @@ HelpMessage: ''
 
 ### -Stash
 
-Git のスタッシュの参照を指定する。
+Gitのスタッシュの参照を指定する。
 
 ```yaml
 Type: System.String
@@ -83,7 +83,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

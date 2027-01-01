@@ -13,7 +13,7 @@ title: Set-WUGoogleDns
 
 ## SYNOPSIS
 
-選択したネットワークインターフェイスに Google Public DNS を設定する。
+選択したネットワークインターフェイスにGoogle Public DNSを設定する。
 
 ## SYNTAX
 
@@ -26,23 +26,23 @@ Set-WUGoogleDns [-InterfaceIndex] <uint> [[-AddressFamily] <string>] [-WhatIf] [
 
 ## DESCRIPTION
 
-選択したネットワークインターフェイスに Google Public DNS を設定する。
+選択したネットワークインターフェイスにGoogle Public DNSを設定する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Set-WUGoogleDns -InterfaceIndex 12
 ```
 
-選択したネットワークインターフェイスに Google Public DNS を設定する。
+選択したネットワークインターフェイスにGoogle Public DNSを設定する。
 
 ## PARAMETERS
 
 ### -AddressFamily
 
-アドレスファミリーとして IPv4 又は IPv6 を選択する。
+アドレスファミリーとしてIPv4又はIPv6を選択する。
 
 ```yaml
 Type: System.String
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### -InterfaceIndex
 
-Windows のネットワークインターフェイスのインデックスを指定する。
+Windowsのネットワークインターフェイスのインデックスを指定する。
 
 ```yaml
 Type: System.UInt32
@@ -128,7 +128,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

@@ -13,7 +13,7 @@ title: Invoke-WUGitCredentialManagerConfigure
 
 ## SYNOPSIS
 
-Git Credential Manager を構成する。
+Git Credential Managerを構成する。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Invoke-WUGitCredentialManagerConfigure [[-Path] <string>] [-WhatIf] [-Confirm] [
 
 ## DESCRIPTION
 
-Git Credential Manager を構成する。
+Git Credential Managerを構成する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Invoke-WUGitCredentialManagerConfigure
 ```
 
-Git Credential Manager を構成する。
+Git Credential Managerを構成する。
 
 ## PARAMETERS
 
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

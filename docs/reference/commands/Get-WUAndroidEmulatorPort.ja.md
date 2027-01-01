@@ -13,7 +13,7 @@ title: Get-WUAndroidEmulatorPort
 
 ## SYNOPSIS
 
-利用可能な Android エミュレーターのコンソールポートを取得する。
+利用可能なAndroidエミュレーターのコンソールポートを取得する。
 
 ## SYNTAX
 
@@ -25,20 +25,20 @@ Get-WUAndroidEmulatorPort [[-Count] <int>] [<CommonParameters>]
 
 ## DESCRIPTION
 
-PATH に adb.exe が必要である。5554 から 5682 までの重複しない偶数のコンソールポートを、要求した数だけ昇順で返す。adb がそのポートのエミュレーターのシリアル番号を報告する場合、又はそのコンソールポート若しくは隣の adb の TCP ポートを IPv4 若しくは IPv6 のループバックアドレスで排他的にバインドできない場合、そのポートは利用できない。利用可能なポートが要求した数より少ない場合は、例外をスローする。
+PATHにadb.exeが必要である。5554から5682までの重複しない偶数のコンソールポートを、要求した数だけ昇順で返す。adbがそのポートのエミュレーターのシリアル番号を報告する場合、又はそのコンソールポート若しくは隣のadbのTCPポートをIPv4若しくはIPv6のループバックアドレスで排他的にバインドできない場合、そのポートは利用できない。利用可能なポートが要求した数より少ない場合は、例外をスローする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 $port = Get-WUAndroidEmulatorPort
 Start-WUAndroidEmulator -Name 'Example_API_35' -Port $port
 ```
 
-最初に利用可能なエミュレーターのコンソールポートで Example_API_35 を起動する。
+最初に利用可能なエミュレーターのコンソールポートでExample_API_35を起動する。
 
-### 例 2
+### 例2
 
 ```powershell
 Get-WUAndroidEmulatorPort -Count 3
@@ -50,7 +50,7 @@ Get-WUAndroidEmulatorPort -Count 3
 
 ### -Count
 
-返す利用可能なコンソールポートの数を、1 から 64 までの範囲で指定する。既定値は 1 である。
+返す利用可能なコンソールポートの数を、1から64までの範囲で指定する。既定値は1である。
 
 ```yaml
 Type: System.Int32
@@ -71,7 +71,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

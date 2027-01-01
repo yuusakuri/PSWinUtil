@@ -13,7 +13,7 @@ title: Export-WUChromePreference
 
 ## SYNOPSIS
 
-プロファイルディレクトリから Chrome の設定をエクスポートする。
+プロファイルディレクトリからChromeの設定をエクスポートする。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Export-WUChromePreference [-ProfilePath] <string> [[-Destination] <string>] [-Fo
 
 ## DESCRIPTION
 
-プロファイルディレクトリから Chrome の設定をエクスポートする。
+プロファイルディレクトリからChromeの設定をエクスポートする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Export-WUChromePreference -ProfilePath 'C:\Chrome\Default'
 ```
 
-プロファイルディレクトリから Chrome の設定をエクスポートする。
+プロファイルディレクトリからChromeの設定をエクスポートする。
 
 ## PARAMETERS
 
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### -ProfilePath
 
-Chrome のプロファイルディレクトリを指定する。
+Chromeのプロファイルディレクトリを指定する。
 
 ```yaml
 Type: System.String
@@ -149,7 +149,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

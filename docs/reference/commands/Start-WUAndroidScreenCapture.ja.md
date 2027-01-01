@@ -13,7 +13,7 @@ title: Start-WUAndroidScreenCapture
 
 ## SYNOPSIS
 
-一定の間隔で Android のスクリーンショットを保存する。
+一定の間隔でAndroidのスクリーンショットを保存する。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Start-WUAndroidScreenCapture [-LiteralPath] <string> [[-Serial] <string>] [[-Int
 
 ## DESCRIPTION
 
-一定の間隔で Android のスクリーンショットを保存する。
+一定の間隔でAndroidのスクリーンショットを保存する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Start-WUAndroidScreenCapture -LiteralPath '.\example.txt'
 ```
 
-一定の間隔で Android のスクリーンショットを保存する。
+一定の間隔でAndroidのスクリーンショットを保存する。
 
 ## PARAMETERS
 
@@ -64,7 +64,7 @@ HelpMessage: ''
 
 ### -Count
 
-保存するキャプチャの数を指定する。0 を指定すると、中断するまで続ける。
+保存するキャプチャの数を指定する。0を指定すると、中断するまで続ける。
 
 ```yaml
 Type: System.Int32
@@ -127,7 +127,7 @@ HelpMessage: ''
 
 ### -Serial
 
-ADB デバイスのシリアル番号を指定する。
+ADBデバイスのシリアル番号を指定する。
 
 ```yaml
 Type: System.String
@@ -170,7 +170,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

@@ -13,7 +13,7 @@ title: Install-WUFoobar2000
 
 ## SYNOPSIS
 
-Windows パッケージマネージャーで foobar2000 をインストールする。
+Windowsパッケージマネージャーでfoobar2000をインストールする。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Install-WUFoobar2000 [-WhatIf] [-Confirm] [<CommonParameters>]
 
 ## DESCRIPTION
 
-WinGet のパッケージ ID が完全に一致する PeterPawlowski.foobar2000 パッケージをインストールする。
+WinGetのパッケージIDが完全に一致するPeterPawlowski.foobar2000パッケージをインストールする。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Install-WUFoobar2000
 ```
 
-Windows パッケージマネージャーで foobar2000 をインストールする。
+Windowsパッケージマネージャーでfoobar2000をインストールする。
 
 ## PARAMETERS
 
@@ -85,7 +85,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

@@ -13,7 +13,7 @@ title: Get-WUAndroidDevice
 
 ## SYNOPSIS
 
-仮想デバイスの作成に使える Android のハードウェアプロファイルの ID を取得する。
+仮想デバイスの作成に使えるAndroidのハードウェアプロファイルのIDを取得する。
 
 ## SYNTAX
 
@@ -25,23 +25,23 @@ Get-WUAndroidDevice [-Connected] [-First] [<CommonParameters>]
 
 ## DESCRIPTION
 
-Get-WUAndroidDevice コマンドレットは、Android SDK のツールで利用可能なハードウェアプロファイルの ID を取得する。ハードウェアプロファイルは、Pixel の電話機など、AVD 用のデバイスの構成を表す。
+Get-WUAndroidDeviceコマンドレットは、Android SDKのツールで利用可能なハードウェアプロファイルのIDを取得する。ハードウェアプロファイルは、Pixelの電話機など、AVD用のデバイスの構成を表す。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Get-WUAndroidDevice
 ```
 
-利用可能な Android のハードウェアプロファイルの ID を一覧表示する。
+利用可能なAndroidのハードウェアプロファイルのIDを一覧表示する。
 
 ## PARAMETERS
 
 ### -Connected
 
-ADB が認識しているデバイスを、接続状態を含めて一覧表示する。
+ADBが認識しているデバイスを、接続状態を含めて一覧表示する。
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
@@ -62,7 +62,7 @@ HelpMessage: ''
 
 ### -First
 
-ADB のコマンドを受け付ける準備ができている最初のデバイスを返す。
+ADBのコマンドを受け付ける準備ができている最初のデバイスを返す。
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
@@ -83,7 +83,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

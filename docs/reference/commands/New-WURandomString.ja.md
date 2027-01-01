@@ -25,25 +25,25 @@ New-WURandomString [-Length] <int> [<CommonParameters>]
 
 ## DESCRIPTION
 
-英大文字、英小文字及び数字から文字列を作成する。選択の偏りを避けるために、RandomNumberGenerator を棄却サンプリングと共に使う。
+英大文字、英小文字及び数字から文字列を作成する。選択の偏りを避けるために、RandomNumberGeneratorを棄却サンプリングと共に使う。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 New-WURandomString -Length 32
 ```
 
-英字及び数字だけを含む 32 文字の文字列を返す。
+英字及び数字だけを含む32文字の文字列を返す。
 
-### 例 2
+### 例2
 
 ```powershell
 New-WURandomString -Length 0
 ```
 
-Length は 1 以上である必要があるので、パラメーターの検証エラーを報告する。
+Lengthは1以上である必要があるので、パラメーターの検証エラーを報告する。
 
 ## PARAMETERS
 
@@ -70,7 +70,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

@@ -13,7 +13,7 @@ title: Update-WUSshConfig
 
 ## SYNOPSIS
 
-管理している SSH クライアントのホストの項目を更新する。
+管理しているSSHクライアントのホストの項目を更新する。
 
 ## SYNTAX
 
@@ -26,17 +26,17 @@ Update-WUSshConfig [-HostAlias] <string> [-Option] <hashtable> [[-LiteralPath] <
 
 ## DESCRIPTION
 
-管理している SSH クライアントのホストの項目を更新する。
+管理しているSSHクライアントのホストの項目を更新する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Update-WUSshConfig -HostAlias example -Option @{ HostName = 'example.com'; User = 'developer' }
 ```
 
-管理している SSH クライアントのホストの項目を更新する。
+管理しているSSHクライアントのホストの項目を更新する。
 
 ## PARAMETERS
 
@@ -64,7 +64,7 @@ HelpMessage: ''
 
 ### -HostAlias
 
-一つの SSH ホストの別名を正確に指定する。
+一つのSSHホストの別名を正確に指定する。
 
 ```yaml
 Type: System.String
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### -Option
 
-サポートしている SSH クライアントのオプションをハッシュテーブルで指定する。
+サポートしているSSHクライアントのオプションをハッシュテーブルで指定する。
 
 ```yaml
 Type: System.Collections.Hashtable
@@ -149,7 +149,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

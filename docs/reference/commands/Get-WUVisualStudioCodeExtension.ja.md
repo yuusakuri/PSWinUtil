@@ -13,7 +13,7 @@ title: Get-WUVisualStudioCodeExtension
 
 ## SYNOPSIS
 
-インストールされている Visual Studio Code の拡張機能を一覧表示する。
+インストールされているVisual Studio Codeの拡張機能を一覧表示する。
 
 ## SYNTAX
 
@@ -25,23 +25,23 @@ Get-WUVisualStudioCodeExtension [-ShowVersion] [-Insiders] [<CommonParameters>]
 
 ## DESCRIPTION
 
-インストールされている Visual Studio Code の拡張機能を一覧表示する。
+インストールされているVisual Studio Codeの拡張機能を一覧表示する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Get-WUVisualStudioCodeExtension
 ```
 
-インストールされている Visual Studio Code の拡張機能を一覧表示する。
+インストールされているVisual Studio Codeの拡張機能を一覧表示する。
 
 ## PARAMETERS
 
 ### -Insiders
 
-Visual Studio Code Insiders を使う。
+Visual Studio Code Insidersを使う。
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
@@ -83,7 +83,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 

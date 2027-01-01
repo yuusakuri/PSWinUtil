@@ -13,7 +13,7 @@ title: Enable-WUGoogleJapaneseInput
 
 ## SYNOPSIS
 
-現在のユーザーに Google 日本語入力を追加する。
+現在のユーザーにGoogle日本語入力を追加する。
 
 ## SYNTAX
 
@@ -25,17 +25,17 @@ Enable-WUGoogleJapaneseInput [-SetDefault] [-WhatIf] [-Confirm] [<CommonParamete
 
 ## DESCRIPTION
 
-現在のユーザーに Google 日本語入力を追加する。
+現在のユーザーにGoogle日本語入力を追加する。
 
 ## EXAMPLES
 
-### 例 1
+### 例1
 
 ```powershell
 Enable-WUGoogleJapaneseInput
 ```
 
-現在のユーザーに Google 日本語入力を追加する。
+現在のユーザーにGoogle日本語入力を追加する。
 
 ## PARAMETERS
 
@@ -63,7 +63,7 @@ HelpMessage: ''
 
 ### -SetDefault
 
-Google 日本語入力を既定の入力方式にする。
+Google日本語入力を既定の入力方式にする。
 
 ```yaml
 Type: System.Management.Automation.SwitchParameter
@@ -106,7 +106,7 @@ HelpMessage: ''
 
 ### CommonParameters
 
-このコマンドレットは、共通パラメーター -Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction 及び -WarningVariable をサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216) に記載している。
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
 
 ## INPUTS
 
