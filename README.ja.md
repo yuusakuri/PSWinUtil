@@ -37,11 +37,13 @@ irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1 | i
 
 PSWinUtil を更新するときも、同じコマンドを実行します。インストール先は `Documents\WindowsPowerShell\Modules` です。
 
-最新のプレビュー版、又は `2.0.0` のような特定のバージョンをインストールするには、インストーラーにパラメーターを渡します。
+最新のプレビュー版をインストールします。
 
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1))) -Prerelease
 ```
+
+`2.0.0` のような特定のバージョンをインストールします。
 
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1))) -Version 2.0.0

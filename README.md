@@ -37,11 +37,13 @@ irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1 | i
 
 Run the same command again to update PSWinUtil. PSWinUtil is installed in `Documents\WindowsPowerShell\Modules`.
 
-To install the latest preview, or a specific version such as `2.0.0`, pass parameters to the installer:
+Install the latest preview release:
 
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1))) -Prerelease
 ```
+
+Install a specific version such as `2.0.0`:
 
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1))) -Version 2.0.0
