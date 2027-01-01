@@ -83,7 +83,7 @@ Get-Command -Module 'PSWinUtil'
 Add-WUPathEnvironmentVariable -Path 'C:\Tools' -Scope User
 ```
 
-コマンドの全てのパラメーター、動作及び例は、`Get-Help`で表示します。ヘルプは、PowerShellのUIカルチャーに応じて日本語又は英語で表示します。
+`Get-Help`で、コマンドの詳しいヘルプを日本語又は英語で表示します。
 
 ```powershell
 Get-Help -Name 'Add-WUPathEnvironmentVariable' -Full
@@ -95,12 +95,12 @@ Get-Help -Name 'Add-WUPathEnvironmentVariable' -Full
 - [Android SDKのツールでバージョンに注意が必要な理由](docs/explanation/android-sdk.ja.md)
 - [PSWinUtilがソース、配布物及びテストを分ける仕組み](docs/explanation/architecture.ja.md)
 - [テスト計画書](docs/reference/test-plan.ja.md)と[テストモデル仕様書](docs/reference/test-model.ja.md)
-- [リリース手順](RELEASING.md)（英語のみ）
-- [変更履歴](CHANGELOG.md)（英語のみ）
+- [リリース手順](RELEASING.md)
+- [変更履歴](CHANGELOG.md)
 
 ## 貢献方法
 
-開発の流れ、ドキュメントの規則及び検証の方法は、[Contributing](CONTRIBUTING.md)（英語のみ）を参照してください。
+開発の流れ、ドキュメントの規則及び検証の方法は、[Contributing](CONTRIBUTING.md)を参照してください。
 
 ## ライセンス
 

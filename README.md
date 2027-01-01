@@ -83,7 +83,7 @@ For example, this command adds `C:\Tools` to the end of the current user's PATH:
 Add-WUPathEnvironmentVariable -Path 'C:\Tools' -Scope User
 ```
 
-Use `Get-Help` for a command's complete parameters, behavior, and examples. The help is in English or Japanese, according to the PowerShell UI culture:
+`Get-Help` shows the full help of a command in English or Japanese:
 
 ```powershell
 Get-Help -Name 'Add-WUPathEnvironmentVariable' -Full
