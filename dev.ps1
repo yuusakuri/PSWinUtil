@@ -200,34 +200,33 @@ function Install-WUDevModule {
     Install-WUDevModuleDependency -Requirements $requirements
 }
 
-if (-not $isDotSourced) {
-    function script:Test-WUCommand {
-        [CmdletBinding()]
-        [OutputType([bool])]
-        param(
-            [Parameter(Mandatory = $true)]
-            [ValidateNotNullOrEmpty()]
-            [string]$Name
-        )
+# The module exports Test-WUCommand and Assert-WUCommand, so these helpers take other names and do not hide them.
+function Test-WUDevCommand {
+    [CmdletBinding()]
+    [OutputType([bool])]
+    param(
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullOrEmpty()]
+        [string]$Name
+    )
 
-        [bool](Get-Command -Name $Name -ErrorAction Ignore)
-    }
+    [bool](Get-Command -Name $Name -ErrorAction Ignore)
+}
 
-    function script:Assert-WUCommand {
-        [CmdletBinding()]
-        param(
-            [Parameter(Mandatory = $true)]
-            [ValidateNotNullOrEmpty()]
-            [string]$Name,
+function Assert-WUDevCommand {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullOrEmpty()]
+        [string]$Name,
 
-            [Parameter(Mandatory = $true)]
-            [ValidateNotNullOrEmpty()]
-            [string]$Purpose
-        )
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullOrEmpty()]
+        [string]$Purpose
+    )
 
-        if (-not (Test-WUCommand -Name $Name)) {
-            throw "$Name was not found on PATH. $Purpose"
-        }
+    if (-not (Test-WUDevCommand -Name $Name)) {
+        throw "$Name was not found on PATH. $Purpose"
     }
 }
 
@@ -504,7 +503,7 @@ function Publish-WUDevDotnetAssembly {
         [string]$DestinationDirectory
     )
 
-    Assert-WUCommand -Name 'dotnet' -Purpose 'Install the .NET SDK 8.0 or later. The dotnet command compiles the PSWinUtil assemblies.'
+    Assert-WUDevCommand -Name 'dotnet' -Purpose 'Install the .NET SDK 8.0 or later. The dotnet command compiles the PSWinUtil assemblies.'
 
     $projectName = [System.IO.Path]::GetFileNameWithoutExtension($ProjectPath)
     $intermediateDirectory = Join-Path -Path $artifactsBinDirectory -ChildPath "$projectName/$TargetFramework"
@@ -739,9 +738,8 @@ function Update-WUDevCommandHelp {
     $expectedPaths = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
     $outdatedPaths = [System.Collections.Generic.List[string]]::new()
     foreach ($commandName in $commandNames) {
-        # The command overrides exist only in Windows PowerShell, outside the exported function table. This script
-        # defines its own Assert-WUCommand and Test-WUCommand when it runs, so -All also finds the module commands they hide.
-        $command = Get-Command -Name $commandName -CommandType Function -All -ErrorAction Ignore |
+        # The command overrides exist only in Windows PowerShell, outside the exported function table.
+        $command = Get-Command -Name $commandName -CommandType Function -ErrorAction Ignore |
             Where-Object { $null -ne $_.Module -and $_.Module.Name -eq $moduleName } |
             Select-Object -First 1
         if ($null -eq $command) {
@@ -1695,7 +1693,7 @@ function Get-RequiredApplication {
         [string]$Purpose
     )
 
-    Assert-WUCommand -Name $Name -Purpose $Purpose
+    Assert-WUDevCommand -Name $Name -Purpose $Purpose
 
     $Name
 }
