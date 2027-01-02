@@ -193,8 +193,12 @@ function Install-WUDevModule {
         throw 'A required development module is not pinned: Microsoft.PowerShell.PSResourceGet'
     }
 
-    [Net.ServicePointManager]::SecurityProtocol =
-    [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+    # Zero lets Windows choose the TLS version. Otherwise, allow TLS 1.2 and later only.
+    $protocol = [Net.ServicePointManager]::SecurityProtocol
+    if ([int]$protocol -ne 0) {
+        $oldProtocols = [Net.SecurityProtocolType]'Ssl3, Tls, Tls11'
+        [Net.ServicePointManager]::SecurityProtocol = ($protocol -band -bnot $oldProtocols) -bor [Net.SecurityProtocolType]::Tls12
+    }
 
     Install-WUDevPSResourceGet -Version $requirements['Microsoft.PowerShell.PSResourceGet']
     Install-WUDevModuleDependency -Requirements $requirements

@@ -1,7 +1,7 @@
 ---
 document type: cmdlet
 external help file: PSWinUtil-help.xml
-HelpUri: ''
+HelpUri: https://csrc.nist.gov/projects/crypto-transitions/timelines
 Locale: en-US
 Module Name: PSWinUtil
 ms.date: 01/01/2027
@@ -28,20 +28,22 @@ New-WUSshKey [-Path] <string> [-Type <string>] [-Bits <int>] [-Comment <string>]
 
 Runs ssh-keygen.exe to create a private and public key. OpenSSH Client is not installed automatically. Existing key files require Force and are removed only after ShouldProcess approves the operation.
 
+Ed25519, ECDSA P-256, and DSA keys cannot be created: NIST deprecates Ed25519 and P-256 and disallows them for new signatures from 2028, and OpenSSH 10.0 removed DSA. ECDSA P-384, ECDSA P-521, and RSA are for the transition to post-quantum cryptography. NIST deprecates them from 2029 and plans to disallow them for new signatures from 2033. Replace these keys with ML-DSA keys by the end of 2028. OpenSSH supports the composite key type ssh-mldsa87-p384 from version 10.7.
+
 ## EXAMPLES
 
 ### Example 1
 
 ```powershell
-New-WUSshKey -Path "$env:USERPROFILE\.ssh\id_rsa" -Type rsa -Bits 4096
+New-WUSshKey -Path "$env:USERPROFILE\.ssh\id_ecdsa"
 ```
 
-Creates an RSA key and returns the private key file.
+Creates an ECDSA P-384 key and returns the private key file.
 
 ### Example 2
 
 ```powershell
-New-WUSshKey -Path '.\id_ed25519' -Type ed25519 -WhatIf
+New-WUSshKey -Path '.\id_rsa' -Type rsa -Bits 4096 -WhatIf
 ```
 
 Shows the key generation operation without creating files.
@@ -58,7 +60,7 @@ Reports an error when existing-key or existing-key.pub already exists and Force 
 
 ### -Bits
 
-Specifies the key size passed to ssh-keygen.exe.
+Specifies the key size in bits. An ECDSA key accepts 384 or 521, and the default is 384. An RSA key accepts 3072 or more, and the default is 3072.
 
 ```yaml
 Type: System.Int32
@@ -186,7 +188,7 @@ HelpMessage: ''
 
 ### -Type
 
-Specifies the SSH key type. The default value is rsa.
+Specifies the SSH key type: ecdsa or rsa. The default value is ecdsa. Use rsa only for a server that does not support ECDSA P-384.
 
 ```yaml
 Type: System.String
@@ -243,3 +245,6 @@ This cmdlet supports the common parameters: -Debug, -ErrorAction, -ErrorVariable
 ## NOTES
 
 ## RELATED LINKS
+
+- [NIST Cryptographic Algorithm Transitions](https://csrc.nist.gov/projects/crypto-transitions/timelines)
+- [OpenSSH Release Notes](https://www.openssh.org/releasenotes.html)

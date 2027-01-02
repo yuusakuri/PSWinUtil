@@ -13,11 +13,10 @@ function New-WUSshKey {
         [string]$Path,
 
         [Parameter()]
-        [ValidateSet('dsa', 'ecdsa', 'ecdsa-sk', 'ed25519', 'ed25519-sk', 'rsa')]
-        [string]$Type = 'rsa',
+        [ValidateSet('ecdsa', 'rsa')]
+        [string]$Type = 'ecdsa',
 
         [Parameter()]
-        [ValidateRange(256, [int]::MaxValue)]
         [int]$Bits,
 
         [Parameter()]
@@ -31,6 +30,17 @@ function New-WUSshKey {
         [Parameter()]
         [switch]$Force
     )
+
+    # ssh-keygen.exe creates a deprecated P-256 key when the ECDSA size is omitted.
+    if (-not $PSBoundParameters.ContainsKey('Bits')) {
+        $Bits = if ($Type -eq 'ecdsa') { 384 } else { 3072 }
+    }
+    if ($Type -eq 'ecdsa' -and $Bits -notin 384, 521) {
+        throw "Bits must be 384 or 521 for an ECDSA key: $Bits"
+    }
+    if ($Type -eq 'rsa' -and $Bits -lt 3072) {
+        throw "Bits must be 3072 or more for an RSA key: $Bits"
+    }
 
     $keyPath = ConvertTo-WUFullPath -Path $Path
     $publicKeyPath = "$keyPath.pub"
@@ -57,11 +67,7 @@ function New-WUSshKey {
         Remove-Item -LiteralPath $publicKeyPath -Force
     }
 
-    $arguments = @('-q', '-t', $Type)
-    if ($PSBoundParameters.ContainsKey('Bits')) {
-        $arguments += @('-b', [string]$Bits)
-    }
-    $arguments += @('-C', $Comment, '-N', $Passphrase, '-f', $keyPath)
+    $arguments = @('-q', '-t', $Type, '-b', [string]$Bits, '-C', $Comment, '-N', $Passphrase, '-f', $keyPath)
 
     Invoke-WUNativeCommand -Command 'ssh-keygen.exe' -ArgumentList $arguments -CaptureOutput -ErrorAction Stop | Out-Null
     Assert-WUPathProperty -LiteralPath $keyPath, $publicKeyPath

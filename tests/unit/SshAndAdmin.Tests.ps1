@@ -19,7 +19,7 @@ Describe 'New-WUSshKey' {
     It 'does not create a key with WhatIf' {
         $keyPath = Join-Path -Path $TestDrive -ChildPath 'new-key'
 
-        New-WUSshKey -Path $keyPath -Type ed25519 -WhatIf
+        New-WUSshKey -Path $keyPath -WhatIf
 
         Test-Path -LiteralPath $keyPath | Should -BeFalse
     }
@@ -61,9 +61,47 @@ Describe 'New-WUSshKey' {
 
         $null = New-WUSshKey -Path $keyPath
         $capturedArguments = InModuleScope -ModuleName PSWinUtil { $script:CapturedSshArguments }
-        $expectedArguments = '-q|-t|rsa|-C||-N||-f|{0}' -f $keyPath
+        $expectedArguments = '-q|-t|ecdsa|-b|384|-C||-N||-f|{0}' -f $keyPath
 
         $capturedArguments -join '|' | Should -Be $expectedArguments
+    }
+
+    It 'creates a 3072-bit RSA key by default' {
+        $keyPath = Join-Path -Path $TestDrive -ChildPath 'default-rsa-key'
+
+        $null = New-WUSshKey -Path $keyPath -Type rsa
+        $capturedArguments = InModuleScope -ModuleName PSWinUtil { $script:CapturedSshArguments }
+
+        $capturedArguments -join '|' | Should -Be "-q|-t|rsa|-b|3072|-C||-N||-f|$keyPath"
+    }
+
+    It 'rejects the deprecated key type <_>' -ForEach 'dsa', 'ed25519', 'ecdsa-sk', 'ed25519-sk' {
+        { New-WUSshKey -Path (Join-Path -Path $TestDrive -ChildPath 'deprecated-key') -Type $_ } |
+            Should -Throw -ErrorId 'ParameterArgumentValidationError,New-WUSshKey'
+    }
+
+    It 'creates a 521-bit ECDSA key' {
+        $keyPath = Join-Path -Path $TestDrive -ChildPath 'p521-key'
+
+        $null = New-WUSshKey -Path $keyPath -Bits 521
+        $capturedArguments = InModuleScope -ModuleName PSWinUtil { $script:CapturedSshArguments }
+
+        $capturedArguments -join '|' | Should -Be "-q|-t|ecdsa|-b|521|-C||-N||-f|$keyPath"
+    }
+
+    It 'rejects a <Bits>-bit <Type> key without replacing the existing key' -ForEach @(
+        @{ Type = 'ecdsa'; Bits = 383 }
+        @{ Type = 'ecdsa'; Bits = 385 }
+        @{ Type = 'ecdsa'; Bits = 520 }
+        @{ Type = 'ecdsa'; Bits = 522 }
+        @{ Type = 'rsa'; Bits = 3071 }
+    ) {
+        $keyPath = Join-Path -Path $TestDrive -ChildPath 'weak-key'
+        [System.IO.File]::WriteAllText($keyPath, 'private key')
+
+        { New-WUSshKey -Path $keyPath -Type $Type -Bits $Bits -Force } | Should -Throw 'Bits must be*'
+
+        [System.IO.File]::ReadAllText($keyPath) | Should -Be 'private key'
     }
 
     It 'reports ssh-keygen failures' {

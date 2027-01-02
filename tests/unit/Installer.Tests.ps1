@@ -99,6 +99,23 @@ Describe 'PSWinUtil installer' {
         $message | Should -Match '^PSWinUtil 2\.0\.0 was installed in '
     }
 
+    It 'uses <Expected> when the session starts with <Initial>' -ForEach @(
+        @{ Initial = 'SystemDefault'; Expected = 'SystemDefault' }
+        @{ Initial = 'Ssl3, Tls'; Expected = 'Tls12' }
+        @{ Initial = 'Tls, Tls11, Tls12'; Expected = 'Tls12' }
+    ) {
+        $protocol = [Net.ServicePointManager]::SecurityProtocol
+        try {
+            [Net.ServicePointManager]::SecurityProtocol = $Initial
+
+            { & $script:InstallerPath -Version 'latest' -ModulePath $script:ModulePath 3>$null } | Should -Throw '*Invalid PSWinUtil version*'
+
+            [Net.ServicePointManager]::SecurityProtocol | Should -Be $Expected
+        } finally {
+            [Net.ServicePointManager]::SecurityProtocol = $protocol
+        }
+    }
+
     It 'installs the newest preview when previews are requested' {
         Write-TestReleaseList -Release @(
             Get-TestRelease -Version '2.0.0-preview1' -PublishedAt '2027-01-01T00:00:00Z' -Prerelease -Asset (Write-TestReleasePackage -Version '2.0.0-preview1')

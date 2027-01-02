@@ -31,6 +31,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- `New-WUSshKey` creates ECDSA P-384 keys by default. It no longer creates DSA, Ed25519, ECDSA P-256, or security key types, or RSA keys shorter than 3072 bits. Existing keys still work.
+- `install.ps1` and `dev.ps1` turn off SSL 3.0, TLS 1.0, and TLS 1.1 in their session, and keep the TLS version that Windows chooses.
 - `Install-WUNotoSansJp` uses the shared user font installer, so it also loads the font into the current Windows session and notifies running apps. User font installers unload a loaded font before replacing its file.
 - `dev.ps1 setup` installs the pinned development modules, which `install.ps1` installed before.
 - Direct HTTP SDK downloads use progress-based resume without retry-count or timeout parameters.
