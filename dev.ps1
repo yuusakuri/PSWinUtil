@@ -739,8 +739,9 @@ function Update-WUDevCommandHelp {
     $expectedPaths = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
     $outdatedPaths = [System.Collections.Generic.List[string]]::new()
     foreach ($commandName in $commandNames) {
-        # The command overrides exist only in Windows PowerShell, outside the exported function table.
-        $command = Get-Command -Name $commandName -CommandType Function -ErrorAction Ignore |
+        # The command overrides exist only in Windows PowerShell, outside the exported function table. This script
+        # defines its own Assert-WUCommand and Test-WUCommand when it runs, so -All also finds the module commands they hide.
+        $command = Get-Command -Name $commandName -CommandType Function -All -ErrorAction Ignore |
             Where-Object { $null -ne $_.Module -and $_.Module.Name -eq $moduleName } |
             Select-Object -First 1
         if ($null -eq $command) {
