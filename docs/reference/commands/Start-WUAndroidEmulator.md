@@ -20,13 +20,13 @@ Starts one or more local Android virtual devices.
 ### __AllParameterSets
 
 ```
-Start-WUAndroidEmulator [[-Name] <string[]>] [[-Port] <int>] [-NoWait] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+Start-WUAndroidEmulator [[-Name] <string[]>] [[-Port] <int>] [[-TimeoutSeconds] <int>] [-NoWait]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
 
-Requires emulator.exe and adb.exe on PATH. Allocates distinct available ports and starts the selected virtual devices. When Name is omitted, starts all local virtual devices. By default, waits up to five minutes for all selected devices to become available to adb, then returns their processes.
+Requires emulator.exe and adb.exe on PATH. Allocates distinct available ports and starts the selected virtual devices. When Name is omitted, starts all local virtual devices. By default, waits up to TimeoutSeconds for all selected devices to become available to adb, then returns their processes.
 
 ## EXAMPLES
 
@@ -148,6 +148,27 @@ Aliases: []
 ParameterSets:
 - Name: (All)
   Position: 1
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -TimeoutSeconds
+
+Specifies the maximum wait in seconds. The default is 300.
+
+```yaml
+Type: System.Int32
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 2
   IsRequired: false
   ValueFromPipeline: false
   ValueFromPipelineByPropertyName: false

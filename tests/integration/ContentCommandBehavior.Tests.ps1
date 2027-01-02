@@ -237,26 +237,25 @@ Describe 'Add-Content UTF-8 and LF default' -Skip:(-not $contentCommandOverrides
             [System.IO.File]::SetAttributes($path, [System.IO.FileAttributes]::Normal)
         }
     }
-}
 
-Describe 'Content file attribute restoration' {
-    # Add-Content restores the attributes only after a write that the file system rejects, which a test cannot cause reliably.
-    It 'restores ReadOnly without replacing other current attributes' {
-        $path = Join-Path -Path $TestDrive -ChildPath 'restore-readonly.txt'
-        [System.IO.File]::WriteAllText($path, 'content', $script:Utf8NoBom)
-        [System.IO.File]::SetAttributes($path, [System.IO.FileAttributes]::ReadOnly)
-        [System.IO.File]::SetAttributes($path, [System.IO.FileAttributes]::Archive)
-
-        InModuleScope -ModuleName PSWinUtil -Parameters @{ FilePath = $path } {
-            Restore-WUContentFileAttribute -ReadOnlyPaths @{ $FilePath = $true }
-        }
+    It 'restores ReadOnly and keeps the other attributes when a forced append fails' {
+        $path = Join-Path -Path $TestDrive -ChildPath 'add-readonly-locked.txt'
+        [System.IO.File]::WriteAllText($path, "first`n", $script:Utf8NoBom)
+        [System.IO.File]::SetAttributes($path, [System.IO.FileAttributes]::ReadOnly -bor [System.IO.FileAttributes]::Hidden)
 
         try {
+            # Another handle that denies writing makes the append fail after Force has removed ReadOnly.
+            $lock = [System.IO.File]::Open($path, [System.IO.FileMode]::Open, [System.IO.FileAccess]::Read, [System.IO.FileShare]::Read)
+            try {
+                { Add-Content -LiteralPath $path -Value 'second' -Force -ErrorAction Stop } | Should -Throw
+            } finally {
+                $lock.Dispose()
+            }
+
             $attributes = [System.IO.File]::GetAttributes($path)
-            ($attributes -band [System.IO.FileAttributes]::ReadOnly) |
-                Should -Be ([System.IO.FileAttributes]::ReadOnly)
-            ($attributes -band [System.IO.FileAttributes]::Archive) |
-                Should -Be ([System.IO.FileAttributes]::Archive)
+            ($attributes -band [System.IO.FileAttributes]::ReadOnly) | Should -Be ([System.IO.FileAttributes]::ReadOnly)
+            ($attributes -band [System.IO.FileAttributes]::Hidden) | Should -Be ([System.IO.FileAttributes]::Hidden)
+            [System.IO.File]::ReadAllText($path, $script:Utf8NoBom) | Should -Be "first`n"
         } finally {
             [System.IO.File]::SetAttributes($path, [System.IO.FileAttributes]::Normal)
         }

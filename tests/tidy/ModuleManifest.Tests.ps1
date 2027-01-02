@@ -85,6 +85,21 @@ Describe 'Built module manifest' {
             Should -Be ([string]) -Because 'WinGet installs a package in one scope'
     }
 
+    It 'supports WhatIf in every public command whose verb changes state' {
+        # Commands with these verbs change the system, so each one must be previewable with WhatIf.
+        $stateChangingVerbs = @(
+            'Add', 'Clear', 'Copy', 'Disable', 'Enable', 'Export', 'Import', 'Install', 'Register', 'Remove', 'Repair',
+            'Restart', 'Set', 'Start', 'Stop', 'Unregister', 'Update'
+        )
+        $commandsWithoutWhatIf = @(
+            $script:Module.ExportedFunctions.Values |
+                Where-Object { $_.Verb -in $stateChangingVerbs -and -not $_.Parameters.ContainsKey('WhatIf') } |
+                ForEach-Object { $_.Name }
+        )
+
+        $commandsWithoutWhatIf | Should -BeNullOrEmpty
+    }
+
     It 'uses consistent wildcard and literal parameters for file selectors' {
         $fileSelectorCommands = @(
             $script:Module.ExportedFunctions.Values |

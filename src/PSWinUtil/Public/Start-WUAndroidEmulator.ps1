@@ -32,6 +32,10 @@ function Start-WUAndroidEmulator {
         [int]$Port,
 
         [Parameter()]
+        [ValidateRange(1, 3600)]
+        [int]$TimeoutSeconds = 300,
+
+        [Parameter()]
         [switch]$NoWait
     )
 
@@ -104,7 +108,7 @@ function Start-WUAndroidEmulator {
     }
 
     if (-not $NoWait) {
-        Wait-WUAndroidEmulator -Emulator $startedEmulators.ToArray() -ErrorAction Stop
+        Wait-WUAndroidEmulator -Emulator $startedEmulators.ToArray() -TimeoutSeconds $TimeoutSeconds -ErrorAction Stop
     }
     $startedEmulators | ForEach-Object { $_.Process }
 }

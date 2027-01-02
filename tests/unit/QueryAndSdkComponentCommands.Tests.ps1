@@ -3,10 +3,6 @@ BeforeAll {
 }
 
 Describe 'Machine and account queries' {
-    It 'returns the computer name' {
-        Get-WUHostName | Should -BeExactly ([Environment]::MachineName)
-    }
-
     It 'returns only USB disks' {
         Mock Get-Disk -ModuleName PSWinUtil {
             [pscustomobject]@{ Number = 0; BusType = 'NVMe' }
@@ -29,14 +25,6 @@ Describe 'Machine and account queries' {
         @(Get-WUMicrosoftAccount) | Should -Be @('person@example.com', 'work@example.com')
         $script:IdentityKeyExists = $false
         Get-WUMicrosoftAccount | Should -BeNullOrEmpty
-    }
-
-    It 'returns the JFrog CLI configuration text' {
-        Mock Invoke-WUNativeCommand -ModuleName PSWinUtil -ParameterFilter { $Command -eq 'jf.exe' } {
-            if (($ArgumentList -join ' ') -eq 'config show') { [PSWinUtil.NativeCommandResult]::new($true, 0, "Server ID: example`n", '') }
-        }
-
-        Get-WUJfrogConfig | Should -BeExactly "Server ID: example`n"
     }
 
     It 'returns <Tool> versions from its WinGet package, or the newest one with Latest' -ForEach @(

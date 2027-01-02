@@ -16,7 +16,7 @@ English | [日本語](architecture.ja.md)
 
 ## Tests against the built distribution
 
-Tests follow the [testing guidelines](https://github.com/yuusakuri/dev-rules/blob/main/guidelines/software/testing-guidelines.md). The [test plan](../reference/test-plan.md) defines their scope and coverage.
+Tests follow the [testing guidelines](https://github.com/yuusakuri/dev-rules/blob/main/guidelines/software/testing-guidelines.md). The [test case specification](../reference/test-cases.md) lists the test cases.
 
 Tests import the generated manifest from `output/PSWinUtil`. Behavior tests are in `tests/unit/` and `tests/integration/`. The tidy checks in `tests/tidy/` verify the distribution, manifest, assembly loading, public parameter conventions, public command help, generated command reference, and the pairing of English and Japanese documents. Tests in `tests/tools/` check `dev.ps1` and the custom analyzer rules in `tools/`.
 

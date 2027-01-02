@@ -16,7 +16,7 @@
 
 ## ビルドした配布物に対するテスト
 
-テストは[テストガイドライン](https://github.com/yuusakuri/dev-rules/blob/main/guidelines/software/testing-guidelines.md)に従います。テストの範囲とカバレッジは、[テスト計画書](../reference/test-plan.ja.md)で定めています。
+テストは[テストガイドライン](https://github.com/yuusakuri/dev-rules/blob/main/guidelines/software/testing-guidelines.md)に従います。テストケースは、[テストケース仕様書](../reference/test-cases.ja.md)に一覧にしています。
 
 テストは、`output/PSWinUtil`に生成したマニフェストを読み込みます。振る舞いのテストは`tests/unit/`と`tests/integration/`にあります。`tests/tidy/`のtidyは、配布物、マニフェスト、アセンブリの読み込み、公開パラメーターの規約、公開コマンドのヘルプ、生成したコマンドリファレンス及びドキュメントの言語版の対応を確認します。`tests/tools/`のテストは、`dev.ps1`と`tools/`の独自の解析ルールを確認します。
 
