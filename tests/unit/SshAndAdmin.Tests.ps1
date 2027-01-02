@@ -80,9 +80,21 @@ Describe 'New-WUSshKey' {
             Should -Throw -ErrorId 'ParameterArgumentValidationError,New-WUSshKey'
     }
 
+    It 'creates a 521-bit ECDSA key' {
+        $keyPath = Join-Path -Path $TestDrive -ChildPath 'p521-key'
+
+        $null = New-WUSshKey -Path $keyPath -Bits 521
+        $capturedArguments = InModuleScope -ModuleName PSWinUtil { $script:CapturedSshArguments }
+
+        $capturedArguments -join '|' | Should -Be "-q|-t|ecdsa|-b|521|-C||-N||-f|$keyPath"
+    }
+
     It 'rejects a <Bits>-bit <Type> key without replacing the existing key' -ForEach @(
-        @{ Type = 'ecdsa'; Bits = 256 }
-        @{ Type = 'rsa'; Bits = 2048 }
+        @{ Type = 'ecdsa'; Bits = 383 }
+        @{ Type = 'ecdsa'; Bits = 385 }
+        @{ Type = 'ecdsa'; Bits = 520 }
+        @{ Type = 'ecdsa'; Bits = 522 }
+        @{ Type = 'rsa'; Bits = 3071 }
     ) {
         $keyPath = Join-Path -Path $TestDrive -ChildPath 'weak-key'
         [System.IO.File]::WriteAllText($keyPath, 'private key')

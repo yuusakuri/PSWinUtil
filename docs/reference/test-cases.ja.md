@@ -492,7 +492,8 @@
 | TC-742771fa | New-WUSshKey | 空のコメントとパスフレーズの引数を保つ |  |
 | TC-e39c80c6 | New-WUSshKey | RSAの長さを省くと、3072ビットのキーを作る |  |
 | TC-7f0c53fd | New-WUSshKey | 非推奨の種類&lt;_&gt;を拒否する | dsa<br>ed25519<br>ecdsa-sk<br>ed25519-sk |
-| TC-eed977c7 | New-WUSshKey | &lt;Bits&gt;ビットの&lt;Type&gt;キーを拒否し、既存のキーを残す | Bits=256, Type=ecdsa<br>Bits=2048, Type=rsa |
+| TC-95fa69f4 | New-WUSshKey | 521ビットのECDSAのキーを作る |  |
+| TC-eed977c7 | New-WUSshKey | &lt;Bits&gt;ビットの&lt;Type&gt;キーを拒否し、既存のキーを残す | Bits=383, Type=ecdsa<br>Bits=385, Type=ecdsa<br>Bits=520, Type=ecdsa<br>Bits=522, Type=ecdsa<br>Bits=3071, Type=rsa |
 | TC-03e89a8c | New-WUSshKey | ssh-keygenの失敗を報告する |  |
 | TC-ff098388 | Edit-WUSshKey | WhatIfではキーを編集しない |  |
 | TC-d75b8b9a | Edit-WUSshKey | コメントの編集の引数を使う |  |

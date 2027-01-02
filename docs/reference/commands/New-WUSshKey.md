@@ -28,7 +28,7 @@ New-WUSshKey [-Path] <string> [-Type <string>] [-Bits <int>] [-Comment <string>]
 
 Runs ssh-keygen.exe to create a private and public key. OpenSSH Client is not installed automatically. Existing key files require Force and are removed only after ShouldProcess approves the operation.
 
-Ed25519, ECDSA P-256, and DSA keys cannot be created: NIST deprecates Ed25519 and P-256 and disallows them for new signatures from 2028, and OpenSSH 10.0 removed DSA. ECDSA P-384, ECDSA P-521, and RSA are for the transition to post-quantum cryptography. NIST deprecates them from 2029 and plans to disallow them for new signatures from 2033. Replace these keys with ML-DSA keys by the end of 2028. OpenSSH supports the composite key type ssh-mldsa87-p384 from version 10.7. The dates are in the NIST transition timelines, and the key types are in the OpenSSH release notes.
+Ed25519, ECDSA P-256, and DSA keys cannot be created: NIST deprecates Ed25519 and P-256 and disallows them for new signatures from 2028, and OpenSSH 10.0 removed DSA. ECDSA P-384, ECDSA P-521, and RSA are for the transition to post-quantum cryptography. NIST deprecates them from 2029 and plans to disallow them for new signatures from 2033. Replace these keys with ML-DSA keys by the end of 2028. OpenSSH supports the composite key type ssh-mldsa87-p384 from version 10.7.
 
 ## EXAMPLES
 

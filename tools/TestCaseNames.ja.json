@@ -202,6 +202,7 @@
   "copies nothing with WhatIf": "WhatIfでは何もコピーしない",
   "creates English and Japanese help with placeholders for a new command": "新しいコマンドには、プレースホルダーを入れた英語と日本語のヘルプを作る",
   "creates a 3072-bit RSA key by default": "RSAの長さを省くと、3072ビットのキーを作る",
+  "creates a 521-bit ECDSA key": "521ビットのECDSAのキーを作る",
   "creates a commit and returns the branch name with an identically named tag": "コミットを作り、同じ名前のタグと共にブランチ名を返す",
   "creates a file that does not exist yet": "まだ存在しないファイルを作る",
   "creates a private and public key": "秘密鍵と公開鍵を作る",

@@ -492,7 +492,8 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | TC-742771fa | New-WUSshKey | preserves empty comment and passphrase arguments |  |
 | TC-e39c80c6 | New-WUSshKey | creates a 3072-bit RSA key by default |  |
 | TC-7f0c53fd | New-WUSshKey | rejects the deprecated key type &lt;_&gt; | dsa<br>ed25519<br>ecdsa-sk<br>ed25519-sk |
-| TC-eed977c7 | New-WUSshKey | rejects a &lt;Bits&gt;-bit &lt;Type&gt; key without replacing the existing key | Bits=256, Type=ecdsa<br>Bits=2048, Type=rsa |
+| TC-95fa69f4 | New-WUSshKey | creates a 521-bit ECDSA key |  |
+| TC-eed977c7 | New-WUSshKey | rejects a &lt;Bits&gt;-bit &lt;Type&gt; key without replacing the existing key | Bits=383, Type=ecdsa<br>Bits=385, Type=ecdsa<br>Bits=520, Type=ecdsa<br>Bits=522, Type=ecdsa<br>Bits=3071, Type=rsa |
 | TC-03e89a8c | New-WUSshKey | reports ssh-keygen failures |  |
 | TC-ff098388 | Edit-WUSshKey | does not edit a key with WhatIf |  |
 | TC-d75b8b9a | Edit-WUSshKey | uses the comment edit arguments |  |
