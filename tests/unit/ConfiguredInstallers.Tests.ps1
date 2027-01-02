@@ -57,7 +57,16 @@ Describe 'Install-WUMicrosoftOffice' {
         Mock Invoke-WUNativeCommand -ModuleName PSWinUtil -ParameterFilter { $Command -like '*setup.exe' } {
             $script:Configured.Add("$Command|$($ArgumentList -join '|')")
         }
-        Mock Install-WUWingetPackage -ModuleName PSWinUtil { $script:WingetPackages.Add($Id) }
+        Mock Invoke-WUNativeCommand -ModuleName PSWinUtil -ParameterFilter { $Command -eq 'winget.exe' } {
+            $script:WingetPackages.Add($ArgumentList[$ArgumentList.IndexOf('--id') + 1])
+        }
+    }
+
+    It 'installs Microsoft 365 from WinGet when no configuration is given' {
+        Install-WUMicrosoftOffice
+
+        $script:WingetPackages | Should -Be @('Microsoft.Office')
+        $script:Configured | Should -HaveCount 0
     }
 
     It 'runs the given Office Deployment Tool with the configuration' {
@@ -96,6 +105,7 @@ Describe 'Install-WUMicrosoftOffice' {
     }
 
     It 'installs nothing with WhatIf' {
+        Install-WUMicrosoftOffice -WhatIf
         Install-WUMicrosoftOffice -ConfigurationPath $script:Configuration -WhatIf
 
         $script:Configured.Count + $script:WingetPackages.Count | Should -Be 0
@@ -186,39 +196,34 @@ Describe 'Downloaded tool installers' {
 Describe 'Install-WUGitCredentialManager' {
     BeforeEach {
         $script:GcmVersionExitCode = 1
+        $script:GitExists = $true
         $script:Ran = [Collections.Generic.List[string]]::new()
         Mock Test-WUCommand -ModuleName PSWinUtil { $true }
+        Mock Test-WUCommand -ModuleName PSWinUtil -ParameterFilter { $Name -eq 'git.exe' } { $script:GitExists }
         Mock Install-WUGit -ModuleName PSWinUtil { $script:Ran.Add('git') }
         Mock Update-WUProcessEnvironment -ModuleName PSWinUtil {}
         Mock Invoke-WUNativeCommand -ModuleName PSWinUtil -ParameterFilter { $Command -eq 'git.exe' } {
             [PSWinUtil.NativeCommandResult]::new($true, $script:GcmVersionExitCode, '', '')
         }
-        Mock Save-WUGitHubReleaseAsset -ModuleName PSWinUtil {
-            $script:Ran.Add("download $NamePattern")
-            [IO.File]::WriteAllText($LiteralPath, 'installer')
+        Mock Invoke-WUNativeCommand -ModuleName PSWinUtil -ParameterFilter { $Command -eq 'winget.exe' } {
+            $package = $ArgumentList[$ArgumentList.IndexOf('--id') + 1]
+            $scope = $ArgumentList[$ArgumentList.IndexOf('--scope') + 1]
+            $script:Ran.Add("$package $scope")
         }
-        Mock Invoke-WUNativeCommand -ModuleName PSWinUtil -ParameterFilter { $Command -like '*gcm-*.exe' } {
-            $script:Ran.Add("install $($ArgumentList -join ' ')")
-        }
-        $script:SavedArchitecture = $env:PROCESSOR_ARCHITECTURE
-        $script:SavedArchitectureW6432 = $env:PROCESSOR_ARCHITEW6432
     }
 
-    AfterEach {
-        $env:PROCESSOR_ARCHITECTURE = $script:SavedArchitecture
-        $env:PROCESSOR_ARCHITEW6432 = $script:SavedArchitectureW6432
+    It 'installs the WinGet package for the current user' {
+        Install-WUGitCredentialManager
+
+        $script:Ran | Should -Be @('Git.GCM user')
     }
 
-    It 'installs the <Variant> user installer silently on <Architecture>' -ForEach @(
-        @{ Architecture = 'AMD64'; Variant = 'x64' }
-        @{ Architecture = 'ARM64'; Variant = 'arm64' }
-    ) {
-        $env:PROCESSOR_ARCHITECTURE = $Architecture
-        $env:PROCESSOR_ARCHITEW6432 = $null
+    It 'installs Git first when it is missing' {
+        $script:GitExists = $false
 
         Install-WUGitCredentialManager
 
-        $script:Ran | Should -Be @("download ^gcmuser-win-$Variant-\d[^/]*\.exe$", 'install /VERYSILENT /NORESTART')
+        $script:Ran | Should -Be @('git', 'Git.GCM user')
     }
 
     It 'does nothing when Git Credential Manager already runs' {
@@ -226,14 +231,6 @@ Describe 'Install-WUGitCredentialManager' {
 
         Install-WUGitCredentialManager
 
-        $script:Ran | Should -HaveCount 0
-    }
-
-    It 'refuses an architecture without a package' {
-        $env:PROCESSOR_ARCHITECTURE = 'x86'
-        $env:PROCESSOR_ARCHITEW6432 = $null
-
-        { Install-WUGitCredentialManager } | Should -Throw '*No Git Credential Manager package*'
         $script:Ran | Should -HaveCount 0
     }
 

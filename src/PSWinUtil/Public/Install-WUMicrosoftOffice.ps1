@@ -1,13 +1,20 @@
 function Install-WUMicrosoftOffice {
-    [CmdletBinding(SupportsShouldProcess = $true)]
+    [CmdletBinding(DefaultParameterSetName = 'Default', SupportsShouldProcess = $true)]
     param(
-        [Parameter(Mandatory = $true)]
+        [Parameter(Mandatory = $true, ParameterSetName = 'Configuration', Position = 0)]
         [ValidateNotNullOrEmpty()]
         [string]$ConfigurationPath,
 
+        [Parameter(ParameterSetName = 'Configuration', Position = 1)]
         [ValidateNotNullOrEmpty()]
         [string]$SetupPath
     )
+
+    if ($PSCmdlet.ParameterSetName -eq 'Default') {
+        $shouldProcessParameters = Select-WUBoundParameter -BoundParameters $PSBoundParameters -Name 'WhatIf', 'Confirm'
+        Install-WUWingetPackage -Id 'Microsoft.Office' @shouldProcessParameters
+        return
+    }
 
     if (-not $PSCmdlet.ShouldProcess($ConfigurationPath, 'Installs Office with a supplied Office Deployment Tool configuration')) {
         return

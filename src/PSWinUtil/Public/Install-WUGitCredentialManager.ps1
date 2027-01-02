@@ -13,20 +13,6 @@ function Install-WUGitCredentialManager {
     if ($installed.ExitCode -eq 0) {
         return
     }
-    $architecture = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
-    $variant = switch ($architecture) {
-        'AMD64' { 'x64' }
-        'ARM64' { 'arm64' }
-        default { throw "No Git Credential Manager package is available for $architecture." }
-    }
-    $temporaryPath = Join-Path -Path ([IO.Path]::GetTempPath()) -ChildPath ("gcm-" + [guid]::NewGuid().ToString('N') + '.exe')
-    try {
-        Save-WUGitHubReleaseAsset -Repository 'git-ecosystem/git-credential-manager' -NamePattern "^gcmuser-win-$variant-\d[^/]*\.exe$" -LiteralPath $temporaryPath
-        [void](Invoke-WUNativeCommand -Command $temporaryPath -ArgumentList @('/VERYSILENT', '/NORESTART') -WhatIf:$false -Confirm:$false -ErrorAction Stop)
-        Update-WUProcessEnvironment
-    } finally {
-        if (Test-Path -LiteralPath $temporaryPath) {
-            Remove-Item -LiteralPath $temporaryPath -Confirm:$false -ErrorAction Stop
-        }
-    }
+    Install-WUWingetPackage -Id 'Git.GCM' -Source 'winget' -Scope 'user' -WhatIf:$false -Confirm:$false -ErrorAction Stop
+    Update-WUProcessEnvironment
 }

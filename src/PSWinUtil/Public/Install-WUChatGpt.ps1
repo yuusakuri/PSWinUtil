@@ -6,6 +6,5 @@ function Install-WUChatGpt {
         return
     }
 
-    $arguments = @('install', '--id', '9NT1R1C2HH7J', '--exact', '--source', 'msstore', '--accept-package-agreements', '--accept-source-agreements')
-    Invoke-WUNativeCommand -Command 'winget.exe' -ArgumentList $arguments -Confirm:$false -ErrorAction Stop | Out-Null
+    Install-WUWingetPackage -Id '9NT1R1C2HH7J' -Source 'msstore' -WhatIf:$false -Confirm:$false -ErrorAction Stop
 }

@@ -36,6 +36,24 @@ Describe 'Install-WUWingetPackage' {
         )
     }
 
+    It 'passes the source, scope, and installer override to WinGet' {
+        Install-WUWingetPackage -Id 'Git.GCM' -Source 'winget' -Scope 'user' -Override '--wait --add "A B"'
+        $capturedArguments = InModuleScope -ModuleName PSWinUtil {
+            $script:CapturedWingetArguments
+        }
+
+        $capturedArguments -join '|' | Should -Be (
+            'install|--id|Git.GCM|--exact|--accept-source-agreements|--accept-package-agreements|' +
+            '--source|winget|--scope|user|--override|--wait --add "A B"'
+        )
+    }
+
+    It 'refuses a source or scope that WinGet does not offer' {
+        { Install-WUWingetPackage -Id 'Git.GCM' -Source 'community' } | Should -Throw
+        { Install-WUWingetPackage -Id 'Git.GCM' -Scope 'system' } | Should -Throw
+        Should -Invoke -CommandName Invoke-WUNativeCommand -ModuleName PSWinUtil -Times 0 -Exactly
+    }
+
     It 'does not install a package when previewing installation' {
         InModuleScope -ModuleName PSWinUtil {
             function script:winget.exe {

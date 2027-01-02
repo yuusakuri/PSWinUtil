@@ -71,7 +71,7 @@ Describe 'Built module manifest' {
     It 'accepts multiple Scope values in every scoped public command' {
         $scopedCommands = @(
             $script:Module.ExportedFunctions.Values |
-                Where-Object { $_.Parameters.ContainsKey('Scope') -and $_.Name -ne 'Compare-WUPath' }
+                Where-Object { $_.Parameters.ContainsKey('Scope') -and $_.Name -notin 'Compare-WUPath', 'Install-WUWingetPackage' }
         )
 
         foreach ($command in $scopedCommands) {
@@ -81,6 +81,8 @@ Describe 'Built module manifest' {
 
         $script:Module.ExportedFunctions['Compare-WUPath'].Parameters.Scope.ParameterType |
             Should -Be ([string]) -Because 'a path comparison returns one Boolean for one scope'
+        $script:Module.ExportedFunctions['Install-WUWingetPackage'].Parameters.Scope.ParameterType |
+            Should -Be ([string]) -Because 'WinGet installs a package in one scope'
     }
 
     It 'supports WhatIf in every public command whose verb changes state' {

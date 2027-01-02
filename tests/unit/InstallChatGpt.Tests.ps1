@@ -8,9 +8,10 @@ Describe 'Install-WUChatGpt' {
 
         Install-WUChatGpt -Confirm:$false
 
-        # The Microsoft Store product ID needs the msstore source, so Install-WUWingetPackage cannot install it.
+        # The Microsoft Store product ID needs the msstore source.
         Should -Invoke -CommandName Invoke-WUNativeCommand -ModuleName PSWinUtil -Exactly -Times 1 -ParameterFilter {
-            $Command -eq 'winget.exe' -and ($ArgumentList -join ' ') -like '*--id 9NT1R1C2HH7J --exact --source msstore*'
+            $Command -eq 'winget.exe' -and ($ArgumentList -join ' ') -like '*--id 9NT1R1C2HH7J --exact*' -and
+            ($ArgumentList -join ' ') -like '*--source msstore*'
         }
     }
 

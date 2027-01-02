@@ -190,7 +190,7 @@
 | [`Install-WULine`](commands/Install-WULine.ja.md) | Microsoft StoreからLINE Desktopをインストールする。 |
 | [`Install-WUMediaCreationTool`](commands/Install-WUMediaCreationTool.ja.md) | Windowsパッケージマネージャーでメディア作成ツールをインストールする。 |
 | [`Install-WUMegaSync`](commands/Install-WUMegaSync.ja.md) | WindowsパッケージマネージャーでMEGAsyncをインストールする。 |
-| [`Install-WUMicrosoftOffice`](commands/Install-WUMicrosoftOffice.ja.md) | 指定したOffice展開ツールの構成でOfficeをインストールする。 |
+| [`Install-WUMicrosoftOffice`](commands/Install-WUMicrosoftOffice.ja.md) | Microsoft 365 Apps、又はOffice展開ツールの構成を指定したOfficeをインストールする。 |
 | [`Install-WUMicrosoftTeams`](commands/Install-WUMicrosoftTeams.ja.md) | WindowsパッケージマネージャーでMicrosoft Teamsをインストールする。 |
 | [`Install-WUMonaspace`](commands/Install-WUMonaspace.ja.md) | 現在のユーザーにMonaspaceの可変フォントをインストールする。 |
 | [`Install-WUMpvNet`](commands/Install-WUMpvNet.ja.md) | Windowsパッケージマネージャーでmpv.netをインストールする。 |
