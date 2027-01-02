@@ -57,7 +57,9 @@ Describe 'Install-WUMicrosoftOffice' {
         Mock Invoke-WUNativeCommand -ModuleName PSWinUtil -ParameterFilter { $Command -like '*setup.exe' } {
             $script:Configured.Add("$Command|$($ArgumentList -join '|')")
         }
-        Mock Install-WUWingetPackage -ModuleName PSWinUtil { $script:WingetPackages.Add($Id) }
+        Mock Invoke-WUNativeCommand -ModuleName PSWinUtil -ParameterFilter { $Command -eq 'winget.exe' } {
+            $script:WingetPackages.Add($ArgumentList[$ArgumentList.IndexOf('--id') + 1])
+        }
     }
 
     It 'installs Microsoft 365 from WinGet when no configuration is given' {
@@ -103,15 +105,10 @@ Describe 'Install-WUMicrosoftOffice' {
     }
 
     It 'installs nothing with WhatIf' {
+        Install-WUMicrosoftOffice -WhatIf
         Install-WUMicrosoftOffice -ConfigurationPath $script:Configuration -WhatIf
 
         $script:Configured.Count + $script:WingetPackages.Count | Should -Be 0
-    }
-
-    It 'passes WhatIf to the WinGet installation when no configuration is given' {
-        Install-WUMicrosoftOffice -WhatIf
-
-        Should -Invoke Install-WUWingetPackage -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter { $Id -eq 'Microsoft.Office' -and $WhatIf }
     }
 }
 

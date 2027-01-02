@@ -124,6 +124,7 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | TC-b843abfd | Visual Studio installers | passes the selected workloads and configuration to the &lt;Edition&gt; setup | Command=Install-WUVisualStudioCommunity, Edition=Community, PackageId=Microsoft.VisualStudio.2022.Community<br>Command=Install-WUVisualStudioBuildTools, Edition=Build Tools, PackageId=Microsoft.VisualStudio.2022.BuildTools |
 | TC-aef0c39b | Visual Studio installers | refuses a configuration file that is not a .vsconfig file and a workload that looks like an option |  |
 | TC-1d830ca3 | Visual Studio installers | installs nothing with WhatIf |  |
+| TC-0d5294b2 | Install-WUMicrosoftOffice | installs Microsoft 365 from WinGet when no configuration is given |  |
 | TC-a080c97b | Install-WUMicrosoftOffice | runs the given Office Deployment Tool with the configuration |  |
 | TC-298c9b5f | Install-WUMicrosoftOffice | installs the Office Deployment Tool first when no setup path is given |  |
 | TC-02393f9e | Install-WUMicrosoftOffice | refuses a configuration that is not an XML file |  |
@@ -134,9 +135,9 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | TC-f57423e6 | Downloaded tool installers | installs PlantUML with a command wrapper on PATH |  |
 | TC-a0493bd2 | Downloaded tool installers | installs alt-ime-ahk only from an archive with the published checksum |  |
 | TC-6c831d2a | Downloaded tool installers | downloads nothing with WhatIf |  |
-| TC-60835b6a | Install-WUGitCredentialManager | installs the &lt;Variant&gt; user installer silently on &lt;Architecture&gt; | Architecture=AMD64, Variant=x64<br>Architecture=ARM64, Variant=arm64 |
+| TC-9bda64d4 | Install-WUGitCredentialManager | installs the WinGet package for the current user |  |
+| TC-bbffebca | Install-WUGitCredentialManager | installs Git first when it is missing |  |
 | TC-c8429442 | Install-WUGitCredentialManager | does nothing when Git Credential Manager already runs |  |
-| TC-08d6aca1 | Install-WUGitCredentialManager | refuses an architecture without a package |  |
 | TC-8af3d464 | Install-WUGitCredentialManager | installs nothing with WhatIf |  |
 
 #### [ConfirmAction.Tests.ps1](../../tests/unit/ConfirmAction.Tests.ps1)
@@ -246,6 +247,8 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | --- | --- | --- | --- |
 | TC-644eca08 | Install-WUWingetPackage | installs an exact package and accepts both agreements |  |
 | TC-cd0708f3 | Install-WUWingetPackage | passes a wrapper package override and version to WinGet |  |
+| TC-679ba9d0 | Install-WUWingetPackage | passes the source, scope, and installer override to WinGet |  |
+| TC-54a03fab | Install-WUWingetPackage | refuses a source or scope that WinGet does not offer |  |
 | TC-737cb479 | Install-WUWingetPackage | does not install a package when previewing installation |  |
 | TC-8f3e0348 | Install-WUWingetPackage | reports the exit code when winget fails |  |
 

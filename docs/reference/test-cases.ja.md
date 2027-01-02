@@ -124,6 +124,7 @@
 | TC-b843abfd | Visual Studioのインストーラー | 選んだワークロードと構成を&lt;Edition&gt;のセットアップに渡す | Command=Install-WUVisualStudioCommunity, Edition=Community, PackageId=Microsoft.VisualStudio.2022.Community<br>Command=Install-WUVisualStudioBuildTools, Edition=Build Tools, PackageId=Microsoft.VisualStudio.2022.BuildTools |
 | TC-aef0c39b | Visual Studioのインストーラー | .vsconfigファイルでない構成ファイルと、オプションに見えるワークロードを拒否する |  |
 | TC-1d830ca3 | Visual Studioのインストーラー | WhatIfでは何もインストールしない |  |
+| TC-0d5294b2 | Install-WUMicrosoftOffice | 構成を指定しないときは、WinGetからMicrosoft 365をインストールする |  |
 | TC-a080c97b | Install-WUMicrosoftOffice | 指定したOffice展開ツールを構成と共に実行する |  |
 | TC-298c9b5f | Install-WUMicrosoftOffice | セットアップのパスを指定しないときは、先にOffice展開ツールをインストールする |  |
 | TC-02393f9e | Install-WUMicrosoftOffice | XMLファイルでない構成を拒否する |  |
@@ -134,9 +135,9 @@
 | TC-f57423e6 | ダウンロードするツールのインストーラー | PATH上のコマンドラッパーと共にPlantUMLをインストールする |  |
 | TC-a0493bd2 | ダウンロードするツールのインストーラー | 公開されたチェックサムのアーカイブからだけ、alt-ime-ahkをインストールする |  |
 | TC-6c831d2a | ダウンロードするツールのインストーラー | WhatIfでは何もダウンロードしない |  |
-| TC-60835b6a | Install-WUGitCredentialManager | &lt;Architecture&gt;に、&lt;Variant&gt;のユーザー用インストーラーをサイレントでインストールする | Architecture=AMD64, Variant=x64<br>Architecture=ARM64, Variant=arm64 |
+| TC-9bda64d4 | Install-WUGitCredentialManager | 現在のユーザーにWinGetのパッケージをインストールする |  |
+| TC-bbffebca | Install-WUGitCredentialManager | Gitがないときは、先にGitをインストールする |  |
 | TC-c8429442 | Install-WUGitCredentialManager | Git Credential Managerが既に動くときは何もしない |  |
-| TC-08d6aca1 | Install-WUGitCredentialManager | パッケージのないアーキテクチャーを拒否する |  |
 | TC-8af3d464 | Install-WUGitCredentialManager | WhatIfでは何もインストールしない |  |
 
 #### [ConfirmAction.Tests.ps1](../../tests/unit/ConfirmAction.Tests.ps1)
@@ -246,6 +247,8 @@
 | --- | --- | --- | --- |
 | TC-644eca08 | Install-WUWingetPackage | 正確なパッケージをインストールし、両方の契約に同意する |  |
 | TC-cd0708f3 | Install-WUWingetPackage | ラッパーのパッケージのoverrideとバージョンをWinGetに渡す |  |
+| TC-679ba9d0 | Install-WUWingetPackage | ソース、スコープ及びインストーラーの上書きをWinGetに渡す |  |
+| TC-54a03fab | Install-WUWingetPackage | WinGetにないソース又はスコープを拒否する |  |
 | TC-737cb479 | Install-WUWingetPackage | インストールのプレビューではパッケージをインストールしない |  |
 | TC-8f3e0348 | Install-WUWingetPackage | wingetが失敗したときは終了コードを報告する |  |
 
