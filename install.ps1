@@ -250,8 +250,12 @@ param(
         throw 'PSWinUtil requires Windows PowerShell 5.1. Run this command in Windows PowerShell (powershell.exe).'
     }
 
-    [Net.ServicePointManager]::SecurityProtocol =
-    [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+    # Zero lets Windows choose the TLS version. Otherwise, allow TLS 1.2 and later only.
+    $protocol = [Net.ServicePointManager]::SecurityProtocol
+    if ([int]$protocol -ne 0) {
+        $oldProtocols = [Net.SecurityProtocolType]'Ssl3, Tls, Tls11'
+        [Net.ServicePointManager]::SecurityProtocol = ($protocol -band -bnot $oldProtocols) -bor [Net.SecurityProtocolType]::Tls12
+    }
 
     $releaseVersion = ''
     if ($RequestedVersion) {

@@ -254,6 +254,7 @@
 | ID | 対象 | 目的 | 入力 |
 | --- | --- | --- | --- |
 | TC-01dd4d17 | PSWinUtilのインストーラー | 現在のユーザーに、最新の安定版のリリースパッケージをインストールする |  |
+| TC-64ee1201 | PSWinUtilのインストーラー | &lt;Initial&gt;で始まったセッションでは、&lt;Expected&gt;を使う | Expected=SystemDefault, Initial=SystemDefault<br>Expected=Tls12, Initial=Ssl3, Tls<br>Expected=Tls12, Initial=Tls, Tls11, Tls12 |
 | TC-75c7a5dd | PSWinUtilのインストーラー | プレビュー版を要求したときは、最新のプレビュー版をインストールする |  |
 | TC-a51d0dca | PSWinUtilのインストーラー | 安定版のリリースパッケージがないときはプレビュー版を求める |  |
 | TC-5c63cb3c | PSWinUtilのインストーラー | 再び実行したときは、同じバージョンのインストール済みのコピーを置き換える |  |
@@ -489,6 +490,9 @@
 | TC-64ba4ec6 | New-WUSshKey | ssh-keygenが使えないときは、既存のキーを残す |  |
 | TC-ab62224a | New-WUSshKey | 選んだ引数をssh-keygenに渡す |  |
 | TC-742771fa | New-WUSshKey | 空のコメントとパスフレーズの引数を保つ |  |
+| TC-e39c80c6 | New-WUSshKey | RSAの長さを省くと、3072ビットのキーを作る |  |
+| TC-7f0c53fd | New-WUSshKey | 非推奨の種類&lt;_&gt;を拒否する | dsa<br>ed25519<br>ecdsa-sk<br>ed25519-sk |
+| TC-eed977c7 | New-WUSshKey | &lt;Bits&gt;ビットの&lt;Type&gt;キーを拒否し、既存のキーを残す | Bits=256, Type=ecdsa<br>Bits=2048, Type=rsa |
 | TC-03e89a8c | New-WUSshKey | ssh-keygenの失敗を報告する |  |
 | TC-ff098388 | Edit-WUSshKey | WhatIfではキーを編集しない |  |
 | TC-d75b8b9a | Edit-WUSshKey | コメントの編集の引数を使う |  |

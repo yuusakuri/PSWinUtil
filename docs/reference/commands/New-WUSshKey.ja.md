@@ -1,7 +1,7 @@
 ---
 document type: cmdlet
 external help file: PSWinUtil-help.xml
-HelpUri: ''
+HelpUri: https://csrc.nist.gov/projects/crypto-transitions/timelines
 Locale: ja-JP
 Module Name: PSWinUtil
 ms.date: 01/01/2027
@@ -28,20 +28,22 @@ New-WUSshKey [-Path] <string> [-Type <string>] [-Bits <int>] [-Comment <string>]
 
 ssh-keygen.exeを実行して秘密鍵及び公開鍵を作成する。OpenSSHクライアントは自動ではインストールしない。既存の鍵ファイルがある場合はForceが必要で、ShouldProcessが操作を承認した後にだけ削除する。
 
+Ed25519、ECDSA P-256及びDSAの鍵は作成できない。NISTは、Ed25519及びP-256を非推奨とし、2028年から新しい署名での使用を禁止する。DSAは、OpenSSH 10.0で削除された。ECDSA P-384、ECDSA P-521及びRSAは、耐量子暗号へ移行するまでの間に使用する方式である。NISTは、これらを2029年から非推奨とし、2033年から新しい署名での使用を禁止する予定である。2028年末までに、ML-DSAの鍵に交換する。OpenSSHは、10.7から複合方式の鍵ssh-mldsa87-p384に対応している。期限はNISTの移行期限の一覧に、鍵の種類はOpenSSHのリリースノートに記載されている。
+
 ## EXAMPLES
 
 ### 例1
 
 ```powershell
-New-WUSshKey -Path "$env:USERPROFILE\.ssh\id_rsa" -Type rsa -Bits 4096
+New-WUSshKey -Path "$env:USERPROFILE\.ssh\id_ecdsa"
 ```
 
-RSAキーを作成し、秘密鍵のファイルを返す。
+ECDSA P-384のキーを作成し、秘密鍵のファイルを返す。
 
 ### 例2
 
 ```powershell
-New-WUSshKey -Path '.\id_ed25519' -Type ed25519 -WhatIf
+New-WUSshKey -Path '.\id_rsa' -Type rsa -Bits 4096 -WhatIf
 ```
 
 ファイルを作成せずに、鍵の生成の操作を表示する。
@@ -58,7 +60,7 @@ existing-key又はexisting-key.pubが既に存在し、Forceを指定してい�
 
 ### -Bits
 
-ssh-keygen.exeに渡す鍵のサイズを指定する。
+鍵のサイズをビット単位で指定する。ECDSAの鍵では384又は521を指定でき、既定値は384である。RSAの鍵では3072以上を指定でき、既定値は3072である。
 
 ```yaml
 Type: System.Int32
@@ -186,7 +188,7 @@ HelpMessage: ''
 
 ### -Type
 
-SSHキーの種類を指定する。既定値はrsaである。
+SSHキーの種類として、ecdsa又はrsaを指定する。既定値はecdsaである。rsaは、ECDSA P-384に対応していないサーバーに限って使用する。
 
 ```yaml
 Type: System.String
@@ -240,3 +242,6 @@ HelpMessage: ''
 ## NOTES
 
 ## RELATED LINKS
+
+- [NIST Cryptographic Algorithm Transitions](https://csrc.nist.gov/projects/crypto-transitions/timelines)
+- [OpenSSH Release Notes](https://www.openssh.org/releasenotes.html)
