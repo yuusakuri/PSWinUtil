@@ -101,10 +101,8 @@ Get-Help -Name 'Add-WUPathEnvironmentVariable' -Full
 
 ## Documentation
 
-- [Command reference](docs/reference/commands.md)
-- [Why Android SDK tools need version care](docs/explanation/android-sdk.md)
-- [How PSWinUtil separates source, distribution, and tests](docs/explanation/architecture.md)
-- [Test case specification](docs/reference/test-cases.md)
+- [Reference](docs/reference/README.md)
+- [Explanation](docs/explanation/README.md)
 - [Releasing](RELEASING.md)
 - [Changelog](CHANGELOG.md)
 

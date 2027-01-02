@@ -131,6 +131,11 @@ Describe 'Repair-WUUsbDisk' {
 
 Describe 'Format-WUUsbDisk' {
     BeforeEach {
+        # A fake disk that the storage commands partition and format.
+        $script:DiskPartitionStyle = 'MBR'
+        $script:DiskSize = 16GB
+        $script:DiskReadOnly = $false
+        $script:AssignedDriveLetter = [char]'E'
         Mock -CommandName Get-Disk -ModuleName PSWinUtil -MockWith {
             $busType = 'USB'
             if ($Number -eq 8) {
@@ -141,9 +146,23 @@ Describe 'Format-WUUsbDisk' {
                 Number = $Number | Select-Object -First 1
                 FriendlyName = 'Test Disk'
                 BusType = $busType
+                PartitionStyle = $script:DiskPartitionStyle
+                Size = $script:DiskSize
+                IsOffline = $false
+                IsReadOnly = $script:DiskReadOnly
             }
         }
-        Mock -CommandName Initialize-WUUsbDiskVolume -ModuleName PSWinUtil -MockWith { 'E' }
+        Mock -CommandName Set-Disk -ModuleName PSWinUtil -MockWith { }
+        Mock -CommandName Clear-Disk -ModuleName PSWinUtil -MockWith { }
+        Mock -CommandName Initialize-Disk -ModuleName PSWinUtil -MockWith { }
+        Mock -CommandName New-Partition -ModuleName PSWinUtil -MockWith {
+            $letter = $script:AssignedDriveLetter
+            if ($PesterBoundParameters.ContainsKey('DriveLetter')) {
+                $letter = $DriveLetter
+            }
+            [pscustomobject]@{ DriveLetter = $letter }
+        }
+        Mock -CommandName Format-Volume -ModuleName PSWinUtil -MockWith { }
         Mock -CommandName Get-Volume -ModuleName PSWinUtil -MockWith {
             [pscustomobject]@{ DriveLetter = $DriveLetter }
         }
@@ -152,13 +171,35 @@ Describe 'Format-WUUsbDisk' {
     It 'formats the disk as FAT32 on MBR by default' {
         Format-WUUsbDisk -DiskNumber $script:UsbDiskNumber -Confirm:$false
 
-        Should -Invoke -CommandName Initialize-WUUsbDiskVolume -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
-            $DiskNumber -eq 9 -and $FileSystem -eq 'FAT32' -and $PartitionStyle -eq 'MBR' -and
-            -not $DriveLetter -and -not $FileSystemLabel
+        Should -Invoke -CommandName Format-Volume -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
+            "$DriveLetter" -eq 'E' -and $FileSystem -eq 'FAT32' -and
+            -not $PesterBoundParameters.ContainsKey('NewFileSystemLabel')
+        }
+        Should -Invoke -CommandName New-Partition -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
+            $DiskNumber -eq 9 -and "$MbrType" -eq 'FAT32' -and $AssignDriveLetter
         }
     }
 
-    It 'passes the requested file system, partition style, drive letter, and label' {
+    It 'erases a partitioned disk and limits a FAT32 partition to 32000 MB' {
+        $script:DiskSize = 64GB
+        $script:DiskReadOnly = $true
+
+        Format-WUUsbDisk -DiskNumber $script:UsbDiskNumber -Confirm:$false
+
+        Should -Invoke -CommandName Set-Disk -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
+            $PesterBoundParameters.ContainsKey('IsReadOnly') -and -not $IsReadOnly
+        }
+        Should -Invoke -CommandName Clear-Disk -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
+            $Number -eq 9 -and $RemoveData -and $RemoveOEM
+        }
+        Should -Invoke -CommandName Initialize-Disk -ModuleName PSWinUtil -Times 0 -Exactly
+        Should -Invoke -CommandName New-Partition -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
+            $Size -eq 32000MB -and -not $UseMaximumSize
+        }
+    }
+
+    It 'initializes an empty disk with the requested style, drive letter, and label' {
+        $script:DiskPartitionStyle = 'RAW'
         $formatParameters = @{
             DiskNumber = $script:UsbDiskNumber
             FileSystem = 'NTFS'
@@ -167,12 +208,29 @@ Describe 'Format-WUUsbDisk' {
             FileSystemLabel = 'DATA'
             Confirm = $false
         }
+
         Format-WUUsbDisk @formatParameters
 
-        Should -Invoke -CommandName Initialize-WUUsbDiskVolume -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
-            $FileSystem -eq 'NTFS' -and $PartitionStyle -eq 'GPT' -and $DriveLetter -eq 'u' -and
-            $FileSystemLabel -eq 'DATA'
+        Should -Invoke -CommandName Clear-Disk -ModuleName PSWinUtil -Times 0 -Exactly
+        Should -Invoke -CommandName Initialize-Disk -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
+            $Number -eq 9 -and "$PartitionStyle" -eq 'GPT'
         }
+        Should -Invoke -CommandName New-Partition -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
+            $UseMaximumSize -and "$DriveLetter" -eq 'U' -and
+            -not $PesterBoundParameters.ContainsKey('MbrType') -and -not $AssignDriveLetter
+        }
+        Should -Invoke -CommandName Format-Volume -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
+            "$DriveLetter" -eq 'U' -and $FileSystem -eq 'NTFS' -and $NewFileSystemLabel -eq 'DATA'
+        }
+    }
+
+    It 'fails without formatting when Windows assigns no drive letter' {
+        $script:AssignedDriveLetter = [char]0
+
+        { Format-WUUsbDisk -DiskNumber $script:UsbDiskNumber -FileSystem 'exFAT' -Confirm:$false } |
+            Should -Throw '*did not assign a drive letter*'
+
+        Should -Invoke -CommandName Format-Volume -ModuleName PSWinUtil -Times 0 -Exactly
     }
 
     It 'returns the formatted volume only when requested' {
@@ -186,41 +244,41 @@ Describe 'Format-WUUsbDisk' {
         { Format-WUUsbDisk -DiskNumber $script:InternalDiskNumber -Confirm:$false } |
             Should -Throw '*not a USB disk*'
 
-        Should -Invoke -CommandName Initialize-WUUsbDiskVolume -ModuleName PSWinUtil -Times 0 -Exactly
+        Should -Invoke -CommandName Clear-Disk -ModuleName PSWinUtil -Times 0 -Exactly
+        Should -Invoke -CommandName Format-Volume -ModuleName PSWinUtil -Times 0 -Exactly
     }
 
     It 'formats the only connected USB disk when no disk number is specified' {
-        Mock -CommandName Get-Disk -ModuleName PSWinUtil -MockWith {
+        Mock -CommandName Get-Disk -ModuleName PSWinUtil -ParameterFilter { -not $PesterBoundParameters.ContainsKey('Number') } -MockWith {
             [pscustomobject]@{ Number = 8; FriendlyName = 'Internal Disk'; BusType = 'SATA' }
             [pscustomobject]@{ Number = 9; FriendlyName = 'Test Flash Drive'; BusType = 'USB' }
         }
 
         Format-WUUsbDisk -Confirm:$false
 
-        Should -Invoke -CommandName Initialize-WUUsbDiskVolume -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
-            $DiskNumber -eq 9
-        }
+        Should -Invoke -CommandName Clear-Disk -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter { $Number -eq 9 }
     }
 
     It 'formats nothing when no disk number is specified and several USB disks are connected' {
-        Mock -CommandName Get-Disk -ModuleName PSWinUtil -MockWith {
+        Mock -CommandName Get-Disk -ModuleName PSWinUtil -ParameterFilter { -not $PesterBoundParameters.ContainsKey('Number') } -MockWith {
             [pscustomobject]@{ Number = 7; FriendlyName = 'Backup Drive'; BusType = 'USB' }
             [pscustomobject]@{ Number = 9; FriendlyName = 'Test Flash Drive'; BusType = 'USB' }
         }
 
         { Format-WUUsbDisk -Confirm:$false } | Should -Throw '*More than one USB disk*7, 9*'
 
-        Should -Invoke -CommandName Initialize-WUUsbDiskVolume -ModuleName PSWinUtil -Times 0 -Exactly
+        Should -Invoke -CommandName Clear-Disk -ModuleName PSWinUtil -Times 0 -Exactly
+        Should -Invoke -CommandName Format-Volume -ModuleName PSWinUtil -Times 0 -Exactly
     }
 
     It 'fails when no disk number is specified and no USB disk is connected' {
-        Mock -CommandName Get-Disk -ModuleName PSWinUtil -MockWith {
+        Mock -CommandName Get-Disk -ModuleName PSWinUtil -ParameterFilter { -not $PesterBoundParameters.ContainsKey('Number') } -MockWith {
             [pscustomobject]@{ Number = 8; FriendlyName = 'Internal Disk'; BusType = 'SATA' }
         }
 
         { Format-WUUsbDisk -Confirm:$false } | Should -Throw '*No USB disk is connected*'
 
-        Should -Invoke -CommandName Initialize-WUUsbDiskVolume -ModuleName PSWinUtil -Times 0 -Exactly
+        Should -Invoke -CommandName Format-Volume -ModuleName PSWinUtil -Times 0 -Exactly
     }
 
     It 'rejects the disk that contains the running Windows installation' {
@@ -236,118 +294,14 @@ Describe 'Format-WUUsbDisk' {
         { Format-WUUsbDisk -DiskNumber $script:UsbDiskNumber -Confirm:$false } |
             Should -Throw '*running Windows installation*'
 
-        Should -Invoke -CommandName Initialize-WUUsbDiskVolume -ModuleName PSWinUtil -Times 0 -Exactly
+        Should -Invoke -CommandName Clear-Disk -ModuleName PSWinUtil -Times 0 -Exactly
+        Should -Invoke -CommandName Format-Volume -ModuleName PSWinUtil -Times 0 -Exactly
     }
 
     It 'erases nothing when previewing the format' {
         Format-WUUsbDisk -DiskNumber $script:UsbDiskNumber -WhatIf
 
-        Should -Invoke -CommandName Initialize-WUUsbDiskVolume -ModuleName PSWinUtil -Times 0 -Exactly
-    }
-}
-
-# Format-WUUsbDisk erases a real USB disk, so the partitioning step is tested directly against stubbed storage commands.
-Describe 'Initialize-WUUsbDiskVolume' {
-    BeforeEach {
-        Mock -CommandName Set-Disk -ModuleName PSWinUtil -MockWith { }
-        Mock -CommandName Clear-Disk -ModuleName PSWinUtil -MockWith { }
-        Mock -CommandName Initialize-Disk -ModuleName PSWinUtil -MockWith { }
-        Mock -CommandName New-Partition -ModuleName PSWinUtil -MockWith {
-            [pscustomobject]@{ DriveLetter = [char]'E' }
-        }
-        Mock -CommandName Format-Volume -ModuleName PSWinUtil -MockWith { }
-    }
-
-    It 'erases a partitioned disk and limits a FAT32 partition to 32000 MB' {
-        Mock -CommandName Get-Disk -ModuleName PSWinUtil -MockWith {
-            [pscustomobject]@{
-                Number = 9
-                PartitionStyle = 'MBR'
-                Size = 64GB
-                IsOffline = $false
-                IsReadOnly = $true
-            }
-        }
-
-        $driveLetter = InModuleScope -ModuleName PSWinUtil {
-            Initialize-WUUsbDiskVolume -DiskNumber 9 -FileSystem 'FAT32' -PartitionStyle 'MBR'
-        }
-
-        $driveLetter | Should -Be 'E'
-        Should -Invoke -CommandName Set-Disk -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
-            $PesterBoundParameters.ContainsKey('IsReadOnly') -and -not $IsReadOnly
-        }
-        Should -Invoke -CommandName Clear-Disk -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
-            $Number -eq 9 -and $RemoveData -and $RemoveOEM
-        }
-        Should -Invoke -CommandName Initialize-Disk -ModuleName PSWinUtil -Times 0 -Exactly
-        Should -Invoke -CommandName New-Partition -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
-            $DiskNumber -eq 9 -and $Size -eq 32000MB -and "$MbrType" -eq 'FAT32' -and
-            $AssignDriveLetter -and -not $UseMaximumSize
-        }
-        Should -Invoke -CommandName Format-Volume -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
-            "$DriveLetter" -eq 'E' -and $FileSystem -eq 'FAT32' -and
-            -not $PesterBoundParameters.ContainsKey('NewFileSystemLabel')
-        }
-    }
-
-    It 'initializes an empty disk with the requested style, drive letter, and label' {
-        Mock -CommandName Get-Disk -ModuleName PSWinUtil -MockWith {
-            [pscustomobject]@{
-                Number = 9
-                PartitionStyle = 'RAW'
-                Size = 16GB
-                IsOffline = $false
-                IsReadOnly = $false
-            }
-        }
-        Mock -CommandName New-Partition -ModuleName PSWinUtil -MockWith {
-            [pscustomobject]@{ DriveLetter = $DriveLetter }
-        }
-
-        InModuleScope -ModuleName PSWinUtil {
-            $volumeParameters = @{
-                DiskNumber = 9
-                FileSystem = 'NTFS'
-                PartitionStyle = 'GPT'
-                DriveLetter = 'u'
-                FileSystemLabel = 'DATA'
-            }
-            Initialize-WUUsbDiskVolume @volumeParameters
-        } | Should -Be 'U'
-
-        Should -Invoke -CommandName Set-Disk -ModuleName PSWinUtil -Times 0 -Exactly
         Should -Invoke -CommandName Clear-Disk -ModuleName PSWinUtil -Times 0 -Exactly
-        Should -Invoke -CommandName Initialize-Disk -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
-            $Number -eq 9 -and "$PartitionStyle" -eq 'GPT'
-        }
-        Should -Invoke -CommandName New-Partition -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
-            $UseMaximumSize -and "$DriveLetter" -eq 'U' -and
-            -not $PesterBoundParameters.ContainsKey('MbrType') -and -not $AssignDriveLetter
-        }
-        Should -Invoke -CommandName Format-Volume -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
-            "$DriveLetter" -eq 'U' -and $FileSystem -eq 'NTFS' -and $NewFileSystemLabel -eq 'DATA'
-        }
-    }
-
-    It 'fails without formatting when Windows assigns no drive letter' {
-        Mock -CommandName Get-Disk -ModuleName PSWinUtil -MockWith {
-            [pscustomobject]@{
-                Number = 9
-                PartitionStyle = 'RAW'
-                Size = 16GB
-            }
-        }
-        Mock -CommandName New-Partition -ModuleName PSWinUtil -MockWith {
-            [pscustomobject]@{ DriveLetter = [char]0 }
-        }
-
-        {
-            InModuleScope -ModuleName PSWinUtil {
-                Initialize-WUUsbDiskVolume -DiskNumber 9 -FileSystem 'exFAT' -PartitionStyle 'MBR'
-            }
-        } | Should -Throw '*did not assign a drive letter*'
-
         Should -Invoke -CommandName Format-Volume -ModuleName PSWinUtil -Times 0 -Exactly
     }
 }
@@ -454,6 +408,24 @@ Describe 'New-WUBootableUsbDisk' {
         Should -Invoke -CommandName Dismount-DiskImage -ModuleName PSWinUtil -Times 1 -Exactly
     }
 
+    It 'rejects content that does not fit on the USB disk' {
+        Mock -CommandName Get-Disk -ModuleName PSWinUtil -MockWith {
+            [pscustomobject]@{
+                Number = $Number | Select-Object -First 1
+                FriendlyName = 'Small Flash Drive'
+                BusType = 'USB'
+                Size = 3
+            }
+        }
+        Write-TestFile -Path (Join-Path -Path $script:IsoRoot -ChildPath 'EFI\BOOT\bootx64.efi') -Content 'boot'
+
+        { New-WUBootableUsbDisk -ImagePath $script:ImagePath -DiskNumber $script:UsbDiskNumber -Confirm:$false } |
+            Should -Throw '*needs 4 bytes*provides 3 bytes*'
+
+        Should -Invoke -CommandName Initialize-WUUsbDiskVolume -ModuleName PSWinUtil -Times 0 -Exactly
+        Should -Invoke -CommandName Dismount-DiskImage -ModuleName PSWinUtil -Times 1 -Exactly
+    }
+
     It 'rejects a file that is not an ISO image' {
         $textPath = Join-Path -Path $TestDrive -ChildPath 'image.txt'
         Write-TestFile -Path $textPath
@@ -487,7 +459,7 @@ Describe 'New-WUBootableUsbDisk' {
     }
 }
 
-# New-WUBootableUsbDisk needs a real USB disk and ISO image, so the content checks are tested directly.
+# The FAT32 file size limit is 4 GB, so the size checks are tested directly with a smaller limit instead of a 4 GB file.
 Describe 'Assert-WUIsoContent' {
     BeforeEach {
         $script:IsoRoot = Join-Path -Path $TestDrive -ChildPath ('iso' + [guid]::NewGuid().ToString('N'))
@@ -512,14 +484,6 @@ Describe 'Assert-WUIsoContent' {
                 Assert-WUIsoContent -SourceRoot $IsoRoot -Capacity 1MB -MaximumFileLength 16
             }
         } | Should -Throw '*FAT32 cannot store*filesystem.squashfs*'
-    }
-
-    It 'rejects content that does not fit on the USB disk' {
-        {
-            InModuleScope -ModuleName PSWinUtil -Parameters @{ IsoRoot = $script:IsoRoot } {
-                Assert-WUIsoContent -SourceRoot $IsoRoot -Capacity 3
-            }
-        } | Should -Throw '*needs 4 bytes*provides 3 bytes*'
     }
 }
 

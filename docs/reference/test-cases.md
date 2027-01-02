@@ -189,12 +189,6 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | TC-0dc3ad8c | Docker container commands | opens an interactive shell and follows logs from the end |  |
 | TC-04eff5e6 | Docker container commands | changes nothing with WhatIf |  |
 
-#### [GalleryInstallers.Tests.ps1](../../tests/unit/GalleryInstallers.Tests.ps1)
-
-| ID | Target | Purpose | Inputs |
-| --- | --- | --- | --- |
-| TC-bd727f09 | gallery installers | uses the expected package in &lt;Installer&gt; | Installer=Install-WU7ZipPowerShellModule, PackageId=7Zip4Powershell<br>Installer=Install-WUPSScriptAnalyzer, PackageId=PSScriptAnalyzer<br>Installer=Install-WUPSWindowsUpdate, PackageId=PSWindowsUpdate |
-
 #### [GoogleJapaneseInputSettings.Tests.ps1](../../tests/unit/GoogleJapaneseInputSettings.Tests.ps1)
 
 | ID | Target | Purpose | Inputs |
@@ -222,43 +216,12 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | TC-9a3bd64b | Android component installation | installs the requested emulator version |  |
 | TC-e7a89760 | Android component installation | does not install the emulator with WhatIf |  |
 
-#### [InstallAndroidStudio.Tests.ps1](../../tests/unit/InstallAndroidStudio.Tests.ps1)
-
-| ID | Target | Purpose | Inputs |
-| --- | --- | --- | --- |
-| TC-aa50724f | Install-WUAndroidStudio | requests the exact Android Studio package through WinGet |  |
-| TC-8148d9f8 | Install-WUAndroidStudio | does not run WinGet when previewing installation |  |
-| TC-977f4d35 | Install-WUAndroidStudio | reports an unsuccessful installation |  |
-
 #### [InstallChatGpt.Tests.ps1](../../tests/unit/InstallChatGpt.Tests.ps1)
 
 | ID | Target | Purpose | Inputs |
 | --- | --- | --- | --- |
 | TC-5e6ef06f | Install-WUChatGpt | delegates ChatGPT to the Microsoft Store source |  |
 | TC-e51806eb | Install-WUChatGpt | does not invoke the native package manager when previewing ChatGPT installation |  |
-
-#### [InstallChrome.Tests.ps1](../../tests/unit/InstallChrome.Tests.ps1)
-
-| ID | Target | Purpose | Inputs |
-| --- | --- | --- | --- |
-| TC-5f722c0a | Install-WUChrome | installs Google Chrome and returns the package manager output |  |
-| TC-4818bfee | Install-WUChrome | does not install any package when previewing installation |  |
-| TC-f8781567 | Install-WUChrome | reports an unsuccessful installation |  |
-
-#### [InstallClaudeCode.Tests.ps1](../../tests/unit/InstallClaudeCode.Tests.ps1)
-
-| ID | Target | Purpose | Inputs |
-| --- | --- | --- | --- |
-| TC-29d286af | Install-WUClaudeCode | installs Claude Code and returns the package manager output |  |
-| TC-6919a3f8 | Install-WUClaudeCode | does not install any package when previewing installation |  |
-| TC-e0382d33 | Install-WUClaudeCode | reports an unsuccessful installation |  |
-
-#### [InstallFlowLauncher.Tests.ps1](../../tests/unit/InstallFlowLauncher.Tests.ps1)
-
-| ID | Target | Purpose | Inputs |
-| --- | --- | --- | --- |
-| TC-98877803 | Install-WUFlowLauncher | delegates to the exact package ID |  |
-| TC-4df29541 | Install-WUFlowLauncher | forwards WhatIf and Confirm to the installer |  |
 
 #### [InstallGit.Tests.ps1](../../tests/unit/InstallGit.Tests.ps1)
 
@@ -268,21 +231,6 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | TC-84efdc26 | Install-WUGit | installs Git and refreshes the current process when the command is missing |  |
 | TC-070dec7a | Install-WUGit | does not install or refresh the process during WhatIf |  |
 | TC-eaeaeea8 | Install-WUGit | reports when Git is still unavailable after installation |  |
-
-#### [InstallGitHubCli.Tests.ps1](../../tests/unit/InstallGitHubCli.Tests.ps1)
-
-| ID | Target | Purpose | Inputs |
-| --- | --- | --- | --- |
-| TC-0fdf7ef4 | Install-WUGitHubCli | installs GitHub CLI and returns the package manager output |  |
-| TC-39008f53 | Install-WUGitHubCli | does not install any package when previewing installation |  |
-| TC-a4046d6f | Install-WUGitHubCli | reports an unsuccessful installation |  |
-
-#### [InstallNeeView.Tests.ps1](../../tests/unit/InstallNeeView.Tests.ps1)
-
-| ID | Target | Purpose | Inputs |
-| --- | --- | --- | --- |
-| TC-c77c47f4 | Install-WUNeeView | delegates to the exact package ID |  |
-| TC-6364703d | Install-WUNeeView | forwards WhatIf and Confirm to the installer |  |
 
 #### [InstallNotoSansJp.Tests.ps1](../../tests/unit/InstallNotoSansJp.Tests.ps1)
 
@@ -505,10 +453,8 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 
 | ID | Target | Purpose | Inputs |
 | --- | --- | --- | --- |
-| TC-b6359b95 | Machine and account queries | returns the computer name |  |
 | TC-e77bc6b1 | Machine and account queries | returns only USB disks |  |
 | TC-5d8d1d15 | Machine and account queries | returns the stored Microsoft account names, or nothing without the key |  |
-| TC-e0ffce47 | Machine and account queries | returns the JFrog CLI configuration text |  |
 | TC-c31b32e1 | Machine and account queries | returns &lt;Tool&gt; versions from its WinGet package, or the newest one with Latest | Command=Get-WUGoVersion, PackageId=GoLang.Go, Tool=Go<br>Command=Get-WUNodeJsVersion, PackageId=OpenJS.NodeJS.LTS, Tool=Node.js |
 | TC-4f918f36 | Android SDK directory and components | uses &lt;Source&gt; as the SDK directory | Expected=C:\\Sdk\\Home, Root=C:\\Sdk\\Root, SdkHome=C:\\Sdk\\Home, Source=ANDROID_HOME<br>Expected=C:\\Sdk\\Root, Root=C:\\Sdk\\Root, SdkHome=$null, Source=ANDROID_SDK_ROOT<br>Expected=C:\\Users\\Example\\AppData\\Local\\Android\\Sdk, Root=$null, SdkHome=$null, Source=the standard location |
 | TC-65d91e0c | Android SDK directory and components | installs &lt;Package&gt; only when &lt;Marker&gt; is missing | Command=Install-WUAndroidBuildTool, Marker=build-tools\\36.0.0\\aapt2.exe, Package=build-tools/36.0.0, Parameters=Hashtable<br>Command=Install-WUAndroidCommandLineTool, Marker=cmdline-tools\\latest\\bin\\sdkmanager.bat, Package=cmdline-tools/latest, Parameters=Hashtable<br>Command=Install-WUAndroidCommandLineTool, Marker=cmdline-tools\\19.0\\bin\\sdkmanager.bat, Package=cmdline-tools/19.0, Parameters=Hashtable<br>Command=Install-WUAndroidPlatformTool, Marker=platform-tools\\adb.exe, Package=platform-tools, Parameters=Hashtable |
@@ -578,7 +524,6 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | --- | --- | --- | --- |
 | TC-3ce8ea20 | Get-SystemArchitecture | returns Arm64 when the environment reports Arm64 |  |
 | TC-c7e9a781 | Get-SystemArchitecture | returns the current operating system architecture |  |
-| TC-2b282ec4 | Format-FlutterSystemArchitectureString | formats supported system architectures for Flutter |  |
 | TC-bfcb949c | Format-FlutterSystemArchitectureString | rejects an unsupported system architecture |  |
 
 #### [ToolConfiguration.Tests.ps1](../../tests/unit/ToolConfiguration.Tests.ps1)
@@ -620,7 +565,9 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | TC-f395c3ad | Repair-WUUsbDisk | rejects a disk that is not connected through USB |  |
 | TC-38fee7be | Repair-WUUsbDisk | changes nothing when previewing the repair |  |
 | TC-19e6353b | Format-WUUsbDisk | formats the disk as FAT32 on MBR by default |  |
-| TC-bc5bf84a | Format-WUUsbDisk | passes the requested file system, partition style, drive letter, and label |  |
+| TC-7a38dd8e | Format-WUUsbDisk | erases a partitioned disk and limits a FAT32 partition to 32000 MB |  |
+| TC-2594b75e | Format-WUUsbDisk | initializes an empty disk with the requested style, drive letter, and label |  |
+| TC-db5df3de | Format-WUUsbDisk | fails without formatting when Windows assigns no drive letter |  |
 | TC-acf2caeb | Format-WUUsbDisk | returns the formatted volume only when requested |  |
 | TC-f0c0ce62 | Format-WUUsbDisk | rejects a disk that is not connected through USB |  |
 | TC-9dd1b6b5 | Format-WUUsbDisk | formats the only connected USB disk when no disk number is specified |  |
@@ -628,21 +575,18 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | TC-892e81f7 | Format-WUUsbDisk | fails when no disk number is specified and no USB disk is connected |  |
 | TC-792ab994 | Format-WUUsbDisk | rejects the disk that contains the running Windows installation |  |
 | TC-0239e99d | Format-WUUsbDisk | erases nothing when previewing the format |  |
-| TC-a6807835 | Initialize-WUUsbDiskVolume | erases a partitioned disk and limits a FAT32 partition to 32000 MB |  |
-| TC-6fa984d6 | Initialize-WUUsbDiskVolume | initializes an empty disk with the requested style, drive letter, and label |  |
-| TC-4af80d50 | Initialize-WUUsbDiskVolume | fails without formatting when Windows assigns no drive letter |  |
 | TC-42a83498 | New-WUBootableUsbDisk | formats the disk as FAT32 with the ISO label and copies the ISO content |  |
 | TC-2889175b | New-WUBootableUsbDisk | writes to the only connected USB disk when no disk number is specified |  |
 | TC-8d5878c9 | New-WUBootableUsbDisk | mounts nothing when no disk number is specified and several USB disks are connected |  |
 | TC-7f78922f | New-WUBootableUsbDisk | returns the written volume when requested |  |
 | TC-6342d65c | New-WUBootableUsbDisk | keeps the disk and dismounts the image when the ISO has no UEFI boot loader |  |
 | TC-3f983ac5 | New-WUBootableUsbDisk | dismounts the image when copying fails |  |
+| TC-d5cb2d86 | New-WUBootableUsbDisk | rejects content that does not fit on the USB disk |  |
 | TC-463aaef8 | New-WUBootableUsbDisk | rejects a file that is not an ISO image |  |
 | TC-362f4bb7 | New-WUBootableUsbDisk | rejects a disk that is not connected through USB |  |
 | TC-d16d10b1 | New-WUBootableUsbDisk | mounts and erases nothing when previewing the write |  |
 | TC-b4176d90 | Assert-WUIsoContent | accepts an oversized Windows image because it is split while copying |  |
 | TC-ccf9221b | Assert-WUIsoContent | rejects any other file that FAT32 cannot store |  |
-| TC-9fa45869 | Assert-WUIsoContent | rejects content that does not fit on the USB disk |  |
 | TC-4fe93437 | Copy-WUIsoContent | copies files and directories with their relative paths |  |
 | TC-793ac9dc | Copy-WUIsoContent | splits a file that FAT32 cannot store instead of copying it |  |
 
@@ -689,7 +633,6 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | TC-92ff5f3f | Windows auto logon configuration | disables auto logon and removes its account and credential |  |
 | TC-e66b5ed7 | Windows auto logon configuration | preserves account information and credentials when previewing disablement |  |
 | TC-0887c16d | Windows auto logon configuration | returns the resulting disabled state without a password when disabling with PassThru |  |
-| TC-f69cf0ba | Set-WUAutoLogonPassword | does not load or call the Windows LSA API with WhatIf |  |
 
 #### [WindowsPreferenceSettings.Tests.ps1](../../tests/unit/WindowsPreferenceSettings.Tests.ps1)
 
@@ -718,14 +661,6 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | TC-572850ea | Windows Update commands | places each exclusive update in its own batch without reordering |  |
 | TC-fa8d2859 | Windows Update commands | does not search or install updates under WhatIf |  |
 | TC-053aaa96 | USB file system read-only checks | uses a read-only check for &lt;FileSystem&gt; | FileSystem=FAT32<br>FileSystem=exFAT |
-
-#### [WingetInstallers.Tests.ps1](../../tests/unit/WingetInstallers.Tests.ps1)
-
-| ID | Target | Purpose | Inputs |
-| --- | --- | --- | --- |
-| TC-47b7ceda | WinGet package installers | installs &lt;PackageId&gt; with &lt;Installer&gt; | Set when the tests run |
-| TC-64b014a5 | WinGet package installers | installs another release of the package with &lt;Installer&gt; -&lt;IdParameter&gt; | Set when the tests run |
-| TC-7fcc3f42 | WinGet package installers | installs nothing when &lt;Installer&gt; runs with WhatIf | Set when the tests run |
 
 ### Integration tests
 
@@ -960,6 +895,7 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | ID | Target | Purpose | Inputs |
 | --- | --- | --- | --- |
 | TC-402748e7 | Get-WUFlutterSdkUrl | returns the current release for the selected channel and architecture |  |
+| TC-e18308bf | Get-WUFlutterSdkUrl | uses the &lt;Architecture&gt; archive on a machine that reports &lt;ProcessorArchitecture&gt; | Architecture=x64, Archive=stable/windows/flutter_windows_3.47.1-stable.zip, Channel=stable, ProcessorArchitecture=AMD64<br>Architecture=arm64, Archive=beta/windows/flutter_windows_3.48.0-0.1.pre-beta-arm64.zip, Channel=beta, ProcessorArchitecture=ARM64 |
 | TC-60e889e3 | Get-WUFlutterSdkUrl | applies the channel when selecting a specific version |  |
 | TC-93472ec5 | Get-WUFlutterSdkUrl | uses the newest matching architecture when the current hash has another architecture |  |
 | TC-1b9c8457 | Get-WUFlutterSdkUrl | treats a legacy release without architecture metadata as x64 |  |
@@ -967,9 +903,6 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | TC-891fc881 | Get-WUFlutterSdkUrl | rejects a channel that has no supported Windows release archive | Channel=dev<br>Channel=master |
 | TC-9e561824 | Get-WUFlutterSdkUrl | reports an HTTP request failure |  |
 | TC-957ef601 | Get-WUFlutterSdkUrl | reports a missing archive path |  |
-| TC-46a1b250 | Assert-WUFlutterSdkInstallation | displays command output and accepts a zero exit code |  |
-| TC-850aac23 | Assert-WUFlutterSdkInstallation | reports a nonzero exit code |  |
-| TC-e772f1f6 | Assert-WUFlutterSdkInstallation | can display a report without using its exit code as a success condition |  |
 | TC-d05fe948 | Install-WUFlutterSdk | does not start the operation with WhatIf |  |
 | TC-60100cce | Install-WUFlutterSdk | does not create the default installation when previewing it |  |
 | TC-4cb3db68 | Install-WUFlutterSdk | fails when the destination path is an existing file |  |
@@ -979,6 +912,7 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | TC-a1bf2973 | Install-WUFlutterSdk | keeps the new installation when removing the old SDK backup fails |  |
 | TC-5e38f1ba | Install-WUFlutterSdk | keeps an existing installation when the extracted SDK cannot be placed |  |
 | TC-059e18a6 | Install-WUFlutterSdk | restores an existing installation when PATH configuration fails |  |
+| TC-d1a5d9ab | Install-WUFlutterSdk | accepts a flutter doctor report with a nonzero exit code |  |
 | TC-bfa7679e | Install-WUFlutterSdk | restores an existing installation when flutter version fails |  |
 | TC-430b291d | Install-WUFlutterSdk | restores an existing installation when dart version fails |  |
 
@@ -1389,6 +1323,7 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | TC-10677d4f | Built module manifest | exports command override controls only in Windows PowerShell |  |
 | TC-7389acae | Built module manifest | keeps Invoke-WebRequest as a PowerShell command |  |
 | TC-235af5e2 | Built module manifest | accepts multiple Scope values in every scoped public command |  |
+| TC-724b336a | Built module manifest | supports WhatIf in every public command whose verb changes state |  |
 | TC-5fcfd7f7 | Built module manifest | uses consistent wildcard and literal parameters for file selectors |  |
 
 #### [NativeAssembly.Tests.ps1](../../tests/tidy/NativeAssembly.Tests.ps1)

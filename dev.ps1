@@ -1606,7 +1606,7 @@ function Update-WUDevTestCaseSpecification {
             $names[$key] = $testCaseTranslationPlaceholder
         }
         foreach ($key in $stale) {
-            $names.Remove($key)
+            [void]$names.Remove($key)
         }
         $keys = [string[]]@($names.Keys)
         [System.Array]::Sort($keys, [System.StringComparer]::Ordinal)

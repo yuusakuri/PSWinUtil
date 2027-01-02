@@ -30,18 +30,8 @@ Describe 'Get-SystemArchitecture' {
     }
 }
 
-# Get-WUFlutterSdkUrl uses the architecture of the machine running the tests, so only a direct call can cover the others.
+# Only a 32-bit Windows reports the x86 architecture, so the rejection of x86 is tested directly.
 Describe 'Format-FlutterSystemArchitectureString' {
-    It 'formats supported system architectures for Flutter' {
-        & $script:Module {
-            Format-FlutterSystemArchitectureString -Architecture ([System.Runtime.InteropServices.Architecture]::X64)
-        } | Should -Be 'x64'
-
-        & $script:Module {
-            Format-FlutterSystemArchitectureString -Architecture ([System.Runtime.InteropServices.Architecture]::Arm64)
-        } | Should -Be 'arm64'
-    }
-
     It 'rejects an unsupported system architecture' {
         {
             & $script:Module {

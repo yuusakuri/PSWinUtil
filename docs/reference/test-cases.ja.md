@@ -189,12 +189,6 @@
 | TC-0dc3ad8c | Dockerコンテナーのコマンド | 対話型のシェルを開き、ログを末尾から追う |  |
 | TC-04eff5e6 | Dockerコンテナーのコマンド | WhatIfでは何も変えない |  |
 
-#### [GalleryInstallers.Tests.ps1](../../tests/unit/GalleryInstallers.Tests.ps1)
-
-| ID | 対象 | 目的 | 入力 |
-| --- | --- | --- | --- |
-| TC-bd727f09 | Galleryのインストーラー | &lt;Installer&gt;で想定するパッケージを使う | Installer=Install-WU7ZipPowerShellModule, PackageId=7Zip4Powershell<br>Installer=Install-WUPSScriptAnalyzer, PackageId=PSScriptAnalyzer<br>Installer=Install-WUPSWindowsUpdate, PackageId=PSWindowsUpdate |
-
 #### [GoogleJapaneseInputSettings.Tests.ps1](../../tests/unit/GoogleJapaneseInputSettings.Tests.ps1)
 
 | ID | 対象 | 目的 | 入力 |
@@ -222,43 +216,12 @@
 | TC-9a3bd64b | Androidのコンポーネントのインストール | 要求したバージョンのエミュレーターをインストールする |  |
 | TC-e7a89760 | Androidのコンポーネントのインストール | WhatIfではエミュレーターをインストールしない |  |
 
-#### [InstallAndroidStudio.Tests.ps1](../../tests/unit/InstallAndroidStudio.Tests.ps1)
-
-| ID | 対象 | 目的 | 入力 |
-| --- | --- | --- | --- |
-| TC-aa50724f | Install-WUAndroidStudio | WinGetで正確なAndroid Studioのパッケージを要求する |  |
-| TC-8148d9f8 | Install-WUAndroidStudio | インストールのプレビューではWinGetを実行しない |  |
-| TC-977f4d35 | Install-WUAndroidStudio | 失敗したインストールを報告する |  |
-
 #### [InstallChatGpt.Tests.ps1](../../tests/unit/InstallChatGpt.Tests.ps1)
 
 | ID | 対象 | 目的 | 入力 |
 | --- | --- | --- | --- |
 | TC-5e6ef06f | Install-WUChatGpt | ChatGPTをMicrosoft Storeのソースに任せる |  |
 | TC-e51806eb | Install-WUChatGpt | ChatGPTのインストールのプレビューでは、ネイティブのパッケージマネージャーを呼ばない |  |
-
-#### [InstallChrome.Tests.ps1](../../tests/unit/InstallChrome.Tests.ps1)
-
-| ID | 対象 | 目的 | 入力 |
-| --- | --- | --- | --- |
-| TC-5f722c0a | Install-WUChrome | Google Chromeをインストールし、パッケージマネージャーの出力を返す |  |
-| TC-4818bfee | Install-WUChrome | インストールのプレビューでは、どのパッケージもインストールしない |  |
-| TC-f8781567 | Install-WUChrome | 失敗したインストールを報告する |  |
-
-#### [InstallClaudeCode.Tests.ps1](../../tests/unit/InstallClaudeCode.Tests.ps1)
-
-| ID | 対象 | 目的 | 入力 |
-| --- | --- | --- | --- |
-| TC-29d286af | Install-WUClaudeCode | Claude Codeをインストールし、パッケージマネージャーの出力を返す |  |
-| TC-6919a3f8 | Install-WUClaudeCode | インストールのプレビューでは、どのパッケージもインストールしない |  |
-| TC-e0382d33 | Install-WUClaudeCode | 失敗したインストールを報告する |  |
-
-#### [InstallFlowLauncher.Tests.ps1](../../tests/unit/InstallFlowLauncher.Tests.ps1)
-
-| ID | 対象 | 目的 | 入力 |
-| --- | --- | --- | --- |
-| TC-98877803 | Install-WUFlowLauncher | 正確なパッケージIDに任せる |  |
-| TC-4df29541 | Install-WUFlowLauncher | WhatIfとConfirmをインストーラーに渡す |  |
 
 #### [InstallGit.Tests.ps1](../../tests/unit/InstallGit.Tests.ps1)
 
@@ -268,21 +231,6 @@
 | TC-84efdc26 | Install-WUGit | コマンドがないときは、Gitをインストールし、現在のプロセスを更新する |  |
 | TC-070dec7a | Install-WUGit | WhatIfの間は、インストールもプロセスの更新もしない |  |
 | TC-eaeaeea8 | Install-WUGit | インストールの後もGitが使えないときは報告する |  |
-
-#### [InstallGitHubCli.Tests.ps1](../../tests/unit/InstallGitHubCli.Tests.ps1)
-
-| ID | 対象 | 目的 | 入力 |
-| --- | --- | --- | --- |
-| TC-0fdf7ef4 | Install-WUGitHubCli | GitHub CLIをインストールし、パッケージマネージャーの出力を返す |  |
-| TC-39008f53 | Install-WUGitHubCli | インストールのプレビューでは、どのパッケージもインストールしない |  |
-| TC-a4046d6f | Install-WUGitHubCli | 失敗したインストールを報告する |  |
-
-#### [InstallNeeView.Tests.ps1](../../tests/unit/InstallNeeView.Tests.ps1)
-
-| ID | 対象 | 目的 | 入力 |
-| --- | --- | --- | --- |
-| TC-c77c47f4 | Install-WUNeeView | 正確なパッケージIDに任せる |  |
-| TC-6364703d | Install-WUNeeView | WhatIfとConfirmをインストーラーに渡す |  |
 
 #### [InstallNotoSansJp.Tests.ps1](../../tests/unit/InstallNotoSansJp.Tests.ps1)
 
@@ -505,10 +453,8 @@
 
 | ID | 対象 | 目的 | 入力 |
 | --- | --- | --- | --- |
-| TC-b6359b95 | コンピューターとアカウントの照会 | コンピューター名を返す |  |
 | TC-e77bc6b1 | コンピューターとアカウントの照会 | USBディスクだけを返す |  |
 | TC-5d8d1d15 | コンピューターとアカウントの照会 | 保存したMicrosoftアカウントの名前を返し、キーがないときは何も返さない |  |
-| TC-e0ffce47 | コンピューターとアカウントの照会 | JFrog CLIの構成の文字列を返す |  |
 | TC-c31b32e1 | コンピューターとアカウントの照会 | &lt;Tool&gt;のバージョンをWinGetのパッケージから返し、Latestでは最新のものを返す | Command=Get-WUGoVersion, PackageId=GoLang.Go, Tool=Go<br>Command=Get-WUNodeJsVersion, PackageId=OpenJS.NodeJS.LTS, Tool=Node.js |
 | TC-4f918f36 | Android SDKのディレクトリとコンポーネント | &lt;Source&gt;をSDKのディレクトリとして使う | Expected=C:\\Sdk\\Home, Root=C:\\Sdk\\Root, SdkHome=C:\\Sdk\\Home, Source=ANDROID_HOME<br>Expected=C:\\Sdk\\Root, Root=C:\\Sdk\\Root, SdkHome=$null, Source=ANDROID_SDK_ROOT<br>Expected=C:\\Users\\Example\\AppData\\Local\\Android\\Sdk, Root=$null, SdkHome=$null, Source=the standard location |
 | TC-65d91e0c | Android SDKのディレクトリとコンポーネント | &lt;Marker&gt;がないときだけ&lt;Package&gt;をインストールする | Command=Install-WUAndroidBuildTool, Marker=build-tools\\36.0.0\\aapt2.exe, Package=build-tools/36.0.0, Parameters=Hashtable<br>Command=Install-WUAndroidCommandLineTool, Marker=cmdline-tools\\latest\\bin\\sdkmanager.bat, Package=cmdline-tools/latest, Parameters=Hashtable<br>Command=Install-WUAndroidCommandLineTool, Marker=cmdline-tools\\19.0\\bin\\sdkmanager.bat, Package=cmdline-tools/19.0, Parameters=Hashtable<br>Command=Install-WUAndroidPlatformTool, Marker=platform-tools\\adb.exe, Package=platform-tools, Parameters=Hashtable |
@@ -578,7 +524,6 @@
 | --- | --- | --- | --- |
 | TC-3ce8ea20 | Get-SystemArchitecture | 環境がArm64を報告したときは、Arm64を返す |  |
 | TC-c7e9a781 | Get-SystemArchitecture | 現在のオペレーティングシステムのアーキテクチャーを返す |  |
-| TC-2b282ec4 | Format-FlutterSystemArchitectureString | Flutter向けに、サポートするシステムのアーキテクチャーを書式化する |  |
 | TC-bfcb949c | Format-FlutterSystemArchitectureString | サポートしないシステムのアーキテクチャーを拒否する |  |
 
 #### [ToolConfiguration.Tests.ps1](../../tests/unit/ToolConfiguration.Tests.ps1)
@@ -620,7 +565,9 @@
 | TC-f395c3ad | Repair-WUUsbDisk | USBで接続していないディスクを拒否する |  |
 | TC-38fee7be | Repair-WUUsbDisk | 修復のプレビューでは何も変えない |  |
 | TC-19e6353b | Format-WUUsbDisk | 既定で、ディスクをMBRのFAT32でフォーマットする |  |
-| TC-bc5bf84a | Format-WUUsbDisk | 要求したファイルシステム、パーティションの形式、ドライブ文字及びラベルを渡す |  |
+| TC-7a38dd8e | Format-WUUsbDisk | パーティションのあるディスクを消去し、FAT32のパーティションを32000 MBに制限する |  |
+| TC-2594b75e | Format-WUUsbDisk | 空のディスクを、要求した形式、ドライブ文字及びラベルで初期化する |  |
+| TC-db5df3de | Format-WUUsbDisk | Windowsがドライブ文字を割り当てないときは、フォーマットせずに失敗する |  |
 | TC-acf2caeb | Format-WUUsbDisk | 要求したときだけ、フォーマットしたボリュームを返す |  |
 | TC-f0c0ce62 | Format-WUUsbDisk | USBで接続していないディスクを拒否する |  |
 | TC-9dd1b6b5 | Format-WUUsbDisk | ディスク番号を指定しないときは、接続している唯一のUSBディスクをフォーマットする |  |
@@ -628,21 +575,18 @@
 | TC-892e81f7 | Format-WUUsbDisk | ディスク番号を指定せず、USBディスクも接続していないときは失敗する |  |
 | TC-792ab994 | Format-WUUsbDisk | 実行中のWindowsのインストールを含むディスクを拒否する |  |
 | TC-0239e99d | Format-WUUsbDisk | フォーマットのプレビューでは何も消去しない |  |
-| TC-a6807835 | Initialize-WUUsbDiskVolume | パーティションのあるディスクを消去し、FAT32のパーティションを32000 MBに制限する |  |
-| TC-6fa984d6 | Initialize-WUUsbDiskVolume | 空のディスクを、要求した形式、ドライブ文字及びラベルで初期化する |  |
-| TC-4af80d50 | Initialize-WUUsbDiskVolume | Windowsがドライブ文字を割り当てないときは、フォーマットせずに失敗する |  |
 | TC-42a83498 | New-WUBootableUsbDisk | ディスクをISOのラベルのFAT32でフォーマットし、ISOの内容をコピーする |  |
 | TC-2889175b | New-WUBootableUsbDisk | ディスク番号を指定しないときは、接続している唯一のUSBディスクに書き込む |  |
 | TC-8d5878c9 | New-WUBootableUsbDisk | ディスク番号を指定せず、複数のUSBディスクを接続しているときは、何もマウントしない |  |
 | TC-7f78922f | New-WUBootableUsbDisk | 要求したときは、書き込んだボリュームを返す |  |
 | TC-6342d65c | New-WUBootableUsbDisk | ISOにUEFIのブートローダーがないときは、ディスクを残し、イメージをマウント解除する |  |
 | TC-3f983ac5 | New-WUBootableUsbDisk | コピーに失敗したときはイメージをマウント解除する |  |
+| TC-d5cb2d86 | New-WUBootableUsbDisk | USBディスクに収まらない内容を拒否する |  |
 | TC-463aaef8 | New-WUBootableUsbDisk | ISOイメージでないファイルを拒否する |  |
 | TC-362f4bb7 | New-WUBootableUsbDisk | USBで接続していないディスクを拒否する |  |
 | TC-d16d10b1 | New-WUBootableUsbDisk | 書き込みのプレビューでは、何もマウントせず、消去しない |  |
 | TC-b4176d90 | Assert-WUIsoContent | コピー時に分割するので、大きすぎるWindowsイメージを受け付ける |  |
 | TC-ccf9221b | Assert-WUIsoContent | FAT32が保存できないほかのファイルを拒否する |  |
-| TC-9fa45869 | Assert-WUIsoContent | USBディスクに収まらない内容を拒否する |  |
 | TC-4fe93437 | Copy-WUIsoContent | ファイルとディレクトリを相対パスごとコピーする |  |
 | TC-793ac9dc | Copy-WUIsoContent | FAT32が保存できないファイルは、コピーせずに分割する |  |
 
@@ -689,7 +633,6 @@
 | TC-92ff5f3f | Windowsの自動サインインの構成 | 自動サインインを無効にし、そのアカウントと資格情報を削除する |  |
 | TC-e66b5ed7 | Windowsの自動サインインの構成 | 無効化のプレビューでは、アカウントの情報と資格情報を残す |  |
 | TC-0887c16d | Windowsの自動サインインの構成 | PassThruで無効にしたときは、パスワードを除いて、結果の無効の状態を返す |  |
-| TC-f69cf0ba | Set-WUAutoLogonPassword | WhatIfでは、WindowsのLSA APIを読み込まず、呼ばない |  |
 
 #### [WindowsPreferenceSettings.Tests.ps1](../../tests/unit/WindowsPreferenceSettings.Tests.ps1)
 
@@ -718,14 +661,6 @@
 | TC-572850ea | Windows Updateのコマンド | 排他的な更新を、順序を変えずにそれぞれのバッチに入れる |  |
 | TC-fa8d2859 | Windows Updateのコマンド | WhatIfでは、更新を検索せず、インストールしない |  |
 | TC-053aaa96 | USBのファイルシステムの読み取り専用の確認 | &lt;FileSystem&gt;には読み取り専用の確認を使う | FileSystem=FAT32<br>FileSystem=exFAT |
-
-#### [WingetInstallers.Tests.ps1](../../tests/unit/WingetInstallers.Tests.ps1)
-
-| ID | 対象 | 目的 | 入力 |
-| --- | --- | --- | --- |
-| TC-47b7ceda | WinGetパッケージのインストーラー | &lt;Installer&gt;で&lt;PackageId&gt;をインストールする | テストの実行時に決まる |
-| TC-64b014a5 | WinGetパッケージのインストーラー | &lt;Installer&gt; -&lt;IdParameter&gt;で、パッケージの別のリリースをインストールする | テストの実行時に決まる |
-| TC-7fcc3f42 | WinGetパッケージのインストーラー | &lt;Installer&gt;をWhatIfで実行したときは、何もインストールしない | テストの実行時に決まる |
 
 ### 統合テスト
 
@@ -960,6 +895,7 @@
 | ID | 対象 | 目的 | 入力 |
 | --- | --- | --- | --- |
 | TC-402748e7 | Get-WUFlutterSdkUrl | 選んだチャネルとアーキテクチャーの現在のリリースを返す |  |
+| TC-e18308bf | Get-WUFlutterSdkUrl | &lt;ProcessorArchitecture&gt;を報告するコンピューターでは、&lt;Architecture&gt;のアーカイブを使う | Architecture=x64, Archive=stable/windows/flutter_windows_3.47.1-stable.zip, Channel=stable, ProcessorArchitecture=AMD64<br>Architecture=arm64, Archive=beta/windows/flutter_windows_3.48.0-0.1.pre-beta-arm64.zip, Channel=beta, ProcessorArchitecture=ARM64 |
 | TC-60e889e3 | Get-WUFlutterSdkUrl | 特定のバージョンを選ぶときにチャネルを適用する |  |
 | TC-93472ec5 | Get-WUFlutterSdkUrl | 現在のハッシュが別のアーキテクチャーのときは、一致するアーキテクチャーの最新のものを使う |  |
 | TC-1b9c8457 | Get-WUFlutterSdkUrl | アーキテクチャーのメタデータのない古いリリースを、x64として扱う |  |
@@ -967,9 +903,6 @@
 | TC-891fc881 | Get-WUFlutterSdkUrl | サポートするWindowsのリリースアーカイブがないチャネルを拒否する | Channel=dev<br>Channel=master |
 | TC-9e561824 | Get-WUFlutterSdkUrl | HTTPの要求の失敗を報告する |  |
 | TC-957ef601 | Get-WUFlutterSdkUrl | 存在しないアーカイブのパスを報告する |  |
-| TC-46a1b250 | Assert-WUFlutterSdkInstallation | コマンドの出力を表示し、終了コード0を受け付ける |  |
-| TC-850aac23 | Assert-WUFlutterSdkInstallation | 0以外の終了コードを報告する |  |
-| TC-e772f1f6 | Assert-WUFlutterSdkInstallation | 終了コードを成功の条件に使わずにレポートを表示できる |  |
 | TC-d05fe948 | Install-WUFlutterSdk | WhatIfでは操作を開始しない |  |
 | TC-60100cce | Install-WUFlutterSdk | 既定のインストールのプレビューでは、それを作らない |  |
 | TC-4cb3db68 | Install-WUFlutterSdk | コピー先のパスが既存のファイルのときは失敗する |  |
@@ -979,6 +912,7 @@
 | TC-a1bf2973 | Install-WUFlutterSdk | 古いSDKのバックアップの削除に失敗したときも、新しいインストールを残す |  |
 | TC-5e38f1ba | Install-WUFlutterSdk | 展開したSDKを配置できないときは、既存のインストールを残す |  |
 | TC-059e18a6 | Install-WUFlutterSdk | PATHの構成に失敗したときは、既存のインストールを戻す |  |
+| TC-d1a5d9ab | Install-WUFlutterSdk | flutter doctorの0以外の終了コードのレポートを受け付ける |  |
 | TC-bfa7679e | Install-WUFlutterSdk | flutter versionに失敗したときは、既存のインストールを戻す |  |
 | TC-430b291d | Install-WUFlutterSdk | dart versionに失敗したときは、既存のインストールを戻す |  |
 
@@ -1389,6 +1323,7 @@
 | TC-10677d4f | ビルドしたモジュールマニフェスト | コマンドのオーバーライドの制御を、Windows PowerShellだけでエクスポートする |  |
 | TC-7389acae | ビルドしたモジュールマニフェスト | Invoke-WebRequestをPowerShellのコマンドのままにする |  |
 | TC-235af5e2 | ビルドしたモジュールマニフェスト | スコープを持つ全ての公開コマンドで複数のScopeの値を受け付ける |  |
+| TC-724b336a | ビルドしたモジュールマニフェスト | 状態を変える動詞の全ての公開コマンドで、WhatIfをサポートする |  |
 | TC-5fcfd7f7 | ビルドしたモジュールマニフェスト | ファイルを選ぶパラメーターに、一貫したワイルドカードとリテラルのパラメーターを使う |  |
 
 #### [NativeAssembly.Tests.ps1](../../tests/tidy/NativeAssembly.Tests.ps1)
