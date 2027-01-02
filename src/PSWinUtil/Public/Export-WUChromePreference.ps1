@@ -1,25 +1,4 @@
 function Export-WUChromePreference {
-    <#
-    .SYNOPSIS
-    Exports Chrome preferences from a profile directory.
-
-    .DESCRIPTION
-    Exports Chrome preferences from a profile directory.
-
-    .PARAMETER ProfilePath
-    Specifies the Chrome profile directory.
-
-    .PARAMETER Destination
-    Specifies the destination path.
-
-    .PARAMETER Force
-    Allows the explicitly selected operation to overwrite or force removal.
-
-    .EXAMPLE
-    Export-WUChromePreference -ProfilePath 'C:\Chrome\Default'
-
-    Exports Chrome preferences from a profile directory.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     [OutputType([IO.FileInfo])]
     param(

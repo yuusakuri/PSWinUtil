@@ -1,22 +1,4 @@
 function Install-WUMpvNet {
-    <#
-    .SYNOPSIS
-    Installs mpv.net with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the mpv.net package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUMpvNet
-
-    Installs mpv.net with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

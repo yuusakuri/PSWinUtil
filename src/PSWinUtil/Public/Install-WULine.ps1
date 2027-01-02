@@ -1,16 +1,4 @@
 function Install-WULine {
-    <#
-    .SYNOPSIS
-    Installs LINE Desktop from the Microsoft Store.
-
-    .DESCRIPTION
-    Installs LINE Desktop from the Microsoft Store.
-
-    .EXAMPLE
-    Install-WULine
-
-    Installs LINE Desktop from the Microsoft Store.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 

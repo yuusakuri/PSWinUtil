@@ -1,25 +1,4 @@
 function Export-WUChromeBookmark {
-    <#
-    .SYNOPSIS
-    Exports Chrome bookmarks from a profile directory.
-
-    .DESCRIPTION
-    Exports Chrome bookmarks from a profile directory.
-
-    .PARAMETER ProfilePath
-    Specifies the Chrome profile directory.
-
-    .PARAMETER Destination
-    Specifies the destination path.
-
-    .PARAMETER Force
-    Allows the explicitly selected operation to overwrite or force removal.
-
-    .EXAMPLE
-    Export-WUChromeBookmark -ProfilePath 'C:\Chrome\Default'
-
-    Exports Chrome bookmarks from a profile directory.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     [OutputType([IO.FileInfo])]
     param(

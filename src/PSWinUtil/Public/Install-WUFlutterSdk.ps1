@@ -1,39 +1,4 @@
 function Install-WUFlutterSdk {
-    <#
-    .SYNOPSIS
-    Installs the Flutter SDK on Windows.
-
-    .DESCRIPTION
-    Downloads an official Windows Flutter SDK archive, installs it under the destination directory, and adds flutter\bin to the current user PATH before refreshing the current process environment. The command verifies the installed Flutter and Dart commands, then displays the Flutter doctor report without using that report as a success condition. An existing Flutter installation is restored if installation fails. Temporary files are removed after the operation.
-
-    .PARAMETER Version
-    Specifies the Flutter SDK version. An omitted or empty value selects the current release for the requested channel.
-
-    .PARAMETER Channel
-    Specifies the stable or beta release channel. The default value is stable.
-
-    .PARAMETER Architecture
-    Specifies the x64 or arm64 SDK architecture. The default value is detected from the current Windows environment.
-
-    .PARAMETER DestinationPath
-    Specifies the directory that contains the installed flutter directory. The default value is USERPROFILE, so Flutter is installed under USERPROFILE\flutter.
-
-    .EXAMPLE
-    Install-WUFlutterSdk
-
-    Installs the current stable Flutter SDK under USERPROFILE\flutter.
-
-    .EXAMPLE
-    Install-WUFlutterSdk -Version '3.47.1' -DestinationPath 'C:\Development'
-
-    Installs Flutter SDK 3.47.1 under C:\Development\flutter and returns that directory.
-
-    .INPUTS
-    System.String
-
-    .OUTPUTS
-    System.IO.DirectoryInfo
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     [OutputType([System.IO.DirectoryInfo])]
     param(

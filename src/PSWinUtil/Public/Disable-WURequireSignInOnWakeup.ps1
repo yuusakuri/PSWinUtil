@@ -1,22 +1,4 @@
 function Disable-WURequireSignInOnWakeup {
-    <#
-    .SYNOPSIS
-    Disables sign-in after wakeup.
-
-    .DESCRIPTION
-    Applies the Disable option for sign-in after wakeup. Registry changes are delegated to the registry property commands.
-
-    .EXAMPLE
-    Disable-WURequireSignInOnWakeup
-
-    Disables sign-in after wakeup.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

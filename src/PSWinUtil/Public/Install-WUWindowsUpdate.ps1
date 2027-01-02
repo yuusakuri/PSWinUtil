@@ -1,19 +1,4 @@
 function Install-WUWindowsUpdate {
-    <#
-    .SYNOPSIS
-    Installs the selected Windows update classification without restarting.
-
-    .DESCRIPTION
-    Installs the selected Windows update classification without restarting. Exclusive updates install individually. If a batch requires a restart, returns the installed and pending titles.
-
-    .PARAMETER UpdateType
-    Selects quality updates or a Windows 11 feature update.
-
-    .EXAMPLE
-    Install-WUWindowsUpdate
-
-    Installs the selected Windows update classification without restarting.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'High')]
     [OutputType([pscustomobject])]
     param(

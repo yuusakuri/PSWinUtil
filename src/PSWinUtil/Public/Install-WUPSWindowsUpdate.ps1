@@ -1,25 +1,4 @@
 function Install-WUPSWindowsUpdate {
-    <#
-    .SYNOPSIS
-    Installs PSWindowsUpdate from PowerShell Gallery.
-
-    .DESCRIPTION
-    Installs the PSWindowsUpdate module from PSGallery for the current user.
-
-    .PARAMETER RequiredVersion
-    Specifies an exact module version.
-
-    .EXAMPLE
-    Install-WUPSWindowsUpdate
-
-    Installs PSWindowsUpdate from PowerShell Gallery.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [ValidateNotNullOrEmpty()]

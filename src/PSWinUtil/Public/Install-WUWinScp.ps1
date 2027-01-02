@@ -1,22 +1,4 @@
 function Install-WUWinScp {
-    <#
-    .SYNOPSIS
-    Installs WinSCP with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the WinSCP.WinSCP package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUWinScp
-
-    Installs WinSCP with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

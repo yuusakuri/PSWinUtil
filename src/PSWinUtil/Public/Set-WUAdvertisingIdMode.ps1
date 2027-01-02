@@ -1,25 +1,4 @@
 function Set-WUAdvertisingIdMode {
-    <#
-    .SYNOPSIS
-    Sets the Windows advertising ID policy to its default or disabled mode.
-
-    .DESCRIPTION
-    Applies the Default or Disabled option for the Windows advertising ID policy. Registry changes are delegated to the registry property commands.
-
-    .PARAMETER Mode
-    Specifies Default or Disabled.
-
-    .EXAMPLE
-    Set-WUAdvertisingIdMode -Mode Disabled
-
-    Disables the advertising ID through Windows policy.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

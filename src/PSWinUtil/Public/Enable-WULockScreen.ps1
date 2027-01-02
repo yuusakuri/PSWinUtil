@@ -1,22 +1,4 @@
 function Enable-WULockScreen {
-    <#
-    .SYNOPSIS
-    Enables the lock screen.
-
-    .DESCRIPTION
-    Applies the Enable option for the lock screen. Registry changes are delegated to the registry property commands.
-
-    .EXAMPLE
-    Enable-WULockScreen
-
-    Enables the lock screen.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

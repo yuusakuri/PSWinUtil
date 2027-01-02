@@ -1,28 +1,4 @@
 function Start-WUHostPacketCapture {
-    <#
-    .SYNOPSIS
-    Captures local Windows network traffic for a selected host.
-
-    .DESCRIPTION
-    Captures local Windows network traffic for a selected host.
-
-    .PARAMETER IPAddress
-    Specifies the IP address.
-
-    .PARAMETER LiteralPath
-    Specifies a file system path without wildcard expansion.
-
-    .PARAMETER DurationSeconds
-    Specifies the capture duration in seconds.
-
-    .PARAMETER MaximumSizeMB
-    Limits the capture file size in megabytes.
-
-    .EXAMPLE
-    Start-WUHostPacketCapture -IPAddress 192.0.2.10 -LiteralPath '.\traffic.etl'
-
-    Captures local Windows network traffic for a selected host.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     [OutputType([IO.FileInfo])]
     param(

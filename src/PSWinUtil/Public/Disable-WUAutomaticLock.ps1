@@ -1,16 +1,4 @@
 function Disable-WUAutomaticLock {
-    <#
-    .SYNOPSIS
-    Disables automatic locking after a period of user inactivity.
-
-    .DESCRIPTION
-    Disables automatic locking after a period of user inactivity.
-
-    .EXAMPLE
-    Disable-WUAutomaticLock
-
-    Disables automatic locking after a period of user inactivity.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 

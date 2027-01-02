@@ -1,33 +1,4 @@
 function Get-WUStartupEntry {
-    <#
-    .SYNOPSIS
-    Gets Windows startup entries.
-
-    .DESCRIPTION
-    Gets startup command lines from one or more current user and local machine Run registry keys. Command lines are returned exactly as stored and are not parsed.
-
-    .PARAMETER Name
-    Specifies the startup entry name. When omitted, all named entries in the selected scope are returned.
-
-    .PARAMETER Scope
-    Specifies one or more of All, User, and Machine. All selects User and Machine. The default value is All.
-
-    .EXAMPLE
-    Get-WUStartupEntry -Name 'ExampleApp' -Scope User
-
-    Gets the current user startup entry named ExampleApp.
-
-    .EXAMPLE
-    Get-WUStartupEntry -Name 'ExampleApp' -Scope User, Machine
-
-    Gets ExampleApp from the current user and local machine startup entries.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    PSWinUtil.StartupEntry
-    #>
     [CmdletBinding()]
     [OutputType('PSWinUtil.StartupEntry')]
     param(

@@ -1,22 +1,4 @@
 function Install-WUCursor {
-    <#
-    .SYNOPSIS
-    Installs Cursor with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the Anysphere.Cursor package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUCursor
-
-    Installs Cursor with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

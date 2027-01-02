@@ -1,25 +1,4 @@
 function Invoke-WUGitCredentialsRemove {
-    <#
-    .SYNOPSIS
-    Removes a saved HTTPS Git credential from the configured credential helper.
-
-    .DESCRIPTION
-    Removes a saved HTTPS Git credential from the configured credential helper.
-
-    .PARAMETER RepositoryUri
-    Specifies the HTTPS repository URL. The credential helper uses its configured host and path matching rules.
-
-    .PARAMETER Path
-    Specifies the working directory.
-
-    .PARAMETER RemoveHelperSetting
-    Also clears the credential helper setting from the local repository.
-
-    .EXAMPLE
-    Invoke-WUGitCredentialsRemove -RepositoryUri 'https://example.com/team/project.git' -WhatIf
-
-    Removes a saved HTTPS Git credential from the configured credential helper.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'High')]
     param(
         [Parameter(Mandatory = $true)]

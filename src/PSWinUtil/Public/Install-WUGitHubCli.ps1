@@ -1,22 +1,4 @@
 function Install-WUGitHubCli {
-    <#
-    .SYNOPSIS
-    Installs GitHub CLI with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the GitHub.cli package by delegating to Install-WUWingetPackage. The delegated command requires an exact package ID match and accepts the source and package agreements.
-
-    .EXAMPLE
-    Install-WUGitHubCli
-
-    Installs GitHub CLI with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

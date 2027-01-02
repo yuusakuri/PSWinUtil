@@ -1,22 +1,4 @@
 function Install-WUMicrosoftOffice {
-    <#
-    .SYNOPSIS
-    Installs Office with a supplied Office Deployment Tool configuration.
-
-    .DESCRIPTION
-    Installs Office with a supplied Office Deployment Tool configuration.
-
-    .PARAMETER ConfigurationPath
-    Specifies an installer configuration file.
-
-    .PARAMETER SetupPath
-    Specifies an existing Office Deployment Tool setup.exe.
-
-    .EXAMPLE
-    Install-WUMicrosoftOffice -ConfigurationPath '.\office.xml'
-
-    Installs Office with a supplied Office Deployment Tool configuration.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Mandatory = $true)]

@@ -1,22 +1,4 @@
 function Get-WUKeyboardRemapping {
-    <#
-    .SYNOPSIS
-    Reads configured Windows keyboard scan code remappings.
-
-    .DESCRIPTION
-    Reads and validates the machine Scancode Map registry value, then returns each mapping. Windows must be restarted before registry changes affect keyboard input.
-
-    .EXAMPLE
-    Get-WUKeyboardRemapping
-
-    Gets all configured keyboard scan code mappings.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    PSWinUtil.KeyboardRemapping
-    #>
     [CmdletBinding()]
     [OutputType('PSWinUtil.KeyboardRemapping')]
     param()

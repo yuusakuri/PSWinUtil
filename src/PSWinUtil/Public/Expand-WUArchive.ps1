@@ -1,28 +1,4 @@
 function Expand-WUArchive {
-    <#
-    .SYNOPSIS
-    Extracts an archive or selected entries from it.
-
-    .DESCRIPTION
-    Extracts an archive or selected entries from it.
-
-    .PARAMETER LiteralPath
-    Specifies a file system path without wildcard expansion.
-
-    .PARAMETER Destination
-    Specifies the destination path.
-
-    .PARAMETER Recurse
-    Also processes nested items.
-
-    .PARAMETER EntryPath
-    Selects entry paths inside the archive.
-
-    .EXAMPLE
-    Expand-WUArchive -LiteralPath '.\backup.zip'
-
-    Extracts an archive or selected entries from it.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     [OutputType([IO.DirectoryInfo])]
     param(

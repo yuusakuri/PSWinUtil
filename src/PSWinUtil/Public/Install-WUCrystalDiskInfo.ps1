@@ -1,22 +1,4 @@
 function Install-WUCrystalDiskInfo {
-    <#
-    .SYNOPSIS
-    Installs Crystal Disk Info with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the CrystalDewWorld.CrystalDiskInfo package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUCrystalDiskInfo
-
-    Installs Crystal Disk Info with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

@@ -1,22 +1,4 @@
 function Disable-WUFileHistory {
-    <#
-    .SYNOPSIS
-    Disables File History.
-
-    .DESCRIPTION
-    Applies the Disable option for File History. Registry changes are delegated to the registry property commands.
-
-    .EXAMPLE
-    Disable-WUFileHistory
-
-    Disables File History.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

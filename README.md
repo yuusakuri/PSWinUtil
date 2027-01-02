@@ -1,36 +1,43 @@
 # PSWinUtil
 
+English | [日本語](README.ja.md)
+
 PSWinUtil provides Windows PowerShell 5.1 commands for configuring Windows settings and development tools from scripts.
 
 It provides commands to:
 
-- Configure Windows interface, security, sign-in, and notification settings.
-- Manage environment variables, `PATH` entries, registry properties, startup entries, keyboard remapping, and automatic sign-in.
-- Work with UTF-8 text files, paths, URIs, SSH keys, downloads, and development tools.
-- Repair and format USB disks, and write ISO images to them as UEFI boot media.
+- Configure Windows security settings.
+- Configure sign-in settings.
+- Configure notification settings.
+- Manage environment variables.
+- Manage `PATH` entries.
+- Manage registry properties.
+- Manage startup entries.
+- Remap keys.
+- Manage automatic sign-in.
+- Work with UTF-8 text files.
+- Resolve paths.
+- Build URIs.
+- Manage SSH keys.
+- Download files.
+- Install development tools.
+- Repair USB disks.
+- Format USB disks.
+- Create UEFI boot media from ISO images.
 
-## Requirements
-
-- Windows.
-- Windows PowerShell 5.1 with the `Desktop` edition.
-
-## Installation
+## Install
 
 ### Execution policy
 
-PSWinUtil is not signed, so the execution policy must allow unsigned local scripts before PowerShell can load it. This applies to every installation method below. Run these two commands in Windows PowerShell first:
+PSWinUtil is not signed, so the execution policy must allow unsigned local scripts before PowerShell can load it. Run this command in Windows PowerShell first:
 
 ```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
 Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
 ```
 
-- The first command applies `Bypass` to the current window only. It is not saved, and it ends when you close the window.
-- The second command applies `RemoteSigned` to the current user and is saved, so PSWinUtil also loads in new windows. Without it, PSWinUtil loads only in the window where you ran the first command.
+The command sets the execution policy of the current user to `RemoteSigned` and saves it. However, if Group Policy sets the execution policy, the command cannot override it.
 
-`Set-ExecutionPolicy` accepts one scope per call, so each scope needs its own command. If Group Policy sets the execution policy, neither command can override it.
-
-### One-line installer
+### Installer
 
 Run this command in Windows PowerShell to install the latest stable release for the current user:
 
@@ -38,19 +45,19 @@ Run this command in Windows PowerShell to install the latest stable release for 
 irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1 | iex
 ```
 
-Run the same command again to update PSWinUtil. The installer downloads the module package attached to a [GitHub release](https://github.com/yuusakuri/PSWinUtil/releases), checks its SHA-256 digest and module manifest, and installs it in `Documents\WindowsPowerShell\Modules`.
+Run the same command again to update PSWinUtil. PSWinUtil is installed in `Documents\WindowsPowerShell\Modules`.
 
-To install the latest preview, or a specific version such as `2.0.0`, pass parameters to the installer:
+Install the latest preview release:
 
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1))) -Prerelease
 ```
 
+Install a specific version such as `2.0.0`:
+
 ```powershell
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/install.ps1))) -Version 2.0.0
 ```
-
-The installer runs under any execution policy, because `irm` passes it to PowerShell as text rather than as a script file. Loading the module afterwards runs its script files, which `Restricted` and `AllSigned` block. `RemoteSigned` still blocks unsigned files that are marked as downloaded from the internet, so the installer unblocks the files it installs. If Group Policy sets the execution policy, the installer shows a warning when the policy prevents loading PSWinUtil.
 
 ### PowerShell Gallery
 
@@ -58,7 +65,6 @@ Install PSWinUtil for the current user:
 
 ```powershell
 Install-Module -Name 'Microsoft.PowerShell.PSResourceGet' -Scope CurrentUser
-Import-Module -Name 'Microsoft.PowerShell.PSResourceGet'
 Set-PSResourceRepository -Name 'PSGallery' -Trusted
 Install-PSResource -Name 'PSWinUtil' -Scope CurrentUser -Repository PSGallery
 ```
@@ -71,43 +77,38 @@ Install-PSResource -Name 'PSWinUtil' -Scope CurrentUser -Repository PSGallery -P
 
 ### Release ZIP
 
-Download a ZIP from [Releases](https://github.com/yuusakuri/PSWinUtil/releases), unblock it with `Unblock-File`, extract it, and import the included `PSWinUtil.psd1` by its full path. Without `Unblock-File`, the `RemoteSigned` execution policy blocks the extracted files, because the browser marks the ZIP as downloaded from the internet and extracting it in File Explorer carries the mark to its files.
+Download a ZIP from [Releases](https://github.com/yuusakuri/PSWinUtil/releases), unblock it with `Unblock-File`, extract it, and import the included `PSWinUtil.psd1` by its full path.
 
-## Quick start
+## Usage
 
-Import the installed module and list its commands:
+List the commands of PSWinUtil:
 
 ```powershell
-Import-Module -Name 'PSWinUtil'
 Get-Command -Module 'PSWinUtil'
 ```
 
-Read an environment variable from the current user profile:
+For example, this command adds `C:\Tools` to the end of the current user's PATH:
 
 ```powershell
-Get-WUEnvironmentVariable -Name 'JAVA_HOME' -Scope User
+Add-WUPathEnvironmentVariable -Path 'C:\Tools' -Scope User
 ```
 
-Preview a persistent environment variable update:
+`Get-Help` shows the full help of a command in English or Japanese:
 
 ```powershell
-Set-WUEnvironmentVariable -Name 'MY_TOOL_HOME' -Value 'C:\Tools' -Scope User -WhatIf
-```
-
-Use `Get-Help` for a command's complete parameters, behavior, and examples:
-
-```powershell
-Get-Help -Name 'Set-WUEnvironmentVariable' -Full
+Get-Help -Name 'Add-WUPathEnvironmentVariable' -Full
 ```
 
 ## Documentation
 
-- [Command reference](docs/reference/commands.md) lists the exported commands and their summaries generated from PowerShell help.
-- [Android SDK tool compatibility](docs/explanation/android-sdk.md) explains Android CLI, Command-Line Tools, and Flutter version considerations.
-- [Architecture](docs/explanation/architecture.md) explains the source, build, distribution, and test boundaries.
-- [Contributing](CONTRIBUTING.md) describes the development workflow and repository-specific verification.
-- [Releasing](RELEASING.md) describes version preparation and publication.
-- [Changelog](CHANGELOG.md) records released and unreleased changes.
+- [Reference](docs/reference/README.md)
+- [Explanation](docs/explanation/README.md)
+- [Releasing](RELEASING.md)
+- [Changelog](CHANGELOG.md)
+
+## Contributing
+
+To take part in the development of PSWinUtil, see [Contributing](CONTRIBUTING.md).
 
 ## License
 

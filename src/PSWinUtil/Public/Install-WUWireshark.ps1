@@ -1,22 +1,4 @@
 function Install-WUWireshark {
-    <#
-    .SYNOPSIS
-    Installs Wireshark with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the WiresharkFoundation.Wireshark package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUWireshark
-
-    Installs Wireshark with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

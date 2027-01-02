@@ -1,19 +1,4 @@
 function Get-WURustVersion {
-    <#
-    .SYNOPSIS
-    Lists stable versions of the Rust compiler.
-
-    .DESCRIPTION
-    Lists stable versions of the Rust compiler.
-
-    .PARAMETER Latest
-    Selects the latest available stable version or the current commit, depending on the command.
-
-    .EXAMPLE
-    Get-WURustVersion
-
-    Lists stable versions of the Rust compiler.
-    #>
     [CmdletBinding()]
     [OutputType([string])]
     param(

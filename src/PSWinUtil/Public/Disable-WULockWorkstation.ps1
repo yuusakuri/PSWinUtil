@@ -1,22 +1,4 @@
 function Disable-WULockWorkstation {
-    <#
-    .SYNOPSIS
-    Disables workstation locking.
-
-    .DESCRIPTION
-    Applies the Disable option for workstation locking. Registry changes are delegated to the registry property commands.
-
-    .EXAMPLE
-    Disable-WULockWorkstation
-
-    Disables workstation locking.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

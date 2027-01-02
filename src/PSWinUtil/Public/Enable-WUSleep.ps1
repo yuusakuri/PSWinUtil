@@ -1,20 +1,4 @@
 function Enable-WUSleep {
-    <#
-    .SYNOPSIS
-    Enables automatic sleep for the selected power sources.
-
-    .EXAMPLE
-    Enable-WUSleep -PowerSource AC -Minutes 60
-
-    .DESCRIPTION
-    Enables automatic sleep for the selected power sources.
-
-    .PARAMETER PowerSource
-    Selects AC power, battery power, or both.
-
-    .PARAMETER Minutes
-    Specifies the idle time in minutes.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [ValidateSet('AC', 'Battery', 'Both')]

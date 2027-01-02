@@ -1,28 +1,4 @@
 function Set-WUSshConfig {
-    <#
-    .SYNOPSIS
-    Sets one supported SSH option for a host.
-
-    .DESCRIPTION
-    Sets one supported SSH option for a host.
-
-    .PARAMETER HostAlias
-    Specifies one exact SSH host alias.
-
-    .PARAMETER Name
-    Specifies the item name.
-
-    .PARAMETER Value
-    Specifies the SSH option value.
-
-    .PARAMETER LiteralPath
-    Specifies a file system path without wildcard expansion.
-
-    .EXAMPLE
-    Set-WUSshConfig -HostAlias example -Name Port -Value 2222
-
-    Sets one supported SSH option for a host.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Mandatory = $true)]

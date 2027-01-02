@@ -1,19 +1,4 @@
 function Invoke-WUGitCommitAmend {
-    <#
-    .SYNOPSIS
-    Amends the latest Git commit and keeps its message.
-
-    .DESCRIPTION
-    Amends the latest Git commit and keeps its message.
-
-    .PARAMETER Path
-    Specifies the working directory.
-
-    .EXAMPLE
-    Invoke-WUGitCommitAmend
-
-    Amends the latest Git commit and keeps its message.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [ValidateNotNullOrEmpty()]

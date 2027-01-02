@@ -1,30 +1,4 @@
 function ConvertTo-WUFullPath {
-    <#
-    .SYNOPSIS
-    Converts file system paths to fully qualified paths.
-
-    .DESCRIPTION
-    Converts relative or fully qualified file system paths without checking whether they exist. Paths from other PowerShell providers are rejected.
-
-    .PARAMETER Path
-    Specifies one or more file system paths to convert.
-
-    .EXAMPLE
-    ConvertTo-WUFullPath -Path '.\logs\app.log'
-
-    Returns the fully qualified file system path without requiring the file to exist.
-
-    .EXAMPLE
-    ConvertTo-WUFullPath -Path 'Env:\Path'
-
-    Reports an error because the Environment provider is not a file system provider.
-
-    .INPUTS
-    System.String
-
-    .OUTPUTS
-    System.String
-    #>
     [CmdletBinding()]
     [OutputType([string])]
     param(

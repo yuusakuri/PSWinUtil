@@ -1,22 +1,4 @@
 function Install-WURufus {
-    <#
-    .SYNOPSIS
-    Installs Rufus with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the Rufus.Rufus package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WURufus
-
-    Installs Rufus with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

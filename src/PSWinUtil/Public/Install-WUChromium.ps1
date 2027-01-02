@@ -1,22 +1,4 @@
 function Install-WUChromium {
-    <#
-    .SYNOPSIS
-    Installs Chromium with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the eloston.ungoogled-chromium package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUChromium
-
-    Installs Chromium with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

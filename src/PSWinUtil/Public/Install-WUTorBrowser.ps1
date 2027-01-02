@@ -1,22 +1,4 @@
 function Install-WUTorBrowser {
-    <#
-    .SYNOPSIS
-    Installs Tor Browser with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the TorProject.TorBrowser package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUTorBrowser
-
-    Installs Tor Browser with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

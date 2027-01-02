@@ -1,25 +1,4 @@
 function Merge-WUDirectory {
-    <#
-    .SYNOPSIS
-    Copies a directory tree into a destination directory.
-
-    .DESCRIPTION
-    Copies a directory tree into a destination directory.
-
-    .PARAMETER Source
-    Specifies the source directory.
-
-    .PARAMETER Destination
-    Specifies the destination path.
-
-    .PARAMETER Overwrite
-    Allows existing destination files to be overwritten.
-
-    .EXAMPLE
-    Merge-WUDirectory -Source '.\source' -Destination '.\combined'
-
-    Copies a directory tree into a destination directory.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Mandatory = $true)]

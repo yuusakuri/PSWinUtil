@@ -1,42 +1,4 @@
 function Register-WUStartupEntry {
-    <#
-    .SYNOPSIS
-    Registers a Windows startup entry.
-
-    .DESCRIPTION
-    Builds a Windows command line from a fully qualified file system path and optional arguments, then stores it in one or more selected Run registry keys. The command does not start an elevated process.
-
-    .PARAMETER Name
-    Specifies the startup entry name.
-
-    .PARAMETER FilePath
-    Specifies the executable or script path. Relative file system paths are converted to fully qualified paths.
-
-    .PARAMETER ArgumentList
-    Specifies arguments appended to the startup command line.
-
-    .PARAMETER Scope
-    Specifies one or more of User and Machine. The default value is User.
-
-    .PARAMETER PassThru
-    Returns the stored startup entry.
-
-    .EXAMPLE
-    Register-WUStartupEntry -Name 'ExampleApp' -FilePath 'C:\Program Files\Example\app.exe' -ArgumentList '--minimized' -Scope User
-
-    Registers ExampleApp for the current user.
-
-    .EXAMPLE
-    Register-WUStartupEntry -Name 'ExampleApp' -FilePath 'C:\Program Files\Example\app.exe' -Scope User, Machine
-
-    Registers ExampleApp for the current user and local machine.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    PSWinUtil.StartupEntry
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

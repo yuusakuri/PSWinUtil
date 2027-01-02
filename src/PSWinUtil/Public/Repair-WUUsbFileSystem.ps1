@@ -1,22 +1,4 @@
 function Repair-WUUsbFileSystem {
-    <#
-    .SYNOPSIS
-    Scans or repairs the file system on a USB volume.
-
-    .DESCRIPTION
-    Scans or repairs the file system on a USB volume.
-
-    .PARAMETER DriveLetter
-    Specifies the USB volume drive letter without a colon.
-
-    .PARAMETER ScanOnly
-    Scans the volume for issues without requesting offline repair.
-
-    .EXAMPLE
-    Repair-WUUsbFileSystem -DriveLetter E -ScanOnly
-
-    Scans or repairs the file system on a USB volume.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'High')]
     param(
         [Parameter(Mandatory = $true)]

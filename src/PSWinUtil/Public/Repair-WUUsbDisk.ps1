@@ -1,30 +1,4 @@
 function Repair-WUUsbDisk {
-    <#
-    .SYNOPSIS
-    Makes offline or read-only USB disks accessible again.
-
-    .DESCRIPTION
-    Brings each USB disk and its partitions online, clears the read-only attribute of the disk, and assigns a drive letter to each data partition that has none. Existing data is kept. When DiskNumber is omitted, every connected USB disk is repaired. A disk that is not connected through USB is rejected. Run this command in an elevated session. Use Format-WUUsbDisk when the partition table or file system is damaged.
-
-    .PARAMETER DiskNumber
-    Specifies the numbers of the USB disks to repair, as shown by Get-Disk.
-
-    .EXAMPLE
-    Repair-WUUsbDisk
-
-    Repairs every connected USB disk.
-
-    .EXAMPLE
-    Repair-WUUsbDisk -DiskNumber 1
-
-    Brings USB disk 1 online, clears its read-only attribute, and assigns missing drive letters.
-
-    .INPUTS
-    System.Int32
-
-    .OUTPUTS
-    None
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Position = 0, ValueFromPipeline = $true, ValueFromPipelineByPropertyName = $true)]

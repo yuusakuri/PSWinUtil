@@ -1,22 +1,4 @@
 function Disable-WUSaveZoneInformation {
-    <#
-    .SYNOPSIS
-    Disables download zone information.
-
-    .DESCRIPTION
-    Applies the Disable option for download zone information. Registry changes are delegated to the registry property commands.
-
-    .EXAMPLE
-    Disable-WUSaveZoneInformation
-
-    Disables download zone information.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

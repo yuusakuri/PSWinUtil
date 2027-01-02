@@ -1,37 +1,4 @@
 function Set-WURegistryProperty {
-    <#
-    .SYNOPSIS
-    Sets a registry property.
-
-    .DESCRIPTION
-    Creates the registry key when needed and sets a named registry property. An identical value and type produce no change. The command does not start an elevated process.
-
-    .PARAMETER Path
-    Specifies a registry provider path.
-
-    .PARAMETER Name
-    Specifies the registry property name. An empty string selects the default value.
-
-    .PARAMETER Value
-    Specifies the registry property value.
-
-    .PARAMETER Type
-    Specifies String, ExpandString, Binary, DWord, MultiString, or QWord.
-
-    .PARAMETER PassThru
-    Returns the stored registry property.
-
-    .EXAMPLE
-    Set-WURegistryProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Example' -Name 'Enabled' -Value 1 -Type DWord
-
-    Creates or updates the Enabled registry property.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    System.Management.Automation.PSCustomObject
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Mandatory = $true)]

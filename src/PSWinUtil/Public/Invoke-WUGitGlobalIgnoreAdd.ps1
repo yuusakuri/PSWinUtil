@@ -1,22 +1,4 @@
 function Invoke-WUGitGlobalIgnoreAdd {
-    <#
-    .SYNOPSIS
-    Adds patterns to the Git ignore file shared by all repositories.
-
-    .DESCRIPTION
-    Adds patterns to the Git ignore file shared by all repositories.
-
-    .PARAMETER Pattern
-    Specifies one or more Git ignore patterns.
-
-    .PARAMETER Path
-    Specifies the working directory.
-
-    .EXAMPLE
-    Invoke-WUGitGlobalIgnoreAdd -Pattern '*.local'
-
-    Adds patterns to the Git ignore file shared by all repositories.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Mandatory = $true)]

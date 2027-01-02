@@ -1,0 +1,36 @@
+{
+  "en-US": {
+    "Title": "Test case specification",
+    "LanguageLine": "English | [日本語](test-cases.ja.md)",
+    "Introduction": "Each test case is an `It` block of the tests. `.\\dev.ps1 docs` generates this document from the tests.",
+    "ProcedureHeading": "Test procedure",
+    "Procedure": "Run each test case on its own. `.\\dev.ps1 verify` runs the test cases except those in `*.NetworkIntegration.Tests.ps1`, which `.\\dev.ps1 test-network-integration` runs.",
+    "CasesHeading": "Test cases",
+    "Columns": ["ID", "Target", "Purpose", "Inputs"],
+    "Suites": {
+      "unit": "Unit tests",
+      "integration": "Integration tests",
+      "tidy": "Tidy checks",
+      "tools": "Tool tests"
+    },
+    "DynamicInputs": "Set when the tests run",
+    "InputCount": "{0} data sets"
+  },
+  "ja-JP": {
+    "Title": "テストケース仕様書",
+    "LanguageLine": "[English](test-cases.md) | 日本語",
+    "Introduction": "テストケースは、テストの`It`ブロックです。この文書は、`.\\dev.ps1 docs`がテストから生成します。",
+    "ProcedureHeading": "テストプロシジャー",
+    "Procedure": "各テストケースは、単独で実行します。`.\\dev.ps1 verify`は、`*.NetworkIntegration.Tests.ps1`のテストケースを除いて実行します。`*.NetworkIntegration.Tests.ps1`のテストケースは、`.\\dev.ps1 test-network-integration`で実行します。",
+    "CasesHeading": "テストケース",
+    "Columns": ["ID", "対象", "目的", "入力"],
+    "Suites": {
+      "unit": "ユニットテスト",
+      "integration": "統合テスト",
+      "tidy": "tidy",
+      "tools": "ツールのテスト"
+    },
+    "DynamicInputs": "テストの実行時に決まる",
+    "InputCount": "{0}件のデータ"
+  }
+}

@@ -1,22 +1,4 @@
 function Install-WUNuGet {
-    <#
-    .SYNOPSIS
-    Installs NuGet with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the Microsoft.NuGet package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUNuGet
-
-    Installs NuGet with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

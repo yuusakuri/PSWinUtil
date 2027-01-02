@@ -1,28 +1,4 @@
 function Set-WUStaticIPAddress {
-    <#
-    .SYNOPSIS
-    Assigns a static IPv4 address to a Windows network interface.
-
-    .DESCRIPTION
-    Assigns a static IPv4 address to a Windows network interface.
-
-    .PARAMETER InterfaceIndex
-    Specifies the Windows network interface index.
-
-    .PARAMETER IPAddress
-    Specifies the IP address.
-
-    .PARAMETER PrefixLength
-    Specifies the IPv4 subnet prefix length.
-
-    .PARAMETER DefaultGateway
-    Specifies the optional IPv4 default gateway.
-
-    .EXAMPLE
-    Set-WUStaticIPAddress -InterfaceIndex 12 -IPAddress 192.0.2.10 -PrefixLength 24 -WhatIf
-
-    Assigns a static IPv4 address to a Windows network interface.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Mandatory = $true)]

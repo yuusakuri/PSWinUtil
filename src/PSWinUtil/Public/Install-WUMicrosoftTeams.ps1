@@ -1,22 +1,4 @@
 function Install-WUMicrosoftTeams {
-    <#
-    .SYNOPSIS
-    Installs Microsoft Teams with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the Microsoft.Teams package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUMicrosoftTeams
-
-    Installs Microsoft Teams with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

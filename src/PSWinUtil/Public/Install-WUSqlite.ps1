@@ -1,22 +1,4 @@
 function Install-WUSqlite {
-    <#
-    .SYNOPSIS
-    Installs SQLite with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the SQLite.SQLite package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUSqlite
-
-    Installs SQLite with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

@@ -1,22 +1,4 @@
 function Install-WUThunderbird {
-    <#
-    .SYNOPSIS
-    Installs Thunderbird with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the Mozilla.Thunderbird package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUThunderbird
-
-    Installs Thunderbird with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

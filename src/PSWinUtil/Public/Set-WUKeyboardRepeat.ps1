@@ -1,22 +1,4 @@
 function Set-WUKeyboardRepeat {
-    <#
-    .SYNOPSIS
-    Sets the Windows keyboard repeat delay and speed.
-
-    .DESCRIPTION
-    Sets the Windows keyboard repeat delay and speed.
-
-    .PARAMETER Delay
-    Specifies keyboard repeat delay from 0 to 3.
-
-    .PARAMETER Speed
-    Specifies the speed setting.
-
-    .EXAMPLE
-    Set-WUKeyboardRepeat -Delay 1 -Speed 10
-
-    Sets the Windows keyboard repeat delay and speed.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Mandatory = $true)]

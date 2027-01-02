@@ -1,19 +1,4 @@
 function Set-WUExplorerHiddenFiles {
-    <#
-    .SYNOPSIS
-    Sets whether File Explorer displays hidden files.
-
-    .DESCRIPTION
-    Sets whether File Explorer displays hidden files.
-
-    .PARAMETER Show
-    Specifies whether the items are visible.
-
-    .EXAMPLE
-    Set-WUExplorerHiddenFiles -Show $true
-
-    Sets whether File Explorer displays hidden files.
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseSingularNouns', '', Justification = 'This name describes the Explorer setting.')]
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(

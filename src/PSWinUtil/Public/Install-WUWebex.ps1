@@ -1,22 +1,4 @@
 function Install-WUWebex {
-    <#
-    .SYNOPSIS
-    Installs Webex with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the Cisco.Webex package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUWebex
-
-    Installs Webex with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

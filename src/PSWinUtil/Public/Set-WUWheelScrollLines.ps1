@@ -1,19 +1,4 @@
 function Set-WUWheelScrollLines {
-    <#
-    .SYNOPSIS
-    Sets the number of lines per mouse wheel step.
-
-    .DESCRIPTION
-    Sets the number of lines per mouse wheel step.
-
-    .PARAMETER Lines
-    Specifies the number of lines per wheel step.
-
-    .EXAMPLE
-    Set-WUWheelScrollLines -Lines 3
-
-    Sets the number of lines per mouse wheel step.
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUseSingularNouns', '', Justification = 'This name describes the number of scroll lines.')]
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(

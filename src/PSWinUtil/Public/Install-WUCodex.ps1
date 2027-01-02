@@ -1,22 +1,4 @@
 function Install-WUCodex {
-    <#
-    .SYNOPSIS
-    Installs Codex CLI with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the OpenAI.Codex package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUCodex
-
-    Installs Codex CLI with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

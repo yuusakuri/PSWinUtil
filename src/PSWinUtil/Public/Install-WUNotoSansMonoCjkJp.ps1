@@ -1,14 +1,4 @@
 function Install-WUNotoSansMonoCjkJp {
-    <#
-    .SYNOPSIS
-    Installs Noto Sans Mono CJK JP for the current Windows user.
-
-    .EXAMPLE
-    Install-WUNotoSansMonoCjkJp
-
-    .DESCRIPTION
-    Installs Noto Sans Mono CJK JP for the current Windows user.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 

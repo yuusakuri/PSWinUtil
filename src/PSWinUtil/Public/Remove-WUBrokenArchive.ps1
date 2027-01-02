@@ -1,19 +1,4 @@
 function Remove-WUBrokenArchive {
-    <#
-    .SYNOPSIS
-    Removes an archive with confirmed integrity errors.
-
-    .DESCRIPTION
-    Removes an archive with confirmed integrity errors.
-
-    .PARAMETER LiteralPath
-    Specifies a file system path without wildcard expansion.
-
-    .EXAMPLE
-    Remove-WUBrokenArchive -LiteralPath '.\backup.zip' -WhatIf
-
-    Removes an archive with confirmed integrity errors.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'High')]
     param(
         [Parameter(Mandatory = $true)]

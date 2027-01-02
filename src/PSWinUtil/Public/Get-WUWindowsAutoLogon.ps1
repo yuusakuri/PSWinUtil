@@ -1,22 +1,4 @@
 function Get-WUWindowsAutoLogon {
-    <#
-    .SYNOPSIS
-    Reads the Windows automatic logon configuration.
-
-    .DESCRIPTION
-    Gets the enabled state, user name, and optional domain from the Winlogon registry key. The password and LSA private data are never read or returned.
-
-    .EXAMPLE
-    Get-WUWindowsAutoLogon
-
-    Gets the current Windows auto logon configuration.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    PSWinUtil.WindowsAutoLogon
-    #>
     [CmdletBinding()]
     [OutputType('PSWinUtil.WindowsAutoLogon')]
     param()

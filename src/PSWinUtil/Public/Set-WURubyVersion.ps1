@@ -1,22 +1,4 @@
 function Set-WURubyVersion {
-    <#
-    .SYNOPSIS
-    Selects an installed Ruby by its directory.
-
-    .DESCRIPTION
-    Selects an installed Ruby by its directory.
-
-    .PARAMETER LiteralPath
-    Specifies a file system path without wildcard expansion.
-
-    .PARAMETER Scope
-    Specifies where the setting is written.
-
-    .EXAMPLE
-    Set-WURubyVersion -LiteralPath 'C:\Ruby40-x64'
-
-    Selects an installed Ruby by its directory.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Mandatory = $true)]

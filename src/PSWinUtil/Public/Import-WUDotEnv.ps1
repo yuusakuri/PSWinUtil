@@ -1,19 +1,4 @@
 function Import-WUDotEnv {
-    <#
-    .SYNOPSIS
-    Loads dotenv assignments into the current PowerShell process.
-
-    .DESCRIPTION
-    Loads dotenv assignments into the current PowerShell process.
-
-    .PARAMETER LiteralPath
-    Specifies a file system path without wildcard expansion.
-
-    .EXAMPLE
-    Import-WUDotEnv
-
-    Loads dotenv assignments into the current PowerShell process.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [ValidateNotNullOrEmpty()]

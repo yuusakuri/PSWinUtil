@@ -1,25 +1,4 @@
 function Set-WUWindowsUpdateNotificationLevel {
-    <#
-    .SYNOPSIS
-    Sets the Windows Update notification level.
-
-    .DESCRIPTION
-    Applies the Default, RestartWarningsOnly, or None option for Windows Update notifications. Registry changes are delegated to the registry property commands.
-
-    .PARAMETER Level
-    Specifies Default, RestartWarningsOnly, or None.
-
-    .EXAMPLE
-    Set-WUWindowsUpdateNotificationLevel -Level RestartWarningsOnly
-
-    Shows only Windows Update restart warnings.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

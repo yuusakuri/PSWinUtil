@@ -1,25 +1,4 @@
 function Import-WUCertificateAuthority {
-    <#
-    .SYNOPSIS
-    Imports a public CA certificate into a Windows trusted root store.
-
-    .DESCRIPTION
-    Imports a public CA certificate into a Windows trusted root store.
-
-    .PARAMETER LiteralPath
-    Specifies a file system path without wildcard expansion.
-
-    .PARAMETER Location
-    Selects the current user or local machine trusted root store.
-
-    .PARAMETER ExpectedThumbprint
-    Checks the selected certificate against this thumbprint.
-
-    .EXAMPLE
-    Import-WUCertificateAuthority -LiteralPath '.\organization-root.cer' -WhatIf
-
-    Imports a public CA certificate into a Windows trusted root store.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'High')]
     param(
         [Parameter(Mandatory = $true)]

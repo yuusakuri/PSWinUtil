@@ -1,14 +1,4 @@
 function Install-WUSourceHanMono {
-    <#
-    .SYNOPSIS
-    Installs the Source Han Mono font collection for the current Windows user.
-
-    .EXAMPLE
-    Install-WUSourceHanMono
-
-    .DESCRIPTION
-    Installs the Source Han Mono font collection for the current Windows user.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 

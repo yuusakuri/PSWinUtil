@@ -1,22 +1,4 @@
 function Install-WUPowerShell {
-    <#
-    .SYNOPSIS
-    Installs Power Shell with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the Microsoft.PowerShell package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUPowerShell
-
-    Installs Power Shell with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

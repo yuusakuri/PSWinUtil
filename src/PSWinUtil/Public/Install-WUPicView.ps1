@@ -1,16 +1,4 @@
 function Install-WUPicView {
-    <#
-    .SYNOPSIS
-    Installs the PicView image viewer.
-
-    .DESCRIPTION
-    Installs the PicView image viewer.
-
-    .EXAMPLE
-    Install-WUPicView
-
-    Installs the PicView image viewer.
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

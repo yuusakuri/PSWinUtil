@@ -1,22 +1,4 @@
 function Install-WUOneDrive {
-    <#
-    .SYNOPSIS
-    Installs OneDrive with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the Microsoft.OneDrive package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUOneDrive
-
-    Installs OneDrive with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

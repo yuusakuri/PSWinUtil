@@ -1,25 +1,4 @@
 function Install-WUWaifu2xExtensionGui {
-    <#
-    .SYNOPSIS
-    Installs the latest stable Waifu2x-Extension-GUI portable release.
-
-    .DESCRIPTION
-    Downloads the complete Windows x64 release from the publisher on GitHub, verifies its SHA-256 digest, and extracts it to a versioned folder. An existing installation of that release is reused. Other releases and their settings stay in their own folders.
-
-    .PARAMETER Destination
-    Specifies the parent directory for versioned installations. The default is the Waifu2x-Extension-GUI folder under the current user's local Programs directory.
-
-    .EXAMPLE
-    Install-WUWaifu2xExtensionGui
-
-    Installs the latest stable release and returns the executable path.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    System.String
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     [OutputType([string])]
     param(

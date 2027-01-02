@@ -1,14 +1,4 @@
 function Install-WUCica {
-    <#
-    .SYNOPSIS
-    Installs Cica for the current Windows user.
-
-    .EXAMPLE
-    Install-WUCica
-
-    .DESCRIPTION
-    Installs Cica for the current Windows user.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 

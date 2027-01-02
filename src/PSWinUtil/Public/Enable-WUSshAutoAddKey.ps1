@@ -1,22 +1,4 @@
 function Enable-WUSshAutoAddKey {
-    <#
-    .SYNOPSIS
-    Configures OpenSSH to add an authentication key to the running agent on use.
-
-    .DESCRIPTION
-    Configures OpenSSH to add an authentication key to the running agent on use.
-
-    .PARAMETER HostAlias
-    Specifies one exact SSH host alias.
-
-    .PARAMETER LiteralPath
-    Specifies a file system path without wildcard expansion.
-
-    .EXAMPLE
-    Enable-WUSshAutoAddKey -HostAlias example
-
-    Configures OpenSSH to add an authentication key to the running agent on use.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Mandatory = $true)]

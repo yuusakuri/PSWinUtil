@@ -1,36 +1,4 @@
 function Convert-WUUri {
-    <#
-    .SYNOPSIS
-    Converts a URI by removing selected components.
-
-    .DESCRIPTION
-    Uses System.UriBuilder to create a new URI without the selected query or fragment. The input URI is not changed.
-
-    .PARAMETER Uri
-    Specifies one or more absolute URIs to convert.
-
-    .PARAMETER WithoutQuery
-    Removes the query component.
-
-    .PARAMETER WithoutFragment
-    Removes the fragment component.
-
-    .EXAMPLE
-    Convert-WUUri -Uri 'https://example.test/items?q=one#top' -WithoutQuery
-
-    Returns a URI without the query and keeps the fragment.
-
-    .EXAMPLE
-    Convert-WUUri -Uri 'https://example.test/items'
-
-    Reports an error because no conversion was selected.
-
-    .INPUTS
-    System.Uri
-
-    .OUTPUTS
-    System.Uri
-    #>
     [CmdletBinding()]
     [OutputType([uri])]
     param(

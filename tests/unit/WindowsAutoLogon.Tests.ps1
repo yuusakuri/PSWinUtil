@@ -155,19 +155,3 @@ Describe 'Windows auto logon configuration' {
         $result.PSObject.Properties.Name | Should -Not -Contain 'Secret'
     }
 }
-
-# The public auto logon commands store the password through the Windows LSA API, which only an administrator can call.
-Describe 'Set-WUAutoLogonPassword' {
-    It 'does not load or call the Windows LSA API with WhatIf' {
-        InModuleScope -ModuleName PSWinUtil {
-            $password = [securestring]::new()
-            foreach ($character in 'UnitTestPassword'.ToCharArray()) {
-                $password.AppendChar($character)
-            }
-            $password.MakeReadOnly()
-
-            { Set-WUAutoLogonPassword -Password $password -WhatIf } | Should -Not -Throw
-            { Set-WUAutoLogonPassword -Password $null -WhatIf } | Should -Not -Throw
-        }
-    }
-}

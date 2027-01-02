@@ -1,22 +1,4 @@
 function Enable-WUClassicContextMenu {
-    <#
-    .SYNOPSIS
-    Enables the classic Windows 11 Explorer context menu.
-
-    .DESCRIPTION
-    Sets the default value under the current user Explorer context menu compatibility key. Explorer is not restarted. Explorer must be restarted or the user must sign out before the result can appear. Current-build behavior still requires verification on supported Windows 11 Home and Pro builds.
-
-    .EXAMPLE
-    Enable-WUClassicContextMenu
-
-    Configures the classic Explorer context menu for the current user.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

@@ -1,47 +1,4 @@
 function New-WUSshKey {
-    <#
-    .SYNOPSIS
-    Creates an SSH key with Windows OpenSSH.
-
-    .DESCRIPTION
-    Runs ssh-keygen.exe to create a private and public key. OpenSSH Client is not installed automatically. Existing key files require Force and are removed only after ShouldProcess approves the operation.
-
-    .PARAMETER Path
-    Specifies the private key file path.
-
-    .PARAMETER Type
-    Specifies the SSH key type. The default value is rsa.
-
-    .PARAMETER Bits
-    Specifies the key size passed to ssh-keygen.exe.
-
-    .PARAMETER Comment
-    Specifies the public key comment.
-
-    .PARAMETER Passphrase
-    Specifies the key passphrase. An empty string creates a key without a passphrase.
-
-    .PARAMETER Force
-    Allows existing private and public key files to be replaced.
-
-    .EXAMPLE
-    New-WUSshKey -Path "$env:USERPROFILE\.ssh\id_rsa" -Type rsa -Bits 4096
-
-    Creates an RSA key and returns the private key file.
-
-    .EXAMPLE
-    New-WUSshKey -Path '.\id_ed25519' -Type ed25519 -WhatIf
-
-    Shows the key generation operation without creating files.
-
-    .EXAMPLE
-    New-WUSshKey -Path '.\existing-key'
-
-    Reports an error when existing-key or existing-key.pub already exists and Force is not specified.
-
-    .OUTPUTS
-    System.IO.FileInfo
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSAvoidUsingPlainTextForPassword',
         '',

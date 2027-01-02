@@ -1,25 +1,4 @@
 function Export-WUChromeUserData {
-    <#
-    .SYNOPSIS
-    Exports bookmarks and preferences for matching Chrome profiles.
-
-    .DESCRIPTION
-    Exports bookmarks and preferences for matching Chrome profiles.
-
-    .PARAMETER Email
-    Specifies the email address.
-
-    .PARAMETER UserDataPath
-    Specifies the root Chrome user data directory.
-
-    .PARAMETER Destination
-    Specifies the destination path.
-
-    .EXAMPLE
-    Export-WUChromeUserData -Email dev@example.com
-
-    Exports bookmarks and preferences for matching Chrome profiles.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     [OutputType([IO.FileInfo])]
     param(

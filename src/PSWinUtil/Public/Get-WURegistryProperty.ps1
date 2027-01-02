@@ -1,28 +1,4 @@
 function Get-WURegistryProperty {
-    <#
-    .SYNOPSIS
-    Reads a named registry value and its registry data type.
-
-    .DESCRIPTION
-    Gets one named registry property and its registry value type. A missing key or property produces no output.
-
-    .PARAMETER Path
-    Specifies a registry provider path.
-
-    .PARAMETER Name
-    Specifies the registry property name. An empty string selects the default value.
-
-    .EXAMPLE
-    Get-WURegistryProperty -Path 'Registry::HKEY_CURRENT_USER\Software\Example' -Name 'Enabled'
-
-    Gets the Enabled registry property.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    System.Management.Automation.PSCustomObject
-    #>
     [CmdletBinding()]
     param(
         [Parameter(Mandatory = $true)]

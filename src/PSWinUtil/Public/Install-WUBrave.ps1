@@ -1,22 +1,4 @@
 function Install-WUBrave {
-    <#
-    .SYNOPSIS
-    Installs Brave with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the Brave.Brave package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUBrave
-
-    Installs Brave with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

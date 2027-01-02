@@ -1,27 +1,4 @@
 function New-WURandomString {
-    <#
-    .SYNOPSIS
-    Creates a cryptographically random string.
-
-    .DESCRIPTION
-    Creates a string from uppercase letters, lowercase letters, and digits. RandomNumberGenerator is used with rejection sampling to avoid selection bias.
-
-    .PARAMETER Length
-    Specifies the number of characters to create.
-
-    .EXAMPLE
-    New-WURandomString -Length 32
-
-    Returns a 32-character string containing only letters and digits.
-
-    .EXAMPLE
-    New-WURandomString -Length 0
-
-    Reports a parameter validation error because Length must be at least one.
-
-    .OUTPUTS
-    System.String
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSUseShouldProcessForStateChangingFunctions',
         '',

@@ -1,41 +1,4 @@
 function Add-WUPathEnvironmentVariable {
-    <#
-    .SYNOPSIS
-    Adds paths to the PATH environment variable.
-
-    .DESCRIPTION
-    Adds paths to one or more Process, User, or Machine PATH values. Empty PATH items are removed when the value is read. Existing item text and order are preserved. Duplicate checks use Compare-WUPath to expand references in the selected scope, trim whitespace, normalize separators and fully resolved absolute paths, preserve roots, and ignore case and non-root trailing separators.
-
-    .PARAMETER Path
-    Specifies one or more paths to add. The paths do not need to exist.
-
-    .PARAMETER Scope
-    Specifies one or more of Process, User, and Machine. The default value is Process.
-
-    .PARAMETER Prepend
-    Adds the new paths before the existing PATH items. By default, new paths are added after existing items.
-
-    .EXAMPLE
-    Add-WUPathEnvironmentVariable -Path 'C:\Tools', 'C:\Apps\bin' -Scope User
-
-    Adds two paths to the end of the current user PATH.
-
-    .EXAMPLE
-    Add-WUPathEnvironmentVariable -Path 'C:\Required\bin' -Scope Process -Prepend
-
-    Adds a path to the start of the current process PATH.
-
-    .EXAMPLE
-    Add-WUPathEnvironmentVariable -Path 'C:\Tools' -Scope Process, User
-
-    Adds C:\Tools to the current process and current user PATH values.
-
-    .INPUTS
-    System.String
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

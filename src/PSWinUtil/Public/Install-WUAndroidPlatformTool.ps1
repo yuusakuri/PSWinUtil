@@ -1,30 +1,4 @@
 function Install-WUAndroidPlatformTool {
-    <#
-    .SYNOPSIS
-    Installs the Android Platform Tools package when it is missing or a version is requested.
-
-    .DESCRIPTION
-    Installs the Platform Tools package selected by the Android CLI in $env:ANDROID_HOME. An explicit version is installed even when another version is present.
-
-    .PARAMETER Version
-    Specifies the three-part Platform Tools package version to install. When omitted, the Android CLI selects the current package version and an existing platform-tools directory is kept.
-
-    .EXAMPLE
-    Install-WUAndroidPlatformTool
-
-    Installs Platform Tools when adb.exe is missing.
-
-    .EXAMPLE
-    Install-WUAndroidPlatformTool -Version '37.0.1'
-
-    Installs Platform Tools version 37.0.1.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter()]

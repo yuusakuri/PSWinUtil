@@ -1,28 +1,4 @@
 function Install-WUCudnn {
-    <#
-    .SYNOPSIS
-    Installs the selected Windows cuDNN package for CUDA.
-
-    .DESCRIPTION
-    Installs the selected Windows cuDNN package for CUDA.
-
-    .PARAMETER Version
-    Specifies the version label used in the NVIDIA redistributable manifest.
-
-    .PARAMETER CudaMajorVersion
-    Selects the CUDA major version already installed.
-
-    .PARAMETER Destination
-    Specifies the destination path.
-
-    .PARAMETER SkipPathUpdate
-    Skips adding the cuDNN bin directory to PATH.
-
-    .EXAMPLE
-    Install-WUCudnn -Version 9.29.0 -CudaMajorVersion 13
-
-    Installs the selected Windows cuDNN package for CUDA.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     [OutputType([IO.DirectoryInfo])]
     param(

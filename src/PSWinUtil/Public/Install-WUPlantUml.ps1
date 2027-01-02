@@ -1,19 +1,4 @@
 function Install-WUPlantUml {
-    <#
-    .SYNOPSIS
-    Installs a PlantUML jar and a Windows command wrapper.
-
-    .DESCRIPTION
-    Installs a PlantUML jar and a Windows command wrapper.
-
-    .PARAMETER Destination
-    Specifies the destination path.
-
-    .EXAMPLE
-    Install-WUPlantUml
-
-    Installs a PlantUML jar and a Windows command wrapper.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [ValidateNotNullOrEmpty()]

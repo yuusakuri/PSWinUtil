@@ -1,33 +1,4 @@
 function Remove-WUPathEnvironmentVariable {
-    <#
-    .SYNOPSIS
-    Removes selected entries from Process, User, or Machine PATH values.
-
-    .DESCRIPTION
-    Removes matching paths from one or more Process, User, or Machine PATH values. Matching uses Compare-WUPath to expand references in the selected scope, trim whitespace, normalize separators and fully resolved absolute paths, preserve roots, and ignore case and non-root trailing separators. Existing nonmatching item text and order are preserved.
-
-    .PARAMETER Path
-    Specifies one or more paths to remove. The paths do not need to exist.
-
-    .PARAMETER Scope
-    Specifies one or more of Process, User, and Machine. The default value is Process.
-
-    .EXAMPLE
-    Remove-WUPathEnvironmentVariable -Path 'C:\Tools\' -Scope User
-
-    Removes C:\Tools from the current user PATH even if the stored path has no trailing backslash.
-
-    .EXAMPLE
-    Remove-WUPathEnvironmentVariable -Path 'C:\Tools' -Scope Process, User
-
-    Removes C:\Tools from the current process and current user PATH values.
-
-    .INPUTS
-    System.String
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

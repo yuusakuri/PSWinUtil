@@ -1,46 +1,4 @@
 function Start-WUPSScriptAsAdmin {
-    <#
-    .SYNOPSIS
-    Starts a PowerShell script as an administrator.
-
-    .DESCRIPTION
-    Validates a .ps1 file and starts it in a separate Windows PowerShell process by using Start-Process with the RunAs verb. Script arguments are encoded into the command so each string value is preserved.
-
-    .PARAMETER Path
-    Specifies the .ps1 file to start. Wildcards are supported when they resolve to exactly one file.
-
-    .PARAMETER LiteralPath
-    Specifies the .ps1 file to start without wildcard interpretation.
-
-    .PARAMETER ArgumentList
-    Specifies string arguments passed to the script in their original order.
-
-    .EXAMPLE
-    Start-WUPSScriptAsAdmin -Path '.\setup.ps1' -ArgumentList 'install', 'C:\Program Files\My App'
-
-    Starts setup.ps1 in an elevated Windows PowerShell process.
-
-    .EXAMPLE
-    Start-WUPSScriptAsAdmin -Path '.\setup.ps1' -WhatIf
-
-    Validates setup.ps1 and shows the elevated start operation without starting a process.
-
-    .EXAMPLE
-    Start-WUPSScriptAsAdmin -Path '.\setup.txt'
-
-    Reports an error because the input file does not use the .ps1 extension.
-
-    .EXAMPLE
-    Start-WUPSScriptAsAdmin -LiteralPath '.\setup[local].ps1'
-
-    Starts the exact script file in an elevated Windows PowerShell process.
-
-    .INPUTS
-    System.String
-
-    .OUTPUTS
-    None
-    #>
     [CmdletBinding(
         DefaultParameterSetName = 'Path',
         SupportsShouldProcess = $true

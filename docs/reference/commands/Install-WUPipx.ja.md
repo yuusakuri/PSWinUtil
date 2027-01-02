@@ -1,0 +1,138 @@
+---
+document type: cmdlet
+external help file: PSWinUtil-help.xml
+HelpUri: ''
+Locale: ja-JP
+Module Name: PSWinUtil
+ms.date: 01/01/2027
+PlatyPS schema version: 2024-05-01
+title: Install-WUPipx
+---
+
+# Install-WUPipx
+
+## SYNOPSIS
+
+既存のPythonのインストールにpipxをインストールする。
+
+## SYNTAX
+
+### __AllParameterSets
+
+```
+Install-WUPipx [[-Python] <string>] [-SkipPathUpdate] [-WhatIf] [-Confirm] [<CommonParameters>]
+```
+
+## DESCRIPTION
+
+既存のPythonのインストールにpipxをインストールする。
+
+## EXAMPLES
+
+### 例1
+
+```powershell
+Install-WUPipx
+```
+
+既存のPythonのインストールにpipxをインストールする。
+
+## PARAMETERS
+
+### -Confirm
+
+コマンドレットを実行する前に確認を求める。
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+DefaultValue: ''
+SupportsWildcards: false
+Aliases:
+- cf
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -Python
+
+Pythonランチャー又はPythonの実行可能ファイルを指定する。
+
+```yaml
+Type: System.String
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 0
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -SkipPathUpdate
+
+pipxのバイナリディレクトリをユーザーのPATHに追加しない。
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -WhatIf
+
+コマンドレットを実行した場合の動作を表示する。コマンドレットは実行しない。
+
+```yaml
+Type: System.Management.Automation.SwitchParameter
+DefaultValue: ''
+SupportsWildcards: false
+Aliases:
+- wi
+ParameterSets:
+- Name: (All)
+  Position: Named
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### CommonParameters
+
+このコマンドレットは、共通パラメーター-Debug、-ErrorAction、-ErrorVariable、-InformationAction、-InformationVariable、-OutBuffer、-OutVariable、-PipelineVariable、-ProgressAction、-Verbose、-WarningAction及び-WarningVariableをサポートする。詳細は、[about_CommonParameters](https://go.microsoft.com/fwlink/?LinkID=113216)に記載している。
+
+## INPUTS
+
+## OUTPUTS
+
+## NOTES
+
+## RELATED LINKS

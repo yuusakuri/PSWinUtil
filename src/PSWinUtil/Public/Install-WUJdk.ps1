@@ -1,28 +1,4 @@
 function Install-WUJdk {
-    <#
-    .SYNOPSIS
-    Installs Temurin JDK with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the EclipseAdoptium.Temurin.25.JDK package with an exact WinGet package ID match. Version selects an exact release. PackageId can select a different WinGet package for another release line.
-
-    .PARAMETER Version
-    Specifies the exact package version. The default is the latest offered by WinGet.
-
-    .PARAMETER PackageId
-    Specifies an exact WinGet package ID for another release line.
-
-    .EXAMPLE
-    Install-WUJdk
-
-    Installs Temurin JDK with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

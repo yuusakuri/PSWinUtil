@@ -1,25 +1,4 @@
 function New-WUCmdArgument {
-    <#
-    .SYNOPSIS
-    Creates a cmd.exe argument string for a Windows batch command.
-
-    .DESCRIPTION
-    Builds the complete cmd.exe argument string for running a .cmd or .bat file with supported argument values. Use the result with ProcessStartInfo.Arguments.
-
-    .PARAMETER CommandPath
-    Specifies the path of the batch command.
-
-    .PARAMETER ArgumentList
-    Specifies the values passed to the batch command.
-
-    .EXAMPLE
-    New-WUCmdArgument -CommandPath 'C:\Program Files\Tool\tool.cmd' -ArgumentList @('install', 'C:\Program Files\App')
-
-    Creates the cmd.exe arguments for the tool and its two values.
-
-    .OUTPUTS
-    System.String
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSUseShouldProcessForStateChangingFunctions',
         '',

@@ -1,22 +1,4 @@
 function Install-WUGimp {
-    <#
-    .SYNOPSIS
-    Installs Gimp with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the GIMP.GIMP.3 package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUGimp
-
-    Installs Gimp with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

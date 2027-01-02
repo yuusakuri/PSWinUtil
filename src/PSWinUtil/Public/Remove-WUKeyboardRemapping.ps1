@@ -1,33 +1,4 @@
 function Remove-WUKeyboardRemapping {
-    <#
-    .SYNOPSIS
-    Removes Windows keyboard scan code mappings.
-
-    .DESCRIPTION
-    Removes one source scan code mapping or the complete Scancode Map registry value. Other valid mappings are preserved. Windows must be restarted before the change affects keyboard input. The command does not start an elevated process.
-
-    .PARAMETER SourceScanCode
-    Specifies the source scan code mapping to remove.
-
-    .PARAMETER All
-    Removes the complete Scancode Map registry value.
-
-    .EXAMPLE
-    Remove-WUKeyboardRemapping -SourceScanCode 58
-
-    Removes the mapping for the Caps Lock scan code.
-
-    .EXAMPLE
-    Remove-WUKeyboardRemapping -All
-
-    Removes all keyboard scan code mappings.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

@@ -1,16 +1,4 @@
 function Enable-WUNodeCorepack {
-    <#
-    .SYNOPSIS
-    Enables Corepack package manager shims for Node.js.
-
-    .DESCRIPTION
-    Enables Corepack package manager shims for Node.js.
-
-    .EXAMPLE
-    Enable-WUNodeCorepack
-
-    Enables Corepack package manager shims for Node.js.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param()
 

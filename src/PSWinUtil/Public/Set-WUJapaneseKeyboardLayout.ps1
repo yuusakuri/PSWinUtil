@@ -1,30 +1,4 @@
 function Set-WUJapaneseKeyboardLayout {
-    <#
-    .SYNOPSIS
-    Sets the physical layout used with the Japanese Microsoft IME.
-
-    .DESCRIPTION
-    Replaces the current user language list with Japanese, configures the Japanese preload entry, and sets the Japanese keyboard layout and keyboard driver registry values for a US or Japanese physical keyboard. The command does not restart Windows. A restart is required. Physical key behavior, Microsoft IME input, and restoration still require verification on supported Windows 11 Home and Pro devices.
-
-    .PARAMETER Layout
-    Specifies US or Japanese.
-
-    .EXAMPLE
-    Set-WUJapaneseKeyboardLayout -Layout US
-
-    Configures the Japanese Microsoft IME for a US physical keyboard.
-
-    .EXAMPLE
-    Set-WUJapaneseKeyboardLayout -Layout Japanese
-
-    Configures the Japanese Microsoft IME for a Japanese physical keyboard.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    PSWinUtil.JapaneseKeyboardLayout
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     [OutputType('PSWinUtil.JapaneseKeyboardLayout')]
     param(

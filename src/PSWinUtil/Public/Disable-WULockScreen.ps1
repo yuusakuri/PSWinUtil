@@ -1,22 +1,4 @@
 function Disable-WULockScreen {
-    <#
-    .SYNOPSIS
-    Disables the lock screen.
-
-    .DESCRIPTION
-    Applies the Disable option for the lock screen. Registry changes are delegated to the registry property commands.
-
-    .EXAMPLE
-    Disable-WULockScreen
-
-    Disables the lock screen.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

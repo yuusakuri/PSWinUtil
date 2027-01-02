@@ -1,25 +1,4 @@
 function Install-WUAndroidBuildTool {
-    <#
-    .SYNOPSIS
-    Installs an Android SDK Build Tools package.
-
-    .DESCRIPTION
-    Installs the requested Build Tools package selected by the Android CLI in $env:ANDROID_HOME when its aapt2.exe is missing.
-
-    .PARAMETER Version
-    Specifies the three-part Android SDK Build Tools package version to install.
-
-    .EXAMPLE
-    Install-WUAndroidBuildTool -Version '36.0.0'
-
-    Installs Build Tools version 36.0.0 when it is missing.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Mandatory = $true)]

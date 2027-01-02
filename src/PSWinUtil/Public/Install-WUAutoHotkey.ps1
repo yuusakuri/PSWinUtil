@@ -1,22 +1,4 @@
 function Install-WUAutoHotkey {
-    <#
-    .SYNOPSIS
-    Installs AutoHotkey with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the AutoHotkey.AutoHotkey package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUAutoHotkey
-
-    Installs AutoHotkey with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

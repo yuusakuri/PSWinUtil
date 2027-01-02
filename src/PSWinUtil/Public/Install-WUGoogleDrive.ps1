@@ -1,22 +1,4 @@
 function Install-WUGoogleDrive {
-    <#
-    .SYNOPSIS
-    Installs Google Drive with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the Google.GoogleDrive package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUGoogleDrive
-
-    Installs Google Drive with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

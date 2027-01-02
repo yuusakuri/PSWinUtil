@@ -1,19 +1,4 @@
 function Invoke-WUGitBranchList {
-    <#
-    .SYNOPSIS
-    Lists local and remote-tracking Git branches.
-
-    .DESCRIPTION
-    Lists local and remote-tracking Git branches.
-
-    .PARAMETER Path
-    Specifies the working directory.
-
-    .EXAMPLE
-    Invoke-WUGitBranchList
-
-    Lists local and remote-tracking Git branches.
-    #>
     [CmdletBinding()]
     [OutputType([string])]
     param(

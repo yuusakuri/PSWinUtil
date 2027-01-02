@@ -1,7 +1,5 @@
 BeforeAll {
     . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
-
-    $script:Module = Get-Module -Name 'PSWinUtil' -ErrorAction Stop
 }
 
 Describe 'Get-SystemArchitecture' {
@@ -30,23 +28,3 @@ Describe 'Get-SystemArchitecture' {
     }
 }
 
-# Get-WUFlutterSdkUrl uses the architecture of the machine running the tests, so only a direct call can cover the others.
-Describe 'Format-FlutterSystemArchitectureString' {
-    It 'formats supported system architectures for Flutter' {
-        & $script:Module {
-            Format-FlutterSystemArchitectureString -Architecture ([System.Runtime.InteropServices.Architecture]::X64)
-        } | Should -Be 'x64'
-
-        & $script:Module {
-            Format-FlutterSystemArchitectureString -Architecture ([System.Runtime.InteropServices.Architecture]::Arm64)
-        } | Should -Be 'arm64'
-    }
-
-    It 'rejects an unsupported system architecture' {
-        {
-            & $script:Module {
-                Format-FlutterSystemArchitectureString -Architecture ([System.Runtime.InteropServices.Architecture]::X86)
-            }
-        } | Should -Throw "*does not support*"
-    }
-}

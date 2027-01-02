@@ -1,31 +1,4 @@
 function Set-WUKeyboardRemapping {
-    <#
-    .SYNOPSIS
-    Sets a Windows keyboard scan code mapping.
-
-    .DESCRIPTION
-    Adds or updates one source scan code mapping while preserving other valid mappings. A destination scan code of zero disables the source key. Windows must be restarted before the change affects keyboard input. The command does not start an elevated process.
-
-    .PARAMETER SourceScanCode
-    Specifies the nonzero source scan code.
-
-    .PARAMETER DestinationScanCode
-    Specifies the destination scan code. Zero disables the source key.
-
-    .PARAMETER PassThru
-    Returns the stored mapping.
-
-    .EXAMPLE
-    Set-WUKeyboardRemapping -SourceScanCode 58 -DestinationScanCode 29
-
-    Maps Caps Lock to Control and reports that a restart is required.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    PSWinUtil.KeyboardRemapping
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

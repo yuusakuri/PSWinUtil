@@ -1,25 +1,4 @@
 function Update-WUSshConfig {
-    <#
-    .SYNOPSIS
-    Updates a managed SSH client host entry.
-
-    .DESCRIPTION
-    Updates a managed SSH client host entry.
-
-    .PARAMETER HostAlias
-    Specifies one exact SSH host alias.
-
-    .PARAMETER Option
-    Specifies supported SSH client options as a hashtable.
-
-    .PARAMETER LiteralPath
-    Specifies a file system path without wildcard expansion.
-
-    .EXAMPLE
-    Update-WUSshConfig -HostAlias example -Option @{ HostName = 'example.com'; User = 'developer' }
-
-    Updates a managed SSH client host entry.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [Parameter(Mandatory = $true)]

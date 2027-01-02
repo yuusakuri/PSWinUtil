@@ -1,22 +1,4 @@
 function Get-WUVisualStudioCodeExtension {
-    <#
-    .SYNOPSIS
-    Lists installed Visual Studio Code extensions.
-
-    .DESCRIPTION
-    Lists installed Visual Studio Code extensions.
-
-    .PARAMETER ShowVersion
-    Includes the installed extension version.
-
-    .PARAMETER Insiders
-    Uses Visual Studio Code Insiders.
-
-    .EXAMPLE
-    Get-WUVisualStudioCodeExtension
-
-    Lists installed Visual Studio Code extensions.
-    #>
     [CmdletBinding()]
     [OutputType([string])]
     param(

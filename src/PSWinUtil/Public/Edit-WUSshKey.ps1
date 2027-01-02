@@ -1,44 +1,4 @@
 function Edit-WUSshKey {
-    <#
-    .SYNOPSIS
-    Changes an SSH key passphrase or comment.
-
-    .DESCRIPTION
-    Runs ssh-keygen.exe against an existing private key. Passphrase and comment changes use separate parameter sets. OpenSSH Client is not installed automatically.
-
-    .PARAMETER Path
-    Specifies the existing private key file path. Wildcards are supported when they resolve to exactly one file.
-
-    .PARAMETER LiteralPath
-    Specifies the existing private key file path without wildcard interpretation.
-
-    .PARAMETER NewPassphrase
-    Specifies the replacement passphrase. An empty string removes the passphrase.
-
-    .PARAMETER Comment
-    Specifies the replacement public key comment.
-
-    .PARAMETER CurrentPassphrase
-    Specifies the current passphrase. Use an empty string when the key has no passphrase.
-
-    .EXAMPLE
-    Edit-WUSshKey -Path '.\id_rsa' -CurrentPassphrase 'old value' -NewPassphrase 'new value'
-
-    Changes the private key passphrase and returns the key file.
-
-    .EXAMPLE
-    Edit-WUSshKey -Path '.\id_rsa' -CurrentPassphrase '' -Comment 'new comment' -WhatIf
-
-    Shows the comment change without running ssh-keygen.exe.
-
-    .EXAMPLE
-    Edit-WUSshKey -LiteralPath '.\missing-key' -CurrentPassphrase '' -Comment 'new comment'
-
-    Reports an error because the private key does not exist.
-
-    .OUTPUTS
-    System.IO.FileInfo
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSAvoidUsingPlainTextForPassword',
         '',

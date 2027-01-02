@@ -1,22 +1,4 @@
 function Install-WUVisualStudioCommunity {
-    <#
-    .SYNOPSIS
-    Installs Visual Studio Community with selected workloads.
-
-    .DESCRIPTION
-    Installs Visual Studio Community with selected workloads.
-
-    .PARAMETER Workload
-    Specifies Visual Studio workload identifiers.
-
-    .PARAMETER ConfigurationPath
-    Specifies an installer configuration file.
-
-    .EXAMPLE
-    Install-WUVisualStudioCommunity
-
-    Installs Visual Studio Community with selected workloads.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [ValidatePattern('^[a-zA-Z0-9][a-zA-Z0-9_.-]*$')]

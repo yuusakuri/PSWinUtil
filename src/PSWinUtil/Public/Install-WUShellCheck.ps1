@@ -1,22 +1,4 @@
 function Install-WUShellCheck {
-    <#
-    .SYNOPSIS
-    Installs Shell Check with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the koalaman.shellcheck package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUShellCheck
-
-    Installs Shell Check with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

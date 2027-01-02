@@ -1,22 +1,4 @@
 function Remove-WUJfrogConfig {
-    <#
-    .SYNOPSIS
-    Removes a specified JFrog CLI profile or all profiles.
-
-    .DESCRIPTION
-    Removes a specified JFrog CLI profile or all profiles.
-
-    .PARAMETER ServerId
-    Specifies the JFrog CLI server identifier.
-
-    .PARAMETER All
-    Selects every applicable item.
-
-    .EXAMPLE
-    Remove-WUJfrogConfig -ServerId example
-
-    Removes a specified JFrog CLI profile or all profiles.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'High')]
     param(
         [Parameter(Mandatory = $true, ParameterSetName = 'Id')]

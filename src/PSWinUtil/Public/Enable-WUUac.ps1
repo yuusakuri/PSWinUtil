@@ -1,22 +1,4 @@
 function Enable-WUUac {
-    <#
-    .SYNOPSIS
-    Enables User Account Control.
-
-    .DESCRIPTION
-    Applies the Enable option for User Account Control. Registry changes are delegated to the registry property commands.
-
-    .EXAMPLE
-    Enable-WUUac
-
-    Enables User Account Control.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

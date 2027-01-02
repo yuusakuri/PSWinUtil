@@ -1,22 +1,4 @@
 function Install-WUTortoiseSvn {
-    <#
-    .SYNOPSIS
-    Installs Tortoise Svn with Windows Package Manager.
-
-    .DESCRIPTION
-    Installs the TortoiseSVN.TortoiseSVN package with an exact WinGet package ID match.
-
-    .EXAMPLE
-    Install-WUTortoiseSvn
-
-    Installs Tortoise Svn with Windows Package Manager.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    None
-    #>
     [Diagnostics.CodeAnalysis.SuppressMessageAttribute(
         'PSShouldProcess',
         '',

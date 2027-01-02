@@ -1,36 +1,4 @@
 function Get-WUAndroidSystemImage {
-    <#
-    .SYNOPSIS
-    Gets available Android system image packages.
-
-    .DESCRIPTION
-    Gets stable Android system image packages reported by the Android SDK for the selected image tag, ABI, and optional API level.
-
-    .PARAMETER PlatformVersion
-    Specifies an Android API level to include.
-
-    .PARAMETER SystemImageTag
-    Specifies an image variant such as google_apis, google_apis_playstore, or default.
-
-    .PARAMETER Abi
-    Specifies a system image CPU ABI.
-
-    .EXAMPLE
-    Get-WUAndroidSystemImage
-
-    Lists stable system image packages available in the Android SDK.
-
-    .EXAMPLE
-    Get-WUAndroidSystemImage -PlatformVersion 35 -SystemImageTag google_apis -Abi x86_64
-
-    Lists stable x86_64 Google APIs images for Android API 35.
-
-    .INPUTS
-    None
-
-    .OUTPUTS
-    PSWinUtil.AndroidSystemImage
-    #>
     [CmdletBinding()]
     [OutputType([PSWinUtil.AndroidSystemImage])]
     param(

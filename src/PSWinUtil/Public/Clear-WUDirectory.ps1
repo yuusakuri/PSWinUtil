@@ -1,19 +1,4 @@
 function Clear-WUDirectory {
-    <#
-    .SYNOPSIS
-    Removes the contents of a directory.
-
-    .DESCRIPTION
-    Removes the contents of a directory.
-
-    .PARAMETER LiteralPath
-    Specifies a file system path without wildcard expansion.
-
-    .EXAMPLE
-    Clear-WUDirectory -LiteralPath '.\example.txt'
-
-    Removes the contents of a directory.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'High')]
     param(
         [Parameter(Mandatory = $true)]

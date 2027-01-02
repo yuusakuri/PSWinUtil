@@ -1,19 +1,4 @@
 function Invoke-WUGitCredentialManagerConfigure {
-    <#
-    .SYNOPSIS
-    Configures Git Credential Manager.
-
-    .DESCRIPTION
-    Configures Git Credential Manager.
-
-    .PARAMETER Path
-    Specifies the working directory.
-
-    .EXAMPLE
-    Invoke-WUGitCredentialManagerConfigure
-
-    Configures Git Credential Manager.
-    #>
     [CmdletBinding(SupportsShouldProcess = $true)]
     param(
         [ValidateNotNullOrEmpty()]
