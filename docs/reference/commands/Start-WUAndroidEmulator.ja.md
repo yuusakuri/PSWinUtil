@@ -20,13 +20,13 @@ title: Start-WUAndroidEmulator
 ### __AllParameterSets
 
 ```
-Start-WUAndroidEmulator [[-Name] <string[]>] [[-Port] <int>] [-NoWait] [-WhatIf] [-Confirm]
- [<CommonParameters>]
+Start-WUAndroidEmulator [[-Name] <string[]>] [[-Port] <int>] [[-TimeoutSeconds] <int>] [-NoWait]
+ [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
 
-PATHにemulator.exe及びadb.exeが必要である。重複しない利用可能なポートを割り当て、選択した仮想デバイスを起動する。Nameを省略した場合は、全てのローカルの仮想デバイスを起動する。既定では、選択した全てのデバイスがadbから利用できるようになるまで最大5分待ち、そのプロセスを返す。
+PATHにemulator.exe及びadb.exeが必要である。重複しない利用可能なポートを割り当て、選択した仮想デバイスを起動する。Nameを省略した場合は、全てのローカルの仮想デバイスを起動する。既定では、選択した全てのデバイスがadbから利用できるようになるまで最大TimeoutSeconds秒待ち、そのプロセスを返す。
 
 ## EXAMPLES
 
@@ -148,6 +148,27 @@ Aliases: []
 ParameterSets:
 - Name: (All)
   Position: 1
+  IsRequired: false
+  ValueFromPipeline: false
+  ValueFromPipelineByPropertyName: false
+  ValueFromRemainingArguments: false
+DontShow: false
+AcceptedValues: []
+HelpMessage: ''
+```
+
+### -TimeoutSeconds
+
+最大の待ち時間を秒単位で指定する。既定値は300である。
+
+```yaml
+Type: System.Int32
+DefaultValue: ''
+SupportsWildcards: false
+Aliases: []
+ParameterSets:
+- Name: (All)
+  Position: 2
   IsRequired: false
   ValueFromPipeline: false
   ValueFromPipelineByPropertyName: false

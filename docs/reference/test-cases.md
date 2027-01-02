@@ -232,13 +232,6 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | TC-070dec7a | Install-WUGit | does not install or refresh the process during WhatIf |  |
 | TC-eaeaeea8 | Install-WUGit | reports when Git is still unavailable after installation |  |
 
-#### [InstallNotoSansJp.Tests.ps1](../../tests/unit/InstallNotoSansJp.Tests.ps1)
-
-| ID | Target | Purpose | Inputs |
-| --- | --- | --- | --- |
-| TC-63562145 | Install-WUNotoSansJp | installs the pinned font under the registry name of earlier versions |  |
-| TC-f3525783 | Install-WUNotoSansJp | skips the installation under WhatIf |  |
-
 #### [InstallWaifu2xExtensionGui.Tests.ps1](../../tests/unit/InstallWaifu2xExtensionGui.Tests.ps1)
 
 | ID | Target | Purpose | Inputs |
@@ -274,14 +267,12 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 
 | ID | Target | Purpose | Inputs |
 | --- | --- | --- | --- |
-| TC-7ff57e50 | Japanese font installers | selects both Japanese Noto Sans Mono weights |  |
-| TC-524e691c | Japanese font installers | uses the Source Han Mono collection directly |  |
-| TC-b6ad0dc8 | Japanese font installers | registers Noto Serif JP under its family name |  |
-| TC-48d80262 | Japanese font installers | installs no font when &lt;Command&gt; runs with WhatIf | Command=Install-WUNotoSansJp<br>Command=Install-WUNotoSansMonoCjkJp<br>Command=Install-WUNotoSerifJp<br>Command=Install-WUSourceHanMono<br>Command=Install-WUMonaspace<br>Command=Install-WUCica<br>Command=Install-WUUdevGothic |
-| TC-b5d04574 | Japanese font installers | selects the five Monaspace variable fonts |  |
-| TC-f21a8b33 | Install-WUUserFontPackage | loads the font into the session, registers its path, and notifies apps |  |
-| TC-039e8638 | Install-WUUserFontPackage | uses a given display name for the registry entry |  |
-| TC-ab0fc878 | Install-WUUserFontPackage | unloads a loaded font before replacing its file |  |
+| TC-a287df99 | User font installers | installs &lt;Command&gt; under the registry names &lt;Registry&gt; | Archive=$false, Command=Install-WUNotoSansJp, Files=@(NotoSansJP.ttf), Registry=@(Noto Sans JP (TrueType))<br>Archive=$false, Command=Install-WUNotoSerifJp, Files=@(NotoSerifJP.ttf), Registry=@(Noto Serif JP (TrueType))<br>Archive=$false, Command=Install-WUSourceHanMono, Files=@(SourceHanMono.ttc), Registry=@(SourceHanMono (TrueType))<br>Archive=$true, Command=Install-WUNotoSansMonoCjkJp, Files=@(NotoSansMonoCJKjp-Regular.otf, NotoSansMonoCJKjp-Bold.otf), Registry=@(NotoSansMonoCJKjp Regular (OpenType), NotoSansMonoCJKjp Bold (OpenType))<br>Archive=$true, Command=Install-WUMonaspace, Files=@(Monaspace Neon Var.ttf, Monaspace Argon Var.ttf, Monaspace Xenon Var.ttf, Monaspace Radon Var.ttf, Monaspace Krypton Var.ttf), Registry=@(Monaspace Neon Var (TrueType), Monaspace Argon Var (TrueType), Monaspace Xenon Var (TrueType), Monaspace Radon Var (TrueType), Monaspace Krypton Var (TrueType))<br>Archive=$true, Command=Install-WUCica, Files=@(Cica-Regular.ttf, Cica-Bold.ttf, Cica-RegularItalic.ttf, Cica-BoldItalic.ttf), Registry=@(Cica Regular (TrueType), Cica Bold (TrueType), Cica RegularItalic (TrueType), Cica BoldItalic (TrueType))<br>Archive=$true, Command=Install-WUUdevGothic, Files=@(UDEVGothic-Regular.ttf, UDEVGothic-Bold.ttf, UDEVGothic-Italic.ttf, UDEVGothic-BoldItalic.ttf), Registry=@(UDEVGothic Regular (TrueType), UDEVGothic Bold (TrueType), UDEVGothic Italic (TrueType), UDEVGothic BoldItalic (TrueType)) |
+| TC-0cbc3bc5 | User font installers | installs no font when &lt;Command&gt; runs with WhatIf | Command=Install-WUNotoSansJp<br>Command=Install-WUNotoSansMonoCjkJp<br>Command=Install-WUNotoSerifJp<br>Command=Install-WUSourceHanMono<br>Command=Install-WUMonaspace<br>Command=Install-WUCica<br>Command=Install-WUUdevGothic |
+| TC-379923b4 | User font installers | rejects a download that fails SHA-256 verification without installing a font |  |
+| TC-a2820caf | User font installers | rejects an archive that lacks an expected font without installing any font |  |
+| TC-eb55164b | User font installers | unloads a loaded font before replacing its file |  |
+| TC-d7b04f29 | User font installers | leaves an unchanged font that is already registered as it is |  |
 
 #### [JavaExtraCaCertificate.Tests.ps1](../../tests/unit/JavaExtraCaCertificate.Tests.ps1)
 
@@ -377,9 +368,9 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | TC-06c6ccfd | Android virtual devices | completes current AVD names with case-insensitive prefix filtering |  |
 | TC-b2d6d2cb | Android virtual devices | returns every AVD name when completing an empty Name |  |
 | TC-5d576e24 | Android virtual devices | does not leak an emulator listing failure from the argument completer |  |
-| TC-f4e38502 | Wait-WUAndroidEmulator | starts every adb waiter before monitoring and does not query boot completion |  |
-| TC-dfaf3522 | Wait-WUAndroidEmulator | reports an emulator process that exits without stopping the emulator or adb waiter |  |
-| TC-a5ad7228 | Wait-WUAndroidEmulator | stops and joins only unfinished adb waiters when the group times out |  |
+| TC-00a241a6 | Start-WUAndroidEmulator waiting for adb | starts an adb waiter for every emulator before checking them and does not query boot completion |  |
+| TC-98ed13ff | Start-WUAndroidEmulator waiting for adb | reports an emulator that exits before adb finds it without stopping any process |  |
+| TC-5664b31e | Start-WUAndroidEmulator waiting for adb | stops and joins only the unfinished adb waiters when the wait times out |  |
 
 #### [NetworkAndIme.Tests.ps1](../../tests/unit/NetworkAndIme.Tests.ps1)
 
@@ -524,7 +515,6 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | --- | --- | --- | --- |
 | TC-3ce8ea20 | Get-SystemArchitecture | returns Arm64 when the environment reports Arm64 |  |
 | TC-c7e9a781 | Get-SystemArchitecture | returns the current operating system architecture |  |
-| TC-bfcb949c | Format-FlutterSystemArchitectureString | rejects an unsupported system architecture |  |
 
 #### [ToolConfiguration.Tests.ps1](../../tests/unit/ToolConfiguration.Tests.ps1)
 
@@ -575,20 +565,18 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | TC-892e81f7 | Format-WUUsbDisk | fails when no disk number is specified and no USB disk is connected |  |
 | TC-792ab994 | Format-WUUsbDisk | rejects the disk that contains the running Windows installation |  |
 | TC-0239e99d | Format-WUUsbDisk | erases nothing when previewing the format |  |
-| TC-42a83498 | New-WUBootableUsbDisk | formats the disk as FAT32 with the ISO label and copies the ISO content |  |
+| TC-172b1eed | New-WUBootableUsbDisk | formats the disk as FAT32 on MBR with the ISO label and copies the ISO content |  |
+| TC-788113bc | New-WUBootableUsbDisk | splits a Windows image that FAT32 cannot store instead of copying it |  |
+| TC-9847dae9 | New-WUBootableUsbDisk | rejects any other file that FAT32 cannot store before erasing the disk |  |
+| TC-1e5795a3 | New-WUBootableUsbDisk | rejects content that does not fit on the USB disk before erasing it |  |
+| TC-3f983ac5 | New-WUBootableUsbDisk | dismounts the image when copying fails |  |
+| TC-6342d65c | New-WUBootableUsbDisk | keeps the disk and dismounts the image when the ISO has no UEFI boot loader |  |
 | TC-2889175b | New-WUBootableUsbDisk | writes to the only connected USB disk when no disk number is specified |  |
 | TC-8d5878c9 | New-WUBootableUsbDisk | mounts nothing when no disk number is specified and several USB disks are connected |  |
 | TC-7f78922f | New-WUBootableUsbDisk | returns the written volume when requested |  |
-| TC-6342d65c | New-WUBootableUsbDisk | keeps the disk and dismounts the image when the ISO has no UEFI boot loader |  |
-| TC-3f983ac5 | New-WUBootableUsbDisk | dismounts the image when copying fails |  |
-| TC-d5cb2d86 | New-WUBootableUsbDisk | rejects content that does not fit on the USB disk |  |
 | TC-463aaef8 | New-WUBootableUsbDisk | rejects a file that is not an ISO image |  |
 | TC-362f4bb7 | New-WUBootableUsbDisk | rejects a disk that is not connected through USB |  |
 | TC-d16d10b1 | New-WUBootableUsbDisk | mounts and erases nothing when previewing the write |  |
-| TC-b4176d90 | Assert-WUIsoContent | accepts an oversized Windows image because it is split while copying |  |
-| TC-ccf9221b | Assert-WUIsoContent | rejects any other file that FAT32 cannot store |  |
-| TC-4fe93437 | Copy-WUIsoContent | copies files and directories with their relative paths |  |
-| TC-793ac9dc | Copy-WUIsoContent | splits a file that FAT32 cannot store instead of copying it |  |
 
 #### [UsbDiskImage.Tests.ps1](../../tests/unit/UsbDiskImage.Tests.ps1)
 
@@ -658,11 +646,22 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | ID | Target | Purpose | Inputs |
 | --- | --- | --- | --- |
 | TC-2d2d4ac1 | Windows Update commands | reports &lt;Expected&gt; when &lt;Available&gt; updates are available | Available=feature, Expected=$true<br>Available=only quality, Expected=$false |
-| TC-572850ea | Windows Update commands | places each exclusive update in its own batch without reordering |  |
+| TC-597f3345 | Windows Update commands | asks for an elevated session before searching for updates |  |
 | TC-fa8d2859 | Windows Update commands | does not search or install updates under WhatIf |  |
+| TC-2362faca | Install-WUWindowsUpdate | installs each exclusive update in its own batch without reordering |  |
+| TC-a29673a5 | Install-WUWindowsUpdate | stops after a batch that needs a restart and reports the rest as pending |  |
+| TC-361f786a | Install-WUWindowsUpdate | reports each update that fails to install |  |
 | TC-053aaa96 | USB file system read-only checks | uses a read-only check for &lt;FileSystem&gt; | FileSystem=FAT32<br>FileSystem=exFAT |
 
 ### Integration tests
+
+#### [AndroidEmulatorPort.Tests.ps1](../../tests/integration/AndroidEmulatorPort.Tests.ps1)
+
+| ID | Target | Purpose | Inputs |
+| --- | --- | --- | --- |
+| TC-cc6efd4c | Test-WUAndroidEmulatorPort against real listeners | reports a port as available when nothing listens on it or on its adb port |  |
+| TC-fa69b8ce | Test-WUAndroidEmulatorPort against real listeners | reports the console port of an emulator that adb lists as unavailable |  |
+| TC-04012fbf | Test-WUAndroidEmulatorPort against real listeners | reports a port as unavailable while a listener holds &lt;Held&gt; on &lt;Address&gt; | Address=IPv4 loopback, Held=the console port, Offset=0<br>Address=IPv4 loopback, Held=the adb port, Offset=1<br>Address=IPv6 loopback, Held=the console port, Offset=0 |
 
 #### [AndroidScreenshot.Tests.ps1](../../tests/integration/AndroidScreenshot.Tests.ps1)
 
@@ -712,7 +711,7 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | TC-f66e19e7 | Add-Content UTF-8 and LF default | converts existing Unicode content and appends UTF-8 with LF |  |
 | TC-8fd9a9ed | Add-Content UTF-8 and LF default | normalizes the written target after PassThru changes location when ExistingTarget is &lt;ExistingTarget&gt; | ExistingTarget=$true<br>ExistingTarget=$false |
 | TC-d84b02bf | Add-Content UTF-8 and LF default | appends to a read-only file with Force and restores its attributes |  |
-| TC-5b924464 | Content file attribute restoration | restores ReadOnly without replacing other current attributes |  |
+| TC-4eef5805 | Add-Content UTF-8 and LF default | restores ReadOnly and keeps the other attributes when a forced append fails |  |
 | TC-d06f0616 | Out-File UTF-8 and LF default | closes the file and restores ReadOnly when formatting initialization fails |  |
 | TC-09dbbf00 | Out-File UTF-8 and LF default | writes formatted text as UTF-8 without BOM and LF |  |
 | TC-7dd34070 | Out-File UTF-8 and LF default | writes a directly supplied InputObject |  |
@@ -896,6 +895,7 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | --- | --- | --- | --- |
 | TC-402748e7 | Get-WUFlutterSdkUrl | returns the current release for the selected channel and architecture |  |
 | TC-e18308bf | Get-WUFlutterSdkUrl | uses the &lt;Architecture&gt; archive on a machine that reports &lt;ProcessorArchitecture&gt; | Architecture=x64, Archive=stable/windows/flutter_windows_3.47.1-stable.zip, Channel=stable, ProcessorArchitecture=AMD64<br>Architecture=arm64, Archive=beta/windows/flutter_windows_3.48.0-0.1.pre-beta-arm64.zip, Channel=beta, ProcessorArchitecture=ARM64 |
+| TC-9bc52f8a | Get-WUFlutterSdkUrl | rejects a 32-bit Windows, which Flutter does not support |  |
 | TC-60e889e3 | Get-WUFlutterSdkUrl | applies the channel when selecting a specific version |  |
 | TC-93472ec5 | Get-WUFlutterSdkUrl | uses the newest matching architecture when the current hash has another architecture |  |
 | TC-1b9c8457 | Get-WUFlutterSdkUrl | treats a legacy release without architecture metadata as x64 |  |
@@ -1212,15 +1212,6 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 | TC-e00d8646 | Startup entry commands | rejects a directory as the startup executable path |  |
 | TC-d32a31ff | Startup entry commands | registers and unregisters a machine startup entry |  |
 
-#### [TcpPort.Tests.ps1](../../tests/integration/TcpPort.Tests.ps1)
-
-| ID | Target | Purpose | Inputs |
-| --- | --- | --- | --- |
-| TC-b08ef773 | Local TCP port binding integration | rejects port zero because it requests dynamic port allocation |  |
-| TC-b82e9d61 | Local TCP port binding integration | returns true for a port after its listener is released |  |
-| TC-b3cbd660 | Local TCP port binding integration | returns false while a real listener holds the requested port |  |
-| TC-662455d4 | Local TCP port binding integration | tests an IPv6 loopback endpoint independently |  |
-
 #### [Update-WUProcessEnvironment.Tests.ps1](../../tests/integration/Update-WUProcessEnvironment.Tests.ps1)
 
 | ID | Target | Purpose | Inputs |
@@ -1240,7 +1231,8 @@ Run each test case on its own. `.\dev.ps1 verify` runs the test cases except tho
 
 | ID | Target | Purpose | Inputs |
 | --- | --- | --- | --- |
-| TC-712cd0fe | User font resource | loads a font file into the Windows session and unloads it |  |
+| TC-8220a760 | User font installation in the Windows session | loads the installed font into the Windows session |  |
+| TC-be0d1a63 | User font installation in the Windows session | reports a file that Windows cannot load as a font and does not register it |  |
 
 #### [Waifu2xExtensionGui.NetworkIntegration.Tests.ps1](../../tests/integration/Waifu2xExtensionGui.NetworkIntegration.Tests.ps1)
 

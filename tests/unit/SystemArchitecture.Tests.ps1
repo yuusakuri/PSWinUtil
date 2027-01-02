@@ -1,7 +1,5 @@
 BeforeAll {
     . (Join-Path -Path $PSScriptRoot -ChildPath '../TestBootstrap.ps1')
-
-    $script:Module = Get-Module -Name 'PSWinUtil' -ErrorAction Stop
 }
 
 Describe 'Get-SystemArchitecture' {
@@ -30,13 +28,3 @@ Describe 'Get-SystemArchitecture' {
     }
 }
 
-# Only a 32-bit Windows reports the x86 architecture, so the rejection of x86 is tested directly.
-Describe 'Format-FlutterSystemArchitectureString' {
-    It 'rejects an unsupported system architecture' {
-        {
-            & $script:Module {
-                Format-FlutterSystemArchitectureString -Architecture ([System.Runtime.InteropServices.Architecture]::X86)
-            }
-        } | Should -Throw "*does not support*"
-    }
-}

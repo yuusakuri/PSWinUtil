@@ -16,6 +16,59 @@ BeforeAll {
         [System.IO.Directory]::CreateDirectory($directory) | Out-Null
         [System.IO.File]::WriteAllText($Path, $Content, [System.Text.UTF8Encoding]::new($false))
     }
+
+    function Write-TestSparseFile {
+        param(
+            [Parameter(Mandatory = $true)]
+            [string]$Path,
+
+            [Parameter(Mandatory = $true)]
+            [long]$Length
+        )
+
+        # A sparse file reports its full length without using that much disk space.
+        $directory = Split-Path -Path $Path -Parent
+        [System.IO.Directory]::CreateDirectory($directory) | Out-Null
+        [System.IO.File]::Create($Path).Dispose()
+        & fsutil.exe sparse setflag $Path | Out-Null
+        if ($LASTEXITCODE -ne 0) {
+            throw "fsutil could not mark the test file as sparse: $Path"
+        }
+        $stream = [System.IO.File]::Open($Path, [System.IO.FileMode]::Open, [System.IO.FileAccess]::ReadWrite)
+        try {
+            $stream.SetLength($Length)
+        } finally {
+            $stream.Dispose()
+        }
+    }
+
+    function Add-TestDriveMapping {
+        param(
+            [Parameter(Mandatory = $true)]
+            [string]$Path
+        )
+
+        # subst maps a free drive letter to a folder, so the test writes to a drive root as the command does.
+        $letter = [char[]](90..68) | ForEach-Object { [string]$_ } |
+            Where-Object { -not (Test-Path -LiteralPath "${_}:\") } |
+            Select-Object -First 1
+        [System.IO.Directory]::CreateDirectory($Path) | Out-Null
+        & subst.exe "${letter}:" $Path
+        if ($LASTEXITCODE -ne 0) {
+            throw "subst could not map drive $letter to the test folder."
+        }
+        $letter
+    }
+
+    function Dismount-TestDriveMapping {
+        param(
+            [string]$Letter
+        )
+
+        if ($Letter) {
+            & subst.exe "${Letter}:" /d | Out-Null
+        }
+    }
 }
 
 Describe 'Repair-WUUsbDisk' {
@@ -308,18 +361,38 @@ Describe 'Format-WUUsbDisk' {
 
 Describe 'New-WUBootableUsbDisk' {
     BeforeEach {
-        $script:ImagePath = Join-Path -Path $TestDrive -ChildPath 'image.iso'
-        $script:IsoRoot = Join-Path -Path $TestDrive -ChildPath ('iso' + [guid]::NewGuid().ToString('N'))
+        $testRoot = Join-Path -Path $TestDrive -ChildPath ([guid]::NewGuid().ToString('N'))
+        $script:ImagePath = Join-Path -Path $testRoot -ChildPath 'image.iso'
         Write-TestFile -Path $script:ImagePath
-        Write-TestFile -Path (Join-Path -Path $script:IsoRoot -ChildPath 'EFI\BOOT\bootx64.efi')
+        $script:IsoDriveLetter = Add-TestDriveMapping -Path (Join-Path -Path $testRoot -ChildPath 'iso')
+        $script:UsbDriveLetter = Add-TestDriveMapping -Path (Join-Path -Path $testRoot -ChildPath 'usb')
+        $script:IsoRoot = "$($script:IsoDriveLetter):\"
+        $script:UsbRoot = "$($script:UsbDriveLetter):\"
+        $script:DiskSize = 16GB
+        Write-TestFile -Path (Join-Path -Path $script:IsoRoot -ChildPath 'EFI\BOOT\bootx64.efi') -Content 'boot'
+        New-Item -Path (Join-Path -Path $script:IsoRoot -ChildPath 'empty') -ItemType Directory | Out-Null
 
+        # A fake USB disk that the storage commands partition and format, and a fake mount of the ISO image.
         Mock -CommandName Get-Disk -ModuleName PSWinUtil -MockWith {
             [pscustomobject]@{
                 Number = $Number | Select-Object -First 1
                 FriendlyName = 'Test Flash Drive'
                 BusType = 'USB'
-                Size = 16GB
+                PartitionStyle = 'GPT'
+                Size = $script:DiskSize
+                IsOffline = $false
+                IsReadOnly = $false
             }
+        }
+        Mock -CommandName Set-Disk -ModuleName PSWinUtil -MockWith { }
+        Mock -CommandName Clear-Disk -ModuleName PSWinUtil -MockWith { }
+        Mock -CommandName Initialize-Disk -ModuleName PSWinUtil -MockWith { }
+        Mock -CommandName New-Partition -ModuleName PSWinUtil -MockWith {
+            [pscustomobject]@{ DriveLetter = [char]$script:UsbDriveLetter }
+        }
+        Mock -CommandName Format-Volume -ModuleName PSWinUtil -MockWith { }
+        Mock -CommandName Get-Volume -ModuleName PSWinUtil -MockWith {
+            [pscustomobject]@{ DriveLetter = $DriveLetter }
         }
         Mock -CommandName Mount-DiskImage -ModuleName PSWinUtil -MockWith { }
         Mock -CommandName Dismount-DiskImage -ModuleName PSWinUtil -MockWith { }
@@ -329,44 +402,96 @@ Describe 'New-WUBootableUsbDisk' {
                 FileSystemLabel = 'Ubuntu-Server 24.04 LTS amd64'
             }
         }
-        Mock -CommandName Initialize-WUUsbDiskVolume -ModuleName PSWinUtil -MockWith { 'E' }
-        Mock -CommandName Copy-WUIsoContent -ModuleName PSWinUtil -MockWith { }
-        Mock -CommandName Get-Volume -ModuleName PSWinUtil -MockWith {
-            [pscustomobject]@{ DriveLetter = $DriveLetter }
+        # Splitting needs a real Windows image, so the split writes a placeholder part instead.
+        Mock -CommandName Split-WindowsImage -ModuleName PSWinUtil -MockWith {
+            [System.IO.File]::WriteAllText($SplitImagePath, 'part')
         }
     }
 
-    It 'formats the disk as FAT32 with the ISO label and copies the ISO content' {
+    AfterEach {
+        Dismount-TestDriveMapping -Letter $script:IsoDriveLetter
+        Dismount-TestDriveMapping -Letter $script:UsbDriveLetter
+    }
+
+    It 'formats the disk as FAT32 on MBR with the ISO label and copies the ISO content' {
         New-WUBootableUsbDisk -ImagePath $script:ImagePath -DiskNumber $script:UsbDiskNumber -Confirm:$false
 
-        Should -Invoke -CommandName Mount-DiskImage -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
+        Should -Invoke -CommandName Clear-Disk -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter { $Number -eq 9 }
+        Should -Invoke -CommandName Set-Disk -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter { $PartitionStyle -eq 'MBR' }
+        Should -Invoke -CommandName New-Partition -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter { "$MbrType" -eq 'FAT32' }
+        Should -Invoke -CommandName Format-Volume -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
+            $FileSystem -eq 'FAT32' -and $NewFileSystemLabel -ceq 'UBUNTU-SERV'
+        }
+        [System.IO.File]::ReadAllText((Join-Path -Path $script:UsbRoot -ChildPath 'EFI\BOOT\bootx64.efi')) | Should -BeExactly 'boot'
+        Join-Path -Path $script:UsbRoot -ChildPath 'empty' | Should -Exist
+        Should -Invoke -CommandName Dismount-DiskImage -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
             $ImagePath -eq $script:ImagePath
         }
-        Should -Invoke -CommandName Initialize-WUUsbDiskVolume -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
-            $DiskNumber -eq 9 -and $FileSystem -eq 'FAT32' -and $PartitionStyle -eq 'MBR' -and
-            $FileSystemLabel -ceq 'UBUNTU-SERV'
-        }
-        Should -Invoke -CommandName Copy-WUIsoContent -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
-            $SourceRoot -eq $script:IsoRoot -and $DestinationRoot -eq 'E:\'
-        }
+    }
+
+    It 'splits a Windows image that FAT32 cannot store instead of copying it' {
+        Write-TestSparseFile -Path (Join-Path -Path $script:IsoRoot -ChildPath 'sources\install.wim') -Length 5GB
+
+        New-WUBootableUsbDisk -ImagePath $script:ImagePath -DiskNumber $script:UsbDiskNumber -Confirm:$false
+
+        Join-Path -Path $script:UsbRoot -ChildPath 'sources\install.swm' | Should -Exist
+        Join-Path -Path $script:UsbRoot -ChildPath 'sources\install.wim' | Should -Not -Exist
+        Join-Path -Path $script:UsbRoot -ChildPath 'EFI\BOOT\bootx64.efi' | Should -Exist
+    }
+
+    It 'rejects any other file that FAT32 cannot store before erasing the disk' {
+        Write-TestSparseFile -Path (Join-Path -Path $script:IsoRoot -ChildPath 'casper\filesystem.squashfs') -Length 5GB
+
+        { New-WUBootableUsbDisk -ImagePath $script:ImagePath -DiskNumber $script:UsbDiskNumber -Confirm:$false } |
+            Should -Throw '*FAT32 cannot store*filesystem.squashfs*'
+
+        Should -Invoke -CommandName Clear-Disk -ModuleName PSWinUtil -Times 0 -Exactly
+        Should -Invoke -CommandName Dismount-DiskImage -ModuleName PSWinUtil -Times 1 -Exactly
+    }
+
+    It 'rejects content that does not fit on the USB disk before erasing it' {
+        $script:DiskSize = 3
+
+        { New-WUBootableUsbDisk -ImagePath $script:ImagePath -DiskNumber $script:UsbDiskNumber -Confirm:$false } |
+            Should -Throw '*needs 4 bytes*provides 3 bytes*'
+
+        Should -Invoke -CommandName Clear-Disk -ModuleName PSWinUtil -Times 0 -Exactly
+        Should -Invoke -CommandName Dismount-DiskImage -ModuleName PSWinUtil -Times 1 -Exactly
+    }
+
+    It 'dismounts the image when copying fails' {
+        Write-TestSparseFile -Path (Join-Path -Path $script:IsoRoot -ChildPath 'sources\install.wim') -Length 5GB
+        Mock -CommandName Split-WindowsImage -ModuleName PSWinUtil -MockWith { throw 'split failed' }
+
+        { New-WUBootableUsbDisk -ImagePath $script:ImagePath -DiskNumber $script:UsbDiskNumber -Confirm:$false } |
+            Should -Throw '*split failed*'
+
+        Should -Invoke -CommandName Dismount-DiskImage -ModuleName PSWinUtil -Times 1 -Exactly
+    }
+
+    It 'keeps the disk and dismounts the image when the ISO has no UEFI boot loader' {
+        Remove-Item -LiteralPath (Join-Path -Path $script:IsoRoot -ChildPath 'EFI') -Recurse -Force
+
+        { New-WUBootableUsbDisk -ImagePath $script:ImagePath -DiskNumber $script:UsbDiskNumber -Confirm:$false } |
+            Should -Throw '*no UEFI boot loader*'
+
+        Should -Invoke -CommandName Clear-Disk -ModuleName PSWinUtil -Times 0 -Exactly
         Should -Invoke -CommandName Dismount-DiskImage -ModuleName PSWinUtil -Times 1 -Exactly
     }
 
     It 'writes to the only connected USB disk when no disk number is specified' {
-        Mock -CommandName Get-Disk -ModuleName PSWinUtil -MockWith {
+        Mock -CommandName Get-Disk -ModuleName PSWinUtil -ParameterFilter { -not $PesterBoundParameters.ContainsKey('Number') } -MockWith {
             [pscustomobject]@{ Number = 8; FriendlyName = 'Internal Disk'; BusType = 'SATA'; Size = 512GB }
-            [pscustomobject]@{ Number = 9; FriendlyName = 'Test Flash Drive'; BusType = 'USB'; Size = 16GB }
+            [pscustomobject]@{ Number = 9; FriendlyName = 'Test Flash Drive'; BusType = 'USB'; Size = 16GB; PartitionStyle = 'GPT' }
         }
 
         New-WUBootableUsbDisk -ImagePath $script:ImagePath -Confirm:$false
 
-        Should -Invoke -CommandName Initialize-WUUsbDiskVolume -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
-            $DiskNumber -eq 9
-        }
+        Should -Invoke -CommandName Clear-Disk -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter { $Number -eq 9 }
     }
 
     It 'mounts nothing when no disk number is specified and several USB disks are connected' {
-        Mock -CommandName Get-Disk -ModuleName PSWinUtil -MockWith {
+        Mock -CommandName Get-Disk -ModuleName PSWinUtil -ParameterFilter { -not $PesterBoundParameters.ContainsKey('Number') } -MockWith {
             [pscustomobject]@{ Number = 7; FriendlyName = 'Backup Drive'; BusType = 'USB'; Size = 1TB }
             [pscustomobject]@{ Number = 9; FriendlyName = 'Test Flash Drive'; BusType = 'USB'; Size = 16GB }
         }
@@ -378,52 +503,9 @@ Describe 'New-WUBootableUsbDisk' {
     }
 
     It 'returns the written volume when requested' {
-        $writeParameters = @{
-            ImagePath = $script:ImagePath
-            DiskNumber = $script:UsbDiskNumber
-            PassThru = $true
-            Confirm = $false
-        }
-        $volume = New-WUBootableUsbDisk @writeParameters
+        $volume = New-WUBootableUsbDisk -ImagePath $script:ImagePath -DiskNumber $script:UsbDiskNumber -PassThru -Confirm:$false
 
-        $volume.DriveLetter | Should -Be 'E'
-    }
-
-    It 'keeps the disk and dismounts the image when the ISO has no UEFI boot loader' {
-        Remove-Item -LiteralPath (Join-Path -Path $script:IsoRoot -ChildPath 'EFI') -Recurse -Force
-
-        { New-WUBootableUsbDisk -ImagePath $script:ImagePath -DiskNumber $script:UsbDiskNumber -Confirm:$false } |
-            Should -Throw '*no UEFI boot loader*'
-
-        Should -Invoke -CommandName Initialize-WUUsbDiskVolume -ModuleName PSWinUtil -Times 0 -Exactly
-        Should -Invoke -CommandName Dismount-DiskImage -ModuleName PSWinUtil -Times 1 -Exactly
-    }
-
-    It 'dismounts the image when copying fails' {
-        Mock -CommandName Copy-WUIsoContent -ModuleName PSWinUtil -MockWith { throw 'copy failed' }
-
-        { New-WUBootableUsbDisk -ImagePath $script:ImagePath -DiskNumber $script:UsbDiskNumber -Confirm:$false } |
-            Should -Throw '*copy failed*'
-
-        Should -Invoke -CommandName Dismount-DiskImage -ModuleName PSWinUtil -Times 1 -Exactly
-    }
-
-    It 'rejects content that does not fit on the USB disk' {
-        Mock -CommandName Get-Disk -ModuleName PSWinUtil -MockWith {
-            [pscustomobject]@{
-                Number = $Number | Select-Object -First 1
-                FriendlyName = 'Small Flash Drive'
-                BusType = 'USB'
-                Size = 3
-            }
-        }
-        Write-TestFile -Path (Join-Path -Path $script:IsoRoot -ChildPath 'EFI\BOOT\bootx64.efi') -Content 'boot'
-
-        { New-WUBootableUsbDisk -ImagePath $script:ImagePath -DiskNumber $script:UsbDiskNumber -Confirm:$false } |
-            Should -Throw '*needs 4 bytes*provides 3 bytes*'
-
-        Should -Invoke -CommandName Initialize-WUUsbDiskVolume -ModuleName PSWinUtil -Times 0 -Exactly
-        Should -Invoke -CommandName Dismount-DiskImage -ModuleName PSWinUtil -Times 1 -Exactly
+        "$($volume.DriveLetter)" | Should -Be $script:UsbDriveLetter
     }
 
     It 'rejects a file that is not an ISO image' {
@@ -455,74 +537,6 @@ Describe 'New-WUBootableUsbDisk' {
         New-WUBootableUsbDisk -ImagePath $script:ImagePath -DiskNumber $script:UsbDiskNumber -WhatIf
 
         Should -Invoke -CommandName Mount-DiskImage -ModuleName PSWinUtil -Times 0 -Exactly
-        Should -Invoke -CommandName Initialize-WUUsbDiskVolume -ModuleName PSWinUtil -Times 0 -Exactly
-    }
-}
-
-# The FAT32 file size limit is 4 GB, so the size checks are tested directly with a smaller limit instead of a 4 GB file.
-Describe 'Assert-WUIsoContent' {
-    BeforeEach {
-        $script:IsoRoot = Join-Path -Path $TestDrive -ChildPath ('iso' + [guid]::NewGuid().ToString('N'))
-        Write-TestFile -Path (Join-Path -Path $script:IsoRoot -ChildPath 'EFI\BOOT\bootx64.efi') -Content 'boot'
-    }
-
-    It 'accepts an oversized Windows image because it is split while copying' {
-        Write-TestFile -Path (Join-Path -Path $script:IsoRoot -ChildPath 'sources\install.wim') -Content ('x' * 64)
-
-        {
-            InModuleScope -ModuleName PSWinUtil -Parameters @{ IsoRoot = $script:IsoRoot } {
-                Assert-WUIsoContent -SourceRoot $IsoRoot -Capacity 1MB -MaximumFileLength 16
-            }
-        } | Should -Not -Throw
-    }
-
-    It 'rejects any other file that FAT32 cannot store' {
-        Write-TestFile -Path (Join-Path -Path $script:IsoRoot -ChildPath 'casper\filesystem.squashfs') -Content ('x' * 64)
-
-        {
-            InModuleScope -ModuleName PSWinUtil -Parameters @{ IsoRoot = $script:IsoRoot } {
-                Assert-WUIsoContent -SourceRoot $IsoRoot -Capacity 1MB -MaximumFileLength 16
-            }
-        } | Should -Throw '*FAT32 cannot store*filesystem.squashfs*'
-    }
-}
-
-# New-WUBootableUsbDisk needs a real USB disk and ISO image, so the copy step is tested directly.
-Describe 'Copy-WUIsoContent' {
-    BeforeEach {
-        $testRoot = Join-Path -Path $TestDrive -ChildPath ([guid]::NewGuid().ToString('N'))
-        $script:IsoRoot = Join-Path -Path $testRoot -ChildPath 'iso'
-        $script:UsbRoot = Join-Path -Path $testRoot -ChildPath 'usb'
-        Write-TestFile -Path (Join-Path -Path $script:IsoRoot -ChildPath 'EFI\BOOT\bootx64.efi') -Content 'boot'
-        Write-TestFile -Path (Join-Path -Path $script:IsoRoot -ChildPath 'sources\install.wim') -Content ('x' * 64)
-        New-Item -Path (Join-Path -Path $script:IsoRoot -ChildPath 'empty') -ItemType Directory | Out-Null
-        New-Item -Path $script:UsbRoot -ItemType Directory | Out-Null
-        Mock -CommandName Split-WindowsImage -ModuleName PSWinUtil -MockWith { }
-    }
-
-    It 'copies files and directories with their relative paths' {
-        InModuleScope -ModuleName PSWinUtil -Parameters @{ IsoRoot = $script:IsoRoot; UsbRoot = $script:UsbRoot } {
-            Copy-WUIsoContent -SourceRoot $IsoRoot -DestinationRoot $UsbRoot
-        }
-
-        $bootLoaderPath = Join-Path -Path $script:UsbRoot -ChildPath 'EFI\BOOT\bootx64.efi'
-        [System.IO.File]::ReadAllText($bootLoaderPath) | Should -BeExactly 'boot'
-        Join-Path -Path $script:UsbRoot -ChildPath 'sources\install.wim' | Should -Exist
-        Join-Path -Path $script:UsbRoot -ChildPath 'empty' | Should -Exist
-        Should -Invoke -CommandName Split-WindowsImage -ModuleName PSWinUtil -Times 0 -Exactly
-    }
-
-    It 'splits a file that FAT32 cannot store instead of copying it' {
-        InModuleScope -ModuleName PSWinUtil -Parameters @{ IsoRoot = $script:IsoRoot; UsbRoot = $script:UsbRoot } {
-            Copy-WUIsoContent -SourceRoot $IsoRoot -DestinationRoot $UsbRoot -MaximumFileLength 16
-        }
-
-        $expectedImagePath = Join-Path -Path $script:IsoRoot -ChildPath 'sources\install.wim'
-        $expectedSplitPath = Join-Path -Path $script:UsbRoot -ChildPath 'sources\install.swm'
-        Should -Invoke -CommandName Split-WindowsImage -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
-            $ImagePath -eq $expectedImagePath -and $SplitImagePath -eq $expectedSplitPath
-        }
-        Join-Path -Path $script:UsbRoot -ChildPath 'sources\install.wim' | Should -Not -Exist
-        Join-Path -Path $script:UsbRoot -ChildPath 'EFI\BOOT\bootx64.efi' | Should -Exist
+        Should -Invoke -CommandName Clear-Disk -ModuleName PSWinUtil -Times 0 -Exactly
     }
 }

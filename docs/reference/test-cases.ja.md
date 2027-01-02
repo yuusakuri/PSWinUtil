@@ -232,13 +232,6 @@
 | TC-070dec7a | Install-WUGit | WhatIfの間は、インストールもプロセスの更新もしない |  |
 | TC-eaeaeea8 | Install-WUGit | インストールの後もGitが使えないときは報告する |  |
 
-#### [InstallNotoSansJp.Tests.ps1](../../tests/unit/InstallNotoSansJp.Tests.ps1)
-
-| ID | 対象 | 目的 | 入力 |
-| --- | --- | --- | --- |
-| TC-63562145 | Install-WUNotoSansJp | 固定したバージョンのフォントを、以前のバージョンのレジストリの名前でインストールする |  |
-| TC-f3525783 | Install-WUNotoSansJp | WhatIfではインストールを飛ばす |  |
-
 #### [InstallWaifu2xExtensionGui.Tests.ps1](../../tests/unit/InstallWaifu2xExtensionGui.Tests.ps1)
 
 | ID | 対象 | 目的 | 入力 |
@@ -274,14 +267,12 @@
 
 | ID | 対象 | 目的 | 入力 |
 | --- | --- | --- | --- |
-| TC-7ff57e50 | 日本語フォントのインストーラー | 日本語のNoto Sans Monoの両方の太さを選ぶ |  |
-| TC-524e691c | 日本語フォントのインストーラー | Source Han Monoのコレクションを直接使う |  |
-| TC-b6ad0dc8 | 日本語フォントのインストーラー | Noto Serif JPをファミリー名で登録する |  |
-| TC-48d80262 | 日本語フォントのインストーラー | &lt;Command&gt;をWhatIfで実行したときは、フォントをインストールしない | Command=Install-WUNotoSansJp<br>Command=Install-WUNotoSansMonoCjkJp<br>Command=Install-WUNotoSerifJp<br>Command=Install-WUSourceHanMono<br>Command=Install-WUMonaspace<br>Command=Install-WUCica<br>Command=Install-WUUdevGothic |
-| TC-b5d04574 | 日本語フォントのインストーラー | Monaspaceの5個の可変フォントを選ぶ |  |
-| TC-f21a8b33 | Install-WUUserFontPackage | フォントをセッションに読み込み、そのパスを登録し、アプリに通知する |  |
-| TC-039e8638 | Install-WUUserFontPackage | レジストリの項目に、指定した表示名を使う |  |
-| TC-ab0fc878 | Install-WUUserFontPackage | ファイルを置き換える前に、読み込んだフォントを解放する |  |
+| TC-a287df99 | ユーザーフォントのインストーラー | &lt;Command&gt;をレジストリ名&lt;Registry&gt;でインストールする | Archive=$false, Command=Install-WUNotoSansJp, Files=@(NotoSansJP.ttf), Registry=@(Noto Sans JP (TrueType))<br>Archive=$false, Command=Install-WUNotoSerifJp, Files=@(NotoSerifJP.ttf), Registry=@(Noto Serif JP (TrueType))<br>Archive=$false, Command=Install-WUSourceHanMono, Files=@(SourceHanMono.ttc), Registry=@(SourceHanMono (TrueType))<br>Archive=$true, Command=Install-WUNotoSansMonoCjkJp, Files=@(NotoSansMonoCJKjp-Regular.otf, NotoSansMonoCJKjp-Bold.otf), Registry=@(NotoSansMonoCJKjp Regular (OpenType), NotoSansMonoCJKjp Bold (OpenType))<br>Archive=$true, Command=Install-WUMonaspace, Files=@(Monaspace Neon Var.ttf, Monaspace Argon Var.ttf, Monaspace Xenon Var.ttf, Monaspace Radon Var.ttf, Monaspace Krypton Var.ttf), Registry=@(Monaspace Neon Var (TrueType), Monaspace Argon Var (TrueType), Monaspace Xenon Var (TrueType), Monaspace Radon Var (TrueType), Monaspace Krypton Var (TrueType))<br>Archive=$true, Command=Install-WUCica, Files=@(Cica-Regular.ttf, Cica-Bold.ttf, Cica-RegularItalic.ttf, Cica-BoldItalic.ttf), Registry=@(Cica Regular (TrueType), Cica Bold (TrueType), Cica RegularItalic (TrueType), Cica BoldItalic (TrueType))<br>Archive=$true, Command=Install-WUUdevGothic, Files=@(UDEVGothic-Regular.ttf, UDEVGothic-Bold.ttf, UDEVGothic-Italic.ttf, UDEVGothic-BoldItalic.ttf), Registry=@(UDEVGothic Regular (TrueType), UDEVGothic Bold (TrueType), UDEVGothic Italic (TrueType), UDEVGothic BoldItalic (TrueType)) |
+| TC-0cbc3bc5 | ユーザーフォントのインストーラー | &lt;Command&gt;をWhatIfで実行したときは、フォントをインストールしない | Command=Install-WUNotoSansJp<br>Command=Install-WUNotoSansMonoCjkJp<br>Command=Install-WUNotoSerifJp<br>Command=Install-WUSourceHanMono<br>Command=Install-WUMonaspace<br>Command=Install-WUCica<br>Command=Install-WUUdevGothic |
+| TC-379923b4 | ユーザーフォントのインストーラー | SHA-256の検証に失敗したダウンロードを、フォントをインストールせずに拒否する |  |
+| TC-a2820caf | ユーザーフォントのインストーラー | 必要なフォントがないアーカイブを、どのフォントもインストールせずに拒否する |  |
+| TC-eb55164b | ユーザーフォントのインストーラー | ファイルを置き換える前に、読み込んだフォントを解放する |  |
+| TC-d7b04f29 | ユーザーフォントのインストーラー | 変更がなく登録済みのフォントは、そのままにする |  |
 
 #### [JavaExtraCaCertificate.Tests.ps1](../../tests/unit/JavaExtraCaCertificate.Tests.ps1)
 
@@ -377,9 +368,9 @@
 | TC-06c6ccfd | Androidの仮想デバイス | 現在のAVDの名前を、大文字と小文字を区別しない前方一致で補完する |  |
 | TC-b2d6d2cb | Androidの仮想デバイス | 空のNameを補完するときは、全てのAVDの名前を返す |  |
 | TC-5d576e24 | Androidの仮想デバイス | エミュレーターの一覧の取得の失敗を、引数の補完から漏らさない |  |
-| TC-f4e38502 | Wait-WUAndroidEmulator | 監視の前に全てのadbの待機処理を開始し、起動の完了を照会しない |  |
-| TC-dfaf3522 | Wait-WUAndroidEmulator | エミュレーター及びadbの待機処理を止めずに、終了したエミュレーターのプロセスを報告する |  |
-| TC-a5ad7228 | Wait-WUAndroidEmulator | グループがタイムアウトしたときは、終わっていないadbの待機処理だけを止めて待つ |  |
+| TC-00a241a6 | Start-WUAndroidEmulatorのadbの待機 | 確認する前に全てのエミュレーターのadbの待機を開始し、起動の完了は問い合わせない |  |
+| TC-98ed13ff | Start-WUAndroidEmulatorのadbの待機 | adbが見つける前に終了したエミュレーターを報告し、どのプロセスも停止しない |  |
+| TC-5664b31e | Start-WUAndroidEmulatorのadbの待機 | 待機がタイムアウトしたときは、終わっていないadbの待機だけを停止し、終了を待つ |  |
 
 #### [NetworkAndIme.Tests.ps1](../../tests/unit/NetworkAndIme.Tests.ps1)
 
@@ -524,7 +515,6 @@
 | --- | --- | --- | --- |
 | TC-3ce8ea20 | Get-SystemArchitecture | 環境がArm64を報告したときは、Arm64を返す |  |
 | TC-c7e9a781 | Get-SystemArchitecture | 現在のオペレーティングシステムのアーキテクチャーを返す |  |
-| TC-bfcb949c | Format-FlutterSystemArchitectureString | サポートしないシステムのアーキテクチャーを拒否する |  |
 
 #### [ToolConfiguration.Tests.ps1](../../tests/unit/ToolConfiguration.Tests.ps1)
 
@@ -575,20 +565,18 @@
 | TC-892e81f7 | Format-WUUsbDisk | ディスク番号を指定せず、USBディスクも接続していないときは失敗する |  |
 | TC-792ab994 | Format-WUUsbDisk | 実行中のWindowsのインストールを含むディスクを拒否する |  |
 | TC-0239e99d | Format-WUUsbDisk | フォーマットのプレビューでは何も消去しない |  |
-| TC-42a83498 | New-WUBootableUsbDisk | ディスクをISOのラベルのFAT32でフォーマットし、ISOの内容をコピーする |  |
+| TC-172b1eed | New-WUBootableUsbDisk | ディスクをISOのラベルでMBRのFAT32にフォーマットし、ISOの内容をコピーする |  |
+| TC-788113bc | New-WUBootableUsbDisk | FAT32に保存できないWindowsのイメージは、コピーせずに分割する |  |
+| TC-9847dae9 | New-WUBootableUsbDisk | FAT32に保存できないほかのファイルは、ディスクを消去する前に拒否する |  |
+| TC-1e5795a3 | New-WUBootableUsbDisk | USBディスクに収まらない内容は、消去する前に拒否する |  |
+| TC-3f983ac5 | New-WUBootableUsbDisk | コピーに失敗したときはイメージをマウント解除する |  |
+| TC-6342d65c | New-WUBootableUsbDisk | ISOにUEFIのブートローダーがないときは、ディスクを残し、イメージをマウント解除する |  |
 | TC-2889175b | New-WUBootableUsbDisk | ディスク番号を指定しないときは、接続している唯一のUSBディスクに書き込む |  |
 | TC-8d5878c9 | New-WUBootableUsbDisk | ディスク番号を指定せず、複数のUSBディスクを接続しているときは、何もマウントしない |  |
 | TC-7f78922f | New-WUBootableUsbDisk | 要求したときは、書き込んだボリュームを返す |  |
-| TC-6342d65c | New-WUBootableUsbDisk | ISOにUEFIのブートローダーがないときは、ディスクを残し、イメージをマウント解除する |  |
-| TC-3f983ac5 | New-WUBootableUsbDisk | コピーに失敗したときはイメージをマウント解除する |  |
-| TC-d5cb2d86 | New-WUBootableUsbDisk | USBディスクに収まらない内容を拒否する |  |
 | TC-463aaef8 | New-WUBootableUsbDisk | ISOイメージでないファイルを拒否する |  |
 | TC-362f4bb7 | New-WUBootableUsbDisk | USBで接続していないディスクを拒否する |  |
 | TC-d16d10b1 | New-WUBootableUsbDisk | 書き込みのプレビューでは、何もマウントせず、消去しない |  |
-| TC-b4176d90 | Assert-WUIsoContent | コピー時に分割するので、大きすぎるWindowsイメージを受け付ける |  |
-| TC-ccf9221b | Assert-WUIsoContent | FAT32が保存できないほかのファイルを拒否する |  |
-| TC-4fe93437 | Copy-WUIsoContent | ファイルとディレクトリを相対パスごとコピーする |  |
-| TC-793ac9dc | Copy-WUIsoContent | FAT32が保存できないファイルは、コピーせずに分割する |  |
 
 #### [UsbDiskImage.Tests.ps1](../../tests/unit/UsbDiskImage.Tests.ps1)
 
@@ -658,11 +646,22 @@
 | ID | 対象 | 目的 | 入力 |
 | --- | --- | --- | --- |
 | TC-2d2d4ac1 | Windows Updateのコマンド | &lt;Available&gt;の更新があるときは、&lt;Expected&gt;を報告する | Available=feature, Expected=$true<br>Available=only quality, Expected=$false |
-| TC-572850ea | Windows Updateのコマンド | 排他的な更新を、順序を変えずにそれぞれのバッチに入れる |  |
+| TC-597f3345 | Windows Updateのコマンド | 更新を検索する前に、管理者のセッションを求める |  |
 | TC-fa8d2859 | Windows Updateのコマンド | WhatIfでは、更新を検索せず、インストールしない |  |
+| TC-2362faca | Install-WUWindowsUpdate | 単独でインストールする更新は、順序を変えずにそれぞれ別のバッチでインストールする |  |
+| TC-a29673a5 | Install-WUWindowsUpdate | 再起動が必要なバッチの後で止め、残りを保留中として報告する |  |
+| TC-361f786a | Install-WUWindowsUpdate | インストールに失敗した更新をそれぞれ報告する |  |
 | TC-053aaa96 | USBのファイルシステムの読み取り専用の確認 | &lt;FileSystem&gt;には読み取り専用の確認を使う | FileSystem=FAT32<br>FileSystem=exFAT |
 
 ### 統合テスト
+
+#### [AndroidEmulatorPort.Tests.ps1](../../tests/integration/AndroidEmulatorPort.Tests.ps1)
+
+| ID | 対象 | 目的 | 入力 |
+| --- | --- | --- | --- |
+| TC-cc6efd4c | 実際のリスナーに対するTest-WUAndroidEmulatorPort | ポートとそのadbのポートで何も待ち受けていないときは、利用できると報告する |  |
+| TC-fa69b8ce | 実際のリスナーに対するTest-WUAndroidEmulatorPort | adbが一覧に表示するエミュレーターのコンソールポートは、利用できないと報告する |  |
+| TC-04012fbf | 実際のリスナーに対するTest-WUAndroidEmulatorPort | &lt;Address&gt;でリスナーが&lt;Held&gt;を使っている間は、利用できないと報告する | Address=IPv4 loopback, Held=the console port, Offset=0<br>Address=IPv4 loopback, Held=the adb port, Offset=1<br>Address=IPv6 loopback, Held=the console port, Offset=0 |
 
 #### [AndroidScreenshot.Tests.ps1](../../tests/integration/AndroidScreenshot.Tests.ps1)
 
@@ -712,7 +711,7 @@
 | TC-f66e19e7 | Add-Contentの既定のUTF-8とLF | 既存のUnicodeの内容を変換し、UTF-8とLFで追記する |  |
 | TC-8fd9a9ed | Add-Contentの既定のUTF-8とLF | ExistingTargetが&lt;ExistingTarget&gt;のとき、PassThruが場所を変えた後に、書き込んだ対象を正規化する | ExistingTarget=$true<br>ExistingTarget=$false |
 | TC-d84b02bf | Add-Contentの既定のUTF-8とLF | Forceで読み取り専用のファイルに追記し、その属性を戻す |  |
-| TC-5b924464 | コンテンツのファイル属性の復元 | 現在のほかの属性を置き換えずに、ReadOnlyを戻す |  |
+| TC-4eef5805 | Add-Contentの既定のUTF-8とLF | 強制的な追記に失敗したときは、ReadOnlyを戻し、ほかの属性を残す |  |
 | TC-d06f0616 | Out-Fileの既定のUTF-8とLF | 書式の初期化に失敗したときは、ファイルを閉じてReadOnlyを戻す |  |
 | TC-09dbbf00 | Out-Fileの既定のUTF-8とLF | 書式化した文字列をBOMのないUTF-8とLFで書き込む |  |
 | TC-7dd34070 | Out-Fileの既定のUTF-8とLF | 直接渡したInputObjectを書き込む |  |
@@ -896,6 +895,7 @@
 | --- | --- | --- | --- |
 | TC-402748e7 | Get-WUFlutterSdkUrl | 選んだチャネルとアーキテクチャーの現在のリリースを返す |  |
 | TC-e18308bf | Get-WUFlutterSdkUrl | &lt;ProcessorArchitecture&gt;を報告するコンピューターでは、&lt;Architecture&gt;のアーカイブを使う | Architecture=x64, Archive=stable/windows/flutter_windows_3.47.1-stable.zip, Channel=stable, ProcessorArchitecture=AMD64<br>Architecture=arm64, Archive=beta/windows/flutter_windows_3.48.0-0.1.pre-beta-arm64.zip, Channel=beta, ProcessorArchitecture=ARM64 |
+| TC-9bc52f8a | Get-WUFlutterSdkUrl | Flutterが対応していない32ビットのWindowsを拒否する |  |
 | TC-60e889e3 | Get-WUFlutterSdkUrl | 特定のバージョンを選ぶときにチャネルを適用する |  |
 | TC-93472ec5 | Get-WUFlutterSdkUrl | 現在のハッシュが別のアーキテクチャーのときは、一致するアーキテクチャーの最新のものを使う |  |
 | TC-1b9c8457 | Get-WUFlutterSdkUrl | アーキテクチャーのメタデータのない古いリリースを、x64として扱う |  |
@@ -1212,15 +1212,6 @@
 | TC-e00d8646 | スタートアップ項目のコマンド | スタートアップの実行ファイルのパスとしてのディレクトリを拒否する |  |
 | TC-d32a31ff | スタートアップ項目のコマンド | コンピューターのスタートアップ項目を登録し、登録解除する |  |
 
-#### [TcpPort.Tests.ps1](../../tests/integration/TcpPort.Tests.ps1)
-
-| ID | 対象 | 目的 | 入力 |
-| --- | --- | --- | --- |
-| TC-b08ef773 | ローカルのTCPポートのバインドの統合 | 動的なポートの割り当てを要求するので、ポート0を拒否する |  |
-| TC-b82e9d61 | ローカルのTCPポートのバインドの統合 | リスナーを解放した後は、そのポートにtrueを返す |  |
-| TC-b3cbd660 | ローカルのTCPポートのバインドの統合 | 実際のリスナーが要求したポートを使っている間は、falseを返す |  |
-| TC-662455d4 | ローカルのTCPポートのバインドの統合 | IPv6のループバックのエンドポイントを別に確認する |  |
-
 #### [Update-WUProcessEnvironment.Tests.ps1](../../tests/integration/Update-WUProcessEnvironment.Tests.ps1)
 
 | ID | 対象 | 目的 | 入力 |
@@ -1240,7 +1231,8 @@
 
 | ID | 対象 | 目的 | 入力 |
 | --- | --- | --- | --- |
-| TC-712cd0fe | ユーザーのフォントリソース | フォントファイルをWindowsのセッションに読み込み、解放する |  |
+| TC-8220a760 | Windowsのセッションへのユーザーフォントのインストール | インストールしたフォントをWindowsのセッションに読み込む |  |
+| TC-be0d1a63 | Windowsのセッションへのユーザーフォントのインストール | Windowsがフォントとして読み込めないファイルを報告し、登録しない |  |
 
 #### [Waifu2xExtensionGui.NetworkIntegration.Tests.ps1](../../tests/integration/Waifu2xExtensionGui.NetworkIntegration.Tests.ps1)
 

@@ -75,6 +75,14 @@ Describe 'Get-WUFlutterSdkUrl' {
         }
     }
 
+    It 'rejects a 32-bit Windows, which Flutter does not support' {
+        Mock -CommandName Get-SystemArchitecture -ModuleName PSWinUtil -MockWith {
+            [System.Runtime.InteropServices.Architecture]::X86
+        }
+
+        { Get-WUFlutterSdkUrl -Channel 'stable' } | Should -Throw '*does not support*X86*'
+    }
+
     It 'applies the channel when selecting a specific version' {
         Get-WUFlutterSdkUrl -Version '3.47.1' -Channel 'beta' -Architecture 'x64' |
             Should -Be 'https://storage.example.test/flutter/releases/beta/windows/flutter_windows_3.47.1-beta.zip'

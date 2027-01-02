@@ -804,146 +804,93 @@ Describe 'Android virtual devices' {
     }
 }
 
-# Start-WUAndroidEmulator needs a real emulator to reach this wait, so the waiting rules are tested directly.
-Describe 'Wait-WUAndroidEmulator' {
+Describe 'Start-WUAndroidEmulator waiting for adb' {
     BeforeEach {
+        $script:WaitEvents = [System.Collections.Generic.List[string]]::new()
+        $script:ExitedEmulatorPort = 0
+        $script:CompletedWaiterCount = 2
+        $script:Waiters = [System.Collections.Generic.List[object]]::new()
+        $script:NewFakeProcess = {
+            param([int]$Id, [bool]$HasExited, [int]$ExitCode)
+
+            $process = [pscustomobject]@{ Id = $Id; HasExited = $HasExited; ExitCode = $ExitCode; WaitConfirmed = $false }
+            $process | Add-Member -MemberType ScriptMethod -Name Refresh -Value {
+                $script:WaitEvents.Add("refresh $($this.Id)")
+            }
+            $process | Add-Member -MemberType ScriptMethod -Name WaitForExit -Value {
+                $this.HasExited = $true
+                $this.WaitConfirmed = $true
+            }
+            $process
+        }
+
+        Mock -CommandName Get-Command -ModuleName PSWinUtil -MockWith {
+            [pscustomobject]@{ Name = 'android-tool.exe' }
+        }
+        Mock -CommandName Invoke-WUNativeCommand -ModuleName PSWinUtil -MockWith {
+            $script:WaitEvents.Add("run $Command $($ArgumentList -join ' ')")
+            $output = 'List of devices attached'
+            if ($Command -eq 'emulator.exe') {
+                $output = "Phone_API_35`nTablet_API_35"
+            }
+            [PSWinUtil.NativeCommandResult]::new($true, 0, $output, '')
+        }
+        Mock -CommandName Test-WUTcpPort -ModuleName PSWinUtil -MockWith {
+            foreach ($candidatePort in $Port) {
+                $true
+            }
+        }
+        Mock -CommandName Start-Process -ModuleName PSWinUtil -MockWith {
+            $script:WaitEvents.Add("start $FilePath $($ArgumentList -join ' ')")
+            if ($FilePath -eq 'emulator.exe') {
+                $emulatorPort = [int]$ArgumentList[-1]
+                return & $script:NewFakeProcess -Id $emulatorPort -HasExited ($emulatorPort -eq $script:ExitedEmulatorPort) -ExitCode 7
+            }
+
+            $waiter = & $script:NewFakeProcess -Id (200 + $script:Waiters.Count) -HasExited ($script:Waiters.Count -lt $script:CompletedWaiterCount) -ExitCode 0
+            $script:Waiters.Add($waiter)
+            $waiter
+        }
         Mock -CommandName Start-Sleep -ModuleName PSWinUtil
         Mock -CommandName Stop-Process -ModuleName PSWinUtil
     }
 
-    It 'starts every adb waiter before monitoring and does not query boot completion' {
-        InModuleScope -ModuleName PSWinUtil {
-            $script:TestWaitEvents = [System.Collections.Generic.List[string]]::new()
-            $script:TestWaiterId = 200
-            $script:TestWaitEmulators = @(
-                foreach ($port in 5554, 5556, 5558) {
-                    $process = [pscustomobject]@{ Id = $port; HasExited = $false; ExitCode = 0 }
-                    $process | Add-Member -MemberType ScriptMethod -Name Refresh -Value {
-                        $script:TestWaitEvents.Add("emulator $($this.Id) refresh")
-                    }
-                    [pscustomobject]@{
-                        Serial = "emulator-$port"
-                        Process = $process
-                    }
-                }
-            )
-        }
-        Mock -CommandName Start-Process -ModuleName PSWinUtil -MockWith {
-            InModuleScope -ModuleName PSWinUtil -Parameters @{ WaitArguments = $ArgumentList } {
-                $script:TestWaitEvents.Add("start $($WaitArguments -join ' ')")
-                $script:TestWaiterId++
-                $process = [pscustomobject]@{
-                    Id = $script:TestWaiterId
-                    HasExited = $true
-                    ExitCode = 0
-                }
-                $process | Add-Member -MemberType ScriptMethod -Name Refresh -Value {
-                    $script:TestWaitEvents.Add("waiter $($this.Id) refresh")
-                }
-                $process | Add-Member -MemberType ScriptMethod -Name WaitForExit -Value {}
-                $process
-            }
-        }
+    It 'starts an adb waiter for every emulator before checking them and does not query boot completion' {
+        $processes = @(Start-WUAndroidEmulator)
 
-        InModuleScope -ModuleName PSWinUtil {
-            Wait-WUAndroidEmulator -Emulator $script:TestWaitEmulators -TimeoutSeconds 30
-
-            @($script:TestWaitEvents)[0..2] | Should -Be @(
-                'start -s emulator-5554 wait-for-device'
-                'start -s emulator-5556 wait-for-device'
-                'start -s emulator-5558 wait-for-device'
-            )
-        }
-        Should -Invoke -CommandName Start-Process -ModuleName PSWinUtil -Times 3 -Exactly -ParameterFilter {
-            $FilePath -eq 'adb.exe' -and
-            $ArgumentList.Count -eq 3 -and
-            ($ArgumentList | Select-Object -First 1) -eq '-s' -and
-            $ArgumentList[2] -eq 'wait-for-device' -and
-            $PassThru -and
-            $NoNewWindow
-        }
-        Should -Invoke -CommandName Start-Process -ModuleName PSWinUtil -Times 0 -Exactly -ParameterFilter {
-            $ArgumentList -contains 'getprop' -or $ArgumentList -contains 'sys.boot_completed'
-        }
+        @($processes.Id) | Should -Be @(5554, 5556)
+        @($script:WaitEvents | Where-Object { $_ -like 'start *' -or $_ -like 'refresh *' } | Select-Object -First 4) | Should -Be @(
+            'start emulator.exe -avd "Phone_API_35" -port 5554'
+            'start emulator.exe -avd "Tablet_API_35" -port 5556'
+            'start adb.exe -s emulator-5554 wait-for-device'
+            'start adb.exe -s emulator-5556 wait-for-device'
+        )
+        @($script:WaitEvents | Where-Object { $_ -like '*getprop*' -or $_ -like '*sys.boot_completed*' }) | Should -HaveCount 0
         Should -Invoke -CommandName Stop-Process -ModuleName PSWinUtil -Times 0 -Exactly
     }
 
-    It 'reports an emulator process that exits without stopping the emulator or adb waiter' {
-        InModuleScope -ModuleName PSWinUtil {
-            $script:TestExitedEmulator = [pscustomobject]@{ Id = 101; HasExited = $true; ExitCode = 7 }
-            $script:TestExitedEmulator | Add-Member -MemberType ScriptMethod -Name Refresh -Value {}
-            $script:TestRunningWaiter = [pscustomobject]@{
-                Id = 201
-                HasExited = $false
-                ExitCode = 0
-                WaitConfirmed = $false
-            }
-            $script:TestRunningWaiter | Add-Member -MemberType ScriptMethod -Name Refresh -Value {}
-            $script:TestRunningWaiter | Add-Member -MemberType ScriptMethod -Name WaitForExit -Value {
-                $this.HasExited = $true
-                $this.WaitConfirmed = $true
-            }
-        }
-        Mock -CommandName Start-Process -ModuleName PSWinUtil -MockWith {
-            InModuleScope -ModuleName PSWinUtil { $script:TestRunningWaiter }
-        }
+    It 'reports an emulator that exits before adb finds it without stopping any process' {
+        $script:ExitedEmulatorPort = 5554
+        $script:CompletedWaiterCount = 0
 
-        InModuleScope -ModuleName PSWinUtil {
-            $emulator = [pscustomobject]@{
-                Serial = 'emulator-5554'
-                Process = $script:TestExitedEmulator
-            }
-            { Wait-WUAndroidEmulator -Emulator $emulator -TimeoutSeconds 30 } |
-                Should -Throw '*emulator-5554 exited*exit code 7*'
-            $script:TestRunningWaiter.WaitConfirmed | Should -BeFalse
-        }
+        { Start-WUAndroidEmulator } | Should -Throw '*emulator-5554 exited*exit code 7*'
+
+        @($script:Waiters.WaitConfirmed) | Should -Be @($false, $false)
         Should -Invoke -CommandName Stop-Process -ModuleName PSWinUtil -Times 0 -Exactly
     }
 
-    It 'stops and joins only unfinished adb waiters when the group times out' {
-        InModuleScope -ModuleName PSWinUtil {
-            $script:TestAliveEmulators = @(
-                foreach ($port in 5554, 5556) {
-                    $process = [pscustomobject]@{ Id = $port; HasExited = $false; ExitCode = 0 }
-                    $process | Add-Member -MemberType ScriptMethod -Name Refresh -Value {}
-                    [pscustomobject]@{ Serial = "emulator-$port"; Process = $process }
-                }
-            )
-            $script:TestCompletedWaiter = [pscustomobject]@{ Id = 201; HasExited = $true; ExitCode = 0 }
-            $script:TestCompletedWaiter | Add-Member -MemberType ScriptMethod -Name Refresh -Value {}
-            $script:TestCompletedWaiter | Add-Member -MemberType ScriptMethod -Name WaitForExit -Value {}
-            $script:TestPendingWaiter = [pscustomobject]@{
-                Id = 202
-                HasExited = $false
-                ExitCode = 0
-                WaitConfirmed = $false
-            }
-            $script:TestPendingWaiter | Add-Member -MemberType ScriptMethod -Name Refresh -Value {}
-            $script:TestPendingWaiter | Add-Member -MemberType ScriptMethod -Name WaitForExit -Value {
-                $this.HasExited = $true
-                $this.WaitConfirmed = $true
-            }
-            $script:TestWaiterQueue = [System.Collections.Queue]::new()
-            $script:TestWaiterQueue.Enqueue($script:TestCompletedWaiter)
-            $script:TestWaiterQueue.Enqueue($script:TestPendingWaiter)
-        }
-        Mock -CommandName Start-Process -ModuleName PSWinUtil -MockWith {
-            InModuleScope -ModuleName PSWinUtil { $script:TestWaiterQueue.Dequeue() }
-        }
+    It 'stops and joins only the unfinished adb waiters when the wait times out' {
+        $script:CompletedWaiterCount = 1
         Mock -CommandName Start-Sleep -ModuleName PSWinUtil -MockWith {
             [System.Threading.Thread]::Sleep(1100)
         }
 
-        InModuleScope -ModuleName PSWinUtil {
-            { Wait-WUAndroidEmulator -Emulator $script:TestAliveEmulators -TimeoutSeconds 1 } |
-                Should -Throw '*after 1 seconds*emulator-5556*'
-            $script:TestPendingWaiter.WaitConfirmed | Should -BeTrue
-        }
+        { Start-WUAndroidEmulator -TimeoutSeconds 1 } | Should -Throw '*after 1 seconds*emulator-5556*'
+
+        $script:Waiters[1].WaitConfirmed | Should -BeTrue
+        Should -Invoke -CommandName Stop-Process -ModuleName PSWinUtil -Times 1 -Exactly
         Should -Invoke -CommandName Stop-Process -ModuleName PSWinUtil -Times 1 -Exactly -ParameterFilter {
-            $Id -eq 202 -and $Force
-        }
-        Should -Invoke -CommandName Stop-Process -ModuleName PSWinUtil -Times 0 -Exactly -ParameterFilter {
-            $Id -in 5554, 5556, 201
+            $Id -eq 201 -and $Force
         }
     }
 }
